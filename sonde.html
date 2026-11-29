@@ -39,6 +39,9 @@
     .testers-form input[type=email]{font-size:1.15rem;padding:14px 16px;min-height:54px;border:2px solid var(--accent);border-radius:10px;background:var(--surface);color:var(--text)}
     .testers-form input:focus{outline:3px solid var(--accent-soft);outline-offset:1px}
     .testers-form .btn{font-size:1.1rem;padding:14px 26px;min-height:54px}
+    .speed-step{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:28px 0 8px;font-size:1.3rem}
+    .speed-step-n{background:var(--accent);color:#06111c;border-radius:999px;padding:4px 14px;font-size:.95rem;font-weight:800;white-space:nowrap}
+    .speed-steps{margin:0 0 14px;padding-left:1.4rem;line-height:1.7;max-width:760px}
     .sf-stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;max-width:620px}
     .sf-stats .n{font:800 2.4rem/1.1 "JetBrains Mono",monospace;color:var(--accent)}
     .sf-shots{display:flex;gap:20px;flex-wrap:wrap;justify-content:center}
@@ -143,10 +146,14 @@
         <p class="eyebrow mono">ANDROID · SONDEHUB · RADIOSSONDAS</p>
         <h1>PT2VHF Sonde Finder</h1>
         <p class="lead">Encontre e resgate radiossondas perto de você. O app mostra no mapa as sondas em voo e as que já caíram, até um ano atrás, e uma bússola aponta para a escolhida, com a distância e um detector de proximidade, como um detector de metais.</p>
-        <p class="mono" role="status" style="margin: 0.75rem 0 1rem; color: #f9ce79;">Versão 1.12.0. Preencha o formulário abaixo para baixar o app e entrar no teste do Google Play.</p>
+        <p class="mono" role="status" style="margin: 0.75rem 0 1rem; color: #f9ce79;">O Sonde Finder está em teste fechado no Google Play. Cadastre-se abaixo para testar antes de todos.</p>
         <div class="hero-actions">
-          <a class="btn btn-primary btn-lg" href="#testadores">Quero baixar</a>
+          <a class="btn btn-primary btn-lg" href="#testadores">Quero testar</a>
           <a class="btn btn-ghost btn-lg" href="#recursos">Conhecer os recursos</a>
+          <a class="gp-badge" href="https://play.google.com/apps/testing/com.pt2vhf.sondefinder?hl=pt-BR" target="_blank" rel="noopener" aria-label="Google Play">
+            <img class="gp-badge-img" src="https://play.google.com/intl/en_us/badges/static/images/badges/pt-br_badge_web_generic.png"
+                 alt="Disponível no Google Play" width="200" height="77" style="height:66px;width:auto;margin:-9px 0;vertical-align:middle">
+          </a>
         </div>
       </div>
     </section>
@@ -210,12 +217,11 @@
     <section class="section section-alt google-play" id="google-play" aria-labelledby="play-title">
       <div class="container">
         <div class="section-head">
-          <h2 id="play-title">Baixar o PT2VHF Sonde Finder</h2>
-          <p>Para baixar o app, deixe seu e-mail no formulário abaixo. Logo depois de enviar, abre a página de download, e você também recebe o link e o passo a passo por e-mail. O mesmo cadastro inclui você no teste fechado do <strong>Google Play</strong>: quando ele for liberado, você recebe as instruções para instalar pela loja.</p>
+          <h2 id="play-title">Como participar do teste no Google Play</h2>
+          <p>O PT2VHF Sonde Finder para Android é distribuído pelo <strong>Google Play</strong>, com atualização pela loja. O app está em <strong>teste fechado</strong>: o Google só deixa instalar quem está na lista de testadores. São dois passos.</p>
         </div>
-        <p>Algum problema para instalar? Fale comigo pelo <a href="https://wa.me/5561984023634" target="_blank" rel="noopener">WhatsApp (+55 61 98402 3634)</a> ou pelo e-mail <a href="mailto:alexpmr@gmail.com">alexpmr@gmail.com</a>.</p>
-        <h3 id="testadores">Quero baixar o app</h3>
-        <p>Use, de preferência, o e-mail da sua conta Google (o mesmo do Play). Android 8 ou mais novo.</p>
+        <h3 id="testadores" class="speed-step"><span class="speed-step-n">Passo 1</span> Cadastre o e-mail da sua conta Google</h3>
+        <p>Use o e-mail da conta Google que está no seu celular Android (normalmente um @gmail.com). Eu incluo você na lista de testadores e você recebe as instruções por e-mail. Android 8 ou mais novo.</p>
         <form class="testers-form" action="/testers.php" method="post" aria-labelledby="testadores">
           <input type="hidden" name="product" value="sonde">
           <input type="hidden" name="lang" value="pt">
@@ -223,11 +229,29 @@
             <input type="email" name="email" required maxlength="254" autocomplete="email" placeholder="seuemail@gmail.com">
           </label>
           <label style="position:absolute;left:-9999px" aria-hidden="true">Não preencha<input type="text" name="website" tabindex="-1" autocomplete="off"></label>
-          <button class="btn btn-primary" type="submit">Enviar e baixar</button>
+          <button class="btn btn-primary" type="submit" data-gp-i18n="submit">Quero testar</button>
         </form>
         <p id="testers-status" role="status" class="mono" style="margin-top:10px;color:#f9ce79" hidden></p>
-        <p style="color: var(--muted); font-size: .9rem;">Seu e-mail é usado só para enviar o app e para a lista de testadores do Google Play.
+        <p style="color: var(--muted); font-size: .9rem;">Seu e-mail é usado só para a lista de testadores do Google Play.
           Veja a <a href="/privacidade-sonde">política de privacidade</a>.</p>
+
+        <h3 class="speed-step"><span class="speed-step-n">Passo 2</span> Entre no teste e instale pelo Google Play</h3>
+        <ol class="speed-steps">
+          <li>Espere meu e-mail confirmando que você está na lista (pode levar algumas horas).</li>
+          <li>No celular, abra o link abaixo com a <strong>mesma conta Google</strong> que você cadastrou.</li>
+          <li>Toque em <strong>"Torne-se um testador"</strong> (em inglês, "Become a tester").</li>
+          <li>Toque em <strong>"Baixe no Google Play"</strong> e depois em <strong>"Instalar"</strong>.</li>
+          <li>Mantenha o app instalado por pelo menos <strong>14 dias</strong>: é o que o Google exige para liberar o app para todos.</li>
+        </ol>
+        <p>
+          <a class="gp-badge" href="https://play.google.com/apps/testing/com.pt2vhf.sondefinder?hl=pt-BR" target="_blank" rel="noopener" aria-label="Abrir o teste do PT2VHF Sonde Finder no Google Play">
+            <img class="gp-badge-img" src="https://play.google.com/intl/en_us/badges/static/images/badges/pt-br_badge_web_generic.png"
+                 alt="Disponível no Google Play" width="250" height="97" style="height:84px;width:auto;margin:-12px">
+          </a>
+        </p>
+        <p>Se o link disser que o app não está disponível, você ainda não está na lista ou entrou com outra conta Google: volte ao Passo 1.</p>
+        <p>Instalou antes o APK do site? Desinstale-o antes de instalar pelo Google Play.</p>
+        <p data-gp-i18n="playNote">Algum problema para instalar ou entrar no teste? Fale comigo pelo <a href="https://wa.me/5561984023634" target="_blank" rel="noopener">WhatsApp (+55 61 98402 3634)</a> ou pelo e-mail <a href="mailto:alexpmr@gmail.com">alexpmr@gmail.com</a>.</p>
       </div>
     </section>
   </main>

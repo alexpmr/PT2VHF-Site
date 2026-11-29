@@ -26,10 +26,10 @@ const PT2VHF_TESTERS_APPS = array(
         'page' => '/aprs-android', 'anchor' => 'google-play', 'apk_over' => true),
     'speed' => array('name' => 'PT2VHF Speed Alert', 'package' => 'com.pt2vhf.speedalert', 'csv' => 'testers-speed.csv',
         'page' => '/speed', 'anchor' => 'testadores', 'apk_over' => false),
-    // Sonde Finder: teste fechado ainda em análise no Google Play. A inscrição recebe a confirmação de recebimento,
-    // com o APK provisório de sonde_apk_lib.php; as instruções do Play seguem depois ('instructions' => false até a aprovação).
+    // Sonde Finder: teste fechado aprovado no Google Play (28/11/2026). Mesmo fluxo dos demais: o mantenedor inclui o
+    // e-mail na lista de testadores e o inscrito recebe as instruções do Play ("Tornar-se testador"), sem o APK do site.
     'sonde' => array('name' => 'PT2VHF Sonde Finder', 'package' => 'com.pt2vhf.sondefinder', 'csv' => 'testers-sonde.csv',
-        'page' => '/sonde', 'anchor' => 'testadores', 'apk_over' => false, 'instructions' => false, 'apk' => true),
+        'page' => '/sonde', 'anchor' => 'testadores', 'apk_over' => false),
 );
 
 /** Confirmação de recebimento, sem links do Play (teste ainda não liberado); com 'apk', inclui o APK provisório. */
