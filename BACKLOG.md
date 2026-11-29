@@ -2,9 +2,28 @@
 
 ## Pendentes
 
-Nenhum item pendente.
+### PENDENTE (29/11/2026) — HEAD e Range pelos links /downloads/ dos pacotes em partes contam como download na Hostinger
+
+- **Visto na publicação do CW Decoder 0.1.0-beta.4:** em `https://www.pt2vhf.com/downloads/cw-decoder/<exe>` (reescrito para o
+  `download.php` pelo `.htaccess`), um `HEAD` e um `GET` com `Range: bytes=10-19` aumentaram o contador `cw/win-setup-x64`
+  em +1 cada. O mesmo `Range` direto em `download.php?product=cw&file=...` **não** contou (+0), e o teste local
+  `scripts/test_cw_download.php` (PHP embutido, sem LiteSpeed) também dá +0 para HEAD/Range. Indica que o LiteSpeed da
+  Hostinger entrega o pedido reescrito ao PHP como GET completo e aplica o Range depois.
+- **Impacto:** retomadas de download e gerenciadores de download inflam o contador. O OTA do app (um único GET) conta
+  certo. Provavelmente vale também para Prop/Sat/SDR/QSL (mesma regra), não verificado para não alterar os contadores deles.
+- **Contador do CW:** os primeiros 6 downloads registrados em 29/11/2026 são da verificação da publicação (1 GET completo,
+  HEADs e Ranges); não foram zerados.
+
 
 ## Concluídos
+
+### RESOLVIDO (29/11/2026) — PT2VHF CW Decoder 0.1.0-beta.4 no site (Windows)
+
+- Produto `cw` em `update.php`/`download.php`/`prop_parts.php`/`installs_lib.php`, rota `/cw` (`cw.html`), menu e sitemap.
+- Instalador em 3 partes < 100 MiB em `downloads/cw-decoder/`; `updates.json` com 121544221 bytes e SHA-256
+  `25fcc4c07433c815315668424cba4488475bedc312293bf4415f3762df510efc` (Actions run 46278144514, app commit e31dbf2).
+- Verificado no ar: `/cw` 200, `update.php?product=cw&platform=windows-x64&kind=installer` available, download real com
+  SHA-256 igual, partes avulsas 403. Teste `scripts/test_cw_download.php` no workflow PHP lint.
 
 ### RESOLVIDO (26/11/2026) — Contadores de usuários do Sonde Finder e política própria
 
