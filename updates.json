@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "updated": "2026-11-28",
+  "updated": "2026-11-29",
   "products": {
     "prog": {
       "name": "PT2VHF Prog Tool",
@@ -697,6 +697,29 @@
           "detail": "Android 8+; APK provisório enquanto o teste fechado do Google Play não é liberado."
         }
       ]
+    },
+    "cw": {
+      "name": "PT2VHF CW Decoder",
+      "version": "0.1.0-beta.4",
+      "date": "2026-11-29",
+      "page": "https://www.pt2vhf.com/cw",
+      "notes": "Versão de teste (apenas recepção). Atualização automática pelo site corrigida: as versões anteriores consultavam o servidor com parâmetros errados e não viam versão nova; instale esta manualmente uma vez. Inclui sintonia automática, noise blanker contra estalos, compensação de peso e uso com microfone perto do rádio.",
+      "files": [
+        {
+          "category": "windows-installer",
+          "counterKey": "win-setup-x64",
+          "kind": "installer",
+          "architecture": "x64",
+          "platform": "windows-x64",
+          "label": "Windows — Instalador",
+          "name": "PT2VHF-CW-Setup-0.1.0-beta.4.exe",
+          "url": "https://www.pt2vhf.com/downloads/cw-decoder/PT2VHF-CW-Setup-0.1.0-beta.4.exe",
+          "size": 121544221,
+          "sha256": "25fcc4c07433c815315668424cba4488475bedc312293bf4415f3762df510efc",
+          "detail": "Windows 10/11 64 bits"
+        }
+      ],
+      "updateEndpoint": "https://www.pt2vhf.com/update.php?product=cw"
     }
   }
 }

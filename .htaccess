@@ -25,6 +25,8 @@ RewriteRule ^aprs-android/?$ android.html [END,NC]
 RewriteRule ^speed/?$ speed.html [END,NC]
 # Página oficial do Sonde Finder
 RewriteRule ^sonde/?$ sonde.html [END,NC]
+# Página oficial do CW Decoder
+RewriteRule ^cw/?$ cw.html [END,NC]
 RewriteRule ^privacidade-sonde/?$ privacidade-sonde.html [END,NC]
 # A edição iOS ainda não existe: a antiga página /speed-ios leva à seção "em breve" do /speed.
 RewriteRule ^speed-ios(/|\.html)?$ /speed#ios [R=301,L,NC,NE]
@@ -89,6 +91,11 @@ RewriteRule ^downloads/prog-tool/(PT2VHFProgTool-[0-9]+\.[0-9]+\.[0-9]+-(?:insta
 # remontados pelo download.php (HTTP 200, Range), contando uma vez por download (site e OTA).
 RewriteRule ^downloads/qsl-analyzer/.*\.part(?:[0-9]{2}|s\.json)$ - [F,L,NC]
 RewriteRule ^downloads/qsl-analyzer/([A-Za-z0-9_.-]+\.(?:exe|AppImage|deb|tar\.gz|dmg))$ download.php?product=qsl&file=$1 [L,NC,QSA]
+
+# CW Decoder: instalador Windows em partes < 100 MiB, remontado pelo download.php
+# (HTTP 200 e Range para o OTA), contando uma vez por download (site e OTA).
+RewriteRule ^downloads/cw-decoder/.*\.part(?:[0-9]{2}|s\.json)$ - [F,L,NC]
+RewriteRule ^downloads/cw-decoder/(PT2VHF-CW-Setup-[0-9A-Za-z.-]+\.exe)$ download.php?product=cw&file=$1 [L,NC,QSA]
 
 # Páginas sempre revalidadas: assim a marca ?v= dos scripts novos chega na hora
 <FilesMatch "\.html$">

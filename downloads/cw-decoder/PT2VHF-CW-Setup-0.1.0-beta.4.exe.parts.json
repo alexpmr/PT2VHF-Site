@@ -1,0 +1,22 @@
+{
+  "name": "PT2VHF-CW-Setup-0.1.0-beta.4.exe",
+  "size": 121544221,
+  "sha256": "25fcc4c07433c815315668424cba4488475bedc312293bf4415f3762df510efc",
+  "parts": [
+    {
+      "name": "PT2VHF-CW-Setup-0.1.0-beta.4.exe.part00",
+      "size": 40514741,
+      "sha256": "5d4089c73c23508c1b1d2f13754063a6e802b9c4f7f0d36e1868cc679397416d"
+    },
+    {
+      "name": "PT2VHF-CW-Setup-0.1.0-beta.4.exe.part01",
+      "size": 40514741,
+      "sha256": "51bb616c8811952a4986829c89a78235a534eef39d516cc4be640c171349d35c"
+    },
+    {
+      "name": "PT2VHF-CW-Setup-0.1.0-beta.4.exe.part02",
+      "size": 40514739,
+      "sha256": "d21d4e1333b4be023d33b050bb022f63d15798f15af62d5a30256a6fd6f43750"
+    }
+  ]
+}

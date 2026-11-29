@@ -22,7 +22,7 @@ if (($_SERVER['REQUEST_METHOD'] ?? 'GET') !== 'GET') {
     header('Allow: GET');
     reply(405, array('error' => 'Somente GET e permitido'));
 }
-$names = array('mesh','aprs','prop','sat','sdr','prog','qsl','aprs-android','speed','sonde');
+$names = array('mesh','aprs','prop','sat','sdr','prog','qsl','aprs-android','speed','sonde','cw');
 $product = (string)($_GET['product'] ?? 'mesh');
 if (!in_array($product, $names, true)) reply(400, array('error' => 'Produto invalido'));
 // Instalações ativas (aproximado): visitantes únicos por dia, sem guardar IP nem indicativo.
@@ -57,7 +57,8 @@ $mapping = array('windows-installer' => 'installer', 'windows-portable' => 'port
                  'android-apk' => 'apk');
 $directories = array('mesh'=>'mesh-analyzer', 'aprs'=>'aprs-client', 'prop'=>'prop-tool',
                      'sat'=>'sat-tool', 'sdr'=>'sdr-tool', 'prog'=>'prog-tool', 'qsl'=>'qsl-analyzer',
-                     'aprs-android'=>'aprs-android', 'speed'=>'speed-alert', 'sonde'=>'sonde-finder');
+                     'aprs-android'=>'aprs-android', 'speed'=>'speed-alert', 'sonde'=>'sonde-finder',
+                     'cw'=>'cw-decoder');
 $prefix = '/downloads/' . $directories[$product] . '/';
 $root = realpath(__DIR__ . '/downloads');
 $assets = array();
@@ -113,7 +114,7 @@ if ($ready && is_array($entry['files'] ?? null) && $root !== false) {
         if ($remoteSdr || $remoteSpeed) {
             $url = 'https://www.pt2vhf.com/download.php?product=' . rawurlencode($product)
                 . '&file=' . rawurlencode($name);
-        } elseif ($product === 'prop' || $product === 'sat' || $product === 'sdr' || $product === 'qsl' || ($product === 'aprs-android' && substr($name, -7) === '_QA.apk')) {
+        } elseif ($product === 'prop' || $product === 'sat' || $product === 'sdr' || $product === 'qsl' || $product === 'cw' || ($product === 'aprs-android' && substr($name, -7) === '_QA.apk')) {
             // Each installer consists of verified, sub-100 MiB server-side parts.
             if (pt2vhf_prop_parts($file, $product) === false) continue;
         } else {

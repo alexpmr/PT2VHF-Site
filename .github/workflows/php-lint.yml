@@ -18,6 +18,10 @@ jobs:
         run: |
           set -e
           find . -name '*.php' -not -path './vendor/*' -print0 | xargs -0 -n1 php -l
+      - name: CW Decoder (update.php, download.php e partes reais)
+        run: php scripts/test_cw_download.php
+      - name: QSL Manager (download segmentado)
+        run: php scripts/test_qsl_download.php
       - name: Sonde Finder e-mail texts
         run: |
           php -r 'require "sonde_apk_lib.php";
