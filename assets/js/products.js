@@ -262,7 +262,6 @@ window.PT2VHF_PRODUCTS = [
       "v0.10.0: teclas de seleção de bandas integradas ao LCD, preservando modos, temas e avisos de faixa do receptor",
       "v0.10.0: diagnóstico de RS41 com contadores de IQ, quadros com/sem GPS, erros dos decodificadores e captura de IQ de 20 s; requer fsk_demod e rs41mod externos, sem homologação RF real",
       "v0.10.0: mapas OSM com rastros e exportação GPX/KML/CSV; ADS-B e AIS são alimentados por decodificadores externos",
-      "Satélites: previsão de passagens por TLE/SGP4 e Doppler RX opcional",
       "Display LCD de rádio: frequência em 7 segmentos, S-meter, VFO A/B, sintonia pela roda do mouse em cada dígito e 5 temas",
       "Waterfall e espectro no estilo KiwiSDR: clique para sintonizar, passband arrastável, zoom, níveis automáticos e paletas",
       "Modos NFM, WFM, AM, USB, LSB, CW, DSB e RAW, com AGC, squelch, noise blanker, redução de ruído, notch e equalizador de 8 bandas",
