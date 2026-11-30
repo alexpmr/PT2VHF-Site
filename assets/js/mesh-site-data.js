@@ -31,6 +31,14 @@ window.PT2VHF_MESH_SITE = {
     "historyIntro": "Novidades e correções documentadas no changelog oficial do projeto.",
     "changelog": [
       {
+        "version": "0.6.64",
+        "title": "Mesh Gateway, atualização de firmware e HTTPS no macOS",
+        "changes": [
+          "Ferramentas → Mesh Gateway: ponte entre rádios Meshtastic e MeshCore, com troca entre gateways por MQTT; vem desligada por padrão.",
+          "Ferramentas → Atualização de firmware: identifica o rádio e grava o firmware oficial Meshtastic ou MeshCore conferido por hash, com confirmação e backup; HTTPS corrigido no app do macOS."
+        ]
+      },
+      {
         "version": "0.6.62",
         "title": "Cobertura completa, conteúdo no Tráfego e preferência USB",
         "changes": [
@@ -60,14 +68,6 @@ window.PT2VHF_MESH_SITE = {
         "changes": [
           "A busca automática abre só portas de placas Meshtastic/MeshCore, sem acionar o PTT de rádios ligados ao PC.",
           "Placas MeshCore cadastradas como Meshtastic passam a conectar sozinhas."
-        ]
-      },
-      {
-        "version": "0.6.58",
-        "title": "Downloads e atualização no site oficial",
-        "changes": [
-          "Atualizador e pacotes passam a usar www.PT2VHF.com, com verificação SHA-256.",
-          "Popup inicial no idioma configurado e integração com o contador por instalador."
         ]
       }
     ],
@@ -112,6 +112,14 @@ window.PT2VHF_MESH_SITE = {
     "historyIntro": "Updates and fixes documented in the official project changelog.",
     "changelog": [
       {
+        "version": "0.6.64",
+        "title": "Mesh Gateway, firmware update and HTTPS on macOS",
+        "changes": [
+          "Tools → Mesh Gateway: bridge between Meshtastic and MeshCore radios, with gateway-to-gateway exchange over MQTT; off by default.",
+          "Tools → Firmware update: detects the radio and flashes the official Meshtastic or MeshCore firmware verified by hash, with confirmation and backup; HTTPS fixed in the macOS app."
+        ]
+      },
+      {
         "version": "0.6.62",
         "title": "Full coverage tool, packet content and USB preference",
         "changes": [
@@ -141,14 +149,6 @@ window.PT2VHF_MESH_SITE = {
         "changes": [
           "Automatic search opens only Meshtastic/MeshCore board ports, so radios connected to the PC no longer key PTT.",
           "MeshCore boards registered as Meshtastic now connect on their own."
-        ]
-      },
-      {
-        "version": "0.6.58",
-        "title": "Official website downloads and updates",
-        "changes": [
-          "The updater and installers move to www.PT2VHF.com with SHA-256 verification.",
-          "A localized startup notice and installer download tracking are introduced."
         ]
       }
     ],
@@ -193,6 +193,14 @@ window.PT2VHF_MESH_SITE = {
     "historyIntro": "Novedades y correcciones del registro oficial del proyecto.",
     "changelog": [
       {
+        "version": "0.6.64",
+        "title": "Mesh Gateway, actualización de firmware y HTTPS en macOS",
+        "changes": [
+          "Herramientas → Mesh Gateway: puente entre radios Meshtastic y MeshCore, con intercambio entre gateways por MQTT; desactivado por defecto.",
+          "Herramientas → Actualización de firmware: identifica la radio y graba el firmware oficial Meshtastic o MeshCore verificado por hash, con confirmación y copia de seguridad; HTTPS corregido en la app de macOS."
+        ]
+      },
+      {
         "version": "0.6.62",
         "title": "Cobertura completa, contenido en Tráfico y preferencia USB",
         "changes": [
@@ -222,14 +230,6 @@ window.PT2VHF_MESH_SITE = {
         "changes": [
           "La búsqueda automática abre solo puertos de placas Meshtastic/MeshCore, sin activar el PTT de radios conectadas al PC.",
           "Las placas MeshCore registradas como Meshtastic ahora se conectan solas."
-        ]
-      },
-      {
-        "version": "0.6.58",
-        "title": "Descargas y actualizaciones oficiales",
-        "changes": [
-          "El actualizador y los instaladores utilizan www.PT2VHF.com y validación SHA-256.",
-          "Aviso inicial traducido e integración con contadores por instalador."
         ]
       }
     ],
@@ -274,6 +274,14 @@ window.PT2VHF_MESH_SITE = {
     "historyIntro": "Améliorations et correctifs consignés dans le changelog officiel.",
     "changelog": [
       {
+        "version": "0.6.64",
+        "title": "Mesh Gateway, mise à jour du firmware et HTTPS sur macOS",
+        "changes": [
+          "Outils → Mesh Gateway : pont entre radios Meshtastic et MeshCore, avec échange entre passerelles via MQTT ; désactivé par défaut.",
+          "Outils → Mise à jour du firmware : identifie la radio et flashe le firmware officiel Meshtastic ou MeshCore vérifié par hash, avec confirmation et sauvegarde ; HTTPS corrigé dans l’app macOS."
+        ]
+      },
+      {
         "version": "0.6.62",
         "title": "Couverture complète, contenu du trafic et préférence USB",
         "changes": [
@@ -303,14 +311,6 @@ window.PT2VHF_MESH_SITE = {
         "changes": [
           "La recherche automatique n’ouvre que les ports des cartes Meshtastic/MeshCore, sans déclencher le PTT des radios reliées au PC.",
           "Les cartes MeshCore enregistrées comme Meshtastic se connectent désormais seules."
-        ]
-      },
-      {
-        "version": "0.6.58",
-        "title": "Téléchargements sur le site officiel",
-        "changes": [
-          "Mises à jour et installateurs sur www.PT2VHF.com avec contrôle SHA-256.",
-          "Avis traduit au démarrage et compteurs par installateur."
         ]
       }
     ],
@@ -354,6 +354,14 @@ window.PT2VHF_MESH_SITE = {
     "historyIntro": "Änderungen und Fehlerbehebungen aus dem offiziellen Changelog.",
     "changelog": [
       {
+        "version": "0.6.64",
+        "title": "Mesh Gateway, Firmware-Update und HTTPS unter macOS",
+        "changes": [
+          "Werkzeuge → Mesh Gateway: Brücke zwischen Meshtastic- und MeshCore-Funkgeräten, mit Austausch zwischen Gateways über MQTT; standardmäßig aus.",
+          "Werkzeuge → Firmware-Update: erkennt das Funkgerät und flasht die offizielle, per Hash geprüfte Meshtastic- oder MeshCore-Firmware, mit Bestätigung und Sicherung; HTTPS in der macOS-App korrigiert."
+        ]
+      },
+      {
         "version": "0.6.62",
         "title": "Vollständige Abdeckung, Paketinhalt und USB-Vorrang",
         "changes": [
@@ -383,14 +391,6 @@ window.PT2VHF_MESH_SITE = {
         "changes": [
           "Die automatische Suche öffnet nur Ports von Meshtastic/MeshCore-Boards und tastet angeschlossene Funkgeräte nicht mehr per PTT.",
           "Als Meshtastic eingetragene MeshCore-Boards verbinden sich jetzt selbst."
-        ]
-      },
-      {
-        "version": "0.6.58",
-        "title": "Downloads und Updates über die offizielle Website",
-        "changes": [
-          "Updater und Installationspakete über www.PT2VHF.com mit SHA-256-Prüfung.",
-          "Mehrsprachiger Startdialog und Zähler pro Paket."
         ]
       }
     ],
@@ -434,6 +434,14 @@ window.PT2VHF_MESH_SITE = {
     "historyIntro": "Novità e correzioni del changelog ufficiale.",
     "changelog": [
       {
+        "version": "0.6.64",
+        "title": "Mesh Gateway, aggiornamento firmware e HTTPS su macOS",
+        "changes": [
+          "Strumenti → Mesh Gateway: ponte tra radio Meshtastic e MeshCore, con scambio tra gateway via MQTT; disattivato per impostazione predefinita.",
+          "Strumenti → Aggiornamento firmware: identifica la radio e scrive il firmware ufficiale Meshtastic o MeshCore verificato tramite hash, con conferma e backup; HTTPS corretto nell’app macOS."
+        ]
+      },
+      {
         "version": "0.6.62",
         "title": "Copertura completa, contenuto nel traffico e preferenza USB",
         "changes": [
@@ -463,14 +471,6 @@ window.PT2VHF_MESH_SITE = {
         "changes": [
           "La ricerca automatica apre solo le porte delle schede Meshtastic/MeshCore, senza attivare il PTT delle radio collegate al PC.",
           "Le schede MeshCore registrate come Meshtastic ora si collegano da sole."
-        ]
-      },
-      {
-        "version": "0.6.58",
-        "title": "Download e aggiornamenti ufficiali",
-        "changes": [
-          "Aggiornamenti e installatori tramite www.PT2VHF.com con verifica SHA-256.",
-          "Avviso iniziale localizzato e contatori per installatore."
         ]
       }
     ],
@@ -514,6 +514,14 @@ window.PT2VHF_MESH_SITE = {
     "historyIntro": "根据项目官方更新日志整理的功能与修复。",
     "changelog": [
       {
+        "version": "0.6.64",
+        "title": "Mesh Gateway、固件更新与 macOS HTTPS 修复",
+        "changes": [
+          "工具 → Mesh Gateway：在 Meshtastic 与 MeshCore 电台之间桥接，网关之间通过 MQTT 交换；默认关闭。",
+          "工具 → 固件更新：识别电台并刷写经哈希校验的 Meshtastic 或 MeshCore 官方固件，带确认与备份；修复 macOS 应用的 HTTPS。"
+        ]
+      },
+      {
         "version": "0.6.62",
         "title": "完整覆盖分析、流量内容与 USB 优先",
         "changes": [
@@ -543,14 +551,6 @@ window.PT2VHF_MESH_SITE = {
         "changes": [
           "自动搜索仅打开 Meshtastic/MeshCore 开发板端口，不再触发连接电脑的电台 PTT。",
           "登记为 Meshtastic 的 MeshCore 开发板现在可自动连接。"
-        ]
-      },
-      {
-        "version": "0.6.58",
-        "title": "通过官方网站分发",
-        "changes": [
-          "更新与安装包改用 www.PT2VHF.com，并验证 SHA-256。",
-          "启动提示支持当前语言，并记录各安装包下载次数。"
         ]
       }
     ],
