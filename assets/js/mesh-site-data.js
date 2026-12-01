@@ -31,6 +31,14 @@ window.PT2VHF_MESH_SITE = {
     "historyIntro": "Novidades e correções documentadas no changelog oficial do projeto.",
     "changelog": [
       {
+        "version": "0.6.65",
+        "title": "Restaurar configuração do rádio, limpeza por categoria e som de mensagem",
+        "changes": [
+          "Depois de atualizar o firmware, o botão Restaurar configuração reaplica o backup salvo antes da gravação, mostrando antes o que vai mudar; os backups podem ser restaurados, baixados ou apagados.",
+          "Configurações → Retenções ganhou o botão Limpar por categoria (mensagens, nós, pacotes etc.), e Configurações → Alertas, o som ao receber mensagem, com 6 sons, volume e opções para privadas e canal."
+        ]
+      },
+      {
         "version": "0.6.64",
         "title": "Mesh Gateway, atualização de firmware e HTTPS no macOS",
         "changes": [
@@ -60,14 +68,6 @@ window.PT2VHF_MESH_SITE = {
         "changes": [
           "O aviso do site oficial aparece sempre ao abrir, sem opção de ocultar.",
           "O aviso de versão nova abre logo depois que o aviso é fechado, sem ficar escondido por baixo."
-        ]
-      },
-      {
-        "version": "0.6.59",
-        "title": "Detecção USB segura para rádios com CAT",
-        "changes": [
-          "A busca automática abre só portas de placas Meshtastic/MeshCore, sem acionar o PTT de rádios ligados ao PC.",
-          "Placas MeshCore cadastradas como Meshtastic passam a conectar sozinhas."
         ]
       }
     ],
@@ -112,6 +112,14 @@ window.PT2VHF_MESH_SITE = {
     "historyIntro": "Updates and fixes documented in the official project changelog.",
     "changelog": [
       {
+        "version": "0.6.65",
+        "title": "Radio configuration restore, per-category cleanup and message sound",
+        "changes": [
+          "After a firmware update, Restore configuration reapplies the backup saved before flashing and shows what will change first; backups can be restored, downloaded or deleted.",
+          "Settings → Retention gets a Clear button per category (messages, nodes, packets and more), and Settings → Alerts a sound on incoming message, with 6 sounds, volume and options for direct and channel messages."
+        ]
+      },
+      {
         "version": "0.6.64",
         "title": "Mesh Gateway, firmware update and HTTPS on macOS",
         "changes": [
@@ -141,14 +149,6 @@ window.PT2VHF_MESH_SITE = {
         "changes": [
           "The official site notice appears on every start, with no option to hide it.",
           "The new version prompt opens right after the notice is closed instead of hiding behind it."
-        ]
-      },
-      {
-        "version": "0.6.59",
-        "title": "Safe USB detection for radios with CAT",
-        "changes": [
-          "Automatic search opens only Meshtastic/MeshCore board ports, so radios connected to the PC no longer key PTT.",
-          "MeshCore boards registered as Meshtastic now connect on their own."
         ]
       }
     ],
@@ -193,6 +193,14 @@ window.PT2VHF_MESH_SITE = {
     "historyIntro": "Novedades y correcciones del registro oficial del proyecto.",
     "changelog": [
       {
+        "version": "0.6.65",
+        "title": "Restaurar la configuración de la radio, limpieza por categoría y sonido de mensaje",
+        "changes": [
+          "Después de actualizar el firmware, Restaurar configuración vuelve a aplicar la copia guardada antes de grabar y muestra antes lo que cambiará; las copias se pueden restaurar, descargar o borrar.",
+          "Configuración → Retención incorpora el botón Limpiar por categoría (mensajes, nodos, paquetes, etc.) y Configuración → Alertas, el sonido al recibir mensaje, con 6 sonidos, volumen y opciones para privados y canal."
+        ]
+      },
+      {
         "version": "0.6.64",
         "title": "Mesh Gateway, actualización de firmware y HTTPS en macOS",
         "changes": [
@@ -222,14 +230,6 @@ window.PT2VHF_MESH_SITE = {
         "changes": [
           "El aviso del sitio oficial aparece siempre al abrir, sin opción de ocultarlo.",
           "El aviso de nueva versión se abre justo después de cerrar el aviso, sin quedar oculto debajo."
-        ]
-      },
-      {
-        "version": "0.6.59",
-        "title": "Detección USB segura para radios con CAT",
-        "changes": [
-          "La búsqueda automática abre solo puertos de placas Meshtastic/MeshCore, sin activar el PTT de radios conectadas al PC.",
-          "Las placas MeshCore registradas como Meshtastic ahora se conectan solas."
         ]
       }
     ],
@@ -274,6 +274,14 @@ window.PT2VHF_MESH_SITE = {
     "historyIntro": "Améliorations et correctifs consignés dans le changelog officiel.",
     "changelog": [
       {
+        "version": "0.6.65",
+        "title": "Restauration de la configuration radio, nettoyage par catégorie et son des messages",
+        "changes": [
+          "Après une mise à jour du firmware, Restaurer la configuration réapplique la sauvegarde faite avant le flash et montre d’abord ce qui va changer ; les sauvegardes peuvent être restaurées, téléchargées ou supprimées.",
+          "Paramètres → Rétention ajoute un bouton Effacer par catégorie (messages, nœuds, paquets, etc.) et Paramètres → Alertes un son à la réception d’un message, avec 6 sons, volume et options pour les messages privés et de canal."
+        ]
+      },
+      {
         "version": "0.6.64",
         "title": "Mesh Gateway, mise à jour du firmware et HTTPS sur macOS",
         "changes": [
@@ -303,14 +311,6 @@ window.PT2VHF_MESH_SITE = {
         "changes": [
           "L’avis du site officiel s’affiche à chaque démarrage, sans option pour le masquer.",
           "L’avis de nouvelle version s’ouvre juste après la fermeture de l’avis, au lieu d’être caché dessous."
-        ]
-      },
-      {
-        "version": "0.6.59",
-        "title": "Détection USB sûre pour les radios avec CAT",
-        "changes": [
-          "La recherche automatique n’ouvre que les ports des cartes Meshtastic/MeshCore, sans déclencher le PTT des radios reliées au PC.",
-          "Les cartes MeshCore enregistrées comme Meshtastic se connectent désormais seules."
         ]
       }
     ],
@@ -354,6 +354,14 @@ window.PT2VHF_MESH_SITE = {
     "historyIntro": "Änderungen und Fehlerbehebungen aus dem offiziellen Changelog.",
     "changelog": [
       {
+        "version": "0.6.65",
+        "title": "Wiederherstellung der Funkkonfiguration, Löschen nach Kategorie und Nachrichtenton",
+        "changes": [
+          "Nach einem Firmware-Update spielt Konfiguration wiederherstellen die vor dem Flashen gespeicherte Sicherung zurück und zeigt vorher, was sich ändert; Sicherungen lassen sich wiederherstellen, herunterladen oder löschen.",
+          "Einstellungen → Aufbewahrung erhält eine Schaltfläche Leeren pro Kategorie (Nachrichten, Knoten, Pakete usw.) und Einstellungen → Alarme einen Ton bei eingehender Nachricht, mit 6 Tönen, Lautstärke und Optionen für Direkt- und Kanalnachrichten."
+        ]
+      },
+      {
         "version": "0.6.64",
         "title": "Mesh Gateway, Firmware-Update und HTTPS unter macOS",
         "changes": [
@@ -383,14 +391,6 @@ window.PT2VHF_MESH_SITE = {
         "changes": [
           "Der Hinweis auf die offizielle Website erscheint bei jedem Start, ohne Option zum Ausblenden.",
           "Der Hinweis auf eine neue Version öffnet sich direkt nach dem Schließen, statt darunter verdeckt zu sein."
-        ]
-      },
-      {
-        "version": "0.6.59",
-        "title": "Sichere USB-Erkennung bei Funkgeräten mit CAT",
-        "changes": [
-          "Die automatische Suche öffnet nur Ports von Meshtastic/MeshCore-Boards und tastet angeschlossene Funkgeräte nicht mehr per PTT.",
-          "Als Meshtastic eingetragene MeshCore-Boards verbinden sich jetzt selbst."
         ]
       }
     ],
@@ -434,6 +434,14 @@ window.PT2VHF_MESH_SITE = {
     "historyIntro": "Novità e correzioni del changelog ufficiale.",
     "changelog": [
       {
+        "version": "0.6.65",
+        "title": "Ripristino della configurazione radio, pulizia per categoria e suono dei messaggi",
+        "changes": [
+          "Dopo un aggiornamento del firmware, Ripristina configurazione riapplica il backup salvato prima della scrittura e mostra prima cosa cambierà; i backup si possono ripristinare, scaricare o eliminare.",
+          "Impostazioni → Conservazione aggiunge il pulsante Svuota per categoria (messaggi, nodi, pacchetti, ecc.) e Impostazioni → Avvisi un suono alla ricezione di un messaggio, con 6 suoni, volume e opzioni per messaggi privati e di canale."
+        ]
+      },
+      {
         "version": "0.6.64",
         "title": "Mesh Gateway, aggiornamento firmware e HTTPS su macOS",
         "changes": [
@@ -463,14 +471,6 @@ window.PT2VHF_MESH_SITE = {
         "changes": [
           "L’avviso del sito ufficiale appare a ogni avvio, senza opzione per nasconderlo.",
           "L’avviso di nuova versione si apre subito dopo la chiusura, invece di restare nascosto sotto."
-        ]
-      },
-      {
-        "version": "0.6.59",
-        "title": "Rilevamento USB sicuro per radio con CAT",
-        "changes": [
-          "La ricerca automatica apre solo le porte delle schede Meshtastic/MeshCore, senza attivare il PTT delle radio collegate al PC.",
-          "Le schede MeshCore registrate come Meshtastic ora si collegano da sole."
         ]
       }
     ],
@@ -514,6 +514,14 @@ window.PT2VHF_MESH_SITE = {
     "historyIntro": "根据项目官方更新日志整理的功能与修复。",
     "changelog": [
       {
+        "version": "0.6.65",
+        "title": "电台配置恢复、按类别清除与消息提示音",
+        "changes": [
+          "固件更新后，“恢复配置”会重新应用刷写前保存的备份，并先显示将要更改的内容；备份可以恢复、下载或删除。",
+          "设置 → 保留期限为每个类别（消息、节点、数据包等）增加“清除”按钮；设置 → 警报新增收到消息时的提示音，提供 6 种声音、音量以及私信和频道消息选项。"
+        ]
+      },
+      {
         "version": "0.6.64",
         "title": "Mesh Gateway、固件更新与 macOS HTTPS 修复",
         "changes": [
@@ -543,14 +551,6 @@ window.PT2VHF_MESH_SITE = {
         "changes": [
           "每次启动都会显示官方网站提示，且无法隐藏。",
           "关闭提示后立即显示新版本通知，不再被遮挡。"
-        ]
-      },
-      {
-        "version": "0.6.59",
-        "title": "对带 CAT 的电台安全进行 USB 检测",
-        "changes": [
-          "自动搜索仅打开 Meshtastic/MeshCore 开发板端口，不再触发连接电脑的电台 PTT。",
-          "登记为 Meshtastic 的 MeshCore 开发板现在可自动连接。"
         ]
       }
     ],
