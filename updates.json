@@ -192,7 +192,7 @@
           "detail": "PT2VHF Mesh Analyzer Intel"
         }
       ],
-      "developmentVersion": "0.6.65",
+      "developmentVersion": "0.6.66",
       "releaseStatus": "Seis instaladores oficiais validados.",
       "updateEndpoint": "https://www.pt2vhf.com/update.php?product=mesh",
       "plannedFiles": [
@@ -200,37 +200,37 @@
           "category": "windows-installer",
           "counterKey": "win-setup-x64",
           "architecture": "x64",
-          "name": "PT2VHF-Mesh-Analyzer-v0.6.65-Setup-Win10-Win11-x64.exe"
+          "name": "PT2VHF-Mesh-Analyzer-v0.6.66-Setup-Win10-Win11-x64.exe"
         },
         {
           "category": "windows-portable",
           "counterKey": "win-portable-x64",
           "architecture": "x64",
-          "name": "PT2VHF-Mesh-Analyzer-v0.6.65-Portable-Win10-Win11-x64.zip"
+          "name": "PT2VHF-Mesh-Analyzer-v0.6.66-Portable-Win10-Win11-x64.zip"
         },
         {
           "category": "linux-targz",
           "counterKey": "linux-tar-x64",
           "architecture": "x64",
-          "name": "PT2VHF-Mesh-Analyzer-v0.6.65-Linux-x64.tar.gz"
+          "name": "PT2VHF-Mesh-Analyzer-v0.6.66-Linux-x64.tar.gz"
         },
         {
           "category": "linux-deb",
           "counterKey": "linux-deb-x64",
           "architecture": "x64",
-          "name": "PT2VHF-Mesh-Analyzer-v0.6.65-amd64.deb"
+          "name": "PT2VHF-Mesh-Analyzer-v0.6.66-amd64.deb"
         },
         {
           "category": "macos",
           "counterKey": "mac-dmg-arm64",
           "architecture": "Apple Silicon",
-          "name": "PT2VHF-Mesh-Analyzer-v0.6.65-macOS-arm64.dmg"
+          "name": "PT2VHF-Mesh-Analyzer-v0.6.66-macOS-arm64.dmg"
         },
         {
           "category": "macos",
           "counterKey": "mac-dmg-x64",
           "architecture": "Intel",
-          "name": "PT2VHF-Mesh-Analyzer-v0.6.65-macOS-x64.dmg"
+          "name": "PT2VHF-Mesh-Analyzer-v0.6.66-macOS-x64.dmg"
         }
       ],
       "ciUrl": "https://github.com/alexpmr/PT2VHF-Mesh-Analyzer/actions",

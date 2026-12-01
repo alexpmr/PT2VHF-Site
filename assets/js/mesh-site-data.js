@@ -31,6 +31,14 @@ window.PT2VHF_MESH_SITE = {
     "historyIntro": "Novidades e correções documentadas no changelog oficial do projeto.",
     "changelog": [
       {
+        "version": "0.6.66",
+        "title": "Atualização automática e nova tela de abertura",
+        "changes": [
+          "No Windows, quando sai uma versão nova no site oficial, o app baixa, confere, fecha, instala e reabre sozinho; espera terminar gravação de firmware, Mesh Gateway ou análise de cobertura e pode ser desligado em Configurações → Sistema.",
+          "Nova tela de abertura no padrão dos programas PT2VHF e, uma vez por versão, o popup Novidades da versão com o que mudou."
+        ]
+      },
+      {
         "version": "0.6.65",
         "title": "Restaurar configuração do rádio, limpeza por categoria e som de mensagem",
         "changes": [
@@ -60,14 +68,6 @@ window.PT2VHF_MESH_SITE = {
         "changes": [
           "Novo menu Ferramentas com análise de cobertura (onde o sinal chegaria, a partir de um ponto ou nó), enlace, melhor ponto e relevo com corte com cor ajustável.",
           "Indicador da conexão verde/vermelho com o tipo (USB, BLE, WIFI, MQTT) e automações recolhidas com Salvar/Cancelar."
-        ]
-      },
-      {
-        "version": "0.6.60",
-        "title": "Aviso do site oficial e aviso de versão nova em sequência",
-        "changes": [
-          "O aviso do site oficial aparece sempre ao abrir, sem opção de ocultar.",
-          "O aviso de versão nova abre logo depois que o aviso é fechado, sem ficar escondido por baixo."
         ]
       }
     ],
@@ -112,6 +112,14 @@ window.PT2VHF_MESH_SITE = {
     "historyIntro": "Updates and fixes documented in the official project changelog.",
     "changelog": [
       {
+        "version": "0.6.66",
+        "title": "Automatic updates and new welcome screen",
+        "changes": [
+          "On Windows, when a new version is published on the official website, the app downloads it, verifies it, closes, installs and reopens by itself; it waits for firmware flashing, Mesh Gateway or coverage analysis to finish and can be turned off in Settings → System.",
+          "New welcome screen in the PT2VHF style and, once per version, a What's new popup listing the changes."
+        ]
+      },
+      {
         "version": "0.6.65",
         "title": "Radio configuration restore, per-category cleanup and message sound",
         "changes": [
@@ -141,14 +149,6 @@ window.PT2VHF_MESH_SITE = {
         "changes": [
           "New Tools menu with coverage analysis (where the signal would reach, from a point or node), link analysis, best spot and terrain cutoff with adjustable color.",
           "Green/red connection indicator with the type (USB, BLE, WIFI, MQTT) and collapsed automations with Save/Cancel."
-        ]
-      },
-      {
-        "version": "0.6.60",
-        "title": "Official site notice followed by the update prompt",
-        "changes": [
-          "The official site notice appears on every start, with no option to hide it.",
-          "The new version prompt opens right after the notice is closed instead of hiding behind it."
         ]
       }
     ],
@@ -193,6 +193,14 @@ window.PT2VHF_MESH_SITE = {
     "historyIntro": "Novedades y correcciones del registro oficial del proyecto.",
     "changelog": [
       {
+        "version": "0.6.66",
+        "title": "Actualización automática y nueva pantalla de inicio",
+        "changes": [
+          "En Windows, cuando se publica una versión nueva en el sitio oficial, la aplicación la descarga, la verifica, se cierra, la instala y se vuelve a abrir sola; espera a que terminen la grabación de firmware, Mesh Gateway o el análisis de cobertura y se puede desactivar en Configuración → Sistema.",
+          "Nueva pantalla de inicio al estilo PT2VHF y, una vez por versión, la ventana Novedades de la versión con los cambios."
+        ]
+      },
+      {
         "version": "0.6.65",
         "title": "Restaurar la configuración de la radio, limpieza por categoría y sonido de mensaje",
         "changes": [
@@ -222,14 +230,6 @@ window.PT2VHF_MESH_SITE = {
         "changes": [
           "Nuevo menú Herramientas con análisis de cobertura (hasta dónde llegaría la señal, desde un punto o nodo), enlace, mejor punto y relieve con corte de color ajustable.",
           "Indicador de conexión verde/rojo con el tipo (USB, BLE, WIFI, MQTT) y automatizaciones contraídas con Guardar/Cancelar."
-        ]
-      },
-      {
-        "version": "0.6.60",
-        "title": "Aviso del sitio oficial seguido del aviso de nueva versión",
-        "changes": [
-          "El aviso del sitio oficial aparece siempre al abrir, sin opción de ocultarlo.",
-          "El aviso de nueva versión se abre justo después de cerrar el aviso, sin quedar oculto debajo."
         ]
       }
     ],
@@ -274,6 +274,14 @@ window.PT2VHF_MESH_SITE = {
     "historyIntro": "Améliorations et correctifs consignés dans le changelog officiel.",
     "changelog": [
       {
+        "version": "0.6.66",
+        "title": "Mise à jour automatique et nouvel écran d'accueil",
+        "changes": [
+          "Sous Windows, lorsqu'une nouvelle version est publiée sur le site officiel, l'application la télécharge, la vérifie, se ferme, l'installe et se relance seule ; elle attend la fin d'un flashage de firmware, du Mesh Gateway ou d'une analyse de couverture et peut être désactivée dans Paramètres → Système.",
+          "Nouvel écran d'accueil au style PT2VHF et, une fois par version, une fenêtre Nouveautés présentant les changements."
+        ]
+      },
+      {
         "version": "0.6.65",
         "title": "Restauration de la configuration radio, nettoyage par catégorie et son des messages",
         "changes": [
@@ -303,14 +311,6 @@ window.PT2VHF_MESH_SITE = {
         "changes": [
           "Nouveau menu Outils avec analyse de couverture (jusqu’où le signal porterait, depuis un point ou un nœud), liaison, meilleur point et relief avec coupure à couleur réglable.",
           "Indicateur de connexion vert/rouge avec le type (USB, BLE, WIFI, MQTT) et automatisations repliées avec Enregistrer/Annuler."
-        ]
-      },
-      {
-        "version": "0.6.60",
-        "title": "Avis du site officiel suivi de l’avis de nouvelle version",
-        "changes": [
-          "L’avis du site officiel s’affiche à chaque démarrage, sans option pour le masquer.",
-          "L’avis de nouvelle version s’ouvre juste après la fermeture de l’avis, au lieu d’être caché dessous."
         ]
       }
     ],
@@ -354,6 +354,14 @@ window.PT2VHF_MESH_SITE = {
     "historyIntro": "Änderungen und Fehlerbehebungen aus dem offiziellen Changelog.",
     "changelog": [
       {
+        "version": "0.6.66",
+        "title": "Automatische Updates und neuer Startbildschirm",
+        "changes": [
+          "Unter Windows lädt die App eine neue Version von der offiziellen Website herunter, prüft sie, schließt sich, installiert sie und startet von selbst neu; sie wartet, bis Firmware-Flashen, Mesh Gateway oder Abdeckungsanalyse abgeschlossen sind, und lässt sich unter Einstellungen → System abschalten.",
+          "Neuer Startbildschirm im PT2VHF-Stil und einmal pro Version ein Fenster „Neuigkeiten“ mit den Änderungen."
+        ]
+      },
+      {
         "version": "0.6.65",
         "title": "Wiederherstellung der Funkkonfiguration, Löschen nach Kategorie und Nachrichtenton",
         "changes": [
@@ -383,14 +391,6 @@ window.PT2VHF_MESH_SITE = {
         "changes": [
           "Neues Werkzeug-Menü mit Abdeckungsanalyse (wohin das Signal reicht, ab einem Punkt oder Knoten), Strecke, bester Standort und Geländeschnitt mit einstellbarer Farbe.",
           "Grün/rote Verbindungsanzeige mit Typ (USB, BLE, WIFI, MQTT) und eingeklappte Automationen mit Speichern/Abbrechen."
-        ]
-      },
-      {
-        "version": "0.6.60",
-        "title": "Hinweis auf die offizielle Website, danach Update-Hinweis",
-        "changes": [
-          "Der Hinweis auf die offizielle Website erscheint bei jedem Start, ohne Option zum Ausblenden.",
-          "Der Hinweis auf eine neue Version öffnet sich direkt nach dem Schließen, statt darunter verdeckt zu sein."
         ]
       }
     ],
@@ -434,6 +434,14 @@ window.PT2VHF_MESH_SITE = {
     "historyIntro": "Novità e correzioni del changelog ufficiale.",
     "changelog": [
       {
+        "version": "0.6.66",
+        "title": "Aggiornamento automatico e nuova schermata di benvenuto",
+        "changes": [
+          "Su Windows, quando sul sito ufficiale esce una nuova versione, l'app la scarica, la verifica, si chiude, la installa e si riapre da sola; attende la fine del flash del firmware, del Mesh Gateway o dell'analisi di copertura e si può disattivare in Impostazioni → Sistema.",
+          "Nuova schermata di benvenuto in stile PT2VHF e, una volta per versione, la finestra Novità con le modifiche."
+        ]
+      },
+      {
         "version": "0.6.65",
         "title": "Ripristino della configurazione radio, pulizia per categoria e suono dei messaggi",
         "changes": [
@@ -463,14 +471,6 @@ window.PT2VHF_MESH_SITE = {
         "changes": [
           "Nuovo menu Strumenti con analisi di copertura (dove arriverebbe il segnale, da un punto o nodo), collegamento, punto migliore e rilievo con taglio a colore regolabile.",
           "Indicatore di connessione verde/rosso con il tipo (USB, BLE, WIFI, MQTT) e automazioni compresse con Salva/Annulla."
-        ]
-      },
-      {
-        "version": "0.6.60",
-        "title": "Avviso del sito ufficiale seguito dall’avviso di nuova versione",
-        "changes": [
-          "L’avviso del sito ufficiale appare a ogni avvio, senza opzione per nasconderlo.",
-          "L’avviso di nuova versione si apre subito dopo la chiusura, invece di restare nascosto sotto."
         ]
       }
     ],
@@ -514,6 +514,14 @@ window.PT2VHF_MESH_SITE = {
     "historyIntro": "根据项目官方更新日志整理的功能与修复。",
     "changelog": [
       {
+        "version": "0.6.66",
+        "title": "自动更新与新的启动界面",
+        "changes": [
+          "在 Windows 上，官方网站发布新版本后，应用会自动下载、校验、关闭、安装并重新打开；会等待固件烧录、Mesh Gateway 或覆盖分析结束，可在“设置 → 系统”中关闭。",
+          "采用 PT2VHF 风格的新启动界面，并且每个版本只显示一次“新版本内容”弹窗。"
+        ]
+      },
+      {
         "version": "0.6.65",
         "title": "电台配置恢复、按类别清除与消息提示音",
         "changes": [
@@ -543,14 +551,6 @@ window.PT2VHF_MESH_SITE = {
         "changes": [
           "新增工具菜单：覆盖分析（从某点或节点推算信号可达范围）、链路分析、最佳位置以及可调颜色的地形截断。",
           "连接指示灯改为绿/红并显示类型（USB、BLE、WIFI、MQTT），自动化改为折叠并带保存/取消。"
-        ]
-      },
-      {
-        "version": "0.6.60",
-        "title": "官方网站提示后显示新版本通知",
-        "changes": [
-          "每次启动都会显示官方网站提示，且无法隐藏。",
-          "关闭提示后立即显示新版本通知，不再被遮挡。"
         ]
       }
     ],
