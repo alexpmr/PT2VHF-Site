@@ -31,6 +31,14 @@ window.PT2VHF_MESH_SITE = {
     "historyIntro": "Novidades e correções documentadas no changelog oficial do projeto.",
     "changelog": [
       {
+        "version": "0.6.67",
+        "title": "Tela de abertura do SDR Tool e busca automática opcional",
+        "changes": [
+          "Nova tela de abertura igual à do PT2VHF SDR Tool, com o banner Powered by www.PT2VHF.com; sem contador de tempo, fecha pelo botão Fechar.",
+          "Opção Procurar versão nova automaticamente em Configurações → Sistema; desmarcada, o app só procura quando você clica em Verificar agora."
+        ]
+      },
+      {
         "version": "0.6.66",
         "title": "Atualização automática e nova tela de abertura",
         "changes": [
@@ -60,14 +68,6 @@ window.PT2VHF_MESH_SITE = {
         "changes": [
           "Ferramentas no menu superior; cobertura com raio de até 100 km, rádios por marca e modelo, nós sem cobertura e PDF para documentação; relevo sem altitudes impossíveis.",
           "Conexões preferem USB, depois Bluetooth e Wi-Fi; Tráfego mostra o conteúdo dos pacotes; nomes curtos no mapa; disponibilidade dos repetidores corrigida."
-        ]
-      },
-      {
-        "version": "0.6.61",
-        "title": "Menu Ferramentas e análise de cobertura",
-        "changes": [
-          "Novo menu Ferramentas com análise de cobertura (onde o sinal chegaria, a partir de um ponto ou nó), enlace, melhor ponto e relevo com corte com cor ajustável.",
-          "Indicador da conexão verde/vermelho com o tipo (USB, BLE, WIFI, MQTT) e automações recolhidas com Salvar/Cancelar."
         ]
       }
     ],
@@ -112,6 +112,14 @@ window.PT2VHF_MESH_SITE = {
     "historyIntro": "Updates and fixes documented in the official project changelog.",
     "changelog": [
       {
+        "version": "0.6.67",
+        "title": "SDR Tool welcome screen and optional automatic check",
+        "changes": [
+          "New welcome screen matching PT2VHF SDR Tool, with the Powered by www.PT2VHF.com banner; no countdown, it closes with the Close button.",
+          "Check for new versions automatically option in Settings → System; unchecked, the app only checks when you click Check now."
+        ]
+      },
+      {
         "version": "0.6.66",
         "title": "Automatic updates and new welcome screen",
         "changes": [
@@ -141,14 +149,6 @@ window.PT2VHF_MESH_SITE = {
         "changes": [
           "Tools in the top menu; coverage up to 100 km, radios by brand and model, uncovered nodes and PDF for documentation; terrain without impossible elevations.",
           "Connections prefer USB, then Bluetooth and Wi-Fi; Traffic shows packet content; short names on the map; repeater availability fixed."
-        ]
-      },
-      {
-        "version": "0.6.61",
-        "title": "Tools menu and coverage analysis",
-        "changes": [
-          "New Tools menu with coverage analysis (where the signal would reach, from a point or node), link analysis, best spot and terrain cutoff with adjustable color.",
-          "Green/red connection indicator with the type (USB, BLE, WIFI, MQTT) and collapsed automations with Save/Cancel."
         ]
       }
     ],
@@ -193,6 +193,14 @@ window.PT2VHF_MESH_SITE = {
     "historyIntro": "Novedades y correcciones del registro oficial del proyecto.",
     "changelog": [
       {
+        "version": "0.6.67",
+        "title": "Pantalla de inicio del SDR Tool y búsqueda automática opcional",
+        "changes": [
+          "Nueva pantalla de inicio igual a la de PT2VHF SDR Tool, con el banner Powered by www.PT2VHF.com; sin cuenta regresiva, se cierra con el botón Cerrar.",
+          "Opción Buscar versiones nuevas automáticamente en Configuración → Sistema; desmarcada, la aplicación solo busca al hacer clic en Verificar ahora."
+        ]
+      },
+      {
         "version": "0.6.66",
         "title": "Actualización automática y nueva pantalla de inicio",
         "changes": [
@@ -222,14 +230,6 @@ window.PT2VHF_MESH_SITE = {
         "changes": [
           "Herramientas en el menú superior; cobertura de hasta 100 km, radios por marca y modelo, nodos sin cobertura y PDF para documentación; relieve sin altitudes imposibles.",
           "Las conexiones prefieren USB, luego Bluetooth y Wi-Fi; Tráfico muestra el contenido de los paquetes; nombres cortos en el mapa; disponibilidad de repetidores corregida."
-        ]
-      },
-      {
-        "version": "0.6.61",
-        "title": "Menú Herramientas y análisis de cobertura",
-        "changes": [
-          "Nuevo menú Herramientas con análisis de cobertura (hasta dónde llegaría la señal, desde un punto o nodo), enlace, mejor punto y relieve con corte de color ajustable.",
-          "Indicador de conexión verde/rojo con el tipo (USB, BLE, WIFI, MQTT) y automatizaciones contraídas con Guardar/Cancelar."
         ]
       }
     ],
@@ -274,6 +274,14 @@ window.PT2VHF_MESH_SITE = {
     "historyIntro": "Améliorations et correctifs consignés dans le changelog officiel.",
     "changelog": [
       {
+        "version": "0.6.67",
+        "title": "Écran d'accueil du SDR Tool et vérification automatique optionnelle",
+        "changes": [
+          "Nouvel écran d'accueil identique à celui de PT2VHF SDR Tool, avec la bannière Powered by www.PT2VHF.com ; sans compte à rebours, il se ferme avec le bouton Fermer.",
+          "Option Rechercher automatiquement les nouvelles versions dans Paramètres → Système ; décochée, l'application ne vérifie que lorsque vous cliquez sur Vérifier maintenant."
+        ]
+      },
+      {
         "version": "0.6.66",
         "title": "Mise à jour automatique et nouvel écran d'accueil",
         "changes": [
@@ -303,14 +311,6 @@ window.PT2VHF_MESH_SITE = {
         "changes": [
           "Outils dans le menu supérieur ; couverture jusqu’à 100 km, radios par marque et modèle, nœuds non couverts et PDF pour la documentation ; relief sans altitudes impossibles.",
           "Les connexions préfèrent l’USB, puis Bluetooth et Wi-Fi ; le trafic affiche le contenu des paquets ; noms courts sur la carte ; disponibilité des répéteurs corrigée."
-        ]
-      },
-      {
-        "version": "0.6.61",
-        "title": "Menu Outils et analyse de couverture",
-        "changes": [
-          "Nouveau menu Outils avec analyse de couverture (jusqu’où le signal porterait, depuis un point ou un nœud), liaison, meilleur point et relief avec coupure à couleur réglable.",
-          "Indicateur de connexion vert/rouge avec le type (USB, BLE, WIFI, MQTT) et automatisations repliées avec Enregistrer/Annuler."
         ]
       }
     ],
@@ -354,6 +354,14 @@ window.PT2VHF_MESH_SITE = {
     "historyIntro": "Änderungen und Fehlerbehebungen aus dem offiziellen Changelog.",
     "changelog": [
       {
+        "version": "0.6.67",
+        "title": "Startbildschirm des SDR Tool und optionale automatische Prüfung",
+        "changes": [
+          "Neuer Startbildschirm wie im PT2VHF SDR Tool mit dem Banner „Powered by www.PT2VHF.com“; ohne Countdown, er wird mit der Schaltfläche Schließen geschlossen.",
+          "Option „Automatisch nach neuen Versionen suchen“ unter Einstellungen → System; deaktiviert sucht die App nur, wenn Sie auf Jetzt prüfen klicken."
+        ]
+      },
+      {
         "version": "0.6.66",
         "title": "Automatische Updates und neuer Startbildschirm",
         "changes": [
@@ -383,14 +391,6 @@ window.PT2VHF_MESH_SITE = {
         "changes": [
           "Werkzeuge im oberen Menü; Abdeckung bis 100 km, Funkgeräte nach Marke und Modell, nicht abgedeckte Knoten und PDF zur Dokumentation; Gelände ohne unmögliche Höhen.",
           "Verbindungen bevorzugen USB, dann Bluetooth und WLAN; der Verkehr zeigt den Paketinhalt; Kurznamen auf der Karte; Verfügbarkeit der Repeater korrigiert."
-        ]
-      },
-      {
-        "version": "0.6.61",
-        "title": "Werkzeug-Menü und Abdeckungsanalyse",
-        "changes": [
-          "Neues Werkzeug-Menü mit Abdeckungsanalyse (wohin das Signal reicht, ab einem Punkt oder Knoten), Strecke, bester Standort und Geländeschnitt mit einstellbarer Farbe.",
-          "Grün/rote Verbindungsanzeige mit Typ (USB, BLE, WIFI, MQTT) und eingeklappte Automationen mit Speichern/Abbrechen."
         ]
       }
     ],
@@ -434,6 +434,14 @@ window.PT2VHF_MESH_SITE = {
     "historyIntro": "Novità e correzioni del changelog ufficiale.",
     "changelog": [
       {
+        "version": "0.6.67",
+        "title": "Schermata iniziale del SDR Tool e controllo automatico opzionale",
+        "changes": [
+          "Nuova schermata iniziale uguale a quella di PT2VHF SDR Tool, con il banner Powered by www.PT2VHF.com; senza conto alla rovescia, si chiude con il pulsante Chiudi.",
+          "Opzione Cerca automaticamente nuove versioni in Impostazioni → Sistema; se disattivata, l'app controlla solo quando fai clic su Verifica ora."
+        ]
+      },
+      {
         "version": "0.6.66",
         "title": "Aggiornamento automatico e nuova schermata di benvenuto",
         "changes": [
@@ -463,14 +471,6 @@ window.PT2VHF_MESH_SITE = {
         "changes": [
           "Strumenti nel menu superiore; copertura fino a 100 km, radio per marca e modello, nodi senza copertura e PDF per la documentazione; rilievo senza altitudini impossibili.",
           "Le connessioni preferiscono USB, poi Bluetooth e Wi-Fi; il traffico mostra il contenuto dei pacchetti; nomi brevi sulla mappa; disponibilità dei ripetitori corretta."
-        ]
-      },
-      {
-        "version": "0.6.61",
-        "title": "Menu Strumenti e analisi di copertura",
-        "changes": [
-          "Nuovo menu Strumenti con analisi di copertura (dove arriverebbe il segnale, da un punto o nodo), collegamento, punto migliore e rilievo con taglio a colore regolabile.",
-          "Indicatore di connessione verde/rosso con il tipo (USB, BLE, WIFI, MQTT) e automazioni compresse con Salva/Annulla."
         ]
       }
     ],
@@ -514,6 +514,14 @@ window.PT2VHF_MESH_SITE = {
     "historyIntro": "根据项目官方更新日志整理的功能与修复。",
     "changelog": [
       {
+        "version": "0.6.67",
+        "title": "SDR Tool 启动界面与可选的自动检查",
+        "changes": [
+          "新的启动界面与 PT2VHF SDR Tool 相同，显示 Powered by www.PT2VHF.com 横幅；没有倒计时，点击“关闭”按钮关闭。",
+          "“设置 → 系统”中新增“自动检查新版本”选项；取消勾选后，只有点击“立即检查”时才会检查。"
+        ]
+      },
+      {
         "version": "0.6.66",
         "title": "自动更新与新的启动界面",
         "changes": [
@@ -543,14 +551,6 @@ window.PT2VHF_MESH_SITE = {
         "changes": [
           "工具移至顶部菜单；覆盖分析半径可达 100 公里，按品牌和型号选择电台，列出未覆盖节点并可导出 PDF；地形数据剔除不可能的高程。",
           "连接优先 USB，其次蓝牙和 Wi-Fi；流量页显示数据包内容；地图显示短名称；修正中继器可用率。"
-        ]
-      },
-      {
-        "version": "0.6.61",
-        "title": "工具菜单与覆盖分析",
-        "changes": [
-          "新增工具菜单：覆盖分析（从某点或节点推算信号可达范围）、链路分析、最佳位置以及可调颜色的地形截断。",
-          "连接指示灯改为绿/红并显示类型（USB、BLE、WIFI、MQTT），自动化改为折叠并带保存/取消。"
         ]
       }
     ],
