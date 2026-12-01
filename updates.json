@@ -700,10 +700,10 @@
     },
     "cw": {
       "name": "PT2VHF CW Decoder",
-      "version": "0.1.0-beta.4",
-      "date": "2026-11-29",
+      "version": "0.1.0-beta.5",
+      "date": "2026-12-01",
       "page": "https://www.pt2vhf.com/cw",
-      "notes": "Versão de teste (apenas recepção). Atualização automática pelo site corrigida: as versões anteriores consultavam o servidor com parâmetros errados e não viam versão nova; instale esta manualmente uma vez. Inclui sintonia automática, noise blanker contra estalos, compensação de peso e uso com microfone perto do rádio.",
+      "notes": "Versão de teste (apenas recepção). A sintonia automática não sai mais do sinal: ignora o zumbido da rede captado pelo microfone e tons constantes, e segura a estação durante pausas longas (lições do LCWO). O filtro de estalos não apaga mais o sinal quando há zumbido. Decodifica melhor com flutter e desvanecimento (QSB) e não inventa texto no ruído depois do câmbio.",
       "files": [
         {
           "category": "windows-installer",
@@ -712,10 +712,10 @@
           "architecture": "x64",
           "platform": "windows-x64",
           "label": "Windows — Instalador",
-          "name": "PT2VHF-CW-Setup-0.1.0-beta.4.exe",
-          "url": "https://www.pt2vhf.com/downloads/cw-decoder/PT2VHF-CW-Setup-0.1.0-beta.4.exe",
-          "size": 121544221,
-          "sha256": "25fcc4c07433c815315668424cba4488475bedc312293bf4415f3762df510efc",
+          "name": "PT2VHF-CW-Setup-0.1.0-beta.5.exe",
+          "url": "https://www.pt2vhf.com/downloads/cw-decoder/PT2VHF-CW-Setup-0.1.0-beta.5.exe",
+          "size": 121544467,
+          "sha256": "7ae2766ff676733959f5662ae61b4391f375a180dee0e32362dad59daa102c39",
           "detail": "Windows 10/11 64 bits"
         }
       ],
