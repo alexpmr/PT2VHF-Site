@@ -239,7 +239,7 @@
     },
     "aprs": {
       "name": "PT2VHF APRS Client",
-      "version": "2.0.8",
+      "version": "2.0.9",
       "page": "https://www.pt2vhf.com/aprs",
       "files": [
         {
@@ -247,123 +247,123 @@
           "counterKey": "win-setup-x64",
           "architecture": "x64",
           "platform": "windows-x64",
-          "name": "PT2VHF_APRS_Client_Setup_x64_v2.0.8.exe",
-          "url": "https://www.pt2vhf.com/downloads/aprs-client/PT2VHF_APRS_Client_Setup_x64_v2.0.8.exe",
-          "size": 22980252,
-          "sha256": "f8bba52ce582a1274e3448a4da02ff71c89f4a1427b71b03f0e4454ec8efd3b6",
+          "name": "PT2VHF_APRS_Client_Setup_x64_v2.0.9.exe",
+          "url": "https://www.pt2vhf.com/downloads/aprs-client/PT2VHF_APRS_Client_Setup_x64_v2.0.9.exe",
+          "size": 23004688,
+          "sha256": "604f7a4e61513cd7cec4eb9e027cef2f30022709365c86aede61c637014336bf",
           "detail": "PT2VHF APRS Client x64",
-          "version": "2.0.8"
+          "version": "2.0.9"
         },
         {
           "category": "windows-portable",
           "counterKey": "win-portable-x64",
           "architecture": "x64",
           "platform": "windows-x64",
-          "name": "PT2VHF_APRS_Client_Portable_x64_v2.0.8.exe",
-          "url": "https://www.pt2vhf.com/downloads/aprs-client/PT2VHF_APRS_Client_Portable_x64_v2.0.8.exe",
-          "size": 27699177,
-          "sha256": "bb85c0c6d537098649149c9eb3e7daea1862b916559e06e70cdbb4aa57dbc044",
+          "name": "PT2VHF_APRS_Client_Portable_x64_v2.0.9.exe",
+          "url": "https://www.pt2vhf.com/downloads/aprs-client/PT2VHF_APRS_Client_Portable_x64_v2.0.9.exe",
+          "size": 27729962,
+          "sha256": "7f1609d1c4879b40114b922288271b8d9f601ea822f5910315828b4b75198e4d",
           "detail": "PT2VHF APRS Client x64",
-          "version": "2.0.8"
+          "version": "2.0.9"
         },
         {
           "category": "windows-installer",
           "counterKey": "win-setup-arm64",
           "architecture": "ARM64",
           "platform": "windows-arm64",
-          "name": "PT2VHF_APRS_Client_Setup_ARM64_v2.0.8.exe",
-          "url": "https://www.pt2vhf.com/downloads/aprs-client/PT2VHF_APRS_Client_Setup_ARM64_v2.0.8.exe",
-          "size": 20159436,
-          "sha256": "07c134585963d2f3d23df1e4246053b7a87f6911b3c0ff80fe03296d81e84e2d",
+          "name": "PT2VHF_APRS_Client_Setup_ARM64_v2.0.9.exe",
+          "url": "https://www.pt2vhf.com/downloads/aprs-client/PT2VHF_APRS_Client_Setup_ARM64_v2.0.9.exe",
+          "size": 20187938,
+          "sha256": "98333d99a4db953a2edab5845de11e8e66718a122a24d7e2c37f483f9d2362e0",
           "detail": "PT2VHF APRS Client ARM64",
-          "version": "2.0.8"
+          "version": "2.0.9"
         },
         {
           "category": "windows-portable",
           "counterKey": "win-portable-arm64",
           "architecture": "ARM64",
           "platform": "windows-arm64",
-          "name": "PT2VHF_APRS_Client_Portable_ARM64_v2.0.8.exe",
-          "url": "https://www.pt2vhf.com/downloads/aprs-client/PT2VHF_APRS_Client_Portable_ARM64_v2.0.8.exe",
-          "size": 22192673,
-          "sha256": "1e84a06382c04dc843a60556f1c56c500a4bc579202d99c80e1597634df4598b",
+          "name": "PT2VHF_APRS_Client_Portable_ARM64_v2.0.9.exe",
+          "url": "https://www.pt2vhf.com/downloads/aprs-client/PT2VHF_APRS_Client_Portable_ARM64_v2.0.9.exe",
+          "size": 22224828,
+          "sha256": "d862cf355606c7178778c3b239477cc664fe7344f805e5188e22cdc423634eb6",
           "detail": "PT2VHF APRS Client ARM64",
-          "version": "2.0.8"
+          "version": "2.0.9"
         },
         {
           "category": "windows-installer",
           "counterKey": "win7-setup-x64",
           "architecture": "x64 · Windows 7",
           "platform": "windows-x64",
-          "name": "PT2VHF_APRS_Client_Setup_Win7_Legacy_x64_v2.0.8.exe",
-          "url": "https://www.pt2vhf.com/downloads/aprs-client/PT2VHF_APRS_Client_Setup_Win7_Legacy_x64_v2.0.8.exe",
-          "size": 17081019,
-          "sha256": "4d4e25cef54e5460874a7415c0fda89a1f56c7407ad626693ebf6fa9a80adea8",
+          "name": "PT2VHF_APRS_Client_Setup_Win7_Legacy_x64_v2.0.9.exe",
+          "url": "https://www.pt2vhf.com/downloads/aprs-client/PT2VHF_APRS_Client_Setup_Win7_Legacy_x64_v2.0.9.exe",
+          "size": 17112437,
+          "sha256": "bd0855ac4e50acda0954041566ebd4ddd0a53de7b186f5b51a4026caab782a5d",
           "detail": "Windows 7 SP1 64 bits (edição Legacy): a interface abre numa janela do Chrome, Chromium ou Brave. Windows XP e Windows 7 32 bits não são suportados.",
-          "version": "2.0.8"
+          "version": "2.0.9"
         },
         {
           "category": "windows-portable",
           "counterKey": "win7-portable-x64",
           "architecture": "x64 · Windows 7",
           "platform": "windows-x64",
-          "name": "PT2VHF_APRS_Client_Win7_Legacy_Portable_x64_v2.0.8.exe",
-          "url": "https://www.pt2vhf.com/downloads/aprs-client/PT2VHF_APRS_Client_Win7_Legacy_Portable_x64_v2.0.8.exe",
-          "size": 15141529,
-          "sha256": "341fab9d54403d4963ed2e681b83ca4e521b1e94c80e8c798a3747467c384292",
+          "name": "PT2VHF_APRS_Client_Win7_Legacy_Portable_x64_v2.0.9.exe",
+          "url": "https://www.pt2vhf.com/downloads/aprs-client/PT2VHF_APRS_Client_Win7_Legacy_Portable_x64_v2.0.9.exe",
+          "size": 15172271,
+          "sha256": "181712305d214fa83b5dbf62daa9ef1945dc8446dcc7791024a4741bf5e7938e",
           "detail": "Windows 7 SP1 64 bits (edição Legacy): a interface abre numa janela do Chrome, Chromium ou Brave. Windows XP e Windows 7 32 bits não são suportados.",
-          "version": "2.0.8"
+          "version": "2.0.9"
         },
         {
           "category": "linux-appimage",
           "counterKey": "linux-appimage-x64",
           "architecture": "x64",
           "platform": "linux-x64",
-          "name": "PT2VHF_APRS_Client_x86_64_v2.0.8.AppImage",
-          "url": "https://www.pt2vhf.com/downloads/aprs-client/PT2VHF_APRS_Client_x86_64_v2.0.8.AppImage",
-          "size": 41679352,
-          "sha256": "91a94cf8e59120c5568098fd24466ff4ff178db66b4bee872ffb6929c8a2bef3",
+          "name": "PT2VHF_APRS_Client_x86_64_v2.0.9.AppImage",
+          "url": "https://www.pt2vhf.com/downloads/aprs-client/PT2VHF_APRS_Client_x86_64_v2.0.9.AppImage",
+          "size": 41712120,
+          "sha256": "9a77a23160092ea1f9c19d21d8a2faa55dc794781914585f1d0dca4e1bf31cdc",
           "detail": "PT2VHF APRS Client x64",
-          "version": "2.0.8"
+          "version": "2.0.9"
         },
         {
           "category": "linux-deb",
           "counterKey": "linux-deb-x64",
           "architecture": "x64",
           "platform": "linux-x64",
-          "name": "pt2vhf-aprs-client_2.0.8_amd64.deb",
-          "url": "https://www.pt2vhf.com/downloads/aprs-client/pt2vhf-aprs-client_2.0.8_amd64.deb",
-          "size": 40556860,
-          "sha256": "1bd7bb718c6361ab850ab66cd942bcd745c30387ea7c0148e656bf65371fbc79",
+          "name": "pt2vhf-aprs-client_2.0.9_amd64.deb",
+          "url": "https://www.pt2vhf.com/downloads/aprs-client/pt2vhf-aprs-client_2.0.9_amd64.deb",
+          "size": 40587156,
+          "sha256": "7981e872dca6aa211ca54da67ad9f383a0c797b3069991dd0eda5718701e8ecd",
           "detail": "PT2VHF APRS Client x64",
-          "version": "2.0.8"
+          "version": "2.0.9"
         },
         {
           "category": "linux-targz",
           "counterKey": "linux-tar-x64",
           "architecture": "x64",
           "platform": "linux-x64",
-          "name": "PT2VHF_APRS_Client_Linux_x86_64_v2.0.8.tar.gz",
-          "url": "https://www.pt2vhf.com/downloads/aprs-client/PT2VHF_APRS_Client_Linux_x86_64_v2.0.8.tar.gz",
-          "size": 40715237,
-          "sha256": "caf96b7a0c5e9137bdae6338475eefda14b0531c04c19a58713a9539ca890c4b",
+          "name": "PT2VHF_APRS_Client_Linux_x86_64_v2.0.9.tar.gz",
+          "url": "https://www.pt2vhf.com/downloads/aprs-client/PT2VHF_APRS_Client_Linux_x86_64_v2.0.9.tar.gz",
+          "size": 40744868,
+          "sha256": "6d8491102ca2096355450e319c7c0b5ae64c1f5f34b5a871e21150ed49aebee2",
           "detail": "PT2VHF APRS Client x64",
-          "version": "2.0.8"
+          "version": "2.0.9"
         },
         {
           "category": "macos",
           "counterKey": "mac-dmg-arm64",
           "architecture": "Apple Silicon",
           "platform": "macos-arm64",
-          "name": "PT2VHF_APRS_Client_macOS_arm64_v2.0.8.dmg",
-          "url": "https://www.pt2vhf.com/downloads/aprs-client/PT2VHF_APRS_Client_macOS_arm64_v2.0.8.dmg",
-          "size": 27786260,
-          "sha256": "8fea64658b5ee753e07dfdd1866d7395fa338968261a3dfff57ab890b6a2d853",
+          "name": "PT2VHF_APRS_Client_macOS_arm64_v2.0.9.dmg",
+          "url": "https://www.pt2vhf.com/downloads/aprs-client/PT2VHF_APRS_Client_macOS_arm64_v2.0.9.dmg",
+          "size": 27793863,
+          "sha256": "4d2e8ccaee3cdb0f5fcf335ac0c01a9261006506496d0acb3cec0b414361b05c",
           "detail": "Mac Apple Silicon (M1/M2/M3/M4 etc.), macOS 11 ou superior. Não funciona em Macs Intel.",
-          "version": "2.0.8"
+          "version": "2.0.9"
         }
       ],
-      "developmentVersion": "2.0.8",
+      "developmentVersion": "2.0.9",
       "releaseStatus": "Instaladores oficiais validados e hospedados em pt2vhf.com",
       "updateEndpoint": "https://www.pt2vhf.com/update.php?product=aprs",
       "plannedFiles": [
@@ -371,65 +371,65 @@
           "category": "windows-installer",
           "counterKey": "win-setup-x64",
           "architecture": "x64",
-          "name": "PT2VHF_APRS_Client_Setup_x64_v2.0.8.exe"
+          "name": "PT2VHF_APRS_Client_Setup_x64_v2.0.9.exe"
         },
         {
           "category": "windows-portable",
           "counterKey": "win-portable-x64",
           "architecture": "x64",
-          "name": "PT2VHF_APRS_Client_Portable_x64_v2.0.8.exe"
+          "name": "PT2VHF_APRS_Client_Portable_x64_v2.0.9.exe"
         },
         {
           "category": "windows-installer",
           "counterKey": "win-setup-arm64",
           "architecture": "ARM64",
-          "name": "PT2VHF_APRS_Client_Setup_ARM64_v2.0.8.exe"
+          "name": "PT2VHF_APRS_Client_Setup_ARM64_v2.0.9.exe"
         },
         {
           "category": "windows-portable",
           "counterKey": "win-portable-arm64",
           "architecture": "ARM64",
-          "name": "PT2VHF_APRS_Client_Portable_ARM64_v2.0.8.exe"
+          "name": "PT2VHF_APRS_Client_Portable_ARM64_v2.0.9.exe"
         },
         {
           "category": "windows-installer",
           "counterKey": "win7-setup-x64",
           "architecture": "x64 · Windows 7",
-          "name": "PT2VHF_APRS_Client_Setup_Win7_Legacy_x64_v2.0.8.exe"
+          "name": "PT2VHF_APRS_Client_Setup_Win7_Legacy_x64_v2.0.9.exe"
         },
         {
           "category": "windows-portable",
           "counterKey": "win7-portable-x64",
           "architecture": "x64 · Windows 7",
-          "name": "PT2VHF_APRS_Client_Win7_Legacy_Portable_x64_v2.0.8.exe"
+          "name": "PT2VHF_APRS_Client_Win7_Legacy_Portable_x64_v2.0.9.exe"
         },
         {
           "category": "linux-appimage",
           "counterKey": "linux-appimage-x64",
           "architecture": "x64",
-          "name": "PT2VHF_APRS_Client_x86_64_v2.0.8.AppImage"
+          "name": "PT2VHF_APRS_Client_x86_64_v2.0.9.AppImage"
         },
         {
           "category": "linux-deb",
           "counterKey": "linux-deb-x64",
           "architecture": "x64",
-          "name": "pt2vhf-aprs-client_2.0.8_amd64.deb"
+          "name": "pt2vhf-aprs-client_2.0.9_amd64.deb"
         },
         {
           "category": "linux-targz",
           "counterKey": "linux-tar-x64",
           "architecture": "x64",
-          "name": "PT2VHF_APRS_Client_Linux_x86_64_v2.0.8.tar.gz"
+          "name": "PT2VHF_APRS_Client_Linux_x86_64_v2.0.9.tar.gz"
         },
         {
           "category": "macos",
           "counterKey": "mac-dmg-arm64",
           "architecture": "Apple Silicon",
-          "name": "PT2VHF_APRS_Client_macOS_arm64_v2.0.8.dmg"
+          "name": "PT2VHF_APRS_Client_macOS_arm64_v2.0.9.dmg"
         }
       ],
-      "date": "2026-11-29",
-      "notes": "Conexões HTTPS mais confiáveis: todas as conexões seguras do app (verificação de versão, mapa em PDF, QRZ, relevo e previsão do tempo) usam os certificados do sistema e do certifi, corrigindo erros CERTIFICATE_VERIFY_FAILED, principalmente no macOS; encerramento seguro no macOS, como no Linux e no Windows; organização interna do código."
+      "date": "2026-12-01",
+      "notes": "Atualização automática: com a opção \"Instalar versão nova automaticamente\" (ligada por padrão), a versão nova é baixada de www.pt2vhf.com, conferida por tamanho e SHA-256 e instalada sozinha quando o programa está livre; nova tela de abertura, igual à do PT2VHF SDR Tool."
     },
     "sat": {
       "name": "PT2VHF Sat Tool",
