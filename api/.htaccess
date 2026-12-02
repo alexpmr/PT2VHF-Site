@@ -1,0 +1,15 @@
+# PT2VHF Support: configuração assinada dos meios de contribuição, lida pelos programas PT2VHF.
+# Esta pasta publica somente dois arquivos: support.json e support.json.sig.
+# Os programas exigem HTTP 200 direto (recusam qualquer redirecionamento) e conferem a
+# assinatura Ed25519 antes de usar o conteúdo. Não acrescentar RewriteRule nem Redirect aqui.
+# Procedimento de publicação: docs/support-api.md
+Options -Indexes
+
+# Mesmo padrão do updates.json na raiz. "no-cache" obriga a CDN e os clientes a revalidarem:
+# os dois arquivos precisam combinar, e uma troca de emergência tem de chegar na hora.
+<FilesMatch "^support\.json(\.sig)?$">
+  ForceType "application/json; charset=utf-8"
+  Header set Content-Type "application/json; charset=utf-8"
+  Header set Cache-Control "no-cache"
+  Header set X-Content-Type-Options "nosniff"
+</FilesMatch>

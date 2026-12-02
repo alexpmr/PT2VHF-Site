@@ -2,6 +2,19 @@
 
 ## Pendentes
 
+### PENDENTE (02/12/2026) — PT2VHF Support: publicar a configuração assinada em /api/
+
+- **Pedido do Alex:** preparar o site para a tela "Apoie o projeto" (Pix, Buy Me a Coffee, GitHub Sponsors), que será
+  adotada pelo Mesh Analyzer (v0.7.0, branch `feature/pt2vhf-support`) e depois pelos outros programas.
+- **Feito:** pasta `api/` com `.htaccess` (sem listagem, `application/json`, `no-cache`, `nosniff`, sem redirecionamento)
+  e `.gitattributes` (`* -text`, para o Git não converter fim de linha de arquivo assinado); procedimento em
+  `docs/support-api.md`.
+- **Falta (mantenedor):** criar a chave de assinatura de produção fora do GitHub e da Hostinger, embutir a chave pública
+  nos programas, assinar e publicar `api/support.json` e `api/support.json.sig` no mesmo commit, e conferir no ar
+  (assinatura, 200 sem redirecionamento e cabeçalhos).
+- **Não validado:** o `api/.htaccess` não foi executado em Apache/LiteSpeed; os cabeçalhos só podem ser confirmados na
+  Hostinger depois da primeira publicação. Hoje os dois endereços respondem 404.
+
 ### PENDENTE (29/11/2026) — HEAD e Range pelos links /downloads/ dos pacotes em partes contam como download na Hostinger
 
 - **Visto na publicação do CW Decoder 0.1.0-beta.4:** em `https://www.pt2vhf.com/downloads/cw-decoder/<exe>` (reescrito para o

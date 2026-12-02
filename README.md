@@ -18,6 +18,7 @@ assets/js/products.js    Textos de cada programa (descrição, recursos, equipam
 assets/js/main.js        Lê updates.json e monta a visão geral e a seção de cada programa
 assets/img/              Favicon e imagem de compartilhamento
 downloads/<pasta>/        Arquivos de cada versão (prog-tool, prop-tool, mesh-analyzer, aprs-client, sat-tool, sdr-tool, qsl-analyzer)
+api/                     Configuração assinada da tela "Apoie o projeto" dos programas (docs/support-api.md)
 CNAME                    Domínio personalizado (www.pt2vhf.com)
 (deploy)                 Integração Git da Hostinger: cada push na main é publicado
 ```
