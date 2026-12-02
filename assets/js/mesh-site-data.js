@@ -31,6 +31,14 @@ window.PT2VHF_MESH_SITE = {
     "historyIntro": "Novidades e correções documentadas no changelog oficial do projeto.",
     "changelog": [
       {
+        "version": "0.6.68",
+        "title": "Lista de conversas e detalhes da entrega",
+        "changes": [
+          "Na aba Mensagens, as conversas favoritas sobem para o topo quando chega mensagem nova, a prévia mostra a última mensagem e o aviso de sincronização virou um ícone discreto, fora do nome do contato.",
+          "Detalhes da entrega: clique numa mensagem para ver quantos saltos ela deu, o último nó que retransmitiu, o SNR e o RSSI, com o botão Ver rota (traceroute) para pedir o caminho completo."
+        ]
+      },
+      {
         "version": "0.6.67",
         "title": "Tela de abertura do SDR Tool e busca automática opcional",
         "changes": [
@@ -60,14 +68,6 @@ window.PT2VHF_MESH_SITE = {
         "changes": [
           "Ferramentas → Mesh Gateway: ponte entre rádios Meshtastic e MeshCore, com troca entre gateways por MQTT; vem desligada por padrão.",
           "Ferramentas → Atualização de firmware: identifica o rádio e grava o firmware oficial Meshtastic ou MeshCore conferido por hash, com confirmação e backup; HTTPS corrigido no app do macOS."
-        ]
-      },
-      {
-        "version": "0.6.62",
-        "title": "Cobertura completa, conteúdo no Tráfego e preferência USB",
-        "changes": [
-          "Ferramentas no menu superior; cobertura com raio de até 100 km, rádios por marca e modelo, nós sem cobertura e PDF para documentação; relevo sem altitudes impossíveis.",
-          "Conexões preferem USB, depois Bluetooth e Wi-Fi; Tráfego mostra o conteúdo dos pacotes; nomes curtos no mapa; disponibilidade dos repetidores corrigida."
         ]
       }
     ],
@@ -112,6 +112,14 @@ window.PT2VHF_MESH_SITE = {
     "historyIntro": "Updates and fixes documented in the official project changelog.",
     "changelog": [
       {
+        "version": "0.6.68",
+        "title": "Conversation list and delivery details",
+        "changes": [
+          "In the Messages tab, favorite conversations move to the top when a new message arrives, the preview shows the latest message, and the sync notice is now a discreet icon, separate from the contact name.",
+          "Delivery details: click a message to see how many hops it took, the last node that relayed it, SNR and RSSI, with a Show route (traceroute) button to request the full path."
+        ]
+      },
+      {
         "version": "0.6.67",
         "title": "SDR Tool welcome screen and optional automatic check",
         "changes": [
@@ -141,14 +149,6 @@ window.PT2VHF_MESH_SITE = {
         "changes": [
           "Tools → Mesh Gateway: bridge between Meshtastic and MeshCore radios, with gateway-to-gateway exchange over MQTT; off by default.",
           "Tools → Firmware update: detects the radio and flashes the official Meshtastic or MeshCore firmware verified by hash, with confirmation and backup; HTTPS fixed in the macOS app."
-        ]
-      },
-      {
-        "version": "0.6.62",
-        "title": "Full coverage tool, packet content and USB preference",
-        "changes": [
-          "Tools in the top menu; coverage up to 100 km, radios by brand and model, uncovered nodes and PDF for documentation; terrain without impossible elevations.",
-          "Connections prefer USB, then Bluetooth and Wi-Fi; Traffic shows packet content; short names on the map; repeater availability fixed."
         ]
       }
     ],
@@ -193,6 +193,14 @@ window.PT2VHF_MESH_SITE = {
     "historyIntro": "Novedades y correcciones del registro oficial del proyecto.",
     "changelog": [
       {
+        "version": "0.6.68",
+        "title": "Lista de conversaciones y detalles de la entrega",
+        "changes": [
+          "En la pestaña Mensajes, las conversaciones favoritas suben al principio cuando llega un mensaje nuevo, la vista previa muestra el último mensaje y el aviso de sincronización pasó a ser un icono discreto, separado del nombre del contacto.",
+          "Detalles de la entrega: haga clic en un mensaje para ver cuántos saltos dio, el último nodo que lo retransmitió, el SNR y el RSSI, con el botón Ver ruta (traceroute) para pedir el camino completo."
+        ]
+      },
+      {
         "version": "0.6.67",
         "title": "Pantalla de inicio del SDR Tool y búsqueda automática opcional",
         "changes": [
@@ -222,14 +230,6 @@ window.PT2VHF_MESH_SITE = {
         "changes": [
           "Herramientas → Mesh Gateway: puente entre radios Meshtastic y MeshCore, con intercambio entre gateways por MQTT; desactivado por defecto.",
           "Herramientas → Actualización de firmware: identifica la radio y graba el firmware oficial Meshtastic o MeshCore verificado por hash, con confirmación y copia de seguridad; HTTPS corregido en la app de macOS."
-        ]
-      },
-      {
-        "version": "0.6.62",
-        "title": "Cobertura completa, contenido en Tráfico y preferencia USB",
-        "changes": [
-          "Herramientas en el menú superior; cobertura de hasta 100 km, radios por marca y modelo, nodos sin cobertura y PDF para documentación; relieve sin altitudes imposibles.",
-          "Las conexiones prefieren USB, luego Bluetooth y Wi-Fi; Tráfico muestra el contenido de los paquetes; nombres cortos en el mapa; disponibilidad de repetidores corregida."
         ]
       }
     ],
@@ -274,6 +274,14 @@ window.PT2VHF_MESH_SITE = {
     "historyIntro": "Améliorations et correctifs consignés dans le changelog officiel.",
     "changelog": [
       {
+        "version": "0.6.68",
+        "title": "Liste des conversations et détails de la remise",
+        "changes": [
+          "Dans l’onglet Messages, les conversations favorites remontent en tête à l’arrivée d’un nouveau message, l’aperçu affiche le dernier message et l’avis de synchronisation devient une icône discrète, séparée du nom du contact.",
+          "Détails de la remise : cliquez sur un message pour voir le nombre de sauts, le dernier nœud qui l’a relayé, le SNR et le RSSI, avec le bouton Voir la route (traceroute) pour demander le chemin complet."
+        ]
+      },
+      {
         "version": "0.6.67",
         "title": "Écran d'accueil du SDR Tool et vérification automatique optionnelle",
         "changes": [
@@ -303,14 +311,6 @@ window.PT2VHF_MESH_SITE = {
         "changes": [
           "Outils → Mesh Gateway : pont entre radios Meshtastic et MeshCore, avec échange entre passerelles via MQTT ; désactivé par défaut.",
           "Outils → Mise à jour du firmware : identifie la radio et flashe le firmware officiel Meshtastic ou MeshCore vérifié par hash, avec confirmation et sauvegarde ; HTTPS corrigé dans l’app macOS."
-        ]
-      },
-      {
-        "version": "0.6.62",
-        "title": "Couverture complète, contenu du trafic et préférence USB",
-        "changes": [
-          "Outils dans le menu supérieur ; couverture jusqu’à 100 km, radios par marque et modèle, nœuds non couverts et PDF pour la documentation ; relief sans altitudes impossibles.",
-          "Les connexions préfèrent l’USB, puis Bluetooth et Wi-Fi ; le trafic affiche le contenu des paquets ; noms courts sur la carte ; disponibilité des répéteurs corrigée."
         ]
       }
     ],
@@ -354,6 +354,14 @@ window.PT2VHF_MESH_SITE = {
     "historyIntro": "Änderungen und Fehlerbehebungen aus dem offiziellen Changelog.",
     "changelog": [
       {
+        "version": "0.6.68",
+        "title": "Unterhaltungsliste und Zustelldetails",
+        "changes": [
+          "Im Tab Nachrichten rücken favorisierte Unterhaltungen bei einer neuen Nachricht nach oben, die Vorschau zeigt die letzte Nachricht, und der Synchronisierungshinweis ist jetzt ein dezentes Symbol, getrennt vom Kontaktnamen.",
+          "Zustelldetails: Klicken Sie auf eine Nachricht, um die Anzahl der Hops, den letzten weiterleitenden Knoten, SNR und RSSI zu sehen, mit der Schaltfläche Route anzeigen (Traceroute) für den vollständigen Weg."
+        ]
+      },
+      {
         "version": "0.6.67",
         "title": "Startbildschirm des SDR Tool und optionale automatische Prüfung",
         "changes": [
@@ -383,14 +391,6 @@ window.PT2VHF_MESH_SITE = {
         "changes": [
           "Werkzeuge → Mesh Gateway: Brücke zwischen Meshtastic- und MeshCore-Funkgeräten, mit Austausch zwischen Gateways über MQTT; standardmäßig aus.",
           "Werkzeuge → Firmware-Update: erkennt das Funkgerät und flasht die offizielle, per Hash geprüfte Meshtastic- oder MeshCore-Firmware, mit Bestätigung und Sicherung; HTTPS in der macOS-App korrigiert."
-        ]
-      },
-      {
-        "version": "0.6.62",
-        "title": "Vollständige Abdeckung, Paketinhalt und USB-Vorrang",
-        "changes": [
-          "Werkzeuge im oberen Menü; Abdeckung bis 100 km, Funkgeräte nach Marke und Modell, nicht abgedeckte Knoten und PDF zur Dokumentation; Gelände ohne unmögliche Höhen.",
-          "Verbindungen bevorzugen USB, dann Bluetooth und WLAN; der Verkehr zeigt den Paketinhalt; Kurznamen auf der Karte; Verfügbarkeit der Repeater korrigiert."
         ]
       }
     ],
@@ -434,6 +434,14 @@ window.PT2VHF_MESH_SITE = {
     "historyIntro": "Novità e correzioni del changelog ufficiale.",
     "changelog": [
       {
+        "version": "0.6.68",
+        "title": "Elenco delle conversazioni e dettagli della consegna",
+        "changes": [
+          "Nella scheda Messaggi, le conversazioni preferite salgono in cima all’arrivo di un nuovo messaggio, l’anteprima mostra l’ultimo messaggio e l’avviso di sincronizzazione è diventato un’icona discreta, separata dal nome del contatto.",
+          "Dettagli della consegna: fai clic su un messaggio per vedere quanti salti ha fatto, l’ultimo nodo che lo ha ritrasmesso, SNR e RSSI, con il pulsante Mostra percorso (traceroute) per richiedere il percorso completo."
+        ]
+      },
+      {
         "version": "0.6.67",
         "title": "Schermata iniziale del SDR Tool e controllo automatico opzionale",
         "changes": [
@@ -463,14 +471,6 @@ window.PT2VHF_MESH_SITE = {
         "changes": [
           "Strumenti → Mesh Gateway: ponte tra radio Meshtastic e MeshCore, con scambio tra gateway via MQTT; disattivato per impostazione predefinita.",
           "Strumenti → Aggiornamento firmware: identifica la radio e scrive il firmware ufficiale Meshtastic o MeshCore verificato tramite hash, con conferma e backup; HTTPS corretto nell’app macOS."
-        ]
-      },
-      {
-        "version": "0.6.62",
-        "title": "Copertura completa, contenuto nel traffico e preferenza USB",
-        "changes": [
-          "Strumenti nel menu superiore; copertura fino a 100 km, radio per marca e modello, nodi senza copertura e PDF per la documentazione; rilievo senza altitudini impossibili.",
-          "Le connessioni preferiscono USB, poi Bluetooth e Wi-Fi; il traffico mostra il contenuto dei pacchetti; nomi brevi sulla mappa; disponibilità dei ripetitori corretta."
         ]
       }
     ],
@@ -514,6 +514,14 @@ window.PT2VHF_MESH_SITE = {
     "historyIntro": "根据项目官方更新日志整理的功能与修复。",
     "changelog": [
       {
+        "version": "0.6.68",
+        "title": "会话列表与送达详情",
+        "changes": [
+          "在“消息”选项卡中，收到新消息时收藏的会话会移到顶部，预览显示最新一条消息，同步提示改为一个不显眼的图标，不再紧跟在联系人名称之后。",
+          "送达详情：点击一条消息即可查看经过的跳数、最后转发的节点、SNR 和 RSSI，并可通过“查看路由（traceroute）”按钮请求完整路径。"
+        ]
+      },
+      {
         "version": "0.6.67",
         "title": "SDR Tool 启动界面与可选的自动检查",
         "changes": [
@@ -543,14 +551,6 @@ window.PT2VHF_MESH_SITE = {
         "changes": [
           "工具 → Mesh Gateway：在 Meshtastic 与 MeshCore 电台之间桥接，网关之间通过 MQTT 交换；默认关闭。",
           "工具 → 固件更新：识别电台并刷写经哈希校验的 Meshtastic 或 MeshCore 官方固件，带确认与备份；修复 macOS 应用的 HTTPS。"
-        ]
-      },
-      {
-        "version": "0.6.62",
-        "title": "完整覆盖分析、流量内容与 USB 优先",
-        "changes": [
-          "工具移至顶部菜单；覆盖分析半径可达 100 公里，按品牌和型号选择电台，列出未覆盖节点并可导出 PDF；地形数据剔除不可能的高程。",
-          "连接优先 USB，其次蓝牙和 Wi-Fi；流量页显示数据包内容；地图显示短名称；修正中继器可用率。"
         ]
       }
     ],
