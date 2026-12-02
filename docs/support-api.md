@@ -14,11 +14,13 @@ configuração sem assinatura válida é recusada, mesmo que a hospedagem seja a
 
 ## Situação (02/12/2026)
 
-- Pasta `api/` preparada com `.htaccess` e `.gitattributes`. **Nenhuma configuração publicada**:
-  os dois endereços respondem 404, e os programas mostram "Contribuições temporariamente
-  indisponíveis".
-- A chave de assinatura de produção ainda não existe. Ela é criada e guardada pelo mantenedor,
-  fora do GitHub e fora da Hostinger.
+- **Configuração versão 1 publicada em 02/12/2026** (PR #64), válida até 02/03/2027: Pix e Buy Me
+  a Coffee habilitados; GitHub Sponsors desabilitado. Renovar antes do vencimento: depois dele
+  os programas mostram "Contribuições temporariamente indisponíveis".
+- Assinada com a chave de produção do mantenedor (`key_id` `c166fd0e203c8a4c`), criada e
+  guardada por ele, fora do GitHub e fora da Hostinger.
+- Só os programas que trazem essa chave pública consultam estes endereços: o Mesh Analyzer a
+  partir da v0.7.0, ainda não publicada.
 
 ## Regras desta pasta
 
@@ -85,5 +87,12 @@ antigo seja republicado.
   usado aqui) responde `application/json; charset=utf-8` e `Cache-Control: no-cache`.
 - Conferido no clone: com o `api/.gitattributes`, um arquivo com fim de linha do Windows entra
   no Git sem conversão; sem ele, o Git converte.
-- **Não validado:** o `api/.htaccess` não foi executado em Apache/LiteSpeed. Os cabeçalhos do
-  passo 6 só podem ser confirmados na Hostinger, depois da primeira publicação.
+- **Primeira publicação, conferida no ar em 02/12/2026 (21:46 UTC):** os dois endereços respondem
+  `200` sem redirecionamento, com `Content-Type: application/json; charset=utf-8`,
+  `Cache-Control: no-cache` e `X-Content-Type-Options: nosniff`. Os arquivos baixados têm os
+  mesmos SHA-256 dos assinados (`support.json` `05c19efa…c93276`, `support.json.sig`
+  `c011f1e3…31f82c`) e a assinatura Ed25519 confere, pela ferramenta do projeto e pelo OpenSSL.
+  `https://pt2vhf.com/api/support.json` (sem `www`) responde 301; os programas usam o endereço
+  com `www`.
+- **Não validado:** a tela "Apoie o projeto" de um programa instalado lendo esta configuração, e
+  a leitura do QR Code num aplicativo de banco.
