@@ -12,7 +12,8 @@
 - **Publicado (PR #64):** `api/support.json` e `api/support.json.sig`, versão 1, assinados pelo mantenedor com a chave de
   produção (`key_id` `c166fd0e203c8a4c`). Conferido no ar em 02/12/2026: 200 sem redirecionamento, cabeçalhos corretos,
   mesmos SHA-256 dos arquivos assinados e assinatura válida.
-- **Falta:** publicar o Mesh Analyzer v0.7.0 (traz a chave pública) e conferir a tela num programa instalado; levar o
+- **Mesh Analyzer v0.7.0 publicado em 02/12/2026** (traz a chave pública).
+- **Falta:** conferir a tela num programa instalado; levar o
   módulo aos outros programas; **renovar a configuração antes de 02/03/2027**, quando ela vence.
 
 ### PENDENTE (29/11/2026) — HEAD e Range pelos links /downloads/ dos pacotes em partes contam como download na Hostinger

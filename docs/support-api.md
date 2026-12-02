@@ -20,7 +20,7 @@ configuração sem assinatura válida é recusada, mesmo que a hospedagem seja a
 - Assinada com a chave de produção do mantenedor (`key_id` `c166fd0e203c8a4c`), criada e
   guardada por ele, fora do GitHub e fora da Hostinger.
 - Só os programas que trazem essa chave pública consultam estes endereços: o Mesh Analyzer a
-  partir da v0.7.0, ainda não publicada.
+  partir da v0.7.0, publicada em 02/12/2026.
 
 ## Regras desta pasta
 
