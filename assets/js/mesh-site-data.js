@@ -31,6 +31,14 @@ window.PT2VHF_MESH_SITE = {
     "historyIntro": "Novidades e correções documentadas no changelog oficial do projeto.",
     "changelog": [
       {
+        "version": "0.6.69",
+        "title": "Acesso pela rede com senha",
+        "changes": [
+          "Configurações → Sistema → Acesso pela rede: abra o Mesh Analyzer no navegador de outros computadores e celulares da sua rede e escolha, item por item, o que fica aberto a todos, com senha ou desligado. Mensagens particulares e envio pelo rádio nunca ficam abertos sem senha.",
+          "A janela do próprio computador continua com acesso completo e sem senha; configurações, ferramentas, backup, firmware e atualização ficam só nela. A conexão pela rede é HTTP, sem criptografia: use somente em rede local de confiança."
+        ]
+      },
+      {
         "version": "0.6.68",
         "title": "Lista de conversas e detalhes da entrega",
         "changes": [
@@ -60,14 +68,6 @@ window.PT2VHF_MESH_SITE = {
         "changes": [
           "Depois de atualizar o firmware, o botão Restaurar configuração reaplica o backup salvo antes da gravação, mostrando antes o que vai mudar; os backups podem ser restaurados, baixados ou apagados.",
           "Configurações → Retenções ganhou o botão Limpar por categoria (mensagens, nós, pacotes etc.), e Configurações → Alertas, o som ao receber mensagem, com 6 sons, volume e opções para privadas e canal."
-        ]
-      },
-      {
-        "version": "0.6.64",
-        "title": "Mesh Gateway, atualização de firmware e HTTPS no macOS",
-        "changes": [
-          "Ferramentas → Mesh Gateway: ponte entre rádios Meshtastic e MeshCore, com troca entre gateways por MQTT; vem desligada por padrão.",
-          "Ferramentas → Atualização de firmware: identifica o rádio e grava o firmware oficial Meshtastic ou MeshCore conferido por hash, com confirmação e backup; HTTPS corrigido no app do macOS."
         ]
       }
     ],
@@ -112,6 +112,14 @@ window.PT2VHF_MESH_SITE = {
     "historyIntro": "Updates and fixes documented in the official project changelog.",
     "changelog": [
       {
+        "version": "0.6.69",
+        "title": "Password-protected network access",
+        "changes": [
+          "Settings → System → Network access: open Mesh Analyzer in the browser of other computers and phones on your network and choose, item by item, what is open to everyone, password-protected or off. Private messages and sending over the radio are never open without a password.",
+          "The window on the computer itself keeps full access with no password; settings, tools, backup, firmware and updates stay there only. The network connection is plain HTTP, unencrypted: use it only on a trusted local network."
+        ]
+      },
+      {
         "version": "0.6.68",
         "title": "Conversation list and delivery details",
         "changes": [
@@ -141,14 +149,6 @@ window.PT2VHF_MESH_SITE = {
         "changes": [
           "After a firmware update, Restore configuration reapplies the backup saved before flashing and shows what will change first; backups can be restored, downloaded or deleted.",
           "Settings → Retention gets a Clear button per category (messages, nodes, packets and more), and Settings → Alerts a sound on incoming message, with 6 sounds, volume and options for direct and channel messages."
-        ]
-      },
-      {
-        "version": "0.6.64",
-        "title": "Mesh Gateway, firmware update and HTTPS on macOS",
-        "changes": [
-          "Tools → Mesh Gateway: bridge between Meshtastic and MeshCore radios, with gateway-to-gateway exchange over MQTT; off by default.",
-          "Tools → Firmware update: detects the radio and flashes the official Meshtastic or MeshCore firmware verified by hash, with confirmation and backup; HTTPS fixed in the macOS app."
         ]
       }
     ],
@@ -193,6 +193,14 @@ window.PT2VHF_MESH_SITE = {
     "historyIntro": "Novedades y correcciones del registro oficial del proyecto.",
     "changelog": [
       {
+        "version": "0.6.69",
+        "title": "Acceso por la red con contraseña",
+        "changes": [
+          "Configuración → Sistema → Acceso por la red: abra Mesh Analyzer en el navegador de otras computadoras y teléfonos de su red y elija, elemento por elemento, qué queda abierto a todos, con contraseña o apagado. Los mensajes privados y el envío por la radio nunca quedan abiertos sin contraseña.",
+          "La ventana de la propia computadora sigue con acceso completo y sin contraseña; configuración, herramientas, copia de seguridad, firmware y actualización quedan solo en ella. La conexión por la red es HTTP, sin cifrado: úsela solo en una red local de confianza."
+        ]
+      },
+      {
         "version": "0.6.68",
         "title": "Lista de conversaciones y detalles de la entrega",
         "changes": [
@@ -222,14 +230,6 @@ window.PT2VHF_MESH_SITE = {
         "changes": [
           "Después de actualizar el firmware, Restaurar configuración vuelve a aplicar la copia guardada antes de grabar y muestra antes lo que cambiará; las copias se pueden restaurar, descargar o borrar.",
           "Configuración → Retención incorpora el botón Limpiar por categoría (mensajes, nodos, paquetes, etc.) y Configuración → Alertas, el sonido al recibir mensaje, con 6 sonidos, volumen y opciones para privados y canal."
-        ]
-      },
-      {
-        "version": "0.6.64",
-        "title": "Mesh Gateway, actualización de firmware y HTTPS en macOS",
-        "changes": [
-          "Herramientas → Mesh Gateway: puente entre radios Meshtastic y MeshCore, con intercambio entre gateways por MQTT; desactivado por defecto.",
-          "Herramientas → Actualización de firmware: identifica la radio y graba el firmware oficial Meshtastic o MeshCore verificado por hash, con confirmación y copia de seguridad; HTTPS corregido en la app de macOS."
         ]
       }
     ],
@@ -274,6 +274,14 @@ window.PT2VHF_MESH_SITE = {
     "historyIntro": "Améliorations et correctifs consignés dans le changelog officiel.",
     "changelog": [
       {
+        "version": "0.6.69",
+        "title": "Accès par le réseau avec mot de passe",
+        "changes": [
+          "Paramètres → Système → Accès par le réseau : ouvrez Mesh Analyzer dans le navigateur d’autres ordinateurs et téléphones de votre réseau et choisissez, élément par élément, ce qui est ouvert à tous, protégé par mot de passe ou désactivé. Les messages privés et l’envoi par radio ne sont jamais ouverts sans mot de passe.",
+          "La fenêtre de l’ordinateur lui-même conserve un accès complet, sans mot de passe ; les paramètres, les outils, la sauvegarde, le firmware et les mises à jour restent uniquement dans celle-ci. La connexion par le réseau est en HTTP, sans chiffrement : utilisez-la uniquement sur un réseau local de confiance."
+        ]
+      },
+      {
         "version": "0.6.68",
         "title": "Liste des conversations et détails de la remise",
         "changes": [
@@ -303,14 +311,6 @@ window.PT2VHF_MESH_SITE = {
         "changes": [
           "Après une mise à jour du firmware, Restaurer la configuration réapplique la sauvegarde faite avant le flash et montre d’abord ce qui va changer ; les sauvegardes peuvent être restaurées, téléchargées ou supprimées.",
           "Paramètres → Rétention ajoute un bouton Effacer par catégorie (messages, nœuds, paquets, etc.) et Paramètres → Alertes un son à la réception d’un message, avec 6 sons, volume et options pour les messages privés et de canal."
-        ]
-      },
-      {
-        "version": "0.6.64",
-        "title": "Mesh Gateway, mise à jour du firmware et HTTPS sur macOS",
-        "changes": [
-          "Outils → Mesh Gateway : pont entre radios Meshtastic et MeshCore, avec échange entre passerelles via MQTT ; désactivé par défaut.",
-          "Outils → Mise à jour du firmware : identifie la radio et flashe le firmware officiel Meshtastic ou MeshCore vérifié par hash, avec confirmation et sauvegarde ; HTTPS corrigé dans l’app macOS."
         ]
       }
     ],
@@ -354,6 +354,14 @@ window.PT2VHF_MESH_SITE = {
     "historyIntro": "Änderungen und Fehlerbehebungen aus dem offiziellen Changelog.",
     "changelog": [
       {
+        "version": "0.6.69",
+        "title": "Netzwerkzugriff mit Passwort",
+        "changes": [
+          "Einstellungen → System → Netzwerkzugriff: Öffnen Sie Mesh Analyzer im Browser anderer Computer und Telefone in Ihrem Netzwerk und legen Sie Punkt für Punkt fest, was für alle offen, passwortgeschützt oder ausgeschaltet ist. Private Nachrichten und das Senden über das Funkgerät sind nie ohne Passwort offen.",
+          "Das Fenster auf dem Computer selbst behält den vollen Zugriff ohne Passwort; Einstellungen, Werkzeuge, Sicherung, Firmware und Aktualisierung bleiben nur dort. Die Netzwerkverbindung ist unverschlüsseltes HTTP: Verwenden Sie sie nur in einem vertrauenswürdigen lokalen Netzwerk."
+        ]
+      },
+      {
         "version": "0.6.68",
         "title": "Unterhaltungsliste und Zustelldetails",
         "changes": [
@@ -383,14 +391,6 @@ window.PT2VHF_MESH_SITE = {
         "changes": [
           "Nach einem Firmware-Update spielt Konfiguration wiederherstellen die vor dem Flashen gespeicherte Sicherung zurück und zeigt vorher, was sich ändert; Sicherungen lassen sich wiederherstellen, herunterladen oder löschen.",
           "Einstellungen → Aufbewahrung erhält eine Schaltfläche Leeren pro Kategorie (Nachrichten, Knoten, Pakete usw.) und Einstellungen → Alarme einen Ton bei eingehender Nachricht, mit 6 Tönen, Lautstärke und Optionen für Direkt- und Kanalnachrichten."
-        ]
-      },
-      {
-        "version": "0.6.64",
-        "title": "Mesh Gateway, Firmware-Update und HTTPS unter macOS",
-        "changes": [
-          "Werkzeuge → Mesh Gateway: Brücke zwischen Meshtastic- und MeshCore-Funkgeräten, mit Austausch zwischen Gateways über MQTT; standardmäßig aus.",
-          "Werkzeuge → Firmware-Update: erkennt das Funkgerät und flasht die offizielle, per Hash geprüfte Meshtastic- oder MeshCore-Firmware, mit Bestätigung und Sicherung; HTTPS in der macOS-App korrigiert."
         ]
       }
     ],
@@ -434,6 +434,14 @@ window.PT2VHF_MESH_SITE = {
     "historyIntro": "Novità e correzioni del changelog ufficiale.",
     "changelog": [
       {
+        "version": "0.6.69",
+        "title": "Accesso dalla rete con password",
+        "changes": [
+          "Impostazioni → Sistema → Accesso dalla rete: apri Mesh Analyzer nel browser di altri computer e telefoni della tua rete e scegli, voce per voce, che cosa resta aperto a tutti, protetto da password o disattivato. I messaggi privati e l’invio via radio non sono mai aperti senza password.",
+          "La finestra del computer stesso mantiene l’accesso completo senza password; impostazioni, strumenti, backup, firmware e aggiornamento restano solo lì. La connessione dalla rete è HTTP, senza crittografia: usala solo in una rete locale affidabile."
+        ]
+      },
+      {
         "version": "0.6.68",
         "title": "Elenco delle conversazioni e dettagli della consegna",
         "changes": [
@@ -463,14 +471,6 @@ window.PT2VHF_MESH_SITE = {
         "changes": [
           "Dopo un aggiornamento del firmware, Ripristina configurazione riapplica il backup salvato prima della scrittura e mostra prima cosa cambierà; i backup si possono ripristinare, scaricare o eliminare.",
           "Impostazioni → Conservazione aggiunge il pulsante Svuota per categoria (messaggi, nodi, pacchetti, ecc.) e Impostazioni → Avvisi un suono alla ricezione di un messaggio, con 6 suoni, volume e opzioni per messaggi privati e di canale."
-        ]
-      },
-      {
-        "version": "0.6.64",
-        "title": "Mesh Gateway, aggiornamento firmware e HTTPS su macOS",
-        "changes": [
-          "Strumenti → Mesh Gateway: ponte tra radio Meshtastic e MeshCore, con scambio tra gateway via MQTT; disattivato per impostazione predefinita.",
-          "Strumenti → Aggiornamento firmware: identifica la radio e scrive il firmware ufficiale Meshtastic o MeshCore verificato tramite hash, con conferma e backup; HTTPS corretto nell’app macOS."
         ]
       }
     ],
@@ -514,6 +514,14 @@ window.PT2VHF_MESH_SITE = {
     "historyIntro": "根据项目官方更新日志整理的功能与修复。",
     "changelog": [
       {
+        "version": "0.6.69",
+        "title": "带密码的网络访问",
+        "changes": [
+          "设置 → 系统 → 网络访问：让同一网络中的其他电脑和手机通过浏览器打开 Mesh Analyzer，并逐项选择对所有人开放、需要密码或关闭。私聊消息和通过电台发送永远不会在无密码的情况下开放。",
+          "本机窗口仍可完整访问且无需密码；设置、工具、备份、固件和更新只保留在本机窗口。网络连接为未加密的 HTTP：请仅在可信的本地网络中使用。"
+        ]
+      },
+      {
         "version": "0.6.68",
         "title": "会话列表与送达详情",
         "changes": [
@@ -543,14 +551,6 @@ window.PT2VHF_MESH_SITE = {
         "changes": [
           "固件更新后，“恢复配置”会重新应用刷写前保存的备份，并先显示将要更改的内容；备份可以恢复、下载或删除。",
           "设置 → 保留期限为每个类别（消息、节点、数据包等）增加“清除”按钮；设置 → 警报新增收到消息时的提示音，提供 6 种声音、音量以及私信和频道消息选项。"
-        ]
-      },
-      {
-        "version": "0.6.64",
-        "title": "Mesh Gateway、固件更新与 macOS HTTPS 修复",
-        "changes": [
-          "工具 → Mesh Gateway：在 Meshtastic 与 MeshCore 电台之间桥接，网关之间通过 MQTT 交换；默认关闭。",
-          "工具 → 固件更新：识别电台并刷写经哈希校验的 Meshtastic 或 MeshCore 官方固件，带确认与备份；修复 macOS 应用的 HTTPS。"
         ]
       }
     ],
