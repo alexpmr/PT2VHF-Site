@@ -31,6 +31,15 @@ window.PT2VHF_MESH_SITE = {
     "historyIntro": "Novidades e correções documentadas no changelog oficial do projeto.",
     "changelog": [
       {
+        "version": "0.7.0",
+        "title": "Apoie o projeto",
+        "changes": [
+          "Botão ♥ Apoie o projeto no topo, em Ajuda e em Sobre, para quem quiser contribuir voluntariamente por Pix (QR Code e Pix Copia e Cola gerados no próprio aplicativo) ou Buy Me a Coffee. O aplicativo continua 100% gratuito, sem publicidade e sem funções pagas: contribuir não muda nada no que ele faz. Antes de confirmar o Pix, confira o nome do beneficiário no aplicativo do seu banco.",
+          "Mapa: o nó que tem apelido aparece com o apelido no rótulo, na dica e no mapa de calor, e a busca do mapa também encontra pelo apelido.",
+          "Correção no acesso pela rede: para quem abria o aplicativo por outro aparelho, o mapa aparecia com \"Access blocked — 403\" e surgia uma janela \"Novidades da versão undefined\"."
+        ]
+      },
+      {
         "version": "0.6.69",
         "title": "Acesso pela rede com senha",
         "changes": [
@@ -60,14 +69,6 @@ window.PT2VHF_MESH_SITE = {
         "changes": [
           "No Windows, quando sai uma versão nova no site oficial, o app baixa, confere, fecha, instala e reabre sozinho; espera terminar gravação de firmware, Mesh Gateway ou análise de cobertura e pode ser desligado em Configurações → Sistema.",
           "Nova tela de abertura no padrão dos programas PT2VHF e, uma vez por versão, o popup Novidades da versão com o que mudou."
-        ]
-      },
-      {
-        "version": "0.6.65",
-        "title": "Restaurar configuração do rádio, limpeza por categoria e som de mensagem",
-        "changes": [
-          "Depois de atualizar o firmware, o botão Restaurar configuração reaplica o backup salvo antes da gravação, mostrando antes o que vai mudar; os backups podem ser restaurados, baixados ou apagados.",
-          "Configurações → Retenções ganhou o botão Limpar por categoria (mensagens, nós, pacotes etc.), e Configurações → Alertas, o som ao receber mensagem, com 6 sons, volume e opções para privadas e canal."
         ]
       }
     ],
@@ -112,6 +113,15 @@ window.PT2VHF_MESH_SITE = {
     "historyIntro": "Updates and fixes documented in the official project changelog.",
     "changelog": [
       {
+        "version": "0.7.0",
+        "title": "Support the project",
+        "changes": [
+          "♥ Support the project button at the top, in Help and in About, for anyone who wants to contribute voluntarily by Pix (QR code and Pix copy-and-paste code generated inside the app) or Buy Me a Coffee. The app remains 100% free, with no ads and no paid features: contributing changes nothing in what it does. Before confirming a Pix, check the recipient’s name in your banking app.",
+          "Map: a node that has a nickname is shown with it in the label, the tooltip and the heat map, and the map search also finds nodes by nickname.",
+          "Network access fix: for anyone opening the app from another device, the map showed \"Access blocked — 403\" and a \"What’s new in version undefined\" window appeared."
+        ]
+      },
+      {
         "version": "0.6.69",
         "title": "Password-protected network access",
         "changes": [
@@ -141,14 +151,6 @@ window.PT2VHF_MESH_SITE = {
         "changes": [
           "On Windows, when a new version is published on the official website, the app downloads it, verifies it, closes, installs and reopens by itself; it waits for firmware flashing, Mesh Gateway or coverage analysis to finish and can be turned off in Settings → System.",
           "New welcome screen in the PT2VHF style and, once per version, a What's new popup listing the changes."
-        ]
-      },
-      {
-        "version": "0.6.65",
-        "title": "Radio configuration restore, per-category cleanup and message sound",
-        "changes": [
-          "After a firmware update, Restore configuration reapplies the backup saved before flashing and shows what will change first; backups can be restored, downloaded or deleted.",
-          "Settings → Retention gets a Clear button per category (messages, nodes, packets and more), and Settings → Alerts a sound on incoming message, with 6 sounds, volume and options for direct and channel messages."
         ]
       }
     ],
@@ -193,6 +195,15 @@ window.PT2VHF_MESH_SITE = {
     "historyIntro": "Novedades y correcciones del registro oficial del proyecto.",
     "changelog": [
       {
+        "version": "0.7.0",
+        "title": "Apoye el proyecto",
+        "changes": [
+          "Botón ♥ Apoye el proyecto en la parte superior, en Ayuda y en Acerca de, para quien quiera contribuir voluntariamente por Pix (código QR y Pix Copia y Pega generados en la propia aplicación) o Buy Me a Coffee. La aplicación sigue siendo 100% gratuita, sin publicidad y sin funciones de pago: contribuir no cambia nada de lo que hace. Antes de confirmar el Pix, verifique el nombre del beneficiario en la aplicación de su banco.",
+          "Mapa: el nodo que tiene apodo aparece con el apodo en la etiqueta, en la sugerencia y en el mapa de calor, y la búsqueda del mapa también lo encuentra por el apodo.",
+          "Corrección en el acceso por la red: para quien abría la aplicación desde otro dispositivo, el mapa aparecía con \"Access blocked — 403\" y surgía una ventana \"Novedades de la versión undefined\"."
+        ]
+      },
+      {
         "version": "0.6.69",
         "title": "Acceso por la red con contraseña",
         "changes": [
@@ -222,14 +233,6 @@ window.PT2VHF_MESH_SITE = {
         "changes": [
           "En Windows, cuando se publica una versión nueva en el sitio oficial, la aplicación la descarga, la verifica, se cierra, la instala y se vuelve a abrir sola; espera a que terminen la grabación de firmware, Mesh Gateway o el análisis de cobertura y se puede desactivar en Configuración → Sistema.",
           "Nueva pantalla de inicio al estilo PT2VHF y, una vez por versión, la ventana Novedades de la versión con los cambios."
-        ]
-      },
-      {
-        "version": "0.6.65",
-        "title": "Restaurar la configuración de la radio, limpieza por categoría y sonido de mensaje",
-        "changes": [
-          "Después de actualizar el firmware, Restaurar configuración vuelve a aplicar la copia guardada antes de grabar y muestra antes lo que cambiará; las copias se pueden restaurar, descargar o borrar.",
-          "Configuración → Retención incorpora el botón Limpiar por categoría (mensajes, nodos, paquetes, etc.) y Configuración → Alertas, el sonido al recibir mensaje, con 6 sonidos, volumen y opciones para privados y canal."
         ]
       }
     ],
@@ -274,6 +277,15 @@ window.PT2VHF_MESH_SITE = {
     "historyIntro": "Améliorations et correctifs consignés dans le changelog officiel.",
     "changelog": [
       {
+        "version": "0.7.0",
+        "title": "Soutenez le projet",
+        "changes": [
+          "Bouton ♥ Soutenez le projet en haut, dans Aide et dans À propos, pour ceux qui souhaitent contribuer volontairement par Pix (code QR et code Pix à copier-coller générés dans l’application) ou Buy Me a Coffee. L’application reste 100 % gratuite, sans publicité et sans fonctions payantes : contribuer ne change rien à ce qu’elle fait. Avant de confirmer un Pix, vérifiez le nom du bénéficiaire dans l’application de votre banque.",
+          "Carte : le nœud qui a un surnom s’affiche avec ce surnom dans l’étiquette, l’infobulle et la carte de chaleur, et la recherche de la carte le trouve aussi par son surnom.",
+          "Correction de l’accès par le réseau : pour ceux qui ouvraient l’application depuis un autre appareil, la carte affichait « Access blocked — 403 » et une fenêtre « Nouveautés de la version undefined » apparaissait."
+        ]
+      },
+      {
         "version": "0.6.69",
         "title": "Accès par le réseau avec mot de passe",
         "changes": [
@@ -303,14 +315,6 @@ window.PT2VHF_MESH_SITE = {
         "changes": [
           "Sous Windows, lorsqu'une nouvelle version est publiée sur le site officiel, l'application la télécharge, la vérifie, se ferme, l'installe et se relance seule ; elle attend la fin d'un flashage de firmware, du Mesh Gateway ou d'une analyse de couverture et peut être désactivée dans Paramètres → Système.",
           "Nouvel écran d'accueil au style PT2VHF et, une fois par version, une fenêtre Nouveautés présentant les changements."
-        ]
-      },
-      {
-        "version": "0.6.65",
-        "title": "Restauration de la configuration radio, nettoyage par catégorie et son des messages",
-        "changes": [
-          "Après une mise à jour du firmware, Restaurer la configuration réapplique la sauvegarde faite avant le flash et montre d’abord ce qui va changer ; les sauvegardes peuvent être restaurées, téléchargées ou supprimées.",
-          "Paramètres → Rétention ajoute un bouton Effacer par catégorie (messages, nœuds, paquets, etc.) et Paramètres → Alertes un son à la réception d’un message, avec 6 sons, volume et options pour les messages privés et de canal."
         ]
       }
     ],
@@ -354,6 +358,15 @@ window.PT2VHF_MESH_SITE = {
     "historyIntro": "Änderungen und Fehlerbehebungen aus dem offiziellen Changelog.",
     "changelog": [
       {
+        "version": "0.7.0",
+        "title": "Projekt unterstützen",
+        "changes": [
+          "Schaltfläche ♥ Projekt unterstützen oben, in Hilfe und in Über, für alle, die freiwillig per Pix (QR-Code und Pix-Code zum Kopieren, direkt in der Anwendung erzeugt) oder Buy Me a Coffee beitragen möchten. Die Anwendung bleibt zu 100 % kostenlos, ohne Werbung und ohne kostenpflichtige Funktionen: Ein Beitrag ändert nichts an ihrem Funktionsumfang. Prüfen Sie vor dem Bestätigen eines Pix den Namen des Empfängers in Ihrer Banking-App.",
+          "Karte: Ein Knoten mit Spitznamen wird in der Beschriftung, im Tooltip und in der Heatmap mit dem Spitznamen angezeigt, und die Kartensuche findet ihn auch über den Spitznamen.",
+          "Korrektur beim Netzwerkzugriff: Wer die Anwendung von einem anderen Gerät aus öffnete, sah auf der Karte „Access blocked — 403“ und ein Fenster „Neuigkeiten der Version undefined“."
+        ]
+      },
+      {
         "version": "0.6.69",
         "title": "Netzwerkzugriff mit Passwort",
         "changes": [
@@ -383,14 +396,6 @@ window.PT2VHF_MESH_SITE = {
         "changes": [
           "Unter Windows lädt die App eine neue Version von der offiziellen Website herunter, prüft sie, schließt sich, installiert sie und startet von selbst neu; sie wartet, bis Firmware-Flashen, Mesh Gateway oder Abdeckungsanalyse abgeschlossen sind, und lässt sich unter Einstellungen → System abschalten.",
           "Neuer Startbildschirm im PT2VHF-Stil und einmal pro Version ein Fenster „Neuigkeiten“ mit den Änderungen."
-        ]
-      },
-      {
-        "version": "0.6.65",
-        "title": "Wiederherstellung der Funkkonfiguration, Löschen nach Kategorie und Nachrichtenton",
-        "changes": [
-          "Nach einem Firmware-Update spielt Konfiguration wiederherstellen die vor dem Flashen gespeicherte Sicherung zurück und zeigt vorher, was sich ändert; Sicherungen lassen sich wiederherstellen, herunterladen oder löschen.",
-          "Einstellungen → Aufbewahrung erhält eine Schaltfläche Leeren pro Kategorie (Nachrichten, Knoten, Pakete usw.) und Einstellungen → Alarme einen Ton bei eingehender Nachricht, mit 6 Tönen, Lautstärke und Optionen für Direkt- und Kanalnachrichten."
         ]
       }
     ],
@@ -434,6 +439,15 @@ window.PT2VHF_MESH_SITE = {
     "historyIntro": "Novità e correzioni del changelog ufficiale.",
     "changelog": [
       {
+        "version": "0.7.0",
+        "title": "Sostieni il progetto",
+        "changes": [
+          "Pulsante ♥ Sostieni il progetto in alto, in Aiuto e in Informazioni, per chi desidera contribuire volontariamente con Pix (codice QR e codice Pix da copiare e incollare generati nell’applicazione) o Buy Me a Coffee. L’applicazione resta gratuita al 100%, senza pubblicità e senza funzioni a pagamento: contribuire non cambia nulla di ciò che fa. Prima di confermare un Pix, controlla il nome del beneficiario nell’app della tua banca.",
+          "Mappa: il nodo che ha un soprannome viene mostrato con il soprannome nell’etichetta, nel suggerimento e nella mappa di calore, e la ricerca della mappa lo trova anche per soprannome.",
+          "Correzione dell’accesso dalla rete: per chi apriva l’applicazione da un altro dispositivo, la mappa mostrava \"Access blocked — 403\" e compariva una finestra \"Novità della versione undefined\"."
+        ]
+      },
+      {
         "version": "0.6.69",
         "title": "Accesso dalla rete con password",
         "changes": [
@@ -463,14 +477,6 @@ window.PT2VHF_MESH_SITE = {
         "changes": [
           "Su Windows, quando sul sito ufficiale esce una nuova versione, l'app la scarica, la verifica, si chiude, la installa e si riapre da sola; attende la fine del flash del firmware, del Mesh Gateway o dell'analisi di copertura e si può disattivare in Impostazioni → Sistema.",
           "Nuova schermata di benvenuto in stile PT2VHF e, una volta per versione, la finestra Novità con le modifiche."
-        ]
-      },
-      {
-        "version": "0.6.65",
-        "title": "Ripristino della configurazione radio, pulizia per categoria e suono dei messaggi",
-        "changes": [
-          "Dopo un aggiornamento del firmware, Ripristina configurazione riapplica il backup salvato prima della scrittura e mostra prima cosa cambierà; i backup si possono ripristinare, scaricare o eliminare.",
-          "Impostazioni → Conservazione aggiunge il pulsante Svuota per categoria (messaggi, nodi, pacchetti, ecc.) e Impostazioni → Avvisi un suono alla ricezione di un messaggio, con 6 suoni, volume e opzioni per messaggi privati e di canale."
         ]
       }
     ],
@@ -514,6 +520,15 @@ window.PT2VHF_MESH_SITE = {
     "historyIntro": "根据项目官方更新日志整理的功能与修复。",
     "changelog": [
       {
+        "version": "0.7.0",
+        "title": "支持本项目",
+        "changes": [
+          "顶部、“帮助”和“关于”中新增 ♥ 支持本项目 按钮，供愿意自愿捐助的用户通过 Pix（二维码和 Pix 复制粘贴码均在本应用内生成）或 Buy Me a Coffee 捐助。本应用仍然 100% 免费，无广告、无付费功能：是否捐助不影响任何功能。确认 Pix 付款前，请在您的银行应用中核对收款人姓名。",
+          "地图：设置了昵称的节点会在标签、提示和热力图中显示昵称，地图搜索也可以按昵称查找。",
+          "网络访问修复：从其他设备打开本应用时，地图曾显示“Access blocked — 403”，并弹出“版本 undefined 的新功能”窗口。"
+        ]
+      },
+      {
         "version": "0.6.69",
         "title": "带密码的网络访问",
         "changes": [
@@ -543,14 +558,6 @@ window.PT2VHF_MESH_SITE = {
         "changes": [
           "在 Windows 上，官方网站发布新版本后，应用会自动下载、校验、关闭、安装并重新打开；会等待固件烧录、Mesh Gateway 或覆盖分析结束，可在“设置 → 系统”中关闭。",
           "采用 PT2VHF 风格的新启动界面，并且每个版本只显示一次“新版本内容”弹窗。"
-        ]
-      },
-      {
-        "version": "0.6.65",
-        "title": "电台配置恢复、按类别清除与消息提示音",
-        "changes": [
-          "固件更新后，“恢复配置”会重新应用刷写前保存的备份，并先显示将要更改的内容；备份可以恢复、下载或删除。",
-          "设置 → 保留期限为每个类别（消息、节点、数据包等）增加“清除”按钮；设置 → 警报新增收到消息时的提示音，提供 6 种声音、音量以及私信和频道消息选项。"
         ]
       }
     ],
