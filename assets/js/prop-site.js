@@ -93,6 +93,83 @@
         {version:"0.2.20",title:"频段突出显示和手册",changes:["优化最佳频段金色高亮、柔和提示和并列结果。","修正 NOAA 缺失字段和图文手册截图。"]},
         {version:"0.2.19",title:"可靠的太阳活动数据",changes:["缺失的 Kp 数值不再被误当作零。","添加回归测试并更新手册。"]}
       ]
+    },
+    pl: {
+      historyTitle: "Historia zmian — ostatnie 5 wersji",
+      historyIntro: "Oficjalne zmiany projektu na podstawie jego historii zmian.",
+      changelog: [
+        {version:"0.2.23",title:"Komunikat o oficjalnej stronie",changes:["Przy uruchomieniu komunikat informuje, że pobieranie i aktualizacje są dostępne wyłącznie z www.pt2vhf.com.","Komunikat o nowej wersji pojawia się zaraz po zamknięciu tego powiadomienia."]},
+        {version:"0.2.22",title:"OTA przez stronę PT2VHF",changes:["Sprawdzanie aktualizacji korzysta teraz z pt2vhf.com.","Ścisła weryfikacja wersji, pakietu, rozmiaru i SHA-256; testy aktualizacji wersji przenośnej i przywracania poprzedniej."]},
+        {version:"0.2.21",title:"Nowe powiadomienie o aktualizacji",changes:["Zaktualizuj od razu lub odłóż tę samą wersję na 24 godziny.","Zlokalizowane powiadomienia nigdy nie zasłaniają innego okna dialogowego."]},
+        {version:"0.2.20",title:"Wyróżnienia pasm i dokumentacja",changes:["Ulepszone złote wyróżnienie najlepszego pasma, delikatne pulsowanie i widoczne remisy.","Poprawiono brakujące pola NOAA i zrzuty ekranu w ilustrowanej instrukcji."]},
+        {version:"0.2.19",title:"Wiarygodne pomiary słoneczne",changes:["Brakujące odczyty Kp nie są już błędnie traktowane jako zero.","Testy regresji i ulepszenia ilustrowanej instrukcji."]}
+      ]
+    },
+    ms: {
+      historyTitle: "Log perubahan — 5 versi terakhir",
+      historyIntro: "Perubahan rasmi projek, berdasarkan log perubahan projek.",
+      changelog: [
+        {version:"0.2.23",title:"Notis laman web rasmi",changes:["Semasa permulaan, notis menyatakan bahawa muat turun dan kemas kini hanya datang dari www.pt2vhf.com.","Gesaan versi baharu muncul sejurus selepas notis ditutup."]},
+        {version:"0.2.22",title:"OTA melalui laman web PT2VHF",changes:["Semakan kemas kini kini menggunakan pt2vhf.com.","Semakan ketat versi, pakej, saiz dan SHA-256; ujian naik taraf dan pengembalian versi mudah alih."]},
+        {version:"0.2.21",title:"Pemberitahuan kemas kini baharu",changes:["Kemas kini serta-merta atau tangguhkan versi yang sama selama 24 jam.","Pemberitahuan setempat tidak pernah menindih dialog lain."]},
+        {version:"0.2.20",title:"Sorotan jalur dan dokumentasi",changes:["Sorotan keemasan jalur terbaik dipertingkat, denyutan lembut dan keputusan seri yang kelihatan.","Medan NOAA yang hilang dan tangkapan skrin manual bergambar telah dibetulkan."]},
+        {version:"0.2.19",title:"Ukuran suria yang boleh dipercayai",changes:["Bacaan Kp yang hilang tidak lagi dianggap sifar secara salah.","Liputan regresi dan penambahbaikan manual bergambar."]}
+      ]
+    },
+    hu: {
+      historyTitle: "Változásnapló – az utolsó 5 verzió",
+      historyIntro: "A projekt hivatalos változásai a projekt változásnaplója alapján.",
+      changelog: [
+        {version:"0.2.23",title:"Értesítés a hivatalos weboldalról",changes:["Indításkor egy értesítés jelzi, hogy letöltések és frissítések kizárólag a www.pt2vhf.com oldalról érkeznek.","Az új verzió felkínálása közvetlenül az értesítés bezárása után következik."]},
+        {version:"0.2.22",title:"OTA a PT2VHF weboldalán keresztül",changes:["A frissítésellenőrzés mostantól a pt2vhf.com oldalt használja.","Szigorú verzió-, csomag-, méret- és SHA-256-ellenőrzés; hordozható frissítési és visszaállítási tesztek."]},
+        {version:"0.2.21",title:"Új frissítési értesítés",changes:["Frissíts azonnal, vagy halaszd el ugyanazt a verziót 24 órára.","A honosított értesítések soha nem takarnak el másik párbeszédablakot."]},
+        {version:"0.2.20",title:"Sávkiemelések és dokumentáció",changes:["Továbbfejlesztett arany kiemelés a legjobb sávnál, finom pulzálás és látható holtversenyek.","Javítottuk a hiányzó NOAA-mezőket és az illusztrált kézikönyv képernyőképeit."]},
+        {version:"0.2.19",title:"Megbízható napfizikai mérések",changes:["A hiányzó Kp-értékeket a program már nem kezeli tévesen nullaként.","Regressziós tesztlefedettség és az illusztrált kézikönyv fejlesztései."]}
+      ]
+    },
+    tr: {
+      historyTitle: "Değişiklik günlüğü — son 5 sürüm",
+      historyIntro: "Proje değişiklik günlüğüne dayalı resmî proje değişiklikleri.",
+      changelog: [
+        {version:"0.2.23",title:"Resmî site bildirimi",changes:["Başlangıçta, indirmelerin ve güncellemelerin yalnızca www.pt2vhf.com'dan geldiğini belirten bir bildirim.","Yeni sürüm bildirimi, bildirim kapatıldıktan hemen sonra gelir."]},
+        {version:"0.2.22",title:"PT2VHF sitesi üzerinden OTA",changes:["Güncelleme kontrolleri artık pt2vhf.com'u kullanıyor.","Sıkı sürüm, paket, boyut ve SHA-256 kontrolleri; taşınabilir yükseltme ve geri alma testleri."]},
+        {version:"0.2.21",title:"Yeni güncelleme bildirimi",changes:["Hemen güncelleyin veya aynı sürümü 24 saat erteleyin.","Yerelleştirilmiş bildirimler asla başka bir iletişim kutusunun üzerine binmez."]},
+        {version:"0.2.20",title:"Bant vurguları ve belgeler",changes:["Geliştirilmiş altın renkli en iyi bant vurgusu, yumuşak darbeler ve görünür eşitlikler.","Eksik NOAA alanları ve resimli kılavuz ekran görüntüleri düzeltildi."]},
+        {version:"0.2.19",title:"Güvenilir güneş ölçümleri",changes:["Eksik Kp değerleri artık yanlışlıkla sıfır olarak değerlendirilmiyor.","Regresyon testi kapsamı ve resimli kılavuz iyileştirmeleri."]}
+      ]
+    },
+    cs: {
+      historyTitle: "Historie změn — posledních 5 verzí",
+      historyIntro: "Oficiální změny projektu podle jeho historie změn.",
+      changelog: [
+        {version:"0.2.23",title:"Upozornění na oficiální web",changes:["Při spuštění upozornění sděluje, že stažení a aktualizace pocházejí pouze z www.pt2vhf.com.","Výzva k nové verzi následuje hned po zavření upozornění."]},
+        {version:"0.2.22",title:"OTA přes web PT2VHF",changes:["Kontroly aktualizací nyní používají pt2vhf.com.","Přísné kontroly verze, balíčku, velikosti a SHA-256; testy aktualizace a návratu přenosné verze."]},
+        {version:"0.2.21",title:"Nové oznámení o aktualizaci",changes:["Aktualizujte ihned, nebo stejnou verzi odložte o 24 hodin.","Lokalizovaná oznámení nikdy nepřekrývají jiný dialog."]},
+        {version:"0.2.20",title:"Zvýraznění pásem a dokumentace",changes:["Vylepšené zlaté zvýraznění nejlepšího pásma, jemné pulzování a viditelné shody.","Opraveny chybějící údaje NOAA a snímky v ilustrovaném manuálu."]},
+        {version:"0.2.19",title:"Spolehlivá sluneční měření",changes:["Chybějící hodnoty Kp už nejsou chybně považovány za nulu.","Regresní testy a vylepšení ilustrovaného manuálu."]}
+      ]
+    },
+    id: {
+      historyTitle: "Catatan perubahan — 5 versi terakhir",
+      historyIntro: "Perubahan resmi proyek, berdasarkan catatan perubahan proyek.",
+      changelog: [
+        {version:"0.2.23",title:"Pemberitahuan situs resmi",changes:["Saat dimulai, sebuah pemberitahuan menyatakan bahwa unduhan dan pembaruan hanya berasal dari www.pt2vhf.com.","Pemberitahuan versi baru muncul tepat setelah pemberitahuan tersebut ditutup."]},
+        {version:"0.2.22",title:"OTA melalui situs web PT2VHF",changes:["Pemeriksaan pembaruan kini menggunakan pt2vhf.com.","Pemeriksaan versi, paket, ukuran, dan SHA-256 yang ketat; uji pemutakhiran portabel dan rollback."]},
+        {version:"0.2.21",title:"Notifikasi pembaruan baru",changes:["Perbarui segera atau tunda versi yang sama selama 24 jam.","Notifikasi yang dilokalkan tidak pernah menutupi dialog lain."]},
+        {version:"0.2.20",title:"Sorotan band dan dokumentasi",changes:["Sorotan emas untuk band terbaik ditingkatkan, denyut yang halus, dan hasil imbang yang terlihat.","Kolom NOAA yang hilang dan tangkapan layar manual bergambar diperbaiki."]},
+        {version:"0.2.19",title:"Pengukuran matahari yang andal",changes:["Pembacaan Kp yang hilang tidak lagi keliru dianggap nol.","Cakupan uji regresi dan penyempurnaan manual bergambar."]}
+      ]
+    },
+    th: {
+      historyTitle: "บันทึกการเปลี่ยนแปลง — 5 เวอร์ชันล่าสุด",
+      historyIntro: "การเปลี่ยนแปลงอย่างเป็นทางการของโปรเจกต์ ตามบันทึกการเปลี่ยนแปลงของโปรเจกต์",
+      changelog: [
+        {version:"0.2.23",title:"ประกาศเว็บไซต์ทางการ",changes:["เมื่อเริ่มโปรแกรม จะมีข้อความแจ้งว่าการดาวน์โหลดและการอัปเดตมาจาก www.pt2vhf.com เท่านั้น","หน้าต่างแจ้งเวอร์ชันใหม่จะแสดงต่อทันทีหลังปิดข้อความแจ้ง"]},
+        {version:"0.2.22",title:"OTA ผ่านเว็บไซต์ PT2VHF",changes:["การตรวจสอบอัปเดตใช้ pt2vhf.com แล้ว","ตรวจสอบเวอร์ชัน แพ็กเกจ ขนาด และ SHA-256 อย่างเข้มงวด ทดสอบการอัปเกรดรุ่นพกพาและการย้อนกลับ"]},
+        {version:"0.2.21",title:"การแจ้งเตือนอัปเดตใหม่",changes:["อัปเดตทันทีหรือเลื่อนเวอร์ชันเดิมออกไป 24 ชั่วโมง","การแจ้งเตือนตามภาษาท้องถิ่นจะไม่ซ้อนทับหน้าต่างอื่นอีก"]},
+        {version:"0.2.20",title:"การไฮไลต์แบนด์และเอกสาร",changes:["ปรับปรุงการไฮไลต์แบนด์ที่ดีที่สุดสีทอง การกะพริบที่นุ่มนวล และแสดงกรณีคะแนนเท่ากันให้เห็น","แก้ไขช่องข้อมูล NOAA ที่ขาดหายและภาพหน้าจอในคู่มือภาพประกอบ"]},
+        {version:"0.2.19",title:"การวัดค่าดวงอาทิตย์ที่เชื่อถือได้",changes:["ค่า Kp ที่ขาดหายจะไม่ถูกถือเป็นศูนย์อย่างผิดพลาดอีกต่อไป","การทดสอบถดถอยและการปรับปรุงคู่มือภาพประกอบ"]}
+      ]
     }
   };
   window.PT2VHF_PROP_SITE = translations;

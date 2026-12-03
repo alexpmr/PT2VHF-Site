@@ -576,5 +576,586 @@ window.PT2VHF_MESH_SITE = {
       "rf": "统计 — RF 链路排名与资格评估",
       "chat": "统计 — 聊天消息与互动排行"
     }
+  },
+  "pl": {
+    "summary": "Analizuj węzły Meshtastic i MeshCore, łącza RF, ruch, wiadomości i telemetrię.",
+    "tagline": "Zrozum swoją sieć mesh, od radia po mapę",
+    "description": [
+      "PT2VHF Mesh Analyzer to samodzielna aplikacja do monitorowania i analizy sieci mesh. Korzysta z własnej bazy SQLite dla danych zebranych z radiotelefonów Meshtastic i integracji MeshCore, niezależnie od MeshMonitor.",
+      "Podłącz radio przez USB/port szeregowy, Bluetooth LE lub Wi-Fi/TCP. MQTT umożliwia monitorowanie tylko w trybie odbioru. Zobacz węzły, aktywność i zaobserwowane łącza radiowe na mapie, z rozróżnieniem potwierdzonych obserwacji RF od tras wywnioskowanych.",
+      "Dodatkowe funkcje to wiadomości, zapytania do węzłów, Ping, Traceroute, telemetria, automatyzacja, statystyki i raporty w Windows, Linuksie i macOS."
+    ],
+    "features": [
+      "USB/port szeregowy, Bluetooth LE i Wi-Fi/TCP; MQTT tylko do odbioru",
+      "Mapy węzłów, łącza RF, topologia sieci, nakładki terenu i pogody",
+      "Listy węzłów, ulubione, RSSI, SNR i ostatnia aktywność",
+      "Wiadomości na kanałach i prywatne, ze wskaźnikami doręczenia zależnymi od radia",
+      "Node Info, pozycja, telemetria, Ping i Traceroute, pojedynczo lub grupowo",
+      "Historia ruchu, statystyki, eksport danych i raporty PDF",
+      "Zaplanowane automatyzacje zapytań i diagnostyki sieci",
+      "Funkcje Meshtastic i MeshCore z profilami dla każdego połączenia",
+      "Niezależna baza SQLite, kopie zapasowe, diagnostyka i aktualizacje z oficjalnej strony",
+      "Interaktywna mapa: położenie węzłów, zaobserwowane łącza RF i filtry wyświetlania do analizy pokrycia i łączności sieci.",
+      "Wiadomości: kanały główny i dodatkowe, prywatne rozmowy, wyszukiwanie w historii, filtry i względne oznaczenia czasu.",
+      "Spis węzłów: pseudonim, długa i krótka nazwa, rola, sprzęt, skoki, bateria, napięcie, odległość, SNR, ostatnia interakcja i ostatnia pozycja.",
+      "Zarządzanie połączeniami: wiele profili USB/Serial, Wi-Fi/TCP, BLE i MQTT z łączeniem/rozłączaniem i automatycznym wykrywaniem tam, gdzie jest obsługiwane.",
+      "Ranking RF: bezpośrednio zaobserwowane łącza, zgodne odległości, zarejestrowane obserwacje, SNR i diagnostyka kwalifikacji.",
+      "Analiza czatu: łączna liczba wiadomości, uczestniczące węzły i najaktywniejsze węzły na kanale głównym.",
+      "Panele statystyk: przegląd, sieć, RF, routing, ruch, zapytania, czat, energia, przemienniki, topologia i MeshCore.",
+      "Raporty i eksport: wyniki w PDF i CSV do dokumentowania analizy sieci."
+    ],
+    "historyTitle": "Historia zmian — ostatnie 5 wersji",
+    "historyIntro": "Aktualizacje i poprawki opisane w oficjalnej historii zmian projektu.",
+    "changelog": [
+      {
+        "version": "0.7.3",
+        "title": "Wesprzyj projekt kodem QR Pix",
+        "changes": [
+          "Wesprzyj projekt: Pix to teraz karta z logo, kodem QR i kluczem pod spodem. Skieruj na nią aparat aplikacji bankowej, wpisz kwotę i sprawdź nazwę odbiorcy przed potwierdzeniem.",
+          "Usunięto pole klucza i przycisk kopiowania. Klucz pod kodem QR nadal można zaznaczyć."
+        ]
+      },
+      {
+        "version": "0.7.2",
+        "title": "Automatyczna aktualizacja bez klikania",
+        "changes": [
+          "Windows: przy włączonej automatycznej aktualizacji aplikacja pobiera nową wersję, gdy tylko ją znajdzie, i instaluje ją zaraz po weryfikacji pakietu. Nie trzeba już klikać „Nova Versão” (Nowa wersja).",
+          "Górny przycisk pokazuje „Atualizando...” (Aktualizowanie), gdy trwa automatyczna aktualizacja."
+        ]
+      },
+      {
+        "version": "0.7.1",
+        "title": "Prostszy ekran wsparcia i poprawki dla Linuksa",
+        "changes": [
+          "Wesprzyj projekt: ekran jest prostszy. Pix to teraz klucz Pix z przyciskiem kopiowania i nazwą odbiorcy do sprawdzenia w aplikacji bankowej. Usunięto kwoty, „Generuj Pix” i kod QR.",
+          "Linux: przy uruchomieniu aplikacja nie pokazuje już fałszywego błędu „Não foi possível iniciar a janela desktop … Reinstale o aplicativo”. W Linuksie otwiera się celowo w domyślnej przeglądarce.",
+          "Poprawka: żądanie inne niż HTTP na porcie aplikacji (na przykład przeglądarka próbująca HTTPS) dostaje „400” zamiast zapełniać terminal komunikatami o błędach."
+        ]
+      },
+      {
+        "version": "0.7.0",
+        "title": "Wesprzyj projekt",
+        "changes": [
+          "Przycisk ♥ Wesprzyj projekt na górze, w Pomocy i w O programie, dla każdego, kto chce dobrowolnie wesprzeć przez Pix (kod QR i kod Pix „kopiuj i wklej” generowane w aplikacji) lub Buy Me a Coffee. Aplikacja pozostaje w 100% darmowa, bez reklam i bez płatnych funkcji: wsparcie niczego nie zmienia w jej działaniu. Przed potwierdzeniem Pix sprawdź nazwę odbiorcy w aplikacji bankowej.",
+          "Mapa: węzeł z pseudonimem jest nim opisany w etykiecie, podpowiedzi i na mapie cieplnej, a wyszukiwarka mapy znajduje węzły także po pseudonimie.",
+          "Poprawka dostępu sieciowego: osobom otwierającym aplikację z innego urządzenia mapa pokazywała „Access blocked — 403” i pojawiało się okno „What’s new in version undefined”."
+        ]
+      },
+      {
+        "version": "0.6.69",
+        "title": "Dostęp sieciowy chroniony hasłem",
+        "changes": [
+          "Ustawienia → System → Dostęp sieciowy: otwieraj Mesh Analyzer w przeglądarce na innych komputerach i telefonach w Twojej sieci i wybierz dla każdego elementu, czy jest otwarty dla wszystkich, chroniony hasłem czy wyłączony. Prywatne wiadomości i nadawanie przez radio nigdy nie są dostępne bez hasła.",
+          "Okno na samym komputerze zachowuje pełny dostęp bez hasła; ustawienia, narzędzia, kopia zapasowa, firmware i aktualizacje są dostępne tylko tam. Połączenie sieciowe to zwykłe HTTP, bez szyfrowania: używaj go tylko w zaufanej sieci lokalnej."
+        ]
+      }
+    ],
+    "captions": {
+      "map": "Mapa mesh — węzły, łącza RF i topologia w okolicy Brasílii",
+      "messages": "Wiadomości — kanał główny, prywatne rozmowy, wyszukiwanie i potwierdzenia",
+      "nodes": "Węzły — pseudonimy, sprzęt, skoki, bateria, odległość, SNR i aktywność",
+      "connections": "Połączenia — profile radia USB/Serial i Wi-Fi/TCP oraz automatyczne wykrywanie",
+      "rf": "Statystyki — ranking łączy RF i kryteria kwalifikacji",
+      "chat": "Statystyki — wiadomości czatu i rankingi interakcji"
+    },
+    "galleryIntro": "Prawdziwe zrzuty ekranu wersji 0.6.58 w użyciu, pokazujące działanie sieci mesh i analizę sieci."
+  },
+  "ms": {
+    "summary": "Analisis nod Meshtastic dan MeshCore, pautan RF, trafik, mesej dan telemetri.",
+    "tagline": "Fahami rangkaian mesh anda, dari radio hingga ke peta",
+    "description": [
+      "PT2VHF Mesh Analyzer ialah aplikasi pemantauan dan analisis rangkaian mesh yang berdiri sendiri. Ia menggunakan pangkalan data SQLite sendiri untuk data yang dikumpul daripada radio Meshtastic dan integrasi MeshCore, secara bebas daripada MeshMonitor.",
+      "Sambungkan radio melalui USB/siri, Bluetooth LE atau Wi-Fi/TCP. MQTT menyokong pemantauan terima sahaja. Lihat nod, aktiviti dan pautan radio yang diperhatikan pada peta, dengan membezakan pemerhatian RF yang disahkan daripada laluan yang disimpulkan.",
+      "Ciri tambahan termasuk mesej, pertanyaan nod, Ping, Traceroute, telemetri, automasi, statistik dan laporan pada Windows, Linux dan macOS."
+    ],
+    "features": [
+      "USB/siri, Bluetooth LE dan Wi-Fi/TCP; MQTT terima sahaja",
+      "Peta nod, pautan RF, topologi rangkaian, lapisan rupa bumi dan cuaca",
+      "Senarai nod, kegemaran, RSSI, SNR dan aktiviti terakhir",
+      "Mesej saluran dan peribadi dengan penunjuk penghantaran bergantung pada radio",
+      "Node Info, kedudukan, telemetri, Ping dan Traceroute, secara individu atau berkelompok",
+      "Sejarah trafik, statistik, eksport data dan laporan PDF",
+      "Automasi berjadual untuk pertanyaan dan diagnostik rangkaian",
+      "Ciri Meshtastic dan MeshCore dengan profil setiap sambungan",
+      "Pangkalan data SQLite bebas, sandaran, diagnostik dan kemas kini dari laman web rasmi",
+      "Peta interaktif: lokasi nod, pautan RF yang diperhatikan dan penapis paparan untuk analisis liputan dan ketersambungan rangkaian.",
+      "Mesej: saluran utama dan sekunder, perbualan peribadi, carian sejarah, penapis dan label masa relatif.",
+      "Inventori nod: nama samaran, nama panjang dan pendek, peranan, perkakasan, lompatan, bateri, voltan, jarak, SNR, interaksi terakhir dan kedudukan terakhir.",
+      "Pengurusan sambungan: berbilang profil USB/Siri, Wi-Fi/TCP, BLE dan MQTT dengan sambung/putus dan penemuan automatik jika disokong.",
+      "Kedudukan RF: pautan yang diperhatikan secara terus, jarak yang serasi, pemerhatian yang direkod, SNR dan diagnostik kelayakan.",
+      "Analitik sembang: jumlah mesej, nod yang mengambil bahagian dan nod paling aktif pada saluran utama.",
+      "Panel statistik: gambaran keseluruhan, rangkaian, RF, penghalaan, trafik, pertanyaan, sembang, tenaga, pengulang, topologi dan MeshCore.",
+      "Laporan dan eksport: output PDF dan CSV untuk mendokumentasikan analisis rangkaian."
+    ],
+    "historyTitle": "Log perubahan — 5 versi terakhir",
+    "historyIntro": "Kemas kini dan pembaikan yang didokumenkan dalam log perubahan rasmi projek.",
+    "changelog": [
+      {
+        "version": "0.7.3",
+        "title": "Sokong projek dengan kod QR Pix",
+        "changes": [
+          "Sokong projek: Pix kini ialah kad dengan jenama, kod QR dan kunci di bawahnya. Halakan kamera aplikasi perbankan anda kepadanya, taip jumlah dan semak nama penerima sebelum mengesahkan.",
+          "Medan kunci dan butang salin telah dibuang. Kunci di bawah kod QR masih boleh dipilih."
+        ]
+      },
+      {
+        "version": "0.7.2",
+        "title": "Kemas kini automatik tanpa klik",
+        "changes": [
+          "Windows: dengan kemas kini automatik dihidupkan, aplikasi memuat turun versi baharu sebaik sahaja ia ditemui dan memasangnya sebaik sahaja pakej disahkan. Anda tidak perlu lagi klik \"Nova Versão\" (Versi baharu).",
+          "Butang atas menunjukkan \"Atualizando...\" (Mengemas kini) semasa kemas kini automatik sedang berjalan."
+        ]
+      },
+      {
+        "version": "0.7.1",
+        "title": "Skrin sokongan yang lebih ringkas dan pembaikan Linux",
+        "changes": [
+          "Sokong projek: skrin kini lebih ringkas. Pix kini ialah kunci Pix, dengan butang salin dan nama penerima untuk disemak dalam aplikasi perbankan anda. Jumlah, \"Jana Pix\" dan kod QR telah dibuang.",
+          "Linux: semasa permulaan aplikasi tidak lagi menunjukkan ralat palsu \"Não foi possível iniciar a janela desktop … Reinstale o aplicativo\". Pada Linux ia dibuka dalam pelayar lalai, mengikut reka bentuk.",
+          "Pembaikan: permintaan yang bukan HTTP pada port aplikasi (contohnya, pelayar yang mencuba HTTPS) menerima \"400\" dan bukannya memenuhkan terminal dengan mesej ralat."
+        ]
+      },
+      {
+        "version": "0.7.0",
+        "title": "Sokong projek",
+        "changes": [
+          "Butang ♥ Sokong projek di bahagian atas, dalam Bantuan dan dalam Perihal, untuk sesiapa yang ingin menyumbang secara sukarela melalui Pix (kod QR dan kod salin-tampal Pix yang dijana dalam aplikasi) atau Buy Me a Coffee. Aplikasi kekal 100% percuma, tanpa iklan dan tanpa ciri berbayar: menyumbang tidak mengubah apa-apa dalam fungsinya. Sebelum mengesahkan Pix, semak nama penerima dalam aplikasi perbankan anda.",
+          "Peta: nod yang mempunyai nama samaran dipaparkan dengan nama itu pada label, petua alat dan peta haba, dan carian peta juga mencari nod mengikut nama samaran.",
+          "Pembaikan akses rangkaian: bagi sesiapa yang membuka aplikasi dari peranti lain, peta menunjukkan \"Access blocked — 403\" dan tetingkap \"What’s new in version undefined\" muncul."
+        ]
+      },
+      {
+        "version": "0.6.69",
+        "title": "Akses rangkaian dilindungi kata laluan",
+        "changes": [
+          "Tetapan → Sistem → Akses rangkaian: buka Mesh Analyzer dalam pelayar komputer dan telefon lain pada rangkaian anda dan pilih, item demi item, apa yang terbuka kepada semua, dilindungi kata laluan atau dimatikan. Mesej peribadi dan penghantaran melalui radio tidak pernah dibuka tanpa kata laluan.",
+          "Tetingkap pada komputer itu sendiri mengekalkan akses penuh tanpa kata laluan; tetapan, alat, sandaran, perisian tegar dan kemas kini hanya kekal di situ. Sambungan rangkaian ialah HTTP biasa, tidak disulitkan: gunakannya hanya pada rangkaian tempatan yang dipercayai."
+        ]
+      }
+    ],
+    "captions": {
+      "map": "Peta mesh — nod, pautan RF dan topologi di sekitar Brasília",
+      "messages": "Mesej — saluran utama, perbualan peribadi, carian dan pengakuan",
+      "nodes": "Nod — nama samaran, perkakasan, lompatan, bateri, jarak, SNR dan aktiviti",
+      "connections": "Sambungan — profil radio USB/Siri dan Wi-Fi/TCP serta penemuan automatik",
+      "rf": "Statistik — kedudukan pautan RF dan kriteria kelayakan",
+      "chat": "Statistik — mesej sembang dan kedudukan interaksi"
+    },
+    "galleryIntro": "Tangkapan skrin sebenar versi 0.6.58 yang sedang digunakan, menunjukkan operasi mesh dan analisis rangkaian."
+  },
+  "hu": {
+    "summary": "Meshtastic és MeshCore node-ok, RF-kapcsolatok, forgalom, üzenetek és telemetria elemzése.",
+    "tagline": "Ismerd meg a mesh hálózatodat a rádiótól a térképig",
+    "description": [
+      "A PT2VHF Mesh Analyzer önálló mesh hálózat-figyelő és -elemző alkalmazás. Saját SQLite adatbázist használ a Meshtastic rádiókból és MeshCore integrációkból gyűjtött adatokhoz, a MeshMonitortól függetlenül.",
+      "Csatlakoztass rádiót USB/soros porton, Bluetooth LE-n vagy Wi-Fi/TCP-n keresztül. Az MQTT csak vételi megfigyelést támogat. Nézd meg a térképen a node-okat, az aktivitást és a megfigyelt rádiós kapcsolatokat, elkülönítve a megerősített RF-megfigyeléseket a kikövetkeztetett útvonalaktól.",
+      "További funkciók: üzenetek, node-lekérdezések, Ping, Traceroute, telemetria, automatizálás, statisztikák és jelentések Windowson, Linuxon és macOS-en."
+    ],
+    "features": [
+      "USB/soros, Bluetooth LE és Wi-Fi/TCP; csak vételi MQTT",
+      "Node-térképek, RF-kapcsolatok, hálózati topológia, domborzati és időjárási rétegek",
+      "Node-listák, kedvencek, RSSI, SNR és utolsó aktivitás",
+      "Csatorna- és privát üzenetek, rádiótól függő kézbesítési jelzésekkel",
+      "Node Info, pozíció, telemetria, Ping és Traceroute, egyenként vagy csoportosan",
+      "Forgalmi előzmények, statisztikák, adatexport és PDF-jelentések",
+      "Ütemezett automatizálások lekérdezésekhez és hálózati diagnosztikához",
+      "Meshtastic és MeshCore funkciók kapcsolatonkénti profilokkal",
+      "Független SQLite adatbázis, biztonsági mentések, diagnosztika és frissítések a hivatalos weboldalról",
+      "Interaktív térkép: node-helyek, megfigyelt RF-kapcsolatok és megjelenítési szűrők a lefedettség és a hálózati összeköttetés elemzéséhez.",
+      "Üzenetek: elsődleges és másodlagos csatornák, privát beszélgetések, keresés az előzményekben, szűrők és relatív időcímkék.",
+      "Node-leltár: becenév, hosszú és rövid név, szerep, hardver, ugrások, akkumulátor, feszültség, távolság, SNR, utolsó interakció és utolsó pozíció.",
+      "Kapcsolatkezelés: több USB/soros, Wi-Fi/TCP, BLE és MQTT profil csatlakozással/bontással és – ahol támogatott – automatikus felderítéssel.",
+      "RF-rangsor: közvetlenül megfigyelt kapcsolatok, kompatibilis távolságok, rögzített megfigyelések, SNR és jogosultsági diagnosztika.",
+      "Csevegéselemzés: üzenetek száma, résztvevő node-ok és a legaktívabb node-ok az elsődleges csatornán.",
+      "Statisztikai panelek: áttekintés, hálózat, RF, útválasztás, forgalom, lekérdezések, csevegés, energia, átjátszók, topológia és MeshCore.",
+      "Jelentések és exportálás: PDF és CSV kimenet a hálózatelemzés dokumentálásához."
+    ],
+    "historyTitle": "Változásnapló – az utolsó 5 verzió",
+    "historyIntro": "A projekt hivatalos változásnaplójában dokumentált frissítések és javítások.",
+    "changelog": [
+      {
+        "version": "0.7.3",
+        "title": "Támogasd a projektet Pix QR-kóddal",
+        "changes": [
+          "Támogasd a projektet: a Pix mostantól egy kártya a márkajelzéssel, a QR-kóddal és alatta a kulccsal. Irányítsd rá a banki alkalmazásod kameráját, írd be az összeget, és megerősítés előtt ellenőrizd a kedvezményezett nevét.",
+          "A kulcsmezőt és a másolás gombot eltávolítottuk. A QR-kód alatti kulcs továbbra is kijelölhető."
+        ]
+      },
+      {
+        "version": "0.7.2",
+        "title": "Automatikus frissítés kattintás nélkül",
+        "changes": [
+          "Windows: bekapcsolt automatikus frissítésnél az alkalmazás az új verziót azonnal letölti, amint megtalálja, és telepíti, amint a csomag ellenőrzése megtörtént. Már nem kell a „Nova Versão” (Új verzió) gombra kattintanod.",
+          "A felső gomb „Atualizando...” (Frissítés folyamatban) feliratot mutat, amíg az automatikus frissítés fut."
+        ]
+      },
+      {
+        "version": "0.7.1",
+        "title": "Egyszerűbb támogatási képernyő és Linux-javítások",
+        "changes": [
+          "Támogasd a projektet: a képernyő egyszerűbb lett. A Pix mostantól a Pix-kulcs, másolás gombbal és a kedvezményezett nevével, amelyet a banki alkalmazásodban ellenőrizhetsz. Az összegek, a „Pix generálása” és a QR-kód kikerültek.",
+          "Linux: induláskor az alkalmazás már nem mutatja a téves „Não foi possível iniciar a janela desktop … Reinstale o aplicativo” hibaüzenetet. Linuxon szándékosan az alapértelmezett böngészőben nyílik meg.",
+          "Javítás: az alkalmazás portjára érkező nem HTTP-kérés (például egy HTTPS-t próbáló böngésző) „400” választ kap, ahelyett hogy hibaüzenetekkel árasztaná el a terminált."
+        ]
+      },
+      {
+        "version": "0.7.0",
+        "title": "Támogasd a projektet",
+        "changes": [
+          "♥ Támogasd a projektet gomb felül, a Súgóban és a Névjegyben mindazoknak, akik önkéntesen hozzájárulnának Pixszel (az alkalmazásban generált QR-kód és Pix másol-és-beilleszt kód) vagy Buy Me a Coffee-n keresztül. Az alkalmazás továbbra is 100%-ban ingyenes, reklámok és fizetős funkciók nélkül: a hozzájárulás semmit nem változtat a működésén. Pix megerősítése előtt ellenőrizd a kedvezményezett nevét a banki alkalmazásodban.",
+          "Térkép: a becenévvel rendelkező node a címkében, az eszköztippben és a hőtérképen is a becenevével jelenik meg, és a térképes keresés becenév alapján is megtalálja a node-okat.",
+          "Hálózati hozzáférés javítása: aki egy másik eszközről nyitotta meg az alkalmazást, annak a térkép „Hozzáférés letiltva – 403” üzenetet mutatott, és megjelent egy „Újdonságok az undefined verzióban” ablak."
+        ]
+      },
+      {
+        "version": "0.6.69",
+        "title": "Jelszóval védett hálózati hozzáférés",
+        "changes": [
+          "Beállítások → Rendszer → Hálózati hozzáférés: nyisd meg a Mesh Analyzert a hálózatodon lévő más számítógépek és telefonok böngészőjében, és elemenként döntsd el, mi legyen mindenki számára nyitott, jelszóval védett vagy kikapcsolt. A privát üzenetek és a rádión keresztüli küldés jelszó nélkül soha nem nyitottak.",
+          "Magán a számítógépen futó ablak jelszó nélkül is teljes hozzáféréssel rendelkezik; a beállítások, eszközök, biztonsági mentés, firmware és frissítések csak ott érhetők el. A hálózati kapcsolat egyszerű, titkosítatlan HTTP: csak megbízható helyi hálózaton használd."
+        ]
+      }
+    ],
+    "captions": {
+      "map": "Mesh térkép – node-ok, RF-kapcsolatok és topológia Brasília környékén",
+      "messages": "Üzenetek – elsődleges csatorna, privát beszélgetések, keresés és nyugták",
+      "nodes": "Node-ok – becenevek, hardver, ugrások, akkumulátor, távolság, SNR és aktivitás",
+      "connections": "Kapcsolatok – USB/soros és Wi-Fi/TCP rádióprofilok és automatikus felderítés",
+      "rf": "Statisztika – RF-kapcsolatok rangsora és jogosultsági feltételek",
+      "chat": "Statisztika – csevegőüzenetek és interakciós rangsorok"
+    },
+    "galleryIntro": "Valódi képernyőképek a használatban lévő 0.6.58-as verzióról, mesh műveletekkel és hálózatelemzéssel."
+  },
+  "tr": {
+    "summary": "Meshtastic ve MeshCore düğümlerini, RF bağlantılarını, trafiği, mesajları ve telemetriyi analiz edin.",
+    "tagline": "Mesh ağınızı telsizden haritaya kadar anlayın",
+    "description": [
+      "PT2VHF Mesh Analyzer, bağımsız bir mesh ağ izleme ve analiz uygulamasıdır. Meshtastic telsizlerinden ve MeshCore entegrasyonlarından toplanan veriler için MeshMonitor'dan bağımsız olarak kendi SQLite veritabanını kullanır.",
+      "Bir telsizi USB/seri, Bluetooth LE veya Wi-Fi/TCP ile bağlayın. MQTT yalnızca alım amaçlı izlemeyi destekler. Düğümleri, etkinliği ve gözlemlenen telsiz bağlantılarını haritada görün; doğrulanmış RF gözlemlerini çıkarımsal rotalardan ayırt edin.",
+      "Ek özellikler arasında Windows, Linux ve macOS'ta mesajlar, düğüm sorguları, Ping, Traceroute, telemetri, otomasyon, istatistikler ve raporlar bulunur."
+    ],
+    "features": [
+      "USB/seri, Bluetooth LE ve Wi-Fi/TCP; yalnızca alım MQTT",
+      "Düğüm haritaları, RF bağlantıları, ağ topolojisi, arazi ve hava durumu katmanları",
+      "Düğüm listeleri, favoriler, RSSI, SNR ve son etkinlik",
+      "Telsize bağlı teslim göstergeleriyle kanal ve özel mesajlar",
+      "Tek tek veya toplu olarak Node Info, konum, telemetri, Ping ve Traceroute",
+      "Trafik geçmişi, istatistikler, veri dışa aktarma ve PDF raporları",
+      "Sorgular ve ağ tanılaması için zamanlanmış otomasyonlar",
+      "Bağlantı başına profillerle Meshtastic ve MeshCore özellikleri",
+      "Bağımsız SQLite veritabanı, yedekler, tanılama ve resmî siteden güncellemeler",
+      "Etkileşimli harita: kapsama ve ağ bağlantısı analizi için düğüm konumları, gözlemlenen RF bağlantıları ve görüntüleme filtreleri.",
+      "Mesajlar: birincil ve ikincil kanallar, özel konuşmalar, geçmiş araması, filtreler ve göreli zaman etiketleri.",
+      "Düğüm envanteri: takma ad, uzun ve kısa adlar, rol, donanım, atlamalar, pil, voltaj, mesafe, SNR, son etkileşim ve son konum.",
+      "Bağlantı yönetimi: bağlan/bağlantıyı kes ve desteklenen yerlerde otomatik keşifle birden çok USB/Seri, Wi-Fi/TCP, BLE ve MQTT profili.",
+      "RF sıralaması: doğrudan gözlemlenen bağlantılar, uyumlu mesafeler, kayıtlı gözlemler, SNR ve uygunluk tanılaması.",
+      "Sohbet analizi: birincil kanalda mesaj toplamları, katılan düğümler ve en aktif düğümler.",
+      "İstatistik panelleri: genel bakış, ağ, RF, yönlendirme, trafik, sorgular, sohbet, enerji, tekrarlayıcılar, topoloji ve MeshCore.",
+      "Raporlar ve dışa aktarmalar: ağ analizini belgelemek için PDF ve CSV çıktısı."
+    ],
+    "historyTitle": "Değişiklik günlüğü — son 5 sürüm",
+    "historyIntro": "Resmî proje değişiklik günlüğünde belgelenen güncellemeler ve düzeltmeler.",
+    "changelog": [
+      {
+        "version": "0.7.3",
+        "title": "Pix QR koduyla projeyi destekleyin",
+        "changes": [
+          "Projeyi destekle: Pix artık marka, QR kodu ve altında anahtar bulunan bir kart. Bankacılık uygulamanızın kamerasını ona tutun, tutarı yazın ve onaylamadan önce alıcının adını kontrol edin.",
+          "Anahtar alanı ve kopyala düğmesi kaldırıldı. QR kodunun altındaki anahtar hâlâ seçilebilir."
+        ]
+      },
+      {
+        "version": "0.7.2",
+        "title": "Tıklamadan otomatik güncelleme",
+        "changes": [
+          "Windows: otomatik güncelleme açıkken uygulama yeni sürümü bulur bulmaz indirir ve paket doğrulanır doğrulanmaz kurar. Artık \"Nova Versão\" (Yeni sürüm) düğmesine tıklamanız gerekmiyor.",
+          "Otomatik güncelleme çalışırken üst düğme \"Atualizando...\" (Güncelleniyor) gösterir."
+        ]
+      },
+      {
+        "version": "0.7.1",
+        "title": "Daha basit destek ekranı ve Linux düzeltmeleri",
+        "changes": [
+          "Projeyi destekle: ekran daha basit. Pix artık kopyala düğmesi ve bankacılık uygulamanızda kontrol etmeniz için alıcı adıyla birlikte Pix anahtarı. Tutarlar, \"Pix oluştur\" ve QR kodu kaldırıldı.",
+          "Linux: başlangıçta uygulama artık yanlış \"Não foi possível iniciar a janela desktop … Reinstale o aplicativo\" hatasını göstermiyor. Linux'ta tasarım gereği varsayılan tarayıcıda açılır.",
+          "Düzeltme: uygulamanın portuna gelen HTTP olmayan bir istek (örneğin HTTPS deneyen bir tarayıcı), terminali hata mesajlarıyla doldurmak yerine \"400\" yanıtı alır."
+        ]
+      },
+      {
+        "version": "0.7.0",
+        "title": "Projeyi destekle",
+        "changes": [
+          "Pix (uygulama içinde oluşturulan QR kodu ve Pix kopyala-yapıştır kodu) veya Buy Me a Coffee ile gönüllü katkıda bulunmak isteyenler için üstte, Yardım'da ve Hakkında'da ♥ Projeyi destekle düğmesi. Uygulama reklamsız ve ücretli özellik olmadan %100 ücretsiz kalıyor: katkıda bulunmak işlevinde hiçbir şeyi değiştirmez. Bir Pix'i onaylamadan önce alıcının adını bankacılık uygulamanızda kontrol edin.",
+          "Harita: takma adı olan bir düğüm etikette, araç ipucunda ve ısı haritasında takma adıyla gösterilir; harita araması da düğümleri takma ada göre bulur.",
+          "Ağ erişimi düzeltmesi: uygulamayı başka bir cihazdan açanlar için harita \"Erişim engellendi — 403\" gösteriyor ve \"Sürüm undefined'daki yenilikler\" penceresi açılıyordu."
+        ]
+      },
+      {
+        "version": "0.6.69",
+        "title": "Parola korumalı ağ erişimi",
+        "changes": [
+          "Ayarlar → Sistem → Ağ erişimi: Mesh Analyzer'ı ağınızdaki diğer bilgisayar ve telefonların tarayıcısında açın ve neyin herkese açık, parola korumalı veya kapalı olacağını öğe öğe seçin. Özel mesajlar ve telsiz üzerinden gönderim asla parolasız açık değildir.",
+          "Bilgisayarın kendisindeki pencere parolasız tam erişimini korur; ayarlar, araçlar, yedekleme, firmware ve güncellemeler yalnızca orada kalır. Ağ bağlantısı şifresiz düz HTTP'dir: yalnızca güvenilir bir yerel ağda kullanın."
+        ]
+      }
+    ],
+    "captions": {
+      "map": "Mesh haritası — Brasília çevresindeki düğümler, RF bağlantıları ve topoloji",
+      "messages": "Mesajlar — birincil kanal, özel konuşmalar, arama ve onaylar",
+      "nodes": "Düğümler — takma adlar, donanım, atlamalar, pil, mesafe, SNR ve etkinlik",
+      "connections": "Bağlantılar — USB/Seri ve Wi-Fi/TCP telsiz profilleri ve otomatik keşif",
+      "rf": "İstatistikler — RF bağlantı sıralaması ve uygunluk ölçütleri",
+      "chat": "İstatistikler — sohbet mesajları ve etkileşim sıralamaları"
+    },
+    "galleryIntro": "0.6.58 sürümünün kullanımdaki gerçek ekran görüntüleri; mesh işlemlerini ve ağ analizini gösteriyor."
+  },
+  "cs": {
+    "summary": "Analyzujte uzly Meshtastic a MeshCore, RF spoje, provoz, zprávy a telemetrii.",
+    "tagline": "Porozumějte své mesh síti, od rádia až po mapu",
+    "description": [
+      "PT2VHF Mesh Analyzer je samostatná aplikace pro sledování a analýzu mesh sítí. Pro data získaná z rádií Meshtastic a integrací MeshCore používá vlastní databázi SQLite, nezávisle na MeshMonitor.",
+      "Připojte rádio přes USB/sériový port, Bluetooth LE nebo Wi-Fi/TCP. MQTT umožňuje sledování pouze pro příjem. Prohlížejte uzly, aktivitu a pozorované rádiové spoje na mapě, s rozlišením potvrzených RF pozorování od odvozených tras.",
+      "Další funkce zahrnují zprávy, dotazy na uzly, Ping, Traceroute, telemetrii, automatizaci, statistiky a přehledy ve Windows, Linuxu a macOS."
+    ],
+    "features": [
+      "USB/sériový port, Bluetooth LE a Wi-Fi/TCP; MQTT pouze pro příjem",
+      "Mapy uzlů, RF spoje, topologie sítě, vrstvy terénu a počasí",
+      "Seznamy uzlů, oblíbené, RSSI, SNR a poslední aktivita",
+      "Zprávy v kanálech i soukromé, s indikátory doručení podle možností rádia",
+      "Node Info, poloha, telemetrie, Ping a Traceroute, jednotlivě nebo hromadně",
+      "Historie provozu, statistiky, export dat a PDF přehledy",
+      "Plánované automatizace pro dotazy a diagnostiku sítě",
+      "Funkce Meshtastic a MeshCore s profily pro každé připojení",
+      "Nezávislá databáze SQLite, zálohy, diagnostika a aktualizace z oficiálního webu",
+      "Interaktivní mapa: polohy uzlů, pozorované RF spoje a filtry zobrazení pro analýzu pokrytí a konektivity sítě.",
+      "Zprávy: primární a sekundární kanály, soukromé konverzace, vyhledávání v historii, filtry a relativní časové údaje.",
+      "Přehled uzlů: přezdívka, dlouhý a krátký název, role, hardware, skoky, baterie, napětí, vzdálenost, SNR, poslední interakce a poslední poloha.",
+      "Správa připojení: více profilů USB/sériový port, Wi-Fi/TCP, BLE a MQTT s připojením/odpojením a automatickým vyhledáváním, kde je podporováno.",
+      "Žebříček RF: přímo pozorované spoje, kompatibilní vzdálenosti, zaznamenaná pozorování, SNR a diagnostika způsobilosti.",
+      "Analýza chatu: celkový počet zpráv, zapojené uzly a nejaktivnější uzly v primárním kanálu.",
+      "Panely statistik: přehled, síť, RF, směrování, provoz, dotazy, chat, energie, opakovače, topologie a MeshCore.",
+      "Přehledy a exporty: výstup do PDF a CSV pro dokumentaci analýzy sítě."
+    ],
+    "historyTitle": "Historie změn — posledních 5 verzí",
+    "historyIntro": "Aktualizace a opravy zdokumentované v oficiální historii změn projektu.",
+    "changelog": [
+      {
+        "version": "0.7.3",
+        "title": "Podpořte projekt pomocí QR kódu Pix",
+        "changes": [
+          "Podpořte projekt: Pix je nyní karta se značkou, QR kódem a klíčem pod ním. Namiřte na něj fotoaparát v bankovní aplikaci, zadejte částku a před potvrzením zkontrolujte jméno příjemce.",
+          "Pole s klíčem a tlačítko kopírování byly odstraněny. Klíč pod QR kódem lze stále označit."
+        ]
+      },
+      {
+        "version": "0.7.2",
+        "title": "Automatická aktualizace bez kliknutí",
+        "changes": [
+          "Windows: se zapnutou automatickou aktualizací aplikace stáhne novou verzi, jakmile ji najde, a nainstaluje ji, jakmile je balíček ověřen. Už nemusíte klikat na „Nova Versão“ (Nová verze).",
+          "Horní tlačítko ukazuje „Atualizando...“ (Aktualizuje se), zatímco probíhá automatická aktualizace."
+        ]
+      },
+      {
+        "version": "0.7.1",
+        "title": "Jednodušší obrazovka podpory a opravy pro Linux",
+        "changes": [
+          "Podpořte projekt: obrazovka je jednodušší. Pix je nyní klíč Pix s tlačítkem kopírování a jménem příjemce ke kontrole v bankovní aplikaci. Částky, „Vygenerovat Pix“ a QR kód byly odstraněny.",
+          "Linux: při spuštění už aplikace nezobrazuje falešnou chybu „Não foi possível iniciar a janela desktop … Reinstale o aplicativo“. V Linuxu se záměrně otevírá ve výchozím prohlížeči.",
+          "Oprava: požadavek, který není HTTP, na portu aplikace (například prohlížeč zkoušející HTTPS) dostane „400“, místo aby zaplnil terminál chybovými hlášeními."
+        ]
+      },
+      {
+        "version": "0.7.0",
+        "title": "Podpořte projekt",
+        "changes": [
+          "Tlačítko ♥ Podpořte projekt nahoře, v Nápovědě a v O aplikaci, pro každého, kdo chce dobrovolně přispět přes Pix (QR kód a kód Pix ke zkopírování vygenerovaný přímo v aplikaci) nebo Buy Me a Coffee. Aplikace zůstává 100% zdarma, bez reklam a bez placených funkcí: příspěvek nemění nic na tom, co umí. Před potvrzením platby Pix zkontrolujte v bankovní aplikaci jméno příjemce.",
+          "Mapa: uzel, který má přezdívku, se s ní zobrazuje v popisku, nápovědě i tepelné mapě a vyhledávání na mapě najde uzly i podle přezdívky.",
+          "Oprava síťového přístupu: kdo otevřel aplikaci z jiného zařízení, viděl na mapě „Přístup blokován — 403“ a objevilo se okno „Co je nového ve verzi undefined“."
+        ]
+      },
+      {
+        "version": "0.6.69",
+        "title": "Síťový přístup chráněný heslem",
+        "changes": [
+          "Nastavení → Systém → Síťový přístup: otevřete Mesh Analyzer v prohlížeči jiných počítačů a telefonů ve své síti a u každé položky zvolte, zda je otevřená pro všechny, chráněná heslem, nebo vypnutá. Soukromé zprávy a vysílání přes rádio nejsou nikdy dostupné bez hesla.",
+          "Okno přímo na počítači si ponechává plný přístup bez hesla; nastavení, nástroje, záloha, firmware a aktualizace zůstávají pouze tam. Síťové připojení je prosté HTTP, nešifrované: používejte jej jen v důvěryhodné místní síti."
+        ]
+      }
+    ],
+    "captions": {
+      "map": "Mapa mesh — uzly, RF spoje a topologie v okolí Brasílie",
+      "messages": "Zprávy — primární kanál, soukromé konverzace, vyhledávání a potvrzení",
+      "nodes": "Uzly — přezdívky, hardware, skoky, baterie, vzdálenost, SNR a aktivita",
+      "connections": "Připojení — profily rádií USB/sériový port a Wi-Fi/TCP a automatické vyhledávání",
+      "rf": "Statistiky — žebříček RF spojů a kritéria způsobilosti",
+      "chat": "Statistiky — zprávy v chatu a žebříčky interakcí"
+    },
+    "galleryIntro": "Skutečné snímky obrazovky verze 0.6.58 v provozu, ukazující práci s mesh sítí a analýzu sítě."
+  },
+  "id": {
+    "summary": "Analisis node, tautan RF, lalu lintas, pesan, dan telemetri Meshtastic dan MeshCore.",
+    "tagline": "Pahami jaringan mesh Anda, dari radio hingga peta",
+    "description": [
+      "PT2VHF Mesh Analyzer adalah aplikasi pemantauan dan analisis jaringan mesh yang berdiri sendiri. Aplikasi ini menggunakan basis data SQLite sendiri untuk data yang dikumpulkan dari radio Meshtastic dan integrasi MeshCore, terlepas dari MeshMonitor.",
+      "Sambungkan radio melalui USB/serial, Bluetooth LE, atau Wi-Fi/TCP. MQTT mendukung pemantauan hanya-terima. Lihat node, aktivitas, dan tautan radio yang teramati di peta, dengan membedakan observasi RF yang terkonfirmasi dari rute yang disimpulkan.",
+      "Fitur tambahan meliputi pesan, kueri node, Ping, Traceroute, telemetri, otomasi, statistik, dan laporan di Windows, Linux, dan macOS."
+    ],
+    "features": [
+      "USB/serial, Bluetooth LE, dan Wi-Fi/TCP; MQTT hanya-terima",
+      "Peta node, tautan RF, topologi jaringan, overlay medan dan cuaca",
+      "Daftar node, favorit, RSSI, SNR, dan aktivitas terakhir",
+      "Pesan kanal dan pribadi dengan indikator pengiriman yang bergantung pada radio",
+      "Node Info, posisi, telemetri, Ping, dan Traceroute, satu per satu atau sekaligus",
+      "Riwayat lalu lintas, statistik, ekspor data, dan laporan PDF",
+      "Otomasi terjadwal untuk kueri dan diagnostik jaringan",
+      "Fitur Meshtastic dan MeshCore dengan profil per koneksi",
+      "Basis data SQLite independen, cadangan, diagnostik, dan pembaruan dari situs resmi",
+      "Peta interaktif: lokasi node, tautan RF yang teramati, dan filter tampilan untuk analisis cakupan dan konektivitas jaringan.",
+      "Pesan: kanal primer dan sekunder, percakapan pribadi, pencarian riwayat, filter, dan label waktu relatif.",
+      "Inventaris node: nama panggilan, nama panjang dan pendek, peran, perangkat keras, hop, baterai, tegangan, jarak, SNR, interaksi terakhir, dan posisi terakhir.",
+      "Manajemen koneksi: beberapa profil USB/Serial, Wi-Fi/TCP, BLE, dan MQTT dengan sambung/putus serta penemuan otomatis jika didukung.",
+      "Peringkat RF: tautan yang teramati langsung, jarak yang kompatibel, observasi yang tercatat, SNR, dan diagnostik kelayakan.",
+      "Analitik obrolan: total pesan, node yang berpartisipasi, dan node paling aktif di kanal primer.",
+      "Panel statistik: ikhtisar, jaringan, RF, perutean, lalu lintas, kueri, obrolan, energi, repeater, topologi, dan MeshCore.",
+      "Laporan dan ekspor: keluaran PDF dan CSV untuk mendokumentasikan analisis jaringan."
+    ],
+    "historyTitle": "Catatan perubahan — 5 versi terakhir",
+    "historyIntro": "Pembaruan dan perbaikan yang didokumentasikan dalam catatan perubahan resmi proyek.",
+    "changelog": [
+      {
+        "version": "0.7.3",
+        "title": "Dukung proyek dengan kode QR Pix",
+        "changes": [
+          "Dukung proyek: Pix kini berupa kartu dengan merek, kode QR, dan kunci di bawahnya. Arahkan kamera aplikasi bank Anda ke kartu itu, ketik jumlahnya, dan periksa nama penerima sebelum mengonfirmasi.",
+          "Kolom kunci dan tombol salin telah dihapus. Kunci di bawah kode QR tetap dapat diseleksi."
+        ]
+      },
+      {
+        "version": "0.7.2",
+        "title": "Pembaruan otomatis tanpa klik",
+        "changes": [
+          "Windows: dengan pembaruan otomatis aktif, aplikasi mengunduh versi baru begitu menemukannya dan memasangnya begitu paket terverifikasi. Anda tidak perlu lagi mengklik \"Nova Versão\" (Versi baru).",
+          "Tombol di bagian atas menampilkan \"Atualizando...\" (Memperbarui) selama pembaruan otomatis berjalan."
+        ]
+      },
+      {
+        "version": "0.7.1",
+        "title": "Layar dukungan yang lebih sederhana dan perbaikan Linux",
+        "changes": [
+          "Dukung proyek: layarnya lebih sederhana. Pix kini berupa kunci Pix, dengan tombol salin dan nama penerima untuk diperiksa di aplikasi bank Anda. Nominal, \"Buat Pix\", dan kode QR telah dihapus.",
+          "Linux: saat dimulai, aplikasi tidak lagi menampilkan galat palsu \"Não foi possível iniciar a janela desktop … Reinstale o aplicativo\". Di Linux, aplikasi memang dirancang untuk terbuka di browser bawaan.",
+          "Perbaikan: permintaan yang bukan HTTP pada port aplikasi (misalnya, browser yang mencoba HTTPS) mendapat respons \"400\" alih-alih memenuhi terminal dengan pesan galat."
+        ]
+      },
+      {
+        "version": "0.7.0",
+        "title": "Dukung proyek",
+        "changes": [
+          "Tombol ♥ Dukung proyek di bagian atas, di Bantuan, dan di Tentang, bagi siapa saja yang ingin berkontribusi secara sukarela melalui Pix (kode QR dan kode Pix salin-tempel yang dibuat di dalam aplikasi) atau Buy Me a Coffee. Aplikasi tetap 100% gratis, tanpa iklan dan tanpa fitur berbayar: berkontribusi tidak mengubah apa pun pada fungsinya. Sebelum mengonfirmasi Pix, periksa nama penerima di aplikasi bank Anda.",
+          "Peta: node yang memiliki nama panggilan ditampilkan dengan nama tersebut di label, tooltip, dan peta panas, dan pencarian peta juga menemukan node berdasarkan nama panggilan.",
+          "Perbaikan akses jaringan: bagi yang membuka aplikasi dari perangkat lain, peta menampilkan \"Access blocked — 403\" dan muncul jendela \"What’s new in version undefined\"."
+        ]
+      },
+      {
+        "version": "0.6.69",
+        "title": "Akses jaringan yang dilindungi kata sandi",
+        "changes": [
+          "Pengaturan → Sistem → Akses jaringan: buka Mesh Analyzer di browser komputer dan ponsel lain di jaringan Anda dan pilih, item demi item, apa yang terbuka untuk semua orang, dilindungi kata sandi, atau dimatikan. Pesan pribadi dan pengiriman melalui radio tidak pernah terbuka tanpa kata sandi.",
+          "Jendela di komputer itu sendiri tetap memiliki akses penuh tanpa kata sandi; pengaturan, alat, cadangan, firmware, dan pembaruan hanya tersedia di sana. Koneksi jaringan menggunakan HTTP biasa tanpa enkripsi: gunakan hanya di jaringan lokal yang tepercaya."
+        ]
+      }
+    ],
+    "captions": {
+      "map": "Peta mesh — node, tautan RF, dan topologi di sekitar Brasília",
+      "messages": "Pesan — kanal primer, percakapan pribadi, pencarian, dan konfirmasi",
+      "nodes": "Node — nama panggilan, perangkat keras, hop, baterai, jarak, SNR, dan aktivitas",
+      "connections": "Koneksi — profil radio USB/Serial dan Wi-Fi/TCP serta penemuan otomatis",
+      "rf": "Statistik — peringkat tautan RF dan kriteria kelayakan",
+      "chat": "Statistik — pesan obrolan dan peringkat interaksi"
+    },
+    "galleryIntro": "Tangkapan layar asli versi 0.6.58 yang sedang digunakan, menampilkan operasi mesh dan analisis jaringan."
+  },
+  "th": {
+    "summary": "วิเคราะห์โหนด Meshtastic และ MeshCore ลิงก์ RF การรับส่งข้อมูล ข้อความ และ telemetry",
+    "tagline": "เข้าใจเครือข่าย mesh ของคุณ ตั้งแต่วิทยุจนถึงแผนที่",
+    "description": [
+      "PT2VHF Mesh Analyzer เป็นแอปพลิเคชันตรวจสอบและวิเคราะห์เครือข่าย mesh แบบสแตนด์อโลน ใช้ฐานข้อมูล SQLite ของตัวเองสำหรับข้อมูลที่เก็บจากวิทยุ Meshtastic และการเชื่อมต่อ MeshCore โดยไม่ขึ้นกับ MeshMonitor",
+      "เชื่อมต่อวิทยุผ่าน USB/serial, Bluetooth LE หรือ Wi-Fi/TCP MQTT รองรับการตรวจสอบแบบรับอย่างเดียว ดูโหนด กิจกรรม และลิงก์วิทยุที่สังเกตได้บนแผนที่ โดยแยกการสังเกต RF ที่ยืนยันแล้วออกจากเส้นทางที่อนุมาน",
+      "คุณสมบัติเพิ่มเติม ได้แก่ ข้อความ การสอบถามโหนด Ping, Traceroute, telemetry ระบบอัตโนมัติ สถิติ และรายงาน บน Windows, Linux และ macOS"
+    ],
+    "features": [
+      "USB/serial, Bluetooth LE และ Wi-Fi/TCP; MQTT แบบรับอย่างเดียว",
+      "แผนที่โหนด ลิงก์ RF โทโพโลยีเครือข่าย และเลเยอร์ภูมิประเทศและสภาพอากาศ",
+      "รายชื่อโหนด รายการโปรด RSSI, SNR และกิจกรรมล่าสุด",
+      "ข้อความในช่องสัญญาณและข้อความส่วนตัว พร้อมตัวแสดงสถานะการส่งที่ขึ้นกับวิทยุ",
+      "Node Info ตำแหน่ง telemetry, Ping และ Traceroute ทีละรายการหรือเป็นชุด",
+      "ประวัติการรับส่งข้อมูล สถิติ การส่งออกข้อมูล และรายงาน PDF",
+      "ระบบอัตโนมัติตามกำหนดเวลาสำหรับการสอบถามและการวินิจฉัยเครือข่าย",
+      "คุณสมบัติของ Meshtastic และ MeshCore พร้อมโปรไฟล์ต่อการเชื่อมต่อ",
+      "ฐานข้อมูล SQLite อิสระ การสำรองข้อมูล การวินิจฉัย และการอัปเดตจากเว็บไซต์ทางการ",
+      "แผนที่แบบโต้ตอบ: ตำแหน่งโหนด ลิงก์ RF ที่สังเกตได้ และตัวกรองการแสดงผลสำหรับวิเคราะห์พื้นที่ครอบคลุมและการเชื่อมต่อของเครือข่าย",
+      "ข้อความ: ช่องสัญญาณหลักและรอง การสนทนาส่วนตัว ค้นหาประวัติ ตัวกรอง และป้ายเวลาแบบสัมพัทธ์",
+      "รายการโหนด: ชื่อเล่น ชื่อยาวและชื่อสั้น บทบาท ฮาร์ดแวร์ ฮอป แบตเตอรี่ แรงดันไฟฟ้า ระยะทาง SNR การโต้ตอบล่าสุด และตำแหน่งล่าสุด",
+      "การจัดการการเชื่อมต่อ: โปรไฟล์ USB/Serial, Wi-Fi/TCP, BLE และ MQTT หลายรายการ พร้อมเชื่อมต่อ/ตัดการเชื่อมต่อ และค้นหาอัตโนมัติเมื่อรองรับ",
+      "การจัดอันดับ RF: ลิงก์ที่สังเกตได้โดยตรง ระยะทางที่สอดคล้อง การสังเกตที่บันทึกไว้ SNR และการวินิจฉัยคุณสมบัติ",
+      "การวิเคราะห์แชท: จำนวนข้อความทั้งหมด โหนดที่เข้าร่วม และโหนดที่มีกิจกรรมมากที่สุดในช่องสัญญาณหลัก",
+      "แผงสถิติ: ภาพรวม เครือข่าย RF การกำหนดเส้นทาง การรับส่งข้อมูล การสอบถาม แชท พลังงาน รีพีตเตอร์ โทโพโลยี และ MeshCore",
+      "รายงานและการส่งออก: ผลลัพธ์ PDF และ CSV สำหรับจัดทำเอกสารการวิเคราะห์เครือข่าย"
+    ],
+    "historyTitle": "บันทึกการเปลี่ยนแปลง — 5 เวอร์ชันล่าสุด",
+    "historyIntro": "การอัปเดตและการแก้ไขที่บันทึกไว้ในบันทึกการเปลี่ยนแปลงอย่างเป็นทางการของโปรเจกต์",
+    "changelog": [
+      {
+        "version": "0.7.3",
+        "title": "สนับสนุนโปรเจกต์ด้วย QR code ของ Pix",
+        "changes": [
+          "สนับสนุนโปรเจกต์: Pix เป็นการ์ดที่มีโลโก้ QR code และคีย์อยู่ด้านล่างแล้ว ส่องกล้องของแอปธนาคารไปที่ QR พิมพ์จำนวนเงิน และตรวจสอบชื่อผู้รับก่อนยืนยัน",
+          "ช่องคีย์และปุ่มคัดลอกถูกนำออกแล้ว คีย์ที่อยู่ใต้ QR code ยังสามารถเลือกได้"
+        ]
+      },
+      {
+        "version": "0.7.2",
+        "title": "อัปเดตอัตโนมัติโดยไม่ต้องคลิก",
+        "changes": [
+          "Windows: เมื่อเปิดการอัปเดตอัตโนมัติ แอปจะดาวน์โหลดเวอร์ชันใหม่ทันทีที่พบและติดตั้งทันทีที่ตรวจสอบแพ็กเกจแล้ว คุณไม่ต้องคลิก \"Nova Versão\" (เวอร์ชันใหม่) อีกต่อไป",
+          "ปุ่มด้านบนแสดง \"Atualizando...\" (กำลังอัปเดต) ขณะที่การอัปเดตอัตโนมัติกำลังทำงาน"
+        ]
+      },
+      {
+        "version": "0.7.1",
+        "title": "หน้าจอสนับสนุนที่เรียบง่ายขึ้นและการแก้ไขบน Linux",
+        "changes": [
+          "สนับสนุนโปรเจกต์: หน้าจอเรียบง่ายขึ้น Pix เป็นคีย์ Pix พร้อมปุ่มคัดลอกและชื่อผู้รับให้ตรวจสอบในแอปธนาคาร จำนวนเงิน ปุ่ม \"สร้าง Pix\" และ QR code ถูกนำออกแล้ว",
+          "Linux: เมื่อเริ่มต้น แอปจะไม่แสดงข้อผิดพลาดที่ไม่จริง \"Não foi possível iniciar a janela desktop … Reinstale o aplicativo\" อีกต่อไป บน Linux แอปจะเปิดในเบราว์เซอร์เริ่มต้นตามการออกแบบ",
+          "แก้ไข: คำขอที่ไม่ใช่ HTTP บนพอร์ตของแอป (เช่น เบราว์เซอร์ที่พยายามใช้ HTTPS) จะได้รับ \"400\" แทนที่จะทำให้เทอร์มินัลเต็มไปด้วยข้อความแสดงข้อผิดพลาด"
+        ]
+      },
+      {
+        "version": "0.7.0",
+        "title": "สนับสนุนโปรเจกต์",
+        "changes": [
+          "ปุ่ม ♥ สนับสนุนโปรเจกต์ ที่ด้านบน ในวิธีใช้ และในเกี่ยวกับ สำหรับผู้ที่ต้องการสนับสนุนโดยสมัครใจผ่าน Pix (QR code และรหัส Pix แบบคัดลอกและวางที่สร้างภายในแอป) หรือ Buy Me a Coffee แอปยังคงฟรี 100% ไม่มีโฆษณาและไม่มีคุณสมบัติแบบชำระเงิน การสนับสนุนไม่ได้เปลี่ยนแปลงการทำงานใดๆ ก่อนยืนยัน Pix โปรดตรวจสอบชื่อผู้รับในแอปธนาคารของคุณ",
+          "แผนที่: โหนดที่มีชื่อเล่นจะแสดงชื่อเล่นนั้นในป้ายกำกับ คำแนะนำเครื่องมือ และแผนที่ความร้อน และการค้นหาบนแผนที่ยังค้นหาโหนดจากชื่อเล่นได้ด้วย",
+          "แก้ไขการเข้าถึงผ่านเครือข่าย: สำหรับผู้ที่เปิดแอปจากอุปกรณ์อื่น แผนที่แสดง \"Access blocked — 403\" และมีหน้าต่าง \"What’s new in version undefined\" ปรากฏขึ้น"
+        ]
+      },
+      {
+        "version": "0.6.69",
+        "title": "การเข้าถึงผ่านเครือข่ายที่ป้องกันด้วยรหัสผ่าน",
+        "changes": [
+          "การตั้งค่า → ระบบ → การเข้าถึงผ่านเครือข่าย: เปิด Mesh Analyzer ในเบราว์เซอร์ของคอมพิวเตอร์และโทรศัพท์เครื่องอื่นในเครือข่ายของคุณ และเลือกทีละรายการว่าสิ่งใดเปิดให้ทุกคน ป้องกันด้วยรหัสผ่าน หรือปิด ข้อความส่วนตัวและการส่งทางวิทยุจะไม่เปิดโดยไม่มีรหัสผ่านเด็ดขาด",
+          "หน้าต่างบนคอมพิวเตอร์เครื่องนั้นเองยังเข้าถึงได้เต็มที่โดยไม่ต้องใช้รหัสผ่าน การตั้งค่า เครื่องมือ การสำรองข้อมูล เฟิร์มแวร์ และการอัปเดตใช้ได้เฉพาะที่นั่น การเชื่อมต่อผ่านเครือข่ายเป็น HTTP ธรรมดาที่ไม่เข้ารหัส: ใช้เฉพาะบนเครือข่ายภายในที่เชื่อถือได้เท่านั้น"
+        ]
+      }
+    ],
+    "captions": {
+      "map": "แผนที่ mesh — โหนด ลิงก์ RF และโทโพโลยีรอบบราซิเลีย",
+      "messages": "ข้อความ — ช่องสัญญาณหลัก การสนทนาส่วนตัว การค้นหา และการตอบรับ",
+      "nodes": "โหนด — ชื่อเล่น ฮาร์ดแวร์ ฮอป แบตเตอรี่ ระยะทาง SNR และกิจกรรม",
+      "connections": "การเชื่อมต่อ — โปรไฟล์วิทยุ USB/Serial และ Wi-Fi/TCP และการค้นหาอัตโนมัติ",
+      "rf": "สถิติ — การจัดอันดับลิงก์ RF และเกณฑ์คุณสมบัติ",
+      "chat": "สถิติ — ข้อความแชทและการจัดอันดับการโต้ตอบ"
+    },
+    "galleryIntro": "ภาพหน้าจอจริงของเวอร์ชัน 0.6.58 ขณะใช้งาน แสดงการทำงานของ mesh และการวิเคราะห์เครือข่าย"
   }
 };

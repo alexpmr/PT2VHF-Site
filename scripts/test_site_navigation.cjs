@@ -42,7 +42,7 @@ assert(/class="site-nav-about" href="\/sobre" aria-current="page"/.test(about));
 const i18nContext={window:{}};
 vm.runInNewContext(load("assets/js/contact-data.js"),i18nContext,{timeout:1000});
 const data=i18nContext.window.PT2VHF_SITE_PAGE_I18N;
-for(const lang of ["pt","en","es","fr","de","it","zh"]){
+for(const lang of ["pt","en","es","fr","de","it","zh","pl","ms","hu","tr","cs","id","th"]){
  for(const key of ["navHome","navProjects","navAbout","navContact","aboutTitle","bio1","bio2","bio3","bio4","bio5","bio6","aboutPageTitle","aboutCtaButton","contactHeading","contactLead","helpTitle","help1","help4","pageTitle"]){
   assert(data[lang]?.[key],lang+": faltando "+key);
  }
@@ -72,8 +72,8 @@ assert(about.includes('href="/support"'),"Sobre: falta o convite para apoiar o p
 assert(load("assets/js/main.js").includes('[".site-nav-support","navSupport"]'),"Menu Apoie o projeto sem tradução");
 // O coração do item vem do CSS (ícone antes do texto); o texto traduzido não repete o símbolo.
 assert(/\.site-nav a\.site-nav-support::before \{[^}]*content:\s*"♥"/.test(load("assets/css/style.css")),"Menu: falta o ícone de coração antes de Apoie o projeto");
-for(const lang of ["pt","en","es","fr","de","it","zh"])assert(!data[lang].navSupport.includes("♥"),lang+": coração duplicado no texto do menu");
-for(const lang of ["pt","en","es","fr","de","it","zh"])for(const key of ["navSupport","supportCtaText","supportCtaButton"])assert(data[lang]?.[key],lang+": faltando "+key);
+for(const lang of ["pt","en","es","fr","de","it","zh","pl","ms","hu","tr","cs","id","th"])assert(!data[lang].navSupport.includes("♥"),lang+": coração duplicado no texto do menu");
+for(const lang of ["pt","en","es","fr","de","it","zh","pl","ms","hu","tr","cs","id","th"])for(const key of ["navSupport","supportCtaText","supportCtaButton"])assert(data[lang]?.[key],lang+": faltando "+key);
 assert(load("sitemap.xml").includes("<loc>https://www.pt2vhf.com/support</loc>"),"sitemap sem /support");
 const siteJs=load("assets/js/main.js");
 // Idioma = navegador; a troca manual vale para a aba inteira (sessionStorage), em qualquer página.
@@ -86,4 +86,20 @@ for(const name of ["pt2vhf-hero-banner.webp","alex-pt2vhf.webp"]){
  assert.equal(buffer.toString("ascii",0,4),"RIFF",name+": WebP invalido");
  assert.equal(buffer.toString("ascii",8,12),"WEBP",name+": WebP invalido");
 }
-console.log("Site header, menu dropdown, sobre, contato, imagens e 7 idiomas: OK");
+// 14 idiomas: o seletor de cada página tem todos, com a bandeira, e as páginas carregam os arquivos de idioma.
+const ALL_LANGS=["pt","en","es","fr","de","it","zh","pl","ms","hu","tr","cs","id","th"];
+assert(siteJs.includes('var LANGS = '+JSON.stringify(ALL_LANGS).replace(/,/g,", ")),"main.js: lista de idiomas");
+for(const file of fs.readdirSync(root).filter((f)=>f.endsWith(".html"))){
+ const s=load(file);
+ if(s.includes('id="languageQuickMenu"')){
+  const opts=[...s.matchAll(/data-language="([a-z]+)"[^>]*>\s*<img class="language-quick-img" src="([^"]+)"/g)];
+  assert.deepEqual(opts.map((m)=>m[1]),ALL_LANGS,file+": opções do seletor de idioma");
+  for(const m of opts)assert(fs.existsSync(path.join(root,m[2])),file+": bandeira ausente "+m[2]);
+ }
+ if(s.includes("assets/js/locales/zh.js"))for(const l of ALL_LANGS.slice(7))assert(s.includes("assets/js/locales/"+l+".js?v="),file+": falta o idioma "+l);
+}
+for(const l of ALL_LANGS.slice(7)){
+ const ctx={window:{}};vm.runInNewContext(load("assets/js/locales/"+l+".js"),ctx,{timeout:1000});
+ assert(ctx.window.PT2VHF_I18N[l]?.ui?.navContact,l+": arquivo de idioma");
+}
+console.log("Site header, menu dropdown, sobre, contato, imagens e 14 idiomas: OK");

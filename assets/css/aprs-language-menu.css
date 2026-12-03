@@ -36,7 +36,7 @@
 
 .language-quick-menu {
   position:absolute; top:calc(100% + 6px); right:0;
-  z-index:5000; width:212px; min-width:180px; max-height:min(70vh,420px);
+  z-index:5000; width:212px; min-width:180px; max-height:min(75vh,520px);
   overflow-y:auto; overscroll-behavior:contain;
   padding:6px; border:1px solid #34455c; border-radius:9px;
   background:#102033; box-shadow:0 10px 30px rgba(0,0,0,.28);

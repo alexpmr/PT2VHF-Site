@@ -10,7 +10,7 @@ const context={window:{}};
 vm.runInNewContext(source,context,{filename:"mesh-site-data.js",timeout:1000});
 const dict=context.window.PT2VHF_MESH_SITE;
 assert(dict,"Catálogo multilíngue Mesh ausente");
-for(const lang of ["pt","en","es","fr","de","it","zh"]){
+for(const lang of ["pt","en","es","fr","de","it","zh","pl","ms","hu","tr","cs","id","th"]){
  const info=dict[lang];
  assert(info,lang+": idioma ausente");
  assert(Array.isArray(info.description)&&info.description.length>=3,lang+": introdução incompleta");
@@ -47,7 +47,7 @@ for(const shot of screenshots){
  assert(bytes.length>=1200,shot.src+": imagem vazia");
  assert.equal(bytes.toString("ascii",0,4),"RIFF",shot.src+": WebP RIFF invalido");
  assert.equal(bytes.toString("ascii",8,12),"WEBP",shot.src+": assinatura WebP invalida");
- for(const lang of ["pt","en","es","fr","de","it","zh"]){
+ for(const lang of ["pt","en","es","fr","de","it","zh","pl","ms","hu","tr","cs","id","th"]){
   assert(dict[lang].captions?.[shot.captionId],lang+": legenda ausente "+shot.captionId);
  }
 }

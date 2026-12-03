@@ -330,7 +330,7 @@ table.downloads { width: 100%; border-collapse: collapse; }
 .language-quick-menu {
   position:absolute; right:0; top:calc(100% + 6px); width:218px;
   z-index:1000; display:flex; flex-direction:column; gap:4px;
-  max-height:min(70vh,385px); overflow-y:auto;
+  max-height:min(75vh,520px); overflow-y:auto;
   padding:7px; border:1px solid #314861; border-radius:10px;
   background:#102033; box-shadow:0 14px 32px rgba(0,0,0,.4);
 }
