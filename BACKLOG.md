@@ -2,6 +2,19 @@
 
 ## Pendentes
 
+### EM ANDAMENTO (03/12/2026) — Site em 14 idiomas: polonês, malaio, húngaro, turco, tcheco, indonésio e tailandês
+
+- **Pedido do Alex:** traduzir o site inteiro para os idiomas dos países que mais visitam o site e ainda não têm
+  idioma próprio, com as bandeiras. Países já atendidos pelos idiomas atuais: Brasil e Portugal (pt), Estados Unidos e
+  Canadá (en), México, Espanha e Argentina (es), Luxemburgo (fr/de), Alemanha e Áustria (de), Itália (it).
+- **Novos:** Polski (bandeira da Polônia), Bahasa Melayu (Malásia), Magyar (Hungria), Türkçe (Turquia), Čeština
+  (Tchéquia), Bahasa Indonesia (Indonésia) e ไทย (Tailândia).
+- **Como:** todos os blocos de tradução dos scripts (menus, páginas dos programas, changelogs, comparativos, Android,
+  Apoie o projeto), um arquivo de idioma novo em `assets/js/locales/`, a política de privacidade do APRS Client, o
+  seletor de idioma de todas as páginas, `enviar-contato.php` e `testers.php`. Traduções feitas a partir do inglês.
+- **Fora deste item (já hoje só em português, inclusive para quem escolhe inglês):** boa parte de /sonde, /cw, o
+  passo a passo do Google Play em /speed e o texto em português de /privacidade-sonde.
+
 ### IMPLEMENTADO, AGUARDANDO PUBLICAÇÃO (03/12/2026) — /support: QR Code Pix estático no lugar da marca e da chave
 
 - **Pedidos do Alex:** (1) tirar o recurso de copiar a chave Pix junto com o campo e pôr a chave ao lado de "Chave Pix";
