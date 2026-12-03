@@ -70,6 +70,9 @@ assert(!/qrcode|<canvas|<textarea|<input/.test(supportPage),"support: sobra do P
 assert(supportPage.includes('src="/assets/img/pix-marca.png"'),"support: falta a marca Pix");
 assert(about.includes('href="/support"'),"Sobre: falta o convite para apoiar o projeto");
 assert(load("assets/js/main.js").includes('[".site-nav-support","navSupport"]'),"Menu Apoie o projeto sem tradução");
+// O coração do item vem do CSS (ícone antes do texto); o texto traduzido não repete o símbolo.
+assert(/\.site-nav a\.site-nav-support::before \{[^}]*content:\s*"♥"/.test(load("assets/css/style.css")),"Menu: falta o ícone de coração antes de Apoie o projeto");
+for(const lang of ["pt","en","es","fr","de","it","zh"])assert(!data[lang].navSupport.includes("♥"),lang+": coração duplicado no texto do menu");
 for(const lang of ["pt","en","es","fr","de","it","zh"])for(const key of ["navSupport","supportCtaText","supportCtaButton"])assert(data[lang]?.[key],lang+": faltando "+key);
 assert(load("sitemap.xml").includes("<loc>https://www.pt2vhf.com/support</loc>"),"sitemap sem /support");
 const siteJs=load("assets/js/main.js");

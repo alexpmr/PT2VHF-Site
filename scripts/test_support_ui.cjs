@@ -148,7 +148,7 @@ async function screenshot(page, name, options) {
       assert.equal(await page.textContent("#support-bmc .support-host"), "buymeacoffee.com");
       assert.equal(await page.textContent("#support-sponsors .support-host"), "github.com");
       assert.equal(await page.getAttribute("#support-site", "href"), "https://www.pt2vhf.com");
-      assert.equal(await page.textContent(".site-nav-support"), "♥ Apoie o projeto");
+      assert.equal(await page.textContent(".site-nav-support"), "Apoie o projeto");
       assert.equal(await page.getAttribute(".site-nav-support", "aria-current"), "page");
       ok("configuração assinada (chave de teste): Pix, Buy Me a Coffee e GitHub Sponsors, com destino visível");
 
@@ -261,7 +261,7 @@ async function screenshot(page, name, options) {
       await page.click("#languageQuickCurrent");
       await page.click('.language-quick-option[data-language="en"]');
       await page.waitForFunction(() => document.title === "Support the project — PT2VHF");
-      assert.equal(await page.textContent(".site-nav-support"), "♥ Support the project");
+      assert.equal(await page.textContent(".site-nav-support"), "Support the project");
       assert.equal(await page.textContent("#support-pix-title"), "Pix key");
       assert.equal(await page.textContent("#support-copy"), "Copy Pix key");
       assert.equal(await page.textContent("#support-pix-key"), TEST_PIX_KEY, "a chave não é traduzida");
@@ -340,7 +340,7 @@ async function screenshot(page, name, options) {
       assert.equal(await page.textContent("#support-status"), UNAVAILABLE, name);
       assert.equal(await page.isVisible("#support-pix"), false, name);
       assert.equal(await page.isVisible("#support-links"), false, name);
-      assert.equal(await page.textContent(".site-nav-support"), "♥ Apoie o projeto");
+      assert.equal(await page.textContent(".site-nav-support"), "Apoie o projeto");
       if (name === "um byte alterado") await screenshot(page, "apoie-indisponivel");
       assert.deepEqual(log.errors.filter((e) => !/Failed to load resource|ERR_|status of (302|404)/.test(e)), [], name);
       await context.close();
@@ -405,7 +405,15 @@ async function screenshot(page, name, options) {
         assert.deepEqual(support, regular, lang + ": estilo do item diferente dos demais itens do menu");
         assert.equal(await page.evaluate(() => document.querySelector(".site-nav-contact").nextElementSibling.className), "site-nav-support");
         const label = await page.textContent(".site-nav-support");
-        assert.notEqual(label, "♥ Apoie o projeto", lang + ": menu não traduzido");
+        // Ícone de coração antes do texto do item (vermelho, o mesmo do título da página), em qualquer idioma.
+        const heart = await page.evaluate(() => {
+          const el = document.querySelector(".site-nav-support"), st = getComputedStyle(el, "::before");
+          return { content: st.content, color: st.color, display: st.display, labelColor: getComputedStyle(el).color };
+        });
+        assert.match(heart.content, /^"♥"/, lang + ": sem coração antes do item: " + JSON.stringify(heart));
+        assert.deepEqual([heart.color, heart.display === "none"], ["rgb(229, 72, 77)", false], lang + JSON.stringify(heart));
+        assert.ok(!label.includes("♥"), lang + ": coração duplicado no texto");
+        assert.notEqual(label, "Apoie o projeto", lang + ": menu não traduzido");
         await page.click(".site-nav-support");
         await page.waitForURL(ORIGIN + "/support");
         await page.waitForFunction(() => document.getElementById("support-pix-key").textContent !== "");
@@ -431,7 +439,7 @@ async function screenshot(page, name, options) {
       for (const route of ["/", "/sobre", "/mesh", "/contato", "/speed"]) {
         await p2.goto(ORIGIN + route);
         await p2.waitForLoadState("load");
-        assert.equal(await p2.textContent(".site-nav-support"), "♥ Apoie o projeto", route);
+        assert.equal(await p2.textContent(".site-nav-support"), "Apoie o projeto", route);
       }
       assert.equal(await p2.getAttribute(".about-support a", "href").catch(() => null), null);
       await p2.goto(ORIGIN + "/sobre");

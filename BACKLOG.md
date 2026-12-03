@@ -13,6 +13,9 @@
 - **Testes:** `scripts/test_site_navigation.cjs` (posição depois de Contato, rota, redirecionamento) e
   `scripts/test_support_ui.cjs` (mesmo estilo dos itens do menu; idioma escolhido em /contato vale para /support, sem
   texto em português, em 6 idiomas). O menu cabe numa linha de 761 a 1440 px nos 7 idiomas.
+- **Pedido seguinte (03/12/2026):** ícone de coração antes da opção do menu. Feito: coração vermelho (o mesmo do título
+  da página) desenhado pelo CSS antes do texto, em todas as páginas e idiomas; o texto traduzido não repete o símbolo e
+  leitores de tela leem só o texto. Testado em `scripts/test_site_navigation.cjs` e `scripts/test_support_ui.cjs`.
 - **Pendência:** o `.htaccess` (rota e redirecionamento) só pode ser conferido na Hostinger, depois da publicação.
 
 ### IMPLEMENTADO, AGUARDANDO REVISÃO E PUBLICAÇÃO (03/12/2026) — PT2VHF Support no site: alinhar /support à tela da v0.7.1 do Mesh Analyzer
