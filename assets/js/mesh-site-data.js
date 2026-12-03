@@ -31,6 +31,14 @@ window.PT2VHF_MESH_SITE = {
     "historyIntro": "Novidades e correções documentadas no changelog oficial do projeto.",
     "changelog": [
       {
+        "version": "0.7.2",
+        "title": "Atualização automática sem clique",
+        "changes": [
+          "Windows: com a atualização automática ligada, o aplicativo baixa a versão nova assim que a encontra e instala logo que o pacote é conferido. Não é mais preciso clicar em \"Nova Versão\".",
+          "O botão do topo mostra \"Atualizando...\" enquanto a atualização automática está agindo."
+        ]
+      },
+      {
         "version": "0.7.1",
         "title": "Tela de apoio mais simples e correções no Linux",
         "changes": [
@@ -62,14 +70,6 @@ window.PT2VHF_MESH_SITE = {
         "changes": [
           "Na aba Mensagens, as conversas favoritas sobem para o topo quando chega mensagem nova, a prévia mostra a última mensagem e o aviso de sincronização virou um ícone discreto, fora do nome do contato.",
           "Detalhes da entrega: clique numa mensagem para ver quantos saltos ela deu, o último nó que retransmitiu, o SNR e o RSSI, com o botão Ver rota (traceroute) para pedir o caminho completo."
-        ]
-      },
-      {
-        "version": "0.6.67",
-        "title": "Tela de abertura do SDR Tool e busca automática opcional",
-        "changes": [
-          "Nova tela de abertura igual à do PT2VHF SDR Tool, com o banner Powered by www.PT2VHF.com; sem contador de tempo, fecha pelo botão Fechar.",
-          "Opção Procurar versão nova automaticamente em Configurações → Sistema; desmarcada, o app só procura quando você clica em Verificar agora."
         ]
       }
     ],
@@ -114,6 +114,14 @@ window.PT2VHF_MESH_SITE = {
     "historyIntro": "Updates and fixes documented in the official project changelog.",
     "changelog": [
       {
+        "version": "0.7.2",
+        "title": "Automatic update with no click",
+        "changes": [
+          "Windows: with automatic update on, the app downloads the new version as soon as it finds it and installs it as soon as the package is verified. You no longer need to click \"Nova Versão\" (New version).",
+          "The top button shows \"Atualizando...\" (Updating) while the automatic update is working."
+        ]
+      },
+      {
         "version": "0.7.1",
         "title": "Simpler support screen and Linux fixes",
         "changes": [
@@ -145,14 +153,6 @@ window.PT2VHF_MESH_SITE = {
         "changes": [
           "In the Messages tab, favorite conversations move to the top when a new message arrives, the preview shows the latest message, and the sync notice is now a discreet icon, separate from the contact name.",
           "Delivery details: click a message to see how many hops it took, the last node that relayed it, SNR and RSSI, with a Show route (traceroute) button to request the full path."
-        ]
-      },
-      {
-        "version": "0.6.67",
-        "title": "SDR Tool welcome screen and optional automatic check",
-        "changes": [
-          "New welcome screen matching PT2VHF SDR Tool, with the Powered by www.PT2VHF.com banner; no countdown, it closes with the Close button.",
-          "Check for new versions automatically option in Settings → System; unchecked, the app only checks when you click Check now."
         ]
       }
     ],
@@ -197,6 +197,14 @@ window.PT2VHF_MESH_SITE = {
     "historyIntro": "Novedades y correcciones del registro oficial del proyecto.",
     "changelog": [
       {
+        "version": "0.7.2",
+        "title": "Actualización automática sin clic",
+        "changes": [
+          "Windows: con la actualización automática activada, la aplicación descarga la versión nueva en cuanto la encuentra y la instala en cuanto se verifica el paquete. Ya no hace falta pulsar \"Nova Versão\" (Nueva versión).",
+          "El botón superior muestra \"Atualizando...\" (Actualizando) mientras la actualización automática está en curso."
+        ]
+      },
+      {
         "version": "0.7.1",
         "title": "Pantalla de apoyo más sencilla y correcciones en Linux",
         "changes": [
@@ -228,14 +236,6 @@ window.PT2VHF_MESH_SITE = {
         "changes": [
           "En la pestaña Mensajes, las conversaciones favoritas suben al principio cuando llega un mensaje nuevo, la vista previa muestra el último mensaje y el aviso de sincronización pasó a ser un icono discreto, separado del nombre del contacto.",
           "Detalles de la entrega: haga clic en un mensaje para ver cuántos saltos dio, el último nodo que lo retransmitió, el SNR y el RSSI, con el botón Ver ruta (traceroute) para pedir el camino completo."
-        ]
-      },
-      {
-        "version": "0.6.67",
-        "title": "Pantalla de inicio del SDR Tool y búsqueda automática opcional",
-        "changes": [
-          "Nueva pantalla de inicio igual a la de PT2VHF SDR Tool, con el banner Powered by www.PT2VHF.com; sin cuenta regresiva, se cierra con el botón Cerrar.",
-          "Opción Buscar versiones nuevas automáticamente en Configuración → Sistema; desmarcada, la aplicación solo busca al hacer clic en Verificar ahora."
         ]
       }
     ],
@@ -280,6 +280,14 @@ window.PT2VHF_MESH_SITE = {
     "historyIntro": "Améliorations et correctifs consignés dans le changelog officiel.",
     "changelog": [
       {
+        "version": "0.7.2",
+        "title": "Mise à jour automatique sans clic",
+        "changes": [
+          "Windows : avec la mise à jour automatique activée, l’application télécharge la nouvelle version dès qu’elle la trouve et l’installe dès que le paquet est vérifié. Il n’est plus nécessaire de cliquer sur « Nova Versão » (Nouvelle version).",
+          "Le bouton du haut affiche « Atualizando... » (Mise à jour) pendant que la mise à jour automatique est en cours."
+        ]
+      },
+      {
         "version": "0.7.1",
         "title": "Écran de soutien simplifié et corrections sous Linux",
         "changes": [
@@ -311,14 +319,6 @@ window.PT2VHF_MESH_SITE = {
         "changes": [
           "Dans l’onglet Messages, les conversations favorites remontent en tête à l’arrivée d’un nouveau message, l’aperçu affiche le dernier message et l’avis de synchronisation devient une icône discrète, séparée du nom du contact.",
           "Détails de la remise : cliquez sur un message pour voir le nombre de sauts, le dernier nœud qui l’a relayé, le SNR et le RSSI, avec le bouton Voir la route (traceroute) pour demander le chemin complet."
-        ]
-      },
-      {
-        "version": "0.6.67",
-        "title": "Écran d'accueil du SDR Tool et vérification automatique optionnelle",
-        "changes": [
-          "Nouvel écran d'accueil identique à celui de PT2VHF SDR Tool, avec la bannière Powered by www.PT2VHF.com ; sans compte à rebours, il se ferme avec le bouton Fermer.",
-          "Option Rechercher automatiquement les nouvelles versions dans Paramètres → Système ; décochée, l'application ne vérifie que lorsque vous cliquez sur Vérifier maintenant."
         ]
       }
     ],
@@ -362,6 +362,14 @@ window.PT2VHF_MESH_SITE = {
     "historyIntro": "Änderungen und Fehlerbehebungen aus dem offiziellen Changelog.",
     "changelog": [
       {
+        "version": "0.7.2",
+        "title": "Automatische Aktualisierung ohne Klick",
+        "changes": [
+          "Windows: Bei eingeschalteter automatischer Aktualisierung lädt die Anwendung die neue Version herunter, sobald sie sie findet, und installiert sie, sobald das Paket geprüft ist. Ein Klick auf „Nova Versão“ (Neue Version) ist nicht mehr nötig.",
+          "Die Schaltfläche oben zeigt „Atualizando...“ (Aktualisierung läuft), solange die automatische Aktualisierung arbeitet."
+        ]
+      },
+      {
         "version": "0.7.1",
         "title": "Einfacherer Unterstützungsbildschirm und Linux-Korrekturen",
         "changes": [
@@ -393,14 +401,6 @@ window.PT2VHF_MESH_SITE = {
         "changes": [
           "Im Tab Nachrichten rücken favorisierte Unterhaltungen bei einer neuen Nachricht nach oben, die Vorschau zeigt die letzte Nachricht, und der Synchronisierungshinweis ist jetzt ein dezentes Symbol, getrennt vom Kontaktnamen.",
           "Zustelldetails: Klicken Sie auf eine Nachricht, um die Anzahl der Hops, den letzten weiterleitenden Knoten, SNR und RSSI zu sehen, mit der Schaltfläche Route anzeigen (Traceroute) für den vollständigen Weg."
-        ]
-      },
-      {
-        "version": "0.6.67",
-        "title": "Startbildschirm des SDR Tool und optionale automatische Prüfung",
-        "changes": [
-          "Neuer Startbildschirm wie im PT2VHF SDR Tool mit dem Banner „Powered by www.PT2VHF.com“; ohne Countdown, er wird mit der Schaltfläche Schließen geschlossen.",
-          "Option „Automatisch nach neuen Versionen suchen“ unter Einstellungen → System; deaktiviert sucht die App nur, wenn Sie auf Jetzt prüfen klicken."
         ]
       }
     ],
@@ -444,6 +444,14 @@ window.PT2VHF_MESH_SITE = {
     "historyIntro": "Novità e correzioni del changelog ufficiale.",
     "changelog": [
       {
+        "version": "0.7.2",
+        "title": "Aggiornamento automatico senza clic",
+        "changes": [
+          "Windows: con l’aggiornamento automatico attivo, l’applicazione scarica la nuova versione appena la trova e la installa appena il pacchetto è verificato. Non serve più fare clic su \"Nova Versão\" (Nuova versione).",
+          "Il pulsante in alto mostra \"Atualizando...\" (Aggiornamento in corso) mentre l’aggiornamento automatico è in corso."
+        ]
+      },
+      {
         "version": "0.7.1",
         "title": "Schermata di sostegno più semplice e correzioni su Linux",
         "changes": [
@@ -475,14 +483,6 @@ window.PT2VHF_MESH_SITE = {
         "changes": [
           "Nella scheda Messaggi, le conversazioni preferite salgono in cima all’arrivo di un nuovo messaggio, l’anteprima mostra l’ultimo messaggio e l’avviso di sincronizzazione è diventato un’icona discreta, separata dal nome del contatto.",
           "Dettagli della consegna: fai clic su un messaggio per vedere quanti salti ha fatto, l’ultimo nodo che lo ha ritrasmesso, SNR e RSSI, con il pulsante Mostra percorso (traceroute) per richiedere il percorso completo."
-        ]
-      },
-      {
-        "version": "0.6.67",
-        "title": "Schermata iniziale del SDR Tool e controllo automatico opzionale",
-        "changes": [
-          "Nuova schermata iniziale uguale a quella di PT2VHF SDR Tool, con il banner Powered by www.PT2VHF.com; senza conto alla rovescia, si chiude con il pulsante Chiudi.",
-          "Opzione Cerca automaticamente nuove versioni in Impostazioni → Sistema; se disattivata, l'app controlla solo quando fai clic su Verifica ora."
         ]
       }
     ],
@@ -526,6 +526,14 @@ window.PT2VHF_MESH_SITE = {
     "historyIntro": "根据项目官方更新日志整理的功能与修复。",
     "changelog": [
       {
+        "version": "0.7.2",
+        "title": "无需点击的自动更新",
+        "changes": [
+          "Windows：开启自动更新后，本应用一发现新版本就开始下载，安装包校验通过后立即安装。不再需要点击“Nova Versão”（新版本）。",
+          "自动更新进行时，顶部按钮显示“Atualizando...”（正在更新）。"
+        ]
+      },
+      {
         "version": "0.7.1",
         "title": "更简洁的支持界面和 Linux 修复",
         "changes": [
@@ -557,14 +565,6 @@ window.PT2VHF_MESH_SITE = {
         "changes": [
           "在“消息”选项卡中，收到新消息时收藏的会话会移到顶部，预览显示最新一条消息，同步提示改为一个不显眼的图标，不再紧跟在联系人名称之后。",
           "送达详情：点击一条消息即可查看经过的跳数、最后转发的节点、SNR 和 RSSI，并可通过“查看路由（traceroute）”按钮请求完整路径。"
-        ]
-      },
-      {
-        "version": "0.6.67",
-        "title": "SDR Tool 启动界面与可选的自动检查",
-        "changes": [
-          "新的启动界面与 PT2VHF SDR Tool 相同，显示 Powered by www.PT2VHF.com 横幅；没有倒计时，点击“关闭”按钮关闭。",
-          "“设置 → 系统”中新增“自动检查新版本”选项；取消勾选后，只有点击“立即检查”时才会检查。"
         ]
       }
     ],
