@@ -81,6 +81,7 @@ Critérios de aceite:
   produção (`key_id` `c166fd0e203c8a4c`). Conferido no ar em 02/12/2026: 200 sem redirecionamento, cabeçalhos corretos,
   mesmos SHA-256 dos arquivos assinados e assinatura válida.
 - **Mesh Analyzer v0.7.0 publicado em 02/12/2026** (traz a chave pública).
+- **Mesh Analyzer v0.7.1 publicado em 02/12/2026:** a tela de apoio passou a mostrar a marca Pix e a chave Pix com o botão de copiar; saíram os valores, o "Gerar Pix" e o QR Code. A configuração assinada não mudou.
 - **Falta:** conferir a tela num programa instalado; levar o
   módulo aos outros programas; **renovar a configuração antes de 02/03/2027**, quando ela vence.
 
