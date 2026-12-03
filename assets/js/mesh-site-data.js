@@ -31,6 +31,14 @@ window.PT2VHF_MESH_SITE = {
     "historyIntro": "Novidades e correções documentadas no changelog oficial do projeto.",
     "changelog": [
       {
+        "version": "0.7.3",
+        "title": "Apoie o projeto com QR Code do Pix",
+        "changes": [
+          "Apoie o projeto: o Pix agora é um cartão com a marca, o QR Code e a chave embaixo. Aponte a câmera do aplicativo do seu banco, digite o valor e confira o nome do beneficiário antes de confirmar.",
+          "Saíram o campo com a chave e o botão de copiar. A chave embaixo do QR Code continua selecionável."
+        ]
+      },
+      {
         "version": "0.7.2",
         "title": "Atualização automática sem clique",
         "changes": [
@@ -62,14 +70,6 @@ window.PT2VHF_MESH_SITE = {
         "changes": [
           "Configurações → Sistema → Acesso pela rede: abra o Mesh Analyzer no navegador de outros computadores e celulares da sua rede e escolha, item por item, o que fica aberto a todos, com senha ou desligado. Mensagens particulares e envio pelo rádio nunca ficam abertos sem senha.",
           "A janela do próprio computador continua com acesso completo e sem senha; configurações, ferramentas, backup, firmware e atualização ficam só nela. A conexão pela rede é HTTP, sem criptografia: use somente em rede local de confiança."
-        ]
-      },
-      {
-        "version": "0.6.68",
-        "title": "Lista de conversas e detalhes da entrega",
-        "changes": [
-          "Na aba Mensagens, as conversas favoritas sobem para o topo quando chega mensagem nova, a prévia mostra a última mensagem e o aviso de sincronização virou um ícone discreto, fora do nome do contato.",
-          "Detalhes da entrega: clique numa mensagem para ver quantos saltos ela deu, o último nó que retransmitiu, o SNR e o RSSI, com o botão Ver rota (traceroute) para pedir o caminho completo."
         ]
       }
     ],
@@ -114,6 +114,14 @@ window.PT2VHF_MESH_SITE = {
     "historyIntro": "Updates and fixes documented in the official project changelog.",
     "changelog": [
       {
+        "version": "0.7.3",
+        "title": "Support the project with a Pix QR code",
+        "changes": [
+          "Support the project: Pix is now a card with the brand, the QR code and the key below it. Point your banking app’s camera at it, type the amount and check the recipient’s name before confirming.",
+          "The key field and the copy button were removed. The key below the QR code can still be selected."
+        ]
+      },
+      {
         "version": "0.7.2",
         "title": "Automatic update with no click",
         "changes": [
@@ -145,14 +153,6 @@ window.PT2VHF_MESH_SITE = {
         "changes": [
           "Settings → System → Network access: open Mesh Analyzer in the browser of other computers and phones on your network and choose, item by item, what is open to everyone, password-protected or off. Private messages and sending over the radio are never open without a password.",
           "The window on the computer itself keeps full access with no password; settings, tools, backup, firmware and updates stay there only. The network connection is plain HTTP, unencrypted: use it only on a trusted local network."
-        ]
-      },
-      {
-        "version": "0.6.68",
-        "title": "Conversation list and delivery details",
-        "changes": [
-          "In the Messages tab, favorite conversations move to the top when a new message arrives, the preview shows the latest message, and the sync notice is now a discreet icon, separate from the contact name.",
-          "Delivery details: click a message to see how many hops it took, the last node that relayed it, SNR and RSSI, with a Show route (traceroute) button to request the full path."
         ]
       }
     ],
@@ -197,6 +197,14 @@ window.PT2VHF_MESH_SITE = {
     "historyIntro": "Novedades y correcciones del registro oficial del proyecto.",
     "changelog": [
       {
+        "version": "0.7.3",
+        "title": "Apoye el proyecto con código QR de Pix",
+        "changes": [
+          "Apoye el proyecto: el Pix ahora es una tarjeta con la marca, el código QR y la clave debajo. Apunte la cámara de la aplicación de su banco, escriba el valor y verifique el nombre del beneficiario antes de confirmar.",
+          "Se quitaron el campo con la clave y el botón de copiar. La clave debajo del código QR sigue siendo seleccionable."
+        ]
+      },
+      {
         "version": "0.7.2",
         "title": "Actualización automática sin clic",
         "changes": [
@@ -228,14 +236,6 @@ window.PT2VHF_MESH_SITE = {
         "changes": [
           "Configuración → Sistema → Acceso por la red: abra Mesh Analyzer en el navegador de otras computadoras y teléfonos de su red y elija, elemento por elemento, qué queda abierto a todos, con contraseña o apagado. Los mensajes privados y el envío por la radio nunca quedan abiertos sin contraseña.",
           "La ventana de la propia computadora sigue con acceso completo y sin contraseña; configuración, herramientas, copia de seguridad, firmware y actualización quedan solo en ella. La conexión por la red es HTTP, sin cifrado: úsela solo en una red local de confianza."
-        ]
-      },
-      {
-        "version": "0.6.68",
-        "title": "Lista de conversaciones y detalles de la entrega",
-        "changes": [
-          "En la pestaña Mensajes, las conversaciones favoritas suben al principio cuando llega un mensaje nuevo, la vista previa muestra el último mensaje y el aviso de sincronización pasó a ser un icono discreto, separado del nombre del contacto.",
-          "Detalles de la entrega: haga clic en un mensaje para ver cuántos saltos dio, el último nodo que lo retransmitió, el SNR y el RSSI, con el botón Ver ruta (traceroute) para pedir el camino completo."
         ]
       }
     ],
@@ -280,6 +280,14 @@ window.PT2VHF_MESH_SITE = {
     "historyIntro": "Améliorations et correctifs consignés dans le changelog officiel.",
     "changelog": [
       {
+        "version": "0.7.3",
+        "title": "Soutenez le projet avec le code QR Pix",
+        "changes": [
+          "Soutenez le projet : le Pix est maintenant une carte avec la marque, le code QR et la clé en dessous. Pointez la caméra de l’application de votre banque, saisissez le montant et vérifiez le nom du bénéficiaire avant de confirmer.",
+          "Le champ de la clé et le bouton de copie ont été retirés. La clé sous le code QR reste sélectionnable."
+        ]
+      },
+      {
         "version": "0.7.2",
         "title": "Mise à jour automatique sans clic",
         "changes": [
@@ -311,14 +319,6 @@ window.PT2VHF_MESH_SITE = {
         "changes": [
           "Paramètres → Système → Accès par le réseau : ouvrez Mesh Analyzer dans le navigateur d’autres ordinateurs et téléphones de votre réseau et choisissez, élément par élément, ce qui est ouvert à tous, protégé par mot de passe ou désactivé. Les messages privés et l’envoi par radio ne sont jamais ouverts sans mot de passe.",
           "La fenêtre de l’ordinateur lui-même conserve un accès complet, sans mot de passe ; les paramètres, les outils, la sauvegarde, le firmware et les mises à jour restent uniquement dans celle-ci. La connexion par le réseau est en HTTP, sans chiffrement : utilisez-la uniquement sur un réseau local de confiance."
-        ]
-      },
-      {
-        "version": "0.6.68",
-        "title": "Liste des conversations et détails de la remise",
-        "changes": [
-          "Dans l’onglet Messages, les conversations favorites remontent en tête à l’arrivée d’un nouveau message, l’aperçu affiche le dernier message et l’avis de synchronisation devient une icône discrète, séparée du nom du contact.",
-          "Détails de la remise : cliquez sur un message pour voir le nombre de sauts, le dernier nœud qui l’a relayé, le SNR et le RSSI, avec le bouton Voir la route (traceroute) pour demander le chemin complet."
         ]
       }
     ],
@@ -362,6 +362,14 @@ window.PT2VHF_MESH_SITE = {
     "historyIntro": "Änderungen und Fehlerbehebungen aus dem offiziellen Changelog.",
     "changelog": [
       {
+        "version": "0.7.3",
+        "title": "Projekt unterstützen mit Pix-QR-Code",
+        "changes": [
+          "Projekt unterstützen: Pix ist jetzt eine Karte mit der Marke, dem QR-Code und dem Schlüssel darunter. Richten Sie die Kamera Ihrer Banking-App darauf, geben Sie den Betrag ein und prüfen Sie den Namen des Empfängers, bevor Sie bestätigen.",
+          "Das Feld mit dem Schlüssel und die Schaltfläche zum Kopieren wurden entfernt. Der Schlüssel unter dem QR-Code bleibt markierbar."
+        ]
+      },
+      {
         "version": "0.7.2",
         "title": "Automatische Aktualisierung ohne Klick",
         "changes": [
@@ -393,14 +401,6 @@ window.PT2VHF_MESH_SITE = {
         "changes": [
           "Einstellungen → System → Netzwerkzugriff: Öffnen Sie Mesh Analyzer im Browser anderer Computer und Telefone in Ihrem Netzwerk und legen Sie Punkt für Punkt fest, was für alle offen, passwortgeschützt oder ausgeschaltet ist. Private Nachrichten und das Senden über das Funkgerät sind nie ohne Passwort offen.",
           "Das Fenster auf dem Computer selbst behält den vollen Zugriff ohne Passwort; Einstellungen, Werkzeuge, Sicherung, Firmware und Aktualisierung bleiben nur dort. Die Netzwerkverbindung ist unverschlüsseltes HTTP: Verwenden Sie sie nur in einem vertrauenswürdigen lokalen Netzwerk."
-        ]
-      },
-      {
-        "version": "0.6.68",
-        "title": "Unterhaltungsliste und Zustelldetails",
-        "changes": [
-          "Im Tab Nachrichten rücken favorisierte Unterhaltungen bei einer neuen Nachricht nach oben, die Vorschau zeigt die letzte Nachricht, und der Synchronisierungshinweis ist jetzt ein dezentes Symbol, getrennt vom Kontaktnamen.",
-          "Zustelldetails: Klicken Sie auf eine Nachricht, um die Anzahl der Hops, den letzten weiterleitenden Knoten, SNR und RSSI zu sehen, mit der Schaltfläche Route anzeigen (Traceroute) für den vollständigen Weg."
         ]
       }
     ],
@@ -444,6 +444,14 @@ window.PT2VHF_MESH_SITE = {
     "historyIntro": "Novità e correzioni del changelog ufficiale.",
     "changelog": [
       {
+        "version": "0.7.3",
+        "title": "Sostieni il progetto con il codice QR Pix",
+        "changes": [
+          "Sostieni il progetto: il Pix ora è una scheda con il marchio, il codice QR e la chiave sotto. Inquadra con la fotocamera dell’app della tua banca, inserisci l’importo e controlla il nome del beneficiario prima di confermare.",
+          "Sono stati rimossi il campo con la chiave e il pulsante per copiarla. La chiave sotto il codice QR resta selezionabile."
+        ]
+      },
+      {
         "version": "0.7.2",
         "title": "Aggiornamento automatico senza clic",
         "changes": [
@@ -475,14 +483,6 @@ window.PT2VHF_MESH_SITE = {
         "changes": [
           "Impostazioni → Sistema → Accesso dalla rete: apri Mesh Analyzer nel browser di altri computer e telefoni della tua rete e scegli, voce per voce, che cosa resta aperto a tutti, protetto da password o disattivato. I messaggi privati e l’invio via radio non sono mai aperti senza password.",
           "La finestra del computer stesso mantiene l’accesso completo senza password; impostazioni, strumenti, backup, firmware e aggiornamento restano solo lì. La connessione dalla rete è HTTP, senza crittografia: usala solo in una rete locale affidabile."
-        ]
-      },
-      {
-        "version": "0.6.68",
-        "title": "Elenco delle conversazioni e dettagli della consegna",
-        "changes": [
-          "Nella scheda Messaggi, le conversazioni preferite salgono in cima all’arrivo di un nuovo messaggio, l’anteprima mostra l’ultimo messaggio e l’avviso di sincronizzazione è diventato un’icona discreta, separata dal nome del contatto.",
-          "Dettagli della consegna: fai clic su un messaggio per vedere quanti salti ha fatto, l’ultimo nodo che lo ha ritrasmesso, SNR e RSSI, con il pulsante Mostra percorso (traceroute) per richiedere il percorso completo."
         ]
       }
     ],
@@ -526,6 +526,14 @@ window.PT2VHF_MESH_SITE = {
     "historyIntro": "根据项目官方更新日志整理的功能与修复。",
     "changelog": [
       {
+        "version": "0.7.3",
+        "title": "使用 Pix 二维码支持本项目",
+        "changes": [
+          "支持本项目：Pix 现在是一张卡片，包含标志、二维码和下方的密钥。用银行应用的摄像头扫描，输入金额，并在确认前核对收款人姓名。",
+          "密钥输入框和复制按钮已移除。二维码下方的密钥仍可选中。"
+        ]
+      },
+      {
         "version": "0.7.2",
         "title": "无需点击的自动更新",
         "changes": [
@@ -557,14 +565,6 @@ window.PT2VHF_MESH_SITE = {
         "changes": [
           "设置 → 系统 → 网络访问：让同一网络中的其他电脑和手机通过浏览器打开 Mesh Analyzer，并逐项选择对所有人开放、需要密码或关闭。私聊消息和通过电台发送永远不会在无密码的情况下开放。",
           "本机窗口仍可完整访问且无需密码；设置、工具、备份、固件和更新只保留在本机窗口。网络连接为未加密的 HTTP：请仅在可信的本地网络中使用。"
-        ]
-      },
-      {
-        "version": "0.6.68",
-        "title": "会话列表与送达详情",
-        "changes": [
-          "在“消息”选项卡中，收到新消息时收藏的会话会移到顶部，预览显示最新一条消息，同步提示改为一个不显眼的图标，不再紧跟在联系人名称之后。",
-          "送达详情：点击一条消息即可查看经过的跳数、最后转发的节点、SNR 和 RSSI，并可通过“查看路由（traceroute）”按钮请求完整路径。"
         ]
       }
     ],

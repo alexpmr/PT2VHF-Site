@@ -122,7 +122,7 @@
     },
     "mesh": {
       "name": "PT2VHF Mesh Analyzer",
-      "version": "0.7.2",
+      "version": "0.7.3",
       "page": "https://www.pt2vhf.com/mesh",
       "files": [
         {
@@ -130,10 +130,10 @@
           "counterKey": "win-setup-x64",
           "platform": "windows-x64",
           "architecture": "x64",
-          "name": "PT2VHF-Mesh-Analyzer-v0.7.2-Setup-Win10-Win11-x64.exe",
-          "url": "https://www.pt2vhf.com/downloads/mesh-analyzer/PT2VHF-Mesh-Analyzer-v0.7.2-Setup-Win10-Win11-x64.exe",
-          "size": 39463004,
-          "sha256": "a5b2d9d8585165cfd4fe39907cf9594933dabfcfd6abb7faa969bc0a10962b4f",
+          "name": "PT2VHF-Mesh-Analyzer-v0.7.3-Setup-Win10-Win11-x64.exe",
+          "url": "https://www.pt2vhf.com/downloads/mesh-analyzer/PT2VHF-Mesh-Analyzer-v0.7.3-Setup-Win10-Win11-x64.exe",
+          "size": 39465049,
+          "sha256": "002c01e5e50ed2c1493cef0a1f00e1ef27c52c3a52c77523dc3ccd8d048b22e6",
           "detail": "PT2VHF Mesh Analyzer x64"
         },
         {
@@ -141,10 +141,10 @@
           "counterKey": "win-portable-x64",
           "platform": "windows-x64",
           "architecture": "x64",
-          "name": "PT2VHF-Mesh-Analyzer-v0.7.2-Portable-Win10-Win11-x64.zip",
-          "url": "https://www.pt2vhf.com/downloads/mesh-analyzer/PT2VHF-Mesh-Analyzer-v0.7.2-Portable-Win10-Win11-x64.zip",
-          "size": 37218205,
-          "sha256": "cb8172ba098d38fda054fe17aaa2442825e7b3a7b2f06e62929cd46c89240350",
+          "name": "PT2VHF-Mesh-Analyzer-v0.7.3-Portable-Win10-Win11-x64.zip",
+          "url": "https://www.pt2vhf.com/downloads/mesh-analyzer/PT2VHF-Mesh-Analyzer-v0.7.3-Portable-Win10-Win11-x64.zip",
+          "size": 37220201,
+          "sha256": "99602f620d9cf0280ad612ff6c63eb29a4c6609f0dacb7a2c1b571fc6dda8f10",
           "detail": "PT2VHF Mesh Analyzer x64"
         },
         {
@@ -152,10 +152,10 @@
           "counterKey": "linux-tar-x64",
           "platform": "linux-x64",
           "architecture": "x64",
-          "name": "PT2VHF-Mesh-Analyzer-v0.7.2-Linux-x64.tar.gz",
-          "url": "https://www.pt2vhf.com/downloads/mesh-analyzer/PT2VHF-Mesh-Analyzer-v0.7.2-Linux-x64.tar.gz",
-          "size": 53289636,
-          "sha256": "7a7d99fc9cd61dc6c38cc1d2dc9461c2c284119d688bfff429a55a200704a7c4",
+          "name": "PT2VHF-Mesh-Analyzer-v0.7.3-Linux-x64.tar.gz",
+          "url": "https://www.pt2vhf.com/downloads/mesh-analyzer/PT2VHF-Mesh-Analyzer-v0.7.3-Linux-x64.tar.gz",
+          "size": 53289674,
+          "sha256": "20405f64b99afbb22151b19daee708120030d7ccc22b653378934370234b9fb7",
           "detail": "PT2VHF Mesh Analyzer x64"
         },
         {
@@ -163,10 +163,10 @@
           "counterKey": "linux-deb-x64",
           "platform": "linux-x64",
           "architecture": "x64",
-          "name": "PT2VHF-Mesh-Analyzer-v0.7.2-amd64.deb",
-          "url": "https://www.pt2vhf.com/downloads/mesh-analyzer/PT2VHF-Mesh-Analyzer-v0.7.2-amd64.deb",
-          "size": 53071954,
-          "sha256": "3e36aa939c41ff5186ef9e873fed7b03465ff1635ccd7272d2220e26148b4c1d",
+          "name": "PT2VHF-Mesh-Analyzer-v0.7.3-amd64.deb",
+          "url": "https://www.pt2vhf.com/downloads/mesh-analyzer/PT2VHF-Mesh-Analyzer-v0.7.3-amd64.deb",
+          "size": 53072602,
+          "sha256": "8a640dba52f8ed364811db4cce5113b3ab230ea94d9764da07699980e8286a44",
           "detail": "PT2VHF Mesh Analyzer x64"
         },
         {
@@ -174,10 +174,10 @@
           "counterKey": "mac-dmg-arm64",
           "platform": "macos-arm64",
           "architecture": "Apple Silicon",
-          "name": "PT2VHF-Mesh-Analyzer-v0.7.2-macOS-arm64.dmg",
-          "url": "https://www.pt2vhf.com/downloads/mesh-analyzer/PT2VHF-Mesh-Analyzer-v0.7.2-macOS-arm64.dmg",
-          "size": 40231421,
-          "sha256": "f654e6f402f20f48ee241d16f6c76185273400c0596e859733ffa52b5b17aa6b",
+          "name": "PT2VHF-Mesh-Analyzer-v0.7.3-macOS-arm64.dmg",
+          "url": "https://www.pt2vhf.com/downloads/mesh-analyzer/PT2VHF-Mesh-Analyzer-v0.7.3-macOS-arm64.dmg",
+          "size": 40233424,
+          "sha256": "c9ff3fd6304039f7af5cf01e8bf318880d16b4cbce741f5acd515b37f74d8a34",
           "detail": "PT2VHF Mesh Analyzer Apple Silicon"
         },
         {
@@ -185,14 +185,14 @@
           "counterKey": "mac-dmg-x64",
           "platform": "macos-x64",
           "architecture": "Intel",
-          "name": "PT2VHF-Mesh-Analyzer-v0.7.2-macOS-x64.dmg",
-          "url": "https://www.pt2vhf.com/downloads/mesh-analyzer/PT2VHF-Mesh-Analyzer-v0.7.2-macOS-x64.dmg",
-          "size": 40305797,
-          "sha256": "465d467d319bb5640f4665cb6df58deb46bd33615f5bfd50a92aac3cf0506679",
+          "name": "PT2VHF-Mesh-Analyzer-v0.7.3-macOS-x64.dmg",
+          "url": "https://www.pt2vhf.com/downloads/mesh-analyzer/PT2VHF-Mesh-Analyzer-v0.7.3-macOS-x64.dmg",
+          "size": 40358344,
+          "sha256": "70861232bbb0603bfee939ddc950842e60a2653fa49ba567d958be5bc89cb2e1",
           "detail": "PT2VHF Mesh Analyzer Intel"
         }
       ],
-      "developmentVersion": "0.7.2",
+      "developmentVersion": "0.7.3",
       "releaseStatus": "Seis instaladores oficiais validados.",
       "updateEndpoint": "https://www.pt2vhf.com/update.php?product=mesh",
       "plannedFiles": [
@@ -200,42 +200,42 @@
           "category": "windows-installer",
           "counterKey": "win-setup-x64",
           "architecture": "x64",
-          "name": "PT2VHF-Mesh-Analyzer-v0.7.2-Setup-Win10-Win11-x64.exe"
+          "name": "PT2VHF-Mesh-Analyzer-v0.7.3-Setup-Win10-Win11-x64.exe"
         },
         {
           "category": "windows-portable",
           "counterKey": "win-portable-x64",
           "architecture": "x64",
-          "name": "PT2VHF-Mesh-Analyzer-v0.7.2-Portable-Win10-Win11-x64.zip"
+          "name": "PT2VHF-Mesh-Analyzer-v0.7.3-Portable-Win10-Win11-x64.zip"
         },
         {
           "category": "linux-targz",
           "counterKey": "linux-tar-x64",
           "architecture": "x64",
-          "name": "PT2VHF-Mesh-Analyzer-v0.7.2-Linux-x64.tar.gz"
+          "name": "PT2VHF-Mesh-Analyzer-v0.7.3-Linux-x64.tar.gz"
         },
         {
           "category": "linux-deb",
           "counterKey": "linux-deb-x64",
           "architecture": "x64",
-          "name": "PT2VHF-Mesh-Analyzer-v0.7.2-amd64.deb"
+          "name": "PT2VHF-Mesh-Analyzer-v0.7.3-amd64.deb"
         },
         {
           "category": "macos",
           "counterKey": "mac-dmg-arm64",
           "architecture": "Apple Silicon",
-          "name": "PT2VHF-Mesh-Analyzer-v0.7.2-macOS-arm64.dmg"
+          "name": "PT2VHF-Mesh-Analyzer-v0.7.3-macOS-arm64.dmg"
         },
         {
           "category": "macos",
           "counterKey": "mac-dmg-x64",
           "architecture": "Intel",
-          "name": "PT2VHF-Mesh-Analyzer-v0.7.2-macOS-x64.dmg"
+          "name": "PT2VHF-Mesh-Analyzer-v0.7.3-macOS-x64.dmg"
         }
       ],
       "ciUrl": "https://github.com/alexpmr/PT2VHF-Mesh-Analyzer/actions",
       "date": "2026-12-03",
-      "notes": "Windows: com a atualização automática ligada, o aplicativo baixa a versão nova assim que a encontra e instala logo que o pacote é conferido, sem precisar clicar em \"Nova Versão\". O botão do topo mostra \"Atualizando...\" enquanto isso."
+      "notes": "Apoie o projeto: o Pix agora é um cartão com a marca, o QR Code e a chave embaixo. Aponte a câmera do aplicativo do seu banco, digite o valor e confira o nome do beneficiário. Saíram o campo com a chave e o botão de copiar."
     },
     "aprs": {
       "name": "PT2VHF APRS Client",
