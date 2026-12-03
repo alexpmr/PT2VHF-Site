@@ -2,6 +2,31 @@
 
 ## Pendentes
 
+### PENDENTE (03/12/2026) — PT2VHF Support no site: alinhar /apoie à tela da v0.7.1 do Mesh Analyzer
+
+Pedido do mantenedor: a tela "Apoie o projeto" deve seguir o desenho e o contrato da **tag v0.7.1** do
+PT2VHF Mesh Analyzer (o rascunho do PR alexpmr/PT2VHF-Site#68 segue a v0.7.0). Mesma configuração assinada
+(`/api/support.json` + `.sig`), mesma chave `c166fd0e203c8a4c`; nada novo.
+
+Critérios de aceite:
+- Pix mostra só a **chave Pix** (da configuração assinada, nunca fixa no código), em letra monoespaçada e fácil de
+  selecionar, com um único botão **Copiar chave Pix**, "Beneficiário esperado: NOME — CIDADE" e o aviso sempre visível
+  "Antes de confirmar o Pix, confira o nome e os dados do beneficiário apresentados pelo seu banco.".
+- Sem valores sugeridos, campo de valor, "Gerar Pix", QR Code, Pix Copia e Cola nem "Salvar QR Code"; o gerador de
+  BR Code/QR e a biblioteca de QR Code saem do site. `suggested_amounts` continua validado (esquema fechado).
+- Copiar usa a chave em memória, não o texto da tela; depois: "Chave Pix copiada. Cole no aplicativo do seu banco,
+  na opção Pix.". A chave não aparece em logs.
+- Marca Pix completa (imagem `supportPixMark` da v0.7.1, sem alteração), acima de "Chave Pix", 180 px, fundo branco
+  nos temas claro e escuro, sozinha na linha; faixa lateral Verde Pix (#77B6A8) no bloco.
+- Introdução em duas frases (a primeira em destaque); "Outras formas de contribuir" com Buy Me a Coffee e GitHub
+  Sponsors lado a lado (ícone, nome, descrição, servidor de destino); rodapé "Obrigado pelo apoio! 73 de PT2VHF" +
+  www.pt2vhf.com.
+- 7 idiomas do site; tema claro, escuro e celular sem rolagem horizontal.
+- Testes portados da referência (núcleo + interface em navegador real com chave descartável); lista de chaves
+  confiáveis = exatamente a de produção e revogadas vazia; CI verde; documentação; PR em rascunho, sem publicar.
+- Pendências a relatar: origem da imagem da marca Pix não conferida contra o arquivo do Banco Central (issue 249 do
+  Mesh Analyzer); necessidade de licença da marca para quem só recebe doações não confirmada em fonte oficial.
+
 ### IMPLEMENTADO, AGUARDANDO REVISÃO E PUBLICAÇÃO (03/12/2026) — PT2VHF Support no site: página "Apoie o projeto" (/apoie)
 
 - **Pedido do Alex:** levar ao site a tela "Apoie o projeto" (Pix, Buy Me a Coffee, GitHub Sponsors), portando o módulo do
