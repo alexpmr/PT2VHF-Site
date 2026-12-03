@@ -15,6 +15,7 @@ on:
       - 'scripts/test_support_*.cjs'
       - 'scripts/fixtures/support-*'
       - '.github/workflows/support-tests.yml'
+      - '.gitattributes'
   push:
     branches-ignore: [main]
     paths:
@@ -24,6 +25,7 @@ on:
       - 'api/**'
       - 'scripts/test_support_*.cjs'
       - '.github/workflows/support-tests.yml'
+      - '.gitattributes'
   workflow_dispatch:
 permissions:
   contents: read
