@@ -608,7 +608,8 @@ table.compare-table { width: 100%; border-collapse: collapse; min-width: 560px; 
 .support-pix { --pix:#77b6a8; border-left:4px solid var(--pix); }
 /* Marca Pix completa: 180 px (mínimo do manual: 145 px), proporção original, fundo branco em qualquer tema,
    sozinha na linha e com área livre; sem sombra, filtro, contorno ou transparência. */
-.support-pix-mark { display:block; width:180px; height:auto; margin:0 0 14px; background:#fff; border-radius:8px; box-shadow:none; filter:none; opacity:1; }
+.support-pix-qr { display:block; width:300px; max-width:100%; height:auto; margin:0 0 14px; background:#fff; border-radius:10px; }
+.support-pix-qr[hidden] { display:none; }
 .support-pix h2 { font-size:1.25rem; margin:0 0 12px; }
 .support-pix h2 .support-key { font:700 1em/1.3 "JetBrains Mono",ui-monospace,Consolas,Menlo,monospace; display:inline-block; max-width:100%; vertical-align:top; overflow-wrap:anywhere; color:var(--text); }
 .support-warning { padding:10px 12px; border-left:3px solid #d97706; background:var(--bg-alt); border-radius:6px; }

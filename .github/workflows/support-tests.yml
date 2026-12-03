@@ -7,7 +7,7 @@ on:
     paths:
       - 'support.html'
       - 'assets/js/support*.js'
-      - 'assets/img/pix-marca.png'
+      - 'assets/img/pix-qr.webp'
       - 'assets/js/main.js'
       - 'assets/js/contact-data.js'
       - 'assets/css/style.css'
@@ -20,7 +20,7 @@ on:
       - 'support.html'
       - 'assets/js/support*.js'
       - 'assets/css/style.css'
-      - 'assets/img/pix-marca.png'
+      - 'assets/img/pix-qr.webp'
       - 'api/**'
       - 'scripts/test_support_*.cjs'
       - '.github/workflows/support-tests.yml'

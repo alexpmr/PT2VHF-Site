@@ -2,14 +2,20 @@
 
 ## Pendentes
 
-### IMPLEMENTADO, AGUARDANDO PUBLICAÇÃO (03/12/2026) — /support: chave Pix ao lado de "Chave Pix", sem botão de copiar
+### IMPLEMENTADO, AGUARDANDO PUBLICAÇÃO (03/12/2026) — /support: QR Code Pix estático no lugar da marca e da chave
 
-- **Pedido do Alex:** tirar o recurso de copiar a chave Pix junto com o campo e colocar a chave ao lado de "Chave Pix".
-- **Feito:** saíram o campo com borda, o botão **Copiar chave Pix**, a mensagem de cópia e o código de cópia (com os
-  textos nos 7 idiomas). O título do bloco passou a ser "Chave Pix: <chave>", com a chave em letra monoespaçada; em
-  tela estreita (celular) a chave desce inteira para a linha de baixo. A chave continua vindo só da configuração
-  assinada, escrita como texto. Testes de interface atualizados (chave dentro do título e na mesma linha, nenhum botão
-  no bloco). Versões de cache de `style.css`, `support.js` e `support-ui.js` trocadas.
+- **Pedidos do Alex:** (1) tirar o recurso de copiar a chave Pix junto com o campo e pôr a chave ao lado de "Chave Pix";
+  (2) em seguida, tirar a marca Pix e a informação da chave e pôr a imagem enviada por ele (marca Pix, QR Code e chave).
+- **Feito:** saíram o campo, o botão **Copiar chave Pix**, a mensagem de cópia e o código de cópia (7 idiomas), e a
+  marca `pix-marca.png`. Entrou `assets/img/pix-qr.webp` (a imagem enviada, sem alteração), com 300 px. O QR Code foi
+  lido: BR Code estático, sem valor, CRC válido, chave igual à da configuração assinada, nome "ALEX PMR", cidade
+  "BRASILIA". A imagem só aparece quando a chave assinada é a do QR Code; senão a página mostra a chave em texto.
+  O título "Chave Pix: <chave>" fica para leitores de tela; texto alternativo "QR Code Pix" nos 7 idiomas. Novo teste
+  trava a imagem (SHA-256) e o conteúdo do QR Code; testes de interface atualizados; versões de cache trocadas.
+- **A conferir pelo Alex:** o nome no QR Code é "ALEX PMR" e a página mostra "Beneficiário esperado: Alex Rodrigues"
+  (da configuração assinada). O banco mostra o titular real da conta; se o nome esperado for outro, é preciso assinar
+  uma configuração nova. Ler o QR Code com o aplicativo do banco e conferir o beneficiário antes de divulgar.
+- **Ainda vale:** origem/licença da marca Pix (issue 249 do Mesh Analyzer), agora para a marca que está na imagem.
 
 ### PUBLICADO (03/12/2026) — Apoie o projeto: item do menu ao lado de Contato e endereço /support
 

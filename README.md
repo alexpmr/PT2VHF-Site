@@ -20,7 +20,7 @@ assets/img/              Favicon e imagem de compartilhamento
 downloads/<pasta>/        Arquivos de cada versão (prog-tool, prop-tool, mesh-analyzer, aprs-client, sat-tool, sdr-tool, qsl-analyzer)
 api/                     Configuração assinada da tela "Apoie o projeto" dos programas (docs/support-api.md)
 support.html               Página "Apoie o projeto" (PT2VHF Support no navegador; docs/support/README.md)
-assets/js/support*.js    Módulo de contribuições (assinatura Ed25519, chave Pix) e a tela; marca Pix em assets/img/pix-marca.png
+assets/js/support*.js    Módulo de contribuições (assinatura Ed25519, chave Pix) e a tela; QR Code Pix em assets/img/pix-qr.webp
 CNAME                    Domínio personalizado (www.pt2vhf.com)
 (deploy)                 Integração Git da Hostinger: cada push na main é publicado
 ```
@@ -203,7 +203,7 @@ python3 -m http.server 8000
 
 ## PT2VHF Support — página "Apoie o projeto" (03/12/2026)
 
-- Nova página **`/support`** com contribuição voluntária por Pix (chave Pix ao lado de "Chave Pix" e beneficiário esperado),
+- Nova página **`/support`** com contribuição voluntária por Pix (QR Code Pix estático e beneficiário esperado),
   Buy Me a Coffee e GitHub Sponsors, conforme a configuração assinada publicada em `api/` (hoje: Pix e Buy Me a Coffee).
   Desenho da tela igual ao da v0.7.1 do Mesh Analyzer: marca Pix, faixa Verde Pix, sem valores, QR Code nem Pix Copia
   e Cola (retirados na v0.7.1 por decisão do mantenedor).

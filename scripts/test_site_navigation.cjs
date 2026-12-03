@@ -65,9 +65,9 @@ const supportPage=load("support.html");
 assert(/class="site-nav-support" href="\/support" aria-current="page"/.test(supportPage));
 assert(!supportPage.includes("visit.js"),"A página de apoio não registra visitas");
 for(const script of ["/assets/js/support.js","/assets/js/support-ui.js"])assert(supportPage.includes(script+"?v="),"support: falta "+script);
-// Tela da v0.7.1: só a chave Pix, sem gerador de QR Code nem Pix Copia e Cola.
+// Sem gerador de QR Code nem Pix Copia e Cola no navegador: o QR Code é uma imagem estática do mantenedor.
 assert(!/qrcode|<canvas|<textarea|<input/.test(supportPage),"support: sobra do Pix Copia e Cola/QR Code");
-assert(supportPage.includes('src="/assets/img/pix-marca.png"'),"support: falta a marca Pix");
+assert(supportPage.includes('id="support-pix-qr"')&&!supportPage.includes("pix-qr.webp"),"support: a imagem do QR Code só recebe o endereço depois da verificação");
 assert(about.includes('href="/support"'),"Sobre: falta o convite para apoiar o projeto");
 assert(load("assets/js/main.js").includes('[".site-nav-support","navSupport"]'),"Menu Apoie o projeto sem tradução");
 // O coração do item vem do CSS (ícone antes do texto); o texto traduzido não repete o símbolo.

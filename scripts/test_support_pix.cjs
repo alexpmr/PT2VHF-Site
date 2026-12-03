@@ -9,6 +9,7 @@ const test = require("node:test");
 const assert = require("node:assert/strict");
 const fs = require("node:fs");
 const path = require("node:path");
+const crypto = require("node:crypto");
 
 const ROOT = path.resolve(__dirname, "..");
 const S = require(path.join(ROOT, "assets/js/support.js"));
@@ -50,6 +51,37 @@ test("valores sugeridos pela configuração: reais inteiros (validados, mas a te
   for (const value of [0, -5, 10001, 25.5, "25", true, null, 25n]) {
     throwsValue(() => pix.suggestedAmount(value), String(value));
   }
+});
+
+// QR Code Pix estático fornecido pelo mantenedor (03/12/2026). O conteúdo abaixo foi lido da imagem com o OpenCV
+// (QRCodeDetector e QRCodeDetectorAruco deram o mesmo texto). Se a imagem, a chave da configuração assinada ou a chave
+// que a página espera mudarem, este teste falha: é preciso gerar e ler de novo o QR Code.
+const QR_FILE = "assets/img/pix-qr.webp";
+const QR_SHA256 = "b1efdfc610073f7d434fece541792add1118e5bf58f400fab1499c08912c4fdb";
+const QR_PAYLOAD = "00020101021126390014br.gov.bcb.pix0117alexpmr@gmail.com5204000053039865802BR5908ALEX PMR6008BRASILIA62070503***6304141C";
+const tlv = (s) => { const out = []; for (let i = 0; i < s.length;) { const n = Number(s.slice(i + 2, i + 4));
+  out.push([s.slice(i, i + 2), s.slice(i + 4, i + 4 + n)]); i += 4 + n; } return out; };
+const crc16 = (s) => { let c = 0xffff; for (const b of Buffer.from(s)) { c ^= b << 8;
+  for (let k = 0; k < 8; k++) c = c & 0x8000 ? ((c << 1) ^ 0x1021) & 0xffff : (c << 1) & 0xffff; }
+  return c.toString(16).toUpperCase().padStart(4, "0"); };
+
+test("QR Code Pix estático: imagem fixa, BR Code válido, sem valor, mesma chave da configuração assinada", () => {
+  const image = fs.readFileSync(path.join(ROOT, QR_FILE));
+  assert.equal(crypto.createHash("sha256").update(image).digest("hex"), QR_SHA256, "imagem do QR Code trocada");
+  assert.equal(crc16(QR_PAYLOAD.slice(0, -4)), QR_PAYLOAD.slice(-4), "CRC do BR Code");
+  const fields = new Map(tlv(QR_PAYLOAD));
+  assert.equal(fields.get("00"), "01");
+  assert.equal(fields.get("01"), "11", "QR Code estático");
+  assert.equal(fields.has("54"), false, "sem valor fixo");
+  assert.equal(fields.get("53"), "986");
+  const account = new Map(tlv(fields.get("26")));
+  assert.equal(account.get("00"), "br.gov.bcb.pix");
+  const signed = JSON.parse(fs.readFileSync(path.join(ROOT, "api/support.json"), "utf8"));
+  assert.equal(account.get("01"), signed.pix.key, "chave do QR Code = chave da configuração assinada");
+  assert.equal(pix.keyType(account.get("01")), "email");
+  const ui = fs.readFileSync(path.join(ROOT, "assets/js/support-ui.js"), "utf8");
+  assert.equal(/var QR = \{ src: "\/assets\/img\/pix-qr\.webp\?v=\d+", key: "([^"]+)" \};/.exec(ui)?.[1], account.get("01"),
+    "chave que a página espera no QR Code");
 });
 
 test("sem gerador de Pix Copia e Cola nem QR Code (retirados na v0.7.1)", () => {
