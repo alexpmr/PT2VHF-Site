@@ -2,7 +2,7 @@
 
 ## Pendentes
 
-### IMPLEMENTADO, AGUARDANDO REVISÃO E PUBLICAÇÃO (03/12/2026) — Apoie o projeto: item do menu ao lado de Contato e endereço /support
+### PUBLICADO (03/12/2026) — Apoie o projeto: item do menu ao lado de Contato e endereço /support
 
 - **Pedido do Alex:** a página de contribuição fica no menu superior, ao lado de Contato, no mesmo nível, e aparece no
   idioma selecionado — o item do menu e a página inteira. Endereço sugerido: `https://www.pt2vhf.com/support`.
@@ -16,9 +16,19 @@
 - **Pedido seguinte (03/12/2026):** ícone de coração antes da opção do menu. Feito: coração vermelho (o mesmo do título
   da página) desenhado pelo CSS antes do texto, em todas as páginas e idiomas; o texto traduzido não repete o símbolo e
   leitores de tela leem só o texto. Testado em `scripts/test_site_navigation.cjs` e `scripts/test_support_ui.cjs`.
-- **Pendência:** o `.htaccess` (rota e redirecionamento) só pode ser conferido na Hostinger, depois da publicação.
+- **Publicado (03/12/2026):** PR alexpmr/PT2VHF-Site#68, squash `507d500` na `main`. Conferido no endereço público
+  depois da implantação na Hostinger (cerca de 5 min): `/support` responde 200 com CSP, `X-Frame-Options: DENY`,
+  `Referrer-Policy: no-referrer` e `nosniff`; `/apoie` e `/support.html` redirecionam (301) para `/support`;
+  `support.js`, `support-ui.js`, `style.css`, `contact-data.js` e `api/support.json(.sig)` no ar idênticos ao
+  repositório; a marca Pix é recomprimida pela CDN da Hostinger sem perda (pixels idênticos, SHA-256 do arquivo
+  diferente); menu com "Apoie o projeto" logo depois de Contato em /, /sobre, /contato, /mesh e /speed. No Chromium,
+  com a rede real e a chave de produção: chave Pix, beneficiário e Buy Me a Coffee exibidos, GitHub Sponsors oculto,
+  marca com 180 px, coração no menu, troca para inglês, sem erros no console.
+- **Pendências que só o Alex pode fazer:** copiar a chave pela página, colar no aplicativo do banco e conferir o
+  beneficiário; conferir a origem da imagem da marca Pix (issue 249 do Mesh Analyzer) e a necessidade de licença;
+  renovar a configuração assinada antes de 02/03/2027.
 
-### IMPLEMENTADO, AGUARDANDO REVISÃO E PUBLICAÇÃO (03/12/2026) — PT2VHF Support no site: alinhar /support à tela da v0.7.1 do Mesh Analyzer
+### PUBLICADO (03/12/2026) — PT2VHF Support no site: alinhar /support à tela da v0.7.1 do Mesh Analyzer
 
 Pedido do mantenedor: a tela "Apoie o projeto" deve seguir o desenho e o contrato da **tag v0.7.1** do
 PT2VHF Mesh Analyzer (o rascunho do PR alexpmr/PT2VHF-Site#68 segue a v0.7.0). Mesma configuração assinada
@@ -50,7 +60,7 @@ Critérios de aceite:
 - **Pendência que só o Alex pode fazer:** depois da publicação, copiar a chave Pix pela página, colar no aplicativo do
   banco e conferir o nome do beneficiário antes de confirmar.
 
-### IMPLEMENTADO, AGUARDANDO REVISÃO E PUBLICAÇÃO (03/12/2026) — PT2VHF Support no site: página "Apoie o projeto" (/support)
+### PUBLICADO (03/12/2026) — PT2VHF Support no site: página "Apoie o projeto" (/support)
 
 - **Pedido do Alex:** levar ao site a tela "Apoie o projeto" (Pix, Buy Me a Coffee, GitHub Sponsors), portando o módulo do
   PT2VHF Mesh Analyzer v0.7.0 (`mesh_analyzer/support/`, tag `v0.7.0`) para a tecnologia do site (HTML + JavaScript no
