@@ -31,6 +31,15 @@ window.PT2VHF_MESH_SITE = {
     "historyIntro": "Novidades e correções documentadas no changelog oficial do projeto.",
     "changelog": [
       {
+        "version": "0.7.1",
+        "title": "Tela de apoio mais simples e correções no Linux",
+        "changes": [
+          "Apoie o projeto: a tela ficou mais simples. O Pix agora é a chave Pix, com o botão de copiar e o nome do beneficiário para conferir no banco. Saíram os valores, o \"Gerar Pix\" e o QR Code.",
+          "Linux: ao abrir, o aplicativo deixou de mostrar o erro falso \"Não foi possível iniciar a janela desktop … Reinstale o aplicativo\". No Linux ele abre no navegador padrão, de propósito.",
+          "Correção: um pedido que não é HTTP na porta do aplicativo (por exemplo, um navegador tentando HTTPS) recebe \"400\" em vez de encher o terminal de mensagens de erro."
+        ]
+      },
+      {
         "version": "0.7.0",
         "title": "Apoie o projeto",
         "changes": [
@@ -61,14 +70,6 @@ window.PT2VHF_MESH_SITE = {
         "changes": [
           "Nova tela de abertura igual à do PT2VHF SDR Tool, com o banner Powered by www.PT2VHF.com; sem contador de tempo, fecha pelo botão Fechar.",
           "Opção Procurar versão nova automaticamente em Configurações → Sistema; desmarcada, o app só procura quando você clica em Verificar agora."
-        ]
-      },
-      {
-        "version": "0.6.66",
-        "title": "Atualização automática e nova tela de abertura",
-        "changes": [
-          "No Windows, quando sai uma versão nova no site oficial, o app baixa, confere, fecha, instala e reabre sozinho; espera terminar gravação de firmware, Mesh Gateway ou análise de cobertura e pode ser desligado em Configurações → Sistema.",
-          "Nova tela de abertura no padrão dos programas PT2VHF e, uma vez por versão, o popup Novidades da versão com o que mudou."
         ]
       }
     ],
@@ -113,6 +114,15 @@ window.PT2VHF_MESH_SITE = {
     "historyIntro": "Updates and fixes documented in the official project changelog.",
     "changelog": [
       {
+        "version": "0.7.1",
+        "title": "Simpler support screen and Linux fixes",
+        "changes": [
+          "Support the project: the screen is simpler. Pix is now the Pix key, with a copy button and the recipient’s name to check in your banking app. The amounts, \"Generate Pix\" and the QR code were removed.",
+          "Linux: on startup the app no longer shows the false error \"Não foi possível iniciar a janela desktop … Reinstale o aplicativo\". On Linux it opens in the default browser, by design.",
+          "Fix: a request that is not HTTP on the app’s port (for example, a browser trying HTTPS) gets a \"400\" instead of filling the terminal with error messages."
+        ]
+      },
+      {
         "version": "0.7.0",
         "title": "Support the project",
         "changes": [
@@ -143,14 +153,6 @@ window.PT2VHF_MESH_SITE = {
         "changes": [
           "New welcome screen matching PT2VHF SDR Tool, with the Powered by www.PT2VHF.com banner; no countdown, it closes with the Close button.",
           "Check for new versions automatically option in Settings → System; unchecked, the app only checks when you click Check now."
-        ]
-      },
-      {
-        "version": "0.6.66",
-        "title": "Automatic updates and new welcome screen",
-        "changes": [
-          "On Windows, when a new version is published on the official website, the app downloads it, verifies it, closes, installs and reopens by itself; it waits for firmware flashing, Mesh Gateway or coverage analysis to finish and can be turned off in Settings → System.",
-          "New welcome screen in the PT2VHF style and, once per version, a What's new popup listing the changes."
         ]
       }
     ],
@@ -195,6 +197,15 @@ window.PT2VHF_MESH_SITE = {
     "historyIntro": "Novedades y correcciones del registro oficial del proyecto.",
     "changelog": [
       {
+        "version": "0.7.1",
+        "title": "Pantalla de apoyo más sencilla y correcciones en Linux",
+        "changes": [
+          "Apoye el proyecto: la pantalla es más sencilla. El Pix ahora es la clave Pix, con el botón de copiar y el nombre del beneficiario para verificar en su banco. Se quitaron los valores, \"Generar Pix\" y el código QR.",
+          "Linux: al abrir, la aplicación ya no muestra el error falso \"Não foi possível iniciar a janela desktop … Reinstale o aplicativo\". En Linux se abre en el navegador predeterminado, a propósito.",
+          "Corrección: una petición que no es HTTP en el puerto de la aplicación (por ejemplo, un navegador intentando HTTPS) recibe \"400\" en lugar de llenar el terminal de mensajes de error."
+        ]
+      },
+      {
         "version": "0.7.0",
         "title": "Apoye el proyecto",
         "changes": [
@@ -225,14 +236,6 @@ window.PT2VHF_MESH_SITE = {
         "changes": [
           "Nueva pantalla de inicio igual a la de PT2VHF SDR Tool, con el banner Powered by www.PT2VHF.com; sin cuenta regresiva, se cierra con el botón Cerrar.",
           "Opción Buscar versiones nuevas automáticamente en Configuración → Sistema; desmarcada, la aplicación solo busca al hacer clic en Verificar ahora."
-        ]
-      },
-      {
-        "version": "0.6.66",
-        "title": "Actualización automática y nueva pantalla de inicio",
-        "changes": [
-          "En Windows, cuando se publica una versión nueva en el sitio oficial, la aplicación la descarga, la verifica, se cierra, la instala y se vuelve a abrir sola; espera a que terminen la grabación de firmware, Mesh Gateway o el análisis de cobertura y se puede desactivar en Configuración → Sistema.",
-          "Nueva pantalla de inicio al estilo PT2VHF y, una vez por versión, la ventana Novedades de la versión con los cambios."
         ]
       }
     ],
@@ -277,6 +280,15 @@ window.PT2VHF_MESH_SITE = {
     "historyIntro": "Améliorations et correctifs consignés dans le changelog officiel.",
     "changelog": [
       {
+        "version": "0.7.1",
+        "title": "Écran de soutien simplifié et corrections sous Linux",
+        "changes": [
+          "Soutenez le projet : l’écran est plus simple. Le Pix est maintenant la clé Pix, avec le bouton pour la copier et le nom du bénéficiaire à vérifier dans votre banque. Les montants, « Générer Pix » et le code QR ont été retirés.",
+          "Linux : au démarrage, l’application n’affiche plus la fausse erreur « Não foi possível iniciar a janela desktop … Reinstale o aplicativo ». Sous Linux, elle s’ouvre dans le navigateur par défaut, volontairement.",
+          "Correction : une requête qui n’est pas du HTTP sur le port de l’application (par exemple, un navigateur essayant HTTPS) reçoit « 400 » au lieu de remplir le terminal de messages d’erreur."
+        ]
+      },
+      {
         "version": "0.7.0",
         "title": "Soutenez le projet",
         "changes": [
@@ -307,14 +319,6 @@ window.PT2VHF_MESH_SITE = {
         "changes": [
           "Nouvel écran d'accueil identique à celui de PT2VHF SDR Tool, avec la bannière Powered by www.PT2VHF.com ; sans compte à rebours, il se ferme avec le bouton Fermer.",
           "Option Rechercher automatiquement les nouvelles versions dans Paramètres → Système ; décochée, l'application ne vérifie que lorsque vous cliquez sur Vérifier maintenant."
-        ]
-      },
-      {
-        "version": "0.6.66",
-        "title": "Mise à jour automatique et nouvel écran d'accueil",
-        "changes": [
-          "Sous Windows, lorsqu'une nouvelle version est publiée sur le site officiel, l'application la télécharge, la vérifie, se ferme, l'installe et se relance seule ; elle attend la fin d'un flashage de firmware, du Mesh Gateway ou d'une analyse de couverture et peut être désactivée dans Paramètres → Système.",
-          "Nouvel écran d'accueil au style PT2VHF et, une fois par version, une fenêtre Nouveautés présentant les changements."
         ]
       }
     ],
@@ -358,6 +362,15 @@ window.PT2VHF_MESH_SITE = {
     "historyIntro": "Änderungen und Fehlerbehebungen aus dem offiziellen Changelog.",
     "changelog": [
       {
+        "version": "0.7.1",
+        "title": "Einfacherer Unterstützungsbildschirm und Linux-Korrekturen",
+        "changes": [
+          "Projekt unterstützen: Der Bildschirm ist einfacher. Pix ist jetzt der Pix-Schlüssel, mit Schaltfläche zum Kopieren und dem Namen des Empfängers zur Prüfung in Ihrer Bank. Die Beträge, „Pix erzeugen“ und der QR-Code wurden entfernt.",
+          "Linux: Beim Start zeigt die Anwendung nicht mehr die falsche Fehlermeldung „Não foi possível iniciar a janela desktop … Reinstale o aplicativo“. Unter Linux öffnet sie sich absichtlich im Standardbrowser.",
+          "Korrektur: Eine Anfrage, die kein HTTP ist, am Port der Anwendung (zum Beispiel ein Browser, der HTTPS versucht) erhält „400“, statt das Terminal mit Fehlermeldungen zu füllen."
+        ]
+      },
+      {
         "version": "0.7.0",
         "title": "Projekt unterstützen",
         "changes": [
@@ -388,14 +401,6 @@ window.PT2VHF_MESH_SITE = {
         "changes": [
           "Neuer Startbildschirm wie im PT2VHF SDR Tool mit dem Banner „Powered by www.PT2VHF.com“; ohne Countdown, er wird mit der Schaltfläche Schließen geschlossen.",
           "Option „Automatisch nach neuen Versionen suchen“ unter Einstellungen → System; deaktiviert sucht die App nur, wenn Sie auf Jetzt prüfen klicken."
-        ]
-      },
-      {
-        "version": "0.6.66",
-        "title": "Automatische Updates und neuer Startbildschirm",
-        "changes": [
-          "Unter Windows lädt die App eine neue Version von der offiziellen Website herunter, prüft sie, schließt sich, installiert sie und startet von selbst neu; sie wartet, bis Firmware-Flashen, Mesh Gateway oder Abdeckungsanalyse abgeschlossen sind, und lässt sich unter Einstellungen → System abschalten.",
-          "Neuer Startbildschirm im PT2VHF-Stil und einmal pro Version ein Fenster „Neuigkeiten“ mit den Änderungen."
         ]
       }
     ],
@@ -439,6 +444,15 @@ window.PT2VHF_MESH_SITE = {
     "historyIntro": "Novità e correzioni del changelog ufficiale.",
     "changelog": [
       {
+        "version": "0.7.1",
+        "title": "Schermata di sostegno più semplice e correzioni su Linux",
+        "changes": [
+          "Sostieni il progetto: la schermata è più semplice. Il Pix ora è la chiave Pix, con il pulsante per copiarla e il nome del beneficiario da controllare nella tua banca. Sono stati rimossi gli importi, \"Genera Pix\" e il codice QR.",
+          "Linux: all’avvio l’applicazione non mostra più il falso errore \"Não foi possível iniciar a janela desktop … Reinstale o aplicativo\". Su Linux si apre nel browser predefinito, di proposito.",
+          "Correzione: una richiesta che non è HTTP sulla porta dell’applicazione (per esempio, un browser che tenta HTTPS) riceve \"400\" invece di riempire il terminale di messaggi di errore."
+        ]
+      },
+      {
         "version": "0.7.0",
         "title": "Sostieni il progetto",
         "changes": [
@@ -469,14 +483,6 @@ window.PT2VHF_MESH_SITE = {
         "changes": [
           "Nuova schermata iniziale uguale a quella di PT2VHF SDR Tool, con il banner Powered by www.PT2VHF.com; senza conto alla rovescia, si chiude con il pulsante Chiudi.",
           "Opzione Cerca automaticamente nuove versioni in Impostazioni → Sistema; se disattivata, l'app controlla solo quando fai clic su Verifica ora."
-        ]
-      },
-      {
-        "version": "0.6.66",
-        "title": "Aggiornamento automatico e nuova schermata di benvenuto",
-        "changes": [
-          "Su Windows, quando sul sito ufficiale esce una nuova versione, l'app la scarica, la verifica, si chiude, la installa e si riapre da sola; attende la fine del flash del firmware, del Mesh Gateway o dell'analisi di copertura e si può disattivare in Impostazioni → Sistema.",
-          "Nuova schermata di benvenuto in stile PT2VHF e, una volta per versione, la finestra Novità con le modifiche."
         ]
       }
     ],
@@ -520,6 +526,15 @@ window.PT2VHF_MESH_SITE = {
     "historyIntro": "根据项目官方更新日志整理的功能与修复。",
     "changelog": [
       {
+        "version": "0.7.1",
+        "title": "更简洁的支持界面和 Linux 修复",
+        "changes": [
+          "支持本项目：界面更简洁。Pix 现在只显示 Pix 密钥、复制按钮和收款人姓名，便于在银行应用中核对。金额选项、“生成 Pix”和二维码已移除。",
+          "Linux：启动时不再显示虚假错误“Não foi possível iniciar a janela desktop … Reinstale o aplicativo”。在 Linux 上，本应用按设计在默认浏览器中打开。",
+          "修复：发到本应用端口的非 HTTP 请求（例如浏览器尝试 HTTPS）现在返回“400”，不再让终端充满错误信息。"
+        ]
+      },
+      {
         "version": "0.7.0",
         "title": "支持本项目",
         "changes": [
@@ -550,14 +565,6 @@ window.PT2VHF_MESH_SITE = {
         "changes": [
           "新的启动界面与 PT2VHF SDR Tool 相同，显示 Powered by www.PT2VHF.com 横幅；没有倒计时，点击“关闭”按钮关闭。",
           "“设置 → 系统”中新增“自动检查新版本”选项；取消勾选后，只有点击“立即检查”时才会检查。"
-        ]
-      },
-      {
-        "version": "0.6.66",
-        "title": "自动更新与新的启动界面",
-        "changes": [
-          "在 Windows 上，官方网站发布新版本后，应用会自动下载、校验、关闭、安装并重新打开；会等待固件烧录、Mesh Gateway 或覆盖分析结束，可在“设置 → 系统”中关闭。",
-          "采用 PT2VHF 风格的新启动界面，并且每个版本只显示一次“新版本内容”弹窗。"
         ]
       }
     ],
