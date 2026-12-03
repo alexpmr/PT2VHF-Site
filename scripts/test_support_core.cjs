@@ -950,7 +950,7 @@ test("nenhuma chave privada versionada no repositório", () => {
   for (const file of files.filter((f) => textual.test(f) || /(^|\/)\.htaccess$/.test(f))) {
     let text;
     try { text = fs.readFileSync(path.join(ROOT, file), "utf8"); } catch (e) { continue; }
-    assert.ok(!text.includes("PRIVATE KEY-----"), file);
+    assert.ok(!text.includes(["PRIVATE", "KEY-----"].join(" ")), file);   // montado aqui para não achar a si mesmo
     assert.ok(!/"kty"\s*:\s*"OKP"[^}]*"d"\s*:/.test(text), file + " (JWK privada)");
   }
 });

@@ -48,7 +48,24 @@ for(const lang of ["pt","en","es","fr","de","it","zh"]){
  }
 }
 const ht=load(".htaccess");
-assert(/\(aprs\|android\|prop\|mesh\|sat\|(?:sdr\|)?prog\|qsl\|contato\|sobre(?:\|privacidade)?\)\/\?/.test(ht),"Falta rota /contato, /sobre, /qsl ou /android");
+assert(/\(aprs\|android\|prop\|mesh\|sat\|(?:sdr\|)?prog\|qsl\|contato\|sobre(?:\|privacidade)?(?:\|apoie)?\)\/\?/.test(ht),"Falta rota /contato, /sobre, /qsl ou /android");
+// PT2VHF Support: botão "Apoie o projeto" no menu de todas as páginas, rota /apoie e textos nos sete idiomas.
+assert(/RewriteRule \^\([a-z|]*\|apoie\)\/\?\$ \$1\.html \[END,NC\]/.test(ht),"Falta a rota /apoie");
+for(const file of fs.readdirSync(root).filter((f)=>f.endsWith(".html"))){
+ const s=load(file);
+ if(!s.includes('class="site-nav"'))continue;
+ assert(s.includes('<a class="site-nav-support" href="/apoie"'),file+": botão Apoie o projeto ausente no menu");
+ // Só a própria página /apoie carrega o módulo: nenhuma outra página consulta a configuração de apoio.
+ assert.equal(/support(?:-ui)?\.js/.test(s),file==="apoie.html",file+": carregamento do módulo de apoio");
+}
+const supportPage=load("apoie.html");
+assert(/class="site-nav-support" href="\/apoie" aria-current="page"/.test(supportPage));
+assert(!supportPage.includes("visit.js"),"A página de apoio não registra visitas");
+for(const script of ["/assets/js/vendor/qrcode-generator-2.0.4.js","/assets/js/support.js","/assets/js/support-ui.js"])assert(supportPage.includes(script+"?v="),"apoie: falta "+script);
+assert(about.includes('href="/apoie"'),"Sobre: falta o convite para apoiar o projeto");
+assert(load("assets/js/main.js").includes('[".site-nav-support","navSupport"]'),"Menu Apoie o projeto sem tradução");
+for(const lang of ["pt","en","es","fr","de","it","zh"])for(const key of ["navSupport","supportCtaText","supportCtaButton"])assert(data[lang]?.[key],lang+": faltando "+key);
+assert(load("sitemap.xml").includes("<loc>https://www.pt2vhf.com/apoie</loc>"),"sitemap sem /apoie");
 const siteJs=load("assets/js/main.js");
 // Idioma = navegador; a troca manual vale para a aba inteira (sessionStorage), em qualquer página.
 assert(siteJs.includes("navigator.languages"),"Idioma deve seguir a lista de idiomas do navegador");
