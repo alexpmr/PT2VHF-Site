@@ -294,6 +294,12 @@ async function screenshot(page, name, options) {
         const raw = Buffer.from(JSON.stringify(doc)); return signedTest({ config: raw, signature: sign(raw) });
       })()]
     ]) {
+      // O Playwright não consegue simular resposta 3xx no WebKit (route.fulfill recusa); esse caso roda no Chromium,
+      // no Firefox e no teste do núcleo. Fica registrado como não executado, nunca como aprovado.
+      if (name === "redirecionamento" && ENGINE === "webkit") {
+        console.log("# não executado no WebKit: recusado (redirecionamento) — o Playwright não simula 3xx neste motor");
+        continue;
+      }
       const { context, log } = await newContext(browser, scenario);
       const page = await openSupport(context);
       assert.equal(await page.textContent("#support-status"), UNAVAILABLE, name);
