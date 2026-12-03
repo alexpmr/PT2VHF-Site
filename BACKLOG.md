@@ -2,6 +2,90 @@
 
 ## Pendentes
 
+### IMPLEMENTADO, AGUARDANDO REVISÃO E PUBLICAÇÃO (03/12/2026) — Apoie o projeto: item do menu ao lado de Contato e endereço /support
+
+- **Pedido do Alex:** a página de contribuição fica no menu superior, ao lado de Contato, no mesmo nível, e aparece no
+  idioma selecionado — o item do menu e a página inteira. Endereço sugerido: `https://www.pt2vhf.com/support`.
+- **Feito:** o item "♥ Apoie o projeto" deixou de ser um botão com borda e cor próprias: tem o mesmo estilo dos outros
+  itens (e o mesmo destaque de página atual), logo depois de Contato, em todas as páginas. Em telas de 761 a 900 px os
+  itens ficam um pouco mais juntos em vez de esconder "Início". A página passou para `/support` (`support.html`);
+  `/apoie` leva para `/support` (301). O idioma escolhido em qualquer página vale para o menu e para a página inteira.
+- **Testes:** `scripts/test_site_navigation.cjs` (posição depois de Contato, rota, redirecionamento) e
+  `scripts/test_support_ui.cjs` (mesmo estilo dos itens do menu; idioma escolhido em /contato vale para /support, sem
+  texto em português, em 6 idiomas). O menu cabe numa linha de 761 a 1440 px nos 7 idiomas.
+- **Pedido seguinte (03/12/2026):** ícone de coração antes da opção do menu. Feito: coração vermelho (o mesmo do título
+  da página) desenhado pelo CSS antes do texto, em todas as páginas e idiomas; o texto traduzido não repete o símbolo e
+  leitores de tela leem só o texto. Testado em `scripts/test_site_navigation.cjs` e `scripts/test_support_ui.cjs`.
+- **Pendência:** o `.htaccess` (rota e redirecionamento) só pode ser conferido na Hostinger, depois da publicação.
+
+### IMPLEMENTADO, AGUARDANDO REVISÃO E PUBLICAÇÃO (03/12/2026) — PT2VHF Support no site: alinhar /support à tela da v0.7.1 do Mesh Analyzer
+
+Pedido do mantenedor: a tela "Apoie o projeto" deve seguir o desenho e o contrato da **tag v0.7.1** do
+PT2VHF Mesh Analyzer (o rascunho do PR alexpmr/PT2VHF-Site#68 segue a v0.7.0). Mesma configuração assinada
+(`/api/support.json` + `.sig`), mesma chave `c166fd0e203c8a4c`; nada novo.
+
+Critérios de aceite:
+- Pix mostra só a **chave Pix** (da configuração assinada, nunca fixa no código), em letra monoespaçada e fácil de
+  selecionar, com um único botão **Copiar chave Pix**, "Beneficiário esperado: NOME — CIDADE" e o aviso sempre visível
+  "Antes de confirmar o Pix, confira o nome e os dados do beneficiário apresentados pelo seu banco.".
+- Sem valores sugeridos, campo de valor, "Gerar Pix", QR Code, Pix Copia e Cola nem "Salvar QR Code"; o gerador de
+  BR Code/QR e a biblioteca de QR Code saem do site. `suggested_amounts` continua validado (esquema fechado).
+- Copiar usa a chave em memória, não o texto da tela; depois: "Chave Pix copiada. Cole no aplicativo do seu banco,
+  na opção Pix.". A chave não aparece em logs.
+- Marca Pix completa (imagem `supportPixMark` da v0.7.1, sem alteração), acima de "Chave Pix", 180 px, fundo branco
+  nos temas claro e escuro, sozinha na linha; faixa lateral Verde Pix (#77B6A8) no bloco.
+- Introdução em duas frases (a primeira em destaque); "Outras formas de contribuir" com Buy Me a Coffee e GitHub
+  Sponsors lado a lado (ícone, nome, descrição, servidor de destino); rodapé "Obrigado pelo apoio! 73 de PT2VHF" +
+  www.pt2vhf.com.
+- 7 idiomas do site; tema claro, escuro e celular sem rolagem horizontal.
+- Testes portados da referência (núcleo + interface em navegador real com chave descartável); lista de chaves
+  confiáveis = exatamente a de produção e revogadas vazia; CI verde; documentação; PR em rascunho, sem publicar.
+- Pendências a relatar: origem da imagem da marca Pix não conferida contra o arquivo do Banco Central (issue 249 do
+  Mesh Analyzer); necessidade de licença da marca para quem só recebe doações não confirmada em fonte oficial.
+- **Implementado (03/12/2026):** mesma branch e mesmo PR rascunho (#68). Núcleo: a situação devolve a chave Pix só
+  depois da validação; gerador de BR Code/QR e biblioteca qrcode-generator removidos. Página: desenho da v0.7.1, marca
+  Pix em `assets/img/pix-marca.png` (bytes iguais aos da referência). Testes: `scripts/test_support_pix.cjs`,
+  `scripts/test_support_core.cjs`, `scripts/test_support_ui.cjs` (portado de `scripts/test_ui_v0700.cjs` da v0.7.1).
+  **Não publicado:** merge na `main` só com pedido explícito.
+- **Pendência que só o Alex pode fazer:** depois da publicação, copiar a chave Pix pela página, colar no aplicativo do
+  banco e conferir o nome do beneficiário antes de confirmar.
+
+### IMPLEMENTADO, AGUARDANDO REVISÃO E PUBLICAÇÃO (03/12/2026) — PT2VHF Support no site: página "Apoie o projeto" (/support)
+
+- **Pedido do Alex:** levar ao site a tela "Apoie o projeto" (Pix, Buy Me a Coffee, GitHub Sponsors), portando o módulo do
+  PT2VHF Mesh Analyzer v0.7.0 (`mesh_analyzer/support/`, tag `v0.7.0`) para a tecnologia do site (HTML + JavaScript no
+  navegador), com o mesmo contrato, a mesma configuração (`/api/support.json` + `.sig`) e a mesma chave pública
+  (`key_id` `c166fd0e203c8a4c`). Sem chave nova, configuração nova, endereço novo ou formato novo.
+- **Branch:** `feature/pt2vhf-support-site`. Entrega em PR rascunho, **sem merge e sem deploy** até pedido explícito.
+- **Critérios de aceite:**
+  1. Botão "♥ Apoie o projeto" visível no cabeçalho de todas as páginas e cartão na página Sobre; página `/support`.
+  2. Nada é consultado até a pessoa abrir `/support`; a consulta roda em segundo plano e nenhuma outra função do site
+     depende dela.
+  3. Download de `support.json` (até 16 KiB) e `support.json.sig` (até 1 KiB) só por HTTPS de `www.pt2vhf.com`, 8 s de
+     tempo limite, sem seguir redirecionamento, sem cookies e sem identificador.
+  4. Assinatura Ed25519 conferida pela Web Crypto API do navegador sobre os bytes recebidos, antes de ler o JSON;
+     algoritmo fixo; chaves confiáveis = exatamente a chave de produção; revogadas = lista vazia (teste obrigatório).
+  5. JSON estrito, esquema fechado, validade (`expires_at`, `issued_at` até 4 h à frente, até 366 dias) e versão
+     (rollback e replay recusados), iguais à referência.
+  6. Cache e estado no navegador gravados de forma atômica; falha de rede usa cache revalidado de até 24 h; falha de
+     segurança desabilita, apaga o cache e bloqueia até nova validação; nova consulta após 1 h; recuo de 60 s até 1 h;
+     sem chave embutida, nada de rede.
+  7. Endereços por comparação exata (GitHub Sponsors, Buy Me a Coffee, site), conferidos de novo no clique, abertos em
+     aba nova do navegador, com o nome do servidor ao lado.
+  8. *(Substituído pelo item da v0.7.1 acima: a tela mostra só a chave Pix.)* Pix Copia e Cola e QR Code gerados no navegador, idênticos caractere por caractere à referência
+     (`tests/test_support_pix.py`), valores em decimal exato, sugeridos, digitado de R$ 1,00 a R$ 10.000,00 e valor
+     livre; aviso do beneficiário sempre visível; cópia a partir do código em memória; nada sai do aparelho.
+  9. Textos nos 7 idiomas do site; dado recebido entra só como texto puro.
+  10. Sem fallback sem assinatura, sem criptografia própria, sem coleta de dados nem estatística na página `/support`.
+  11. Testes portados da referência (assinatura, JSON, esquema, validade, versão, cache, URLs, BR Code, logs) e teste
+      de interface no Chromium; suíte inteira do site rodada; CI do PR verde.
+  12. Documentação (`docs/support/`), README e backlog atualizados; relatório com o que não foi validado.
+- **Implementado (03/12/2026):** branch `feature/pt2vhf-support-site`, PR rascunho #68. Critérios 1 a 12 atendidos
+  com testes (`scripts/test_support_pix.cjs`, `scripts/test_support_core.cjs`, `scripts/test_support_ui.cjs`); a
+  página foi aberta no Chromium com os bytes reais de `api/` e a chave de produção, mostrando Pix e Buy Me a Coffee.
+  Detalhes e riscos: `docs/support/README.md`. **Não publicado:** merge na `main` só com pedido explícito.
+- **Pendência:** substituída pela do item da v0.7.1 acima (colar a chave Pix no aplicativo do banco).
+
 ### FEITO (02/12/2026) — PT2VHF Support: configuração assinada publicada em /api/
 
 - **Pedido do Alex:** preparar o site para a tela "Apoie o projeto" (Pix, Buy Me a Coffee, GitHub Sponsors), que será

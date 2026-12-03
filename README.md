@@ -19,6 +19,8 @@ assets/js/main.js        Lê updates.json e monta a visão geral e a seção de 
 assets/img/              Favicon e imagem de compartilhamento
 downloads/<pasta>/        Arquivos de cada versão (prog-tool, prop-tool, mesh-analyzer, aprs-client, sat-tool, sdr-tool, qsl-analyzer)
 api/                     Configuração assinada da tela "Apoie o projeto" dos programas (docs/support-api.md)
+support.html               Página "Apoie o projeto" (PT2VHF Support no navegador; docs/support/README.md)
+assets/js/support*.js    Módulo de contribuições (assinatura Ed25519, chave Pix) e a tela; marca Pix em assets/img/pix-marca.png
 CNAME                    Domínio personalizado (www.pt2vhf.com)
 (deploy)                 Integração Git da Hostinger: cada push na main é publicado
 ```
@@ -198,6 +200,19 @@ Quando a conta do GitHub voltar, basta adicionar o remote `origin` e seguir a co
 python3 -m http.server 8000
 # abra http://localhost:8000
 ```
+
+## PT2VHF Support — página "Apoie o projeto" (03/12/2026)
+
+- Nova página **`/support`** com contribuição voluntária por Pix (chave Pix com botão de copiar e beneficiário esperado),
+  Buy Me a Coffee e GitHub Sponsors, conforme a configuração assinada publicada em `api/` (hoje: Pix e Buy Me a Coffee).
+  Desenho da tela igual ao da v0.7.1 do Mesh Analyzer: marca Pix, faixa Verde Pix, sem valores, QR Code nem Pix Copia
+  e Cola (retirados na v0.7.1 por decisão do mantenedor).
+- Botão **"♥ Apoie o projeto"** no menu de todas as páginas e convite na página Sobre, nos sete idiomas.
+- Porte do módulo do PT2VHF Mesh Analyzer v0.7.1, com o mesmo contrato e a mesma chave pública; a assinatura é
+  conferida pela Web Crypto do navegador. Sem coleta de dados, rastreamento ou analytics na página.
+- Testes: `node --test scripts/test_support_pix.cjs scripts/test_support_core.cjs` e `node scripts/test_support_ui.cjs`
+  (Playwright); CI em `.github/workflows/support-tests.yml`. Detalhes, diferenças e riscos:
+  [`docs/support/README.md`](docs/support/README.md).
 
 ## Catálogo de cinco programas (26/10/2026)
 

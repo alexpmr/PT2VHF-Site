@@ -151,7 +151,8 @@
         [".site-nav-home","navHome"],
         [".site-nav-projects-label","navProjects"],
         [".site-nav-about","navAbout"],
-        [".site-nav-contact","navContact"]
+        [".site-nav-contact","navContact"],
+        [".site-nav-support","navSupport"]
       ].forEach(function(pair){
         var element=document.querySelector(pair[0]);
         if(!element)return;
@@ -164,7 +165,7 @@
           element.appendChild(chevron);
           element.setAttribute("aria-label",siteLanguage.navProjects);
         } else {
-          element.textContent=siteLanguage[pair[1]];
+          if(siteLanguage[pair[1]])element.textContent=siteLanguage[pair[1]];
         }
       });
       if (!programId) {

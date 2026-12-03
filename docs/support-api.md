@@ -21,6 +21,8 @@ configuração sem assinatura válida é recusada, mesmo que a hospedagem seja a
   guardada por ele, fora do GitHub e fora da Hostinger.
 - Só os programas que trazem essa chave pública consultam estes endereços: o Mesh Analyzer a
   partir da v0.7.0, publicada em 02/12/2026.
+- A página `/support` do próprio site (03/12/2026, branch `feature/pt2vhf-support-site`) também lê estes
+  dois arquivos, no navegador de quem a abre, com a mesma chave pública: `docs/support/README.md`.
 
 ## Regras desta pasta
 
@@ -95,4 +97,4 @@ antigo seja republicado.
   `https://pt2vhf.com/api/support.json` (sem `www`) responde 301; os programas usam o endereço
   com `www`.
 - **Não validado:** a tela "Apoie o projeto" de um programa instalado lendo esta configuração, e
-  a leitura do QR Code num aplicativo de banco.
+  colar a chave Pix no aplicativo de um banco e conferir o beneficiário.

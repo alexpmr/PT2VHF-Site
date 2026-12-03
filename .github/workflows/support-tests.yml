@@ -1,0 +1,67 @@
+name: PT2VHF Support (testes)
+# Testes do módulo de contribuições da página /support. Só testa: não publica, não faz deploy e não usa segredos.
+# Núcleo (assinatura, JSON estrito, esquema, endereços, cache, Pix) em Linux, Windows e macOS; página real em
+# Chromium, Firefox e WebKit. Chaves usadas: só as descartáveis que os próprios testes geram na hora.
+on:
+  pull_request:
+    paths:
+      - 'support.html'
+      - 'assets/js/support*.js'
+      - 'assets/img/pix-marca.png'
+      - 'assets/js/main.js'
+      - 'assets/js/contact-data.js'
+      - 'assets/css/style.css'
+      - 'api/**'
+      - 'scripts/test_support_*.cjs'
+      - '.github/workflows/support-tests.yml'
+  push:
+    branches-ignore: [main]
+    paths:
+      - 'support.html'
+      - 'assets/js/support*.js'
+      - 'assets/css/style.css'
+      - 'assets/img/pix-marca.png'
+      - 'api/**'
+      - 'scripts/test_support_*.cjs'
+      - '.github/workflows/support-tests.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  core:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest, macos-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Pix e núcleo (node --test)
+        run: node --test scripts/test_support_pix.cjs scripts/test_support_core.cjs
+      - name: Menu, rotas e traduções do site
+        if: runner.os == 'Linux'
+        run: |
+          node scripts/test_site_navigation.cjs
+          node scripts/test_mesh_page.cjs
+  page:
+    strategy:
+      fail-fast: false
+      matrix:
+        browser: [chromium, firefox, webkit]
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Playwright
+        run: |
+          npm install --no-save --no-package-lock playwright@1.63.0
+          npx playwright install --with-deps ${{ matrix.browser }}
+      - name: Página /support no navegador
+        env:
+          SUPPORT_UI_BROWSER: ${{ matrix.browser }}
+        run: node scripts/test_support_ui.cjs
