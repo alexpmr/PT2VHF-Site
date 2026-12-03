@@ -2,7 +2,7 @@
 
 ## Pendentes
 
-### EM ANDAMENTO (03/12/2026) — Site em 14 idiomas: polonês, malaio, húngaro, turco, tcheco, indonésio e tailandês
+### IMPLEMENTADO, AGUARDANDO PUBLICAÇÃO (03/12/2026) — Site em 14 idiomas: polonês, malaio, húngaro, turco, tcheco, indonésio e tailandês
 
 - **Pedido do Alex:** traduzir o site inteiro para os idiomas dos países que mais visitam o site e ainda não têm
   idioma próprio, com as bandeiras. Países já atendidos pelos idiomas atuais: Brasil e Portugal (pt), Estados Unidos e
@@ -12,6 +12,9 @@
 - **Como:** todos os blocos de tradução dos scripts (menus, páginas dos programas, changelogs, comparativos, Android,
   Apoie o projeto), um arquivo de idioma novo em `assets/js/locales/`, a política de privacidade do APRS Client, o
   seletor de idioma de todas as páginas, `enviar-contato.php` e `testers.php`. Traduções feitas a partir do inglês.
+- **Testes:** menu com 14 idiomas e bandeiras em todas as páginas, arquivos de idioma carregados, listas de idiomas nos
+  testes de navegação, Mesh e Apoie o projeto; páginas abertas no Chromium nos 7 idiomas novos, sem erro de script.
+- **Selo do Google Play:** o selo no idioma novo é buscado no Google; se não existir, volta para o selo em inglês.
 - **Fora deste item (já hoje só em português, inclusive para quem escolhe inglês):** boa parte de /sonde, /cw, o
   passo a passo do Google Play em /speed e o texto em português de /privacidade-sonde.
 
