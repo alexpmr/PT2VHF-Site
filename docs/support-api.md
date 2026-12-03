@@ -97,4 +97,4 @@ antigo seja republicado.
   `https://pt2vhf.com/api/support.json` (sem `www`) responde 301; os programas usam o endereço
   com `www`.
 - **Não validado:** a tela "Apoie o projeto" de um programa instalado lendo esta configuração, e
-  a leitura do QR Code num aplicativo de banco.
+  colar a chave Pix no aplicativo de um banco e conferir o beneficiário.

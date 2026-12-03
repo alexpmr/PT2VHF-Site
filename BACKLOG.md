@@ -2,7 +2,7 @@
 
 ## Pendentes
 
-### PENDENTE (03/12/2026) — PT2VHF Support no site: alinhar /apoie à tela da v0.7.1 do Mesh Analyzer
+### IMPLEMENTADO, AGUARDANDO REVISÃO E PUBLICAÇÃO (03/12/2026) — PT2VHF Support no site: alinhar /apoie à tela da v0.7.1 do Mesh Analyzer
 
 Pedido do mantenedor: a tela "Apoie o projeto" deve seguir o desenho e o contrato da **tag v0.7.1** do
 PT2VHF Mesh Analyzer (o rascunho do PR alexpmr/PT2VHF-Site#68 segue a v0.7.0). Mesma configuração assinada
@@ -26,6 +26,13 @@ Critérios de aceite:
   confiáveis = exatamente a de produção e revogadas vazia; CI verde; documentação; PR em rascunho, sem publicar.
 - Pendências a relatar: origem da imagem da marca Pix não conferida contra o arquivo do Banco Central (issue 249 do
   Mesh Analyzer); necessidade de licença da marca para quem só recebe doações não confirmada em fonte oficial.
+- **Implementado (03/12/2026):** mesma branch e mesmo PR rascunho (#68). Núcleo: a situação devolve a chave Pix só
+  depois da validação; gerador de BR Code/QR e biblioteca qrcode-generator removidos. Página: desenho da v0.7.1, marca
+  Pix em `assets/img/pix-marca.png` (bytes iguais aos da referência). Testes: `scripts/test_support_pix.cjs`,
+  `scripts/test_support_core.cjs`, `scripts/test_support_ui.cjs` (portado de `scripts/test_ui_v0700.cjs` da v0.7.1).
+  **Não publicado:** merge na `main` só com pedido explícito.
+- **Pendência que só o Alex pode fazer:** depois da publicação, copiar a chave Pix pela página, colar no aplicativo do
+  banco e conferir o nome do beneficiário antes de confirmar.
 
 ### IMPLEMENTADO, AGUARDANDO REVISÃO E PUBLICAÇÃO (03/12/2026) — PT2VHF Support no site: página "Apoie o projeto" (/apoie)
 
@@ -49,7 +56,7 @@ Critérios de aceite:
      sem chave embutida, nada de rede.
   7. Endereços por comparação exata (GitHub Sponsors, Buy Me a Coffee, site), conferidos de novo no clique, abertos em
      aba nova do navegador, com o nome do servidor ao lado.
-  8. Pix Copia e Cola e QR Code gerados no navegador, idênticos caractere por caractere à referência
+  8. *(Substituído pelo item da v0.7.1 acima: a tela mostra só a chave Pix.)* Pix Copia e Cola e QR Code gerados no navegador, idênticos caractere por caractere à referência
      (`tests/test_support_pix.py`), valores em decimal exato, sugeridos, digitado de R$ 1,00 a R$ 10.000,00 e valor
      livre; aviso do beneficiário sempre visível; cópia a partir do código em memória; nada sai do aparelho.
   9. Textos nos 7 idiomas do site; dado recebido entra só como texto puro.
@@ -61,8 +68,7 @@ Critérios de aceite:
   com testes (`scripts/test_support_pix.cjs`, `scripts/test_support_core.cjs`, `scripts/test_support_ui.cjs`); a
   página foi aberta no Chromium com os bytes reais de `api/` e a chave de produção, mostrando Pix e Buy Me a Coffee.
   Detalhes e riscos: `docs/support/README.md`. **Não publicado:** merge na `main` só com pedido explícito.
-- **Pendência que só o Alex pode fazer:** depois da publicação, ler o QR Code no aplicativo do banco e conferir o nome
-  do beneficiário antes de confirmar.
+- **Pendência:** substituída pela do item da v0.7.1 acima (colar a chave Pix no aplicativo do banco).
 
 ### FEITO (02/12/2026) — PT2VHF Support: configuração assinada publicada em /api/
 

@@ -2,7 +2,7 @@
 
 Contribuição voluntária ao projeto (Pix, Buy Me a Coffee, GitHub Sponsors) na página
 `https://www.pt2vhf.com/apoie`. É o porte, para JavaScript no navegador, do módulo `mesh_analyzer/support/` do
-**PT2VHF Mesh Analyzer v0.7.0** (tag `v0.7.0`), com o **mesmo contrato**: a mesma configuração assinada
+**PT2VHF Mesh Analyzer v0.7.1** (tag `v0.7.1`), com o **mesmo contrato**: a mesma configuração assinada
 (`/api/support.json` + `/api/support.json.sig`), a mesma chave pública Ed25519 (`key_id` `c166fd0e203c8a4c`), o mesmo
 formato, os mesmos limites e as mesmas regras. Nenhuma chave, configuração, endereço ou formato novo.
 
@@ -19,17 +19,51 @@ funcionalidade. Nada no site muda para quem contribui ou deixa de contribuir: **
 este módulo**. Uma falha dele só faz a página `/apoie` mostrar "Contribuições temporariamente indisponíveis. As demais
 funcionalidades permanecem operacionais."
 
+## A tela (desenho da v0.7.1)
+
+1. Introdução em duas frases: em destaque, "Todos os aplicativos PT2VHF são 100% gratuitos, sem publicidade, assinaturas
+   obrigatórias ou limitações de funcionalidades."; abaixo, mais discreta, "Sua contribuição voluntária ajuda a manter a
+   infraestrutura, os equipamentos de teste e o desenvolvimento de novas funcionalidades."
+2. Bloco do Pix, com faixa lateral Verde Pix (#77B6A8), nesta ordem: marca Pix; "Chave Pix"; a chave em letra
+   monoespaçada, fácil de selecionar, com o único botão do bloco, **Copiar chave Pix**; "Beneficiário esperado:
+   NOME — CIDADE"; o aviso "Antes de confirmar o Pix, confira o nome e os dados do beneficiário apresentados pelo seu
+   banco." (sempre visível).
+3. "Outras formas de contribuir": Buy Me a Coffee e GitHub Sponsors lado a lado, cada um com ícone, nome, descrição e o
+   servidor de destino.
+4. Rodapé "Obrigado pelo apoio! 73 de PT2VHF" e o link `https://www.pt2vhf.com`.
+
+Não há valores sugeridos, campo de valor, "Gerar Pix", QR Code, Pix Copia e Cola nem "Salvar QR Code": isso existiu na
+v0.7.0 e foi retirado na v0.7.1 por decisão do mantenedor. O gerador de BR Code e a biblioteca de QR Code saíram do
+site. O campo `suggested_amounts` continua no arquivo e continua validado (o esquema é fechado), mas a tela não o usa.
+
+A chave Pix vem só da configuração assinada; não está escrita em nenhum arquivo do site além de `api/support.json`.
+Copiar usa a chave guardada em memória, não o texto da tela; depois da cópia: "Chave Pix copiada. Cole no aplicativo
+do seu banco, na opção Pix." Copiar não é pagamento: o site não pede senha, token, código de autenticação nem dados de
+cartão, não acompanha pagamentos e nunca diz que um pagamento foi confirmado.
+
+### Marca Pix
+
+Marca completa ("pix powered by Banco Central"), na mesma imagem usada pelo Mesh Analyzer v0.7.1 (elemento
+`supportPixMark` de `mesh_analyzer/ui.html`), copiada sem alteração para `assets/img/pix-marca.png` (PNG 360×160,
+SHA-256 `6caf53ff67ba4669d0e72988e0ed5b0715e5cf0d714e78e873b5bd0ff6f25dd4`, conferido em teste). Exibida com 180 px de
+largura (mínimo do manual: 145 px), proporção original, fundo branco nos temas claro e escuro, sozinha na linha e acima
+de "Chave Pix", sem sombra, filtro, contorno ou transparência (Manual de Uso da Marca Pix do Banco Central, versão
+1.6). Não há outra marca de pagamento na mesma tela.
+
+**Pendências:** a origem da imagem ainda não foi conferida contra o arquivo original do Banco Central (issue 249 do
+Mesh Analyzer); e não ficou confirmado em fonte oficial se quem só recebe doações precisa de licença para usar a marca.
+
 ## Arquivos
 
 | Arquivo | Papel |
 |---|---|
 | `apoie.html` | A página. Só ela carrega o módulo. Não carrega `visit.js` nem fontes externas. |
-| `assets/js/support.js` | Núcleo, porte de `mesh_analyzer/support/*.py`: âncoras fixas (`trust`), erros, Pix (BR Code e QR), JSON estrito e esquema, endereços, assinatura (Web Crypto), download, armazenamento e serviço. |
-| `assets/js/support-ui.js` | A tela: textos nos 7 idiomas do site, valores, QR Code em `<canvas>`, copiar, salvar PNG, links. Tudo que vem da configuração entra como texto (`textContent`). |
-| `assets/js/vendor/qrcode-generator-2.0.4.js` | Gerador de QR Code (MIT), copiado sem alteração; origem, integridade e motivo em [`assets/js/vendor/README.md`](../../assets/js/vendor/README.md). |
+| `assets/js/support.js` | Núcleo, porte de `mesh_analyzer/support/*.py`: âncoras fixas (`trust`), erros, conferência dos dados do Pix (chave com CPF/CNPJ, beneficiário, valores), JSON estrito e esquema, endereços, assinatura (Web Crypto), download, armazenamento e serviço. |
+| `assets/js/support-ui.js` | A tela: textos nos 7 idiomas do site, chave Pix, copiar, links. Tudo que vem da configuração entra como texto (`textContent`). |
+| `assets/img/pix-marca.png` | Marca Pix (ver acima). |
 | `docs/support/support.example.json` | Exemplo da configuração (igual ao da referência; todos os meios desabilitados). |
 | `.htaccess` | Rota `/apoie` e, só para `apoie.html`, CSP restritiva, `X-Frame-Options: DENY`, `Referrer-Policy: no-referrer`. |
-| Menu de todas as páginas | Botão "♥ Apoie o projeto" (`.site-nav-support`), traduzido por `contact-data.js` + `main.js`. Também há um convite na página Sobre. |
+| Menu de todas as páginas | Botão "♥ Apoie o projeto" (`.site-nav-support`), traduzido por `contact-data.js` + `main.js`. Também há um convite na página Sobre. O site não tem página de Ajuda. |
 
 ## Bibliotecas e por quê
 
@@ -38,10 +72,7 @@ funcionalidades permanecem operacionais."
   compatibilidade do MDN): Chrome e Edge 137+, Firefox 129+, Safari 17+. **Navegador sem suporte:** o módulo detecta,
   não acessa a rede e mostra contribuições indisponíveis (motivo `unsupported`); o resto do site segue normal. Web
   Crypto só existe em contexto seguro (HTTPS), que é o caso do site.
-- **QR Code: qrcode-generator 2.0.4** (Kazuhiko Arase, MIT), servida de `www.pt2vhf.com`, sem CDN. O codificador
-  usado pela referência (ReportLab) é um porte desta mesma biblioteca; para o exemplo do Banco Central as matrizes são
-  idênticas (teste). Nenhum serviço externo de QR Code.
-- **Valores:** centavos em `BigInt`, nunca ponto flutuante; exibição por `Intl.NumberFormat` a partir do texto decimal.
+- **Valores:** centavos em `BigInt`, nunca ponto flutuante.
 - Nenhuma outra dependência. Os testes usam o Playwright do ambiente e, no CI, `playwright@1.63.0` instalado na hora.
 
 ## Diferenças em relação ao Mesh Analyzer
@@ -49,15 +80,17 @@ funcionalidades permanecem operacionais."
 | Tema | Mesh Analyzer (Python) | Site (navegador) |
 |---|---|---|
 | Onde roda | backend local + janela; rotas `/api/support/*` só locais | tudo no navegador de quem visita; não há rota de servidor nova (o site só entrega os dois arquivos estáticos) |
+| Tela | janela modal aberta pelo botão | página própria `/apoie` aberta pelo botão do menu |
 | Assinatura | biblioteca `cryptography` | Web Crypto do navegador |
 | TLS | contexto TLS do app, TLS ≥ 1.2, cadeia e nome conferidos | feito pelo navegador (o site só é servido em HTTPS); `fetch` com `redirect: "error"`, `credentials: "omit"`, `cache: "no-store"`, `referrerPolicy: "no-referrer"`, tempo limite de 8 s e teto de tamanho na leitura |
-| Identificação | `User-Agent: PT2VHF-Mesh-Analyzer/<versão>` | o navegador manda o próprio `User-Agent`; nenhum cabeçalho ou identificador é acrescentado |
+| Identificação | `User-Agent: PT2VHF-Mesh-Analyzer/<versão>` | o navegador manda o próprio `User-Agent` (o JavaScript não pode trocá-lo); nenhum cabeçalho ou identificador é acrescentado |
 | Cache e estado | `support.json`, `.sig` e `state.json` na pasta do perfil, gravação atômica por arquivo temporário | duas entradas no `localStorage` do site: `pt2vhf-support-cache` (config + assinatura num único registro, troca atômica) e `pt2vhf-support-state`; sem armazenamento (modo privado), tudo funciona só em memória durante a visita |
 | JSON estrito | `json.loads` com ganchos | analisador próprio mínimo (o `JSON.parse` aceita duplicadas, flutuante e `null`); mesmas regras e limites, objetos sem protótipo |
+| Gerador de Pix | o código de BR Code e QR Code continua no módulo (rota `/api/support/pix`), sem uso pela tela | não foi portado: o site não gera Pix Copia e Cola nem QR Code |
 | Abrir links | o backend abre no navegador padrão do sistema | nova aba (`noopener,noreferrer`), endereço conferido de novo no clique, nome do servidor ao lado do link |
-| Salvar QR | diálogo do app | download `PT2VHF-Pix-QRCode.png` gerado no navegador |
 | Motivos na situação | `ok`, `loading`, `offline`, `blocked`, `expired`, `disabled`, `unconfigured` | os mesmos e mais `unsupported` (navegador sem Ed25519) |
-| Logs | log do app | console do navegador, só códigos de motivo (nunca chave Pix, código Pix, valor ou dados pessoais) |
+| Acesso remoto | tela e rotas só na janela local | não se aplica: o site é público e não tem rotas de apoio |
+| Logs | log do app | console do navegador, só códigos de motivo (nunca chave Pix ou dados pessoais) |
 
 ## Fluxo
 
@@ -68,13 +101,10 @@ funcionalidades permanecem operacionais."
    revogado; algoritmo fixo no código.
 4. JSON estrito, esquema fechado, validade (vencida, emitida mais de 4 h no futuro ou com mais de 366 dias: recusada),
    versão (menor que a máxima aceita: recusada; igual com outro conteúdo: recusada).
-5. Só então grava cache e estado e habilita os meios.
+5. Só então grava cache e estado e habilita os meios; a chave Pix só chega à tela depois de tudo isso.
 6. Falha de rede: usa o cache se ele passar de novo por tudo e tiver até 24 h (nunca além de `expires_at`). Falha de
    segurança: desabilita, apaga o cache e bloqueia até a próxima validação bem-sucedida. Nova consulta com cache válido
    só depois de 1 h; após falha, espera de 60 s dobrando até 1 h.
-7. Pix: BR Code e QR gerados no navegador; valores sugeridos, digitado de R$ 1,00 a R$ 10.000,00 ou valor livre.
-   Aviso fixo: "Antes de confirmar o Pix, confira o nome e os dados do beneficiário apresentados pelo seu banco." Copiar
-   usa o código em memória, não o campo. Nada é enviado, gravado ou acompanhado; copiar não é pagar.
 
 Não existe opção, parâmetro de URL, preferência, variável ou modo de depuração que desligue a verificação ou aceite
 configuração sem assinatura (há teste que procura isso no código). O construtor de `SupportService` aceita âncoras e
@@ -84,13 +114,14 @@ dependências injetadas só para os testes, como o da referência; a página usa
 
 | Comando | O que cobre |
 |---|---|
-| `node --test scripts/test_support_pix.cjs` | BR Code idêntico, caractere por caractere, aos 78 vetores gerados pela referência (`scripts/support_reference_vectors.py`), CRC, chaves, valores, QR Code igual ao da referência, integridade da biblioteca copiada |
-| `node --test scripts/test_support_core.cjs` | âncoras exatas (só a chave de produção, revogadas vazia); assinatura ausente, trocada, de outra chave, revogada, com um byte alterado; algoritmo diferente; JSON não estrito; campo desconhecido; vencida/futura; rollback e replay; cache revalidado e apagado quando adulterado; redirecionamento; cada endereço proibido; logs sem dados sensíveis; o que fica no navegador; nenhuma chave privada versionada; nenhum desvio da verificação; `api/` só com os dois arquivos |
-| `node scripts/test_support_ui.cjs` | página real no Chromium (no CI também Firefox e WebKit), com os mesmos cabeçalhos do `.htaccess` (CSP): configuração assinada por chave descartável; byte alterado, outra chave, sem assinatura, redirecionamento e campo desconhecido → indisponível; **bytes reais de `api/` com a chave de produção** → Pix e Buy Me a Coffee; QR desenhado igual à matriz; copiar da memória; PNG; nova aba sem `opener`; sete idiomas; celular; outras páginas não consultam |
-| `node scripts/test_site_navigation.cjs` | botão no menu de todas as páginas, rota, sitemap, traduções, só `/apoie` carrega o módulo |
+| `node --test scripts/test_support_pix.cjs` | chave Pix (tipos, dígitos verificadores de CPF e CNPJ, tamanho), nome e cidade do beneficiário, valores sugeridos; ausência do gerador de Pix Copia e Cola e QR Code |
+| `node --test scripts/test_support_core.cjs` | âncoras exatas (só a chave de produção, revogadas vazia); assinatura ausente, trocada, de outra chave, revogada, com um byte alterado; algoritmo diferente; JSON não estrito; campo desconhecido; vencida/futura; rollback e replay; cache revalidado e apagado quando adulterado; redirecionamento; cada endereço proibido; a situação só leva a chave Pix com configuração válida e Pix ligado; logs sem dados sensíveis; o que fica no navegador; nenhuma chave privada versionada; nenhum desvio da verificação; `api/` só com os dois arquivos |
+| `node scripts/test_support_ui.cjs` | página real no Chromium (no CI também Firefox e WebKit), com os mesmos cabeçalhos do `.htaccess` (CSP): configuração assinada por chave descartável; desenho da v0.7.1 (só a chave, um botão, faixa Verde Pix, introdução em duas frases, links lado a lado); marca Pix (mesma imagem, 180 px, fundo branco, acima do título, sem efeitos); copiar da memória com texto da tela adulterado; console sem a chave; sete idiomas; tema claro e escuro; celular; byte alterado, outra chave, sem assinatura, redirecionamento e campo desconhecido → indisponível; **bytes reais de `api/` com a chave de produção** → chave Pix e Buy Me a Coffee; outras páginas não consultam |
+| `node scripts/test_site_navigation.cjs` | botão no menu de todas as páginas, rota, sitemap, traduções, só `/apoie` carrega o módulo, sem sobra de QR Code |
 
 Chaves usadas nos testes: só descartáveis, geradas na hora e nunca gravadas (marcadas TEST-ONLY). Nenhum teste faz
-pagamento. CI: `.github/workflows/support-tests.yml` (só testa; não publica nem usa segredos).
+pagamento. CI: `.github/workflows/support-tests.yml` (só testa; não publica nem usa segredos). No WebKit o Playwright
+não simula resposta de redirecionamento: esse caso roda no Chromium, no Firefox e no teste do núcleo.
 
 ## Riscos que continuam existindo
 
