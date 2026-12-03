@@ -1,6 +1,6 @@
 /* PT2VHF Support: contribuições voluntárias (Pix, Buy Me a Coffee, GitHub Sponsors) na página /apoie do site.
  *
- * Porte para JavaScript (navegador) do módulo mesh_analyzer/support do PT2VHF Mesh Analyzer v0.7.0, com o mesmo
+ * Porte para JavaScript (navegador) do módulo mesh_analyzer/support do PT2VHF Mesh Analyzer v0.7.1, com o mesmo
  * contrato: a mesma configuração assinada (https://www.pt2vhf.com/api/support.json e .sig), a mesma chave pública
  * Ed25519, o mesmo formato e as mesmas regras. Documentação: docs/support/README.md.
  *
@@ -63,19 +63,13 @@
   }
   class TransportError extends SupportError {}
   class SecurityError extends SupportError {}
-  // Dado inválido em uma chamada (valor digitado, chave Pix etc.), como o ValueError da referência.
+  // Dado inválido (chave Pix, beneficiário, valor etc.), como o ValueError da referência.
   class ValueError extends Error {}
 
-  function isAscii(text) { return /^[\x00-\x7f]*$/.test(text); }
-
-  // ---- pix: BR Code (Pix Copia e Cola) estático e QR Code, gerados no navegador ------------------------------------
-  // Manual de Padrões para Iniciação do Pix (BR Code, EMV MPM): campos TLV e CRC16/CCITT-FALSE (polinômio 0x1021,
-  // valor inicial 0xFFFF) sobre o texto inteiro, incluindo "6304". Valores são centavos em BigInt: aritmética
-  // exata, sem ponto flutuante. Nada desta seção acessa a rede ou registra em log.
-  var GUI = "br.gov.bcb.pix";
-  var MIN_AMOUNT = 1n;            // R$ 0,01
-  var MAX_AMOUNT = 10000000n;     // R$ 100.000,00
-  var CUSTOM_MIN = 100n;          // R$ 1,00: faixa do "outro valor" e dos valores sugeridos
+  // ---- pix: conferência dos dados do Pix da configuração assinada -------------------------------------------------
+  // Desde a v0.7.1 da referência a tela mostra só a chave Pix: não há geração de Pix Copia e Cola nem de QR Code.
+  // Valores são centavos em BigInt (exatos, sem ponto flutuante). Nada desta seção acessa a rede ou registra em log.
+  var CUSTOM_MIN = 100n;          // R$ 1,00: faixa informada na situação, como na referência (a tela não usa)
   var CUSTOM_MAX = 1000000n;      // R$ 10.000,00
   var MAX_PRESETS = 8;
   var CURRENCY = "BRL";
@@ -83,24 +77,8 @@
   var PHONE = /^\+[1-9][0-9]{9,13}$/;
   var EMAIL = /^[a-z0-9._+-]{1,64}@[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?(?:\.[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?)+$/;
   var TEXT = /^[A-Za-z0-9](?:[A-Za-z0-9.-]| (?! ))*$/;
-  var TXID = /^(?:\*\*\*|[A-Za-z0-9]{1,25})$/;
-  var TYPED = /^([0-9]{1,7})(?:[.,]([0-9]{1,2}))?$/;
   var ASCII_DIGITS = /^[0-9]+$/;
 
-  /** CRC16/CCITT-FALSE de um texto ASCII ou de bytes. */
-  function crc16(data) {
-    var bytes = data;
-    if (typeof data === "string") {
-      if (!isAscii(data)) throw new ValueError("CRC16 só de texto ASCII");
-      bytes = new TextEncoder().encode(data);
-    }
-    var crc = 0xffff;
-    for (var i = 0; i < bytes.length; i++) {
-      crc ^= bytes[i] << 8;
-      for (var bit = 0; bit < 8; bit++) crc = crc & 0x8000 ? ((crc << 1) ^ 0x1021) & 0xffff : (crc << 1) & 0xffff;
-    }
-    return crc;
-  }
   function digit(text, index) { return text.charCodeAt(index) - 48; }
   function allSame(text) { return text.split("").every(function (c) { return c === text[0]; }); }
   function validCpf(d) {
@@ -142,10 +120,6 @@
     }
     return value;
   }
-  function txid(value) {
-    if (typeof value !== "string" || !TXID.test(value)) throw new ValueError("Identificador da transação inválido");
-    return value;
-  }
   /** Valor sugerido da configuração assinada: reais inteiros (10, 25, 50...). Devolve centavos (BigInt). */
   function suggestedAmount(value) {
     if (typeof value !== "number" || !Number.isInteger(value) || value < 1 || value > 10000) {
@@ -153,77 +127,16 @@
     }
     return BigInt(value) * 100n;
   }
-  /** Valor digitado ("25", "25,5" ou "25.50"), dentro da faixa. Devolve centavos (BigInt), sem ponto flutuante. */
-  function parseAmount(text, minimum, maximum) {
-    minimum = minimum === undefined ? CUSTOM_MIN : minimum;
-    maximum = maximum === undefined ? CUSTOM_MAX : maximum;
-    var match = typeof text === "string" ? TYPED.exec(text) : null;
-    if (!match) throw new ValueError("Valor inválido.");
-    var value = BigInt(match[1]) * 100n + BigInt((match[2] || "").padEnd(2, "0"));
-    if (value < minimum || value > maximum) throw new ValueError("Valor fora da faixa permitida.");
-    return value;
-  }
   /** Centavos (BigInt) em texto com ponto e duas casas: 2500n -> "25.00". */
   function formatAmount(value) {
     if (typeof value !== "bigint" || value < 0n) throw new ValueError("Valor inválido.");
     return (value / 100n).toString() + "." + (value % 100n).toString().padStart(2, "0");
   }
-  function tlv(tag, value) {
-    if (!isAscii(value) || value.length < 1 || value.length > 99) {
-      throw new ValueError("Campo do BR Code fora do tamanho permitido");
-    }
-    return tag + String(value.length).padStart(2, "0") + value;
-  }
-  /** Texto do Pix Copia e Cola (BR Code estático). ``amount`` (centavos, BigInt) null deixa o valor em aberto. */
-  function buildPayload(key, merchantName, merchantCity, amount, transactionId) {
-    if (transactionId === undefined) transactionId = "***";
-    keyType(key);
-    var parts = [
-      tlv("00", "01"),                                // versão do payload
-      tlv("26", tlv("00", GUI) + tlv("01", key)),     // conta: arranjo Pix + chave
-      tlv("52", "0000"),                              // categoria do recebedor (não informada)
-      tlv("53", "986")                                // moeda: real
-    ];
-    if (amount !== null && amount !== undefined) {
-      if (typeof amount !== "bigint" || amount < MIN_AMOUNT || amount > MAX_AMOUNT) throw new ValueError("Valor inválido.");
-      parts.push(tlv("54", formatAmount(amount)));
-    }
-    parts.push(tlv("58", "BR"), tlv("59", merchantText(merchantName, 25)), tlv("60", merchantText(merchantCity, 15)),
-      tlv("62", tlv("05", txid(transactionId))));
-    var body = parts.join("") + "6304";
-    return body + crc16(body).toString(16).toUpperCase().padStart(4, "0");
-  }
-  var qrcodeLibrary = null;
-  function qrLibrary() {
-    if (!qrcodeLibrary) {
-      if (typeof root.qrcode === "function") qrcodeLibrary = root.qrcode;
-      else if (typeof require === "function") qrcodeLibrary = require("./vendor/qrcode-generator-2.0.4.js");
-    }
-    if (typeof qrcodeLibrary !== "function") throw new ValueError("Gerador de QR Code indisponível");
-    return qrcodeLibrary;
-  }
-  /** Matriz do QR Code (correção M): uma string de "0"/"1" por linha (1 = módulo escuro), sem margem. */
-  function qrRows(payload) {
-    if (typeof payload !== "string" || !isAscii(payload) || payload.length < 1 || payload.length > 512) {
-      throw new ValueError("Conteúdo inválido para o QR Code");
-    }
-    var code = qrLibrary()(0, "M");
-    code.addData(payload, "Byte");
-    code.make();
-    var size = code.getModuleCount(), rows = [];
-    for (var r = 0; r < size; r++) {
-      var row = "";
-      for (var c = 0; c < size; c++) row += code.isDark(r, c) ? "1" : "0";
-      rows.push(row);
-    }
-    return rows;
-  }
   // ---- fim do pix --------------------------------------------------------------------------------------------------
 
   var pix = Object.freeze({
-    GUI: GUI, CURRENCY: CURRENCY, MAX_PRESETS: MAX_PRESETS, CUSTOM_MIN: CUSTOM_MIN, CUSTOM_MAX: CUSTOM_MAX,
-    crc16: crc16, keyType: keyType, merchantText: merchantText, txid: txid, suggestedAmount: suggestedAmount,
-    parseAmount: parseAmount, formatAmount: formatAmount, buildPayload: buildPayload, qrRows: qrRows
+    CURRENCY: CURRENCY, MAX_PRESETS: MAX_PRESETS, CUSTOM_MIN: CUSTOM_MIN, CUSTOM_MAX: CUSTOM_MAX,
+    keyType: keyType, merchantText: merchantText, suggestedAmount: suggestedAmount, formatAmount: formatAmount
   });
 
   function hasOwn(object, key) { return Object.prototype.hasOwnProperty.call(object, key); }
@@ -444,8 +357,6 @@
       var config = { enabled: true, key: obj.key, key_type: keyType(obj.key),
         merchant_name: merchantText(obj.merchant_name, 25), merchant_city: merchantText(obj.merchant_city, 15),
         amounts: amounts };
-      // Garante que o BR Code fecha com estes dados antes de aceitar a configuração.
-      buildPayload(config.key, config.merchant_name, config.merchant_city, CUSTOM_MAX);
       return config;
     } catch (error) {
       if (error instanceof ValueError || error instanceof TypeError) {
@@ -820,19 +731,6 @@
       if (!entry || !entry.enabled) throw new ValueError(MESSAGE_UNAVAILABLE);
       return validateUrl(method, entry.url);
     }
-    /**
-     * Pix Copia e Cola e matriz do QR Code, a partir da configuração validada. ``amount``: texto digitado ou valor
-     * sugerido ("25.00"); null gera um código de valor livre, em que quem paga informa o valor no aplicativo do banco.
-     */
-    pix(amount) {
-      var config = this._current();
-      var method = config ? config.methods.pix : null;
-      if (!method || !method.enabled) throw new ValueError(MESSAGE_UNAVAILABLE);
-      var value = amount === null || amount === undefined ? null : parseAmount(amount);
-      var payload = buildPayload(method.key, method.merchant_name, method.merchant_city, value);
-      return { success: true, amount: value === null ? null : formatAmount(value), payload: payload, qr: qrRows(payload),
-        merchant_name: method.merchant_name, merchant_city: method.merchant_city };
-    }
     _current() {
       if (this._support !== "ok" || this._state === null) return null;
       this._expire(this._now());
@@ -846,7 +744,8 @@
           var method = config.methods[name];
           if (!method.enabled) return;
           if (name === "pix") {
-            methods.pix = { enabled: true, merchant_name: method.merchant_name, merchant_city: method.merchant_city,
+            // A tela mostra a chave (v0.7.1): ela sai daqui só depois da assinatura, do esquema e da validade.
+            methods.pix = { enabled: true, key: method.key, merchant_name: method.merchant_name, merchant_city: method.merchant_city,
               currency: CURRENCY, amounts: method.amounts.map(function (a) { return formatAmount(a); }),
               min_amount: formatAmount(CUSTOM_MIN), max_amount: formatAmount(CUSTOM_MAX) };
           } else {

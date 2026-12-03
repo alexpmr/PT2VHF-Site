@@ -459,13 +459,14 @@ test("serviço: configuração válida habilita os meios", async () => {
   const status = await settled(c.service());
   assert.ok(status.success && status.available);
   assert.equal(status.state, "ok");
-  assert.deepEqual(status.methods.pix, { enabled: true, merchant_name: "TESTE NAO USAR", merchant_city: "BRASILIA",
-    currency: "BRL", amounts: ["10.00", "25.00", "50.00", "100.00"], min_amount: "1.00", max_amount: "10000.00" });
+  // v0.7.1: a tela mostra a chave Pix, então a situação a devolve (igual à referência).
+  assert.deepEqual(status.methods.pix, { enabled: true, key: TEST_PIX_KEY, merchant_name: "TESTE NAO USAR",
+    merchant_city: "BRASILIA", currency: "BRL", amounts: ["10.00", "25.00", "50.00", "100.00"], min_amount: "1.00",
+    max_amount: "10000.00" });
   assert.deepEqual(status.methods.github_sponsors, { enabled: true, url: "https://github.com/sponsors/alexpmr" });
   assert.deepEqual(status.methods.buy_me_a_coffee, { enabled: false });
   assert.equal(status.site, "https://www.pt2vhf.com");
   assert.equal(status.message, undefined);
-  assert.ok(!JSON.stringify(status).includes(TEST_PIX_KEY), "a situação nunca leva a chave Pix");
 });
 
 test("serviço: sem chave confiável embutida nada é buscado", async () => {
@@ -526,7 +527,8 @@ test("serviço: conteúdo adulterado bloqueia e apaga o cache", async () => {
   c.clock[0] += trust.REFRESH_AFTER_SECONDS + 1;
   const status = await settled(service);
   assert.deepEqual([status.available, status.reason], [false, "blocked"]);
-  assert.throws(() => service.pix("10.00"), S.ValueError);
+  assert.deepEqual(status.methods.pix, { enabled: false });
+  assert.ok(!JSON.stringify(status).includes("golpe@"), "a chave trocada nunca chega à tela");
   assert.equal(c.storage.getItem("pt2vhf-support-cache"), null);
   // Página recarregada sem rede: o cache antigo não volta a valer.
   c.clock[0] += 10;
@@ -728,34 +730,19 @@ test("serviço: 'verificando' enquanto a busca roda, uma busca por vez", async (
   assert.equal((await service.status()).state, "ok");
 });
 
-test("serviço: Pix a partir da configuração validada", async () => {
+test("serviço: sem gerador de Pix (v0.7.1: a tela mostra só a chave)", async () => {
   const c = await context();
   await c.server.publish(c.key, documentOf());
   const service = c.service();
-  await settled(service);
-  const out = service.pix("25,00");
-  assert.equal(out.amount, "25.00");
-  assert.ok(out.payload.includes("540525.00"));
-  assert.ok(out.payload.includes(TEST_PIX_KEY));
-  assert.equal(out.payload, S.pix.buildPayload(TEST_PIX_KEY, "TESTE NAO USAR", "BRASILIA", 2500n));
-  assert.equal(out.merchant_name, "TESTE NAO USAR");
-  assert.ok(out.qr.length >= 21 && out.qr.every((row) => row.length === out.qr.length));
-  assert.equal(service.pix("33,33").amount, "33.33");
-  assert.equal(service.pix("100.00").amount, "100.00");
-  for (const value of ["0", "0.99", "10000.01", "abc", "1e3", "-5", "10.001", "", 10.0, 10, "  ", ["10"], 25n]) {
-    assert.throws(() => service.pix(value), S.ValueError, String(value));
+  const status = await settled(service);
+  assert.equal(status.methods.pix.key, TEST_PIX_KEY);
+  assert.equal(service.pix, undefined, "nada de Pix Copia e Cola nem QR Code");
+  for (const name of ["buildPayload", "qrRows", "crc16", "parseAmount", "tlv", "txid"]) {
+    assert.equal(S.pix[name], undefined, name);
   }
-});
-
-test("serviço: Pix com valor livre", async () => {
-  const c = await context();
-  await c.server.publish(c.key, documentOf());
-  const service = c.service();
-  await settled(service);
-  const out = service.pix(null);
-  assert.equal(out.amount, null);
-  assert.ok(out.payload.includes("53039865802BR"));             // sem o campo 54 (valor)
-  assert.ok(out.qr.length > 0);
+  const source = fs.readFileSync(path.join(ROOT, "assets/js/support.js"), "utf8");
+  assert.doesNotMatch(source, /br\.gov\.bcb\.pix|qrcode|6304/i);
+  assert.equal(fs.existsSync(path.join(ROOT, "assets/js/vendor/qrcode-generator-2.0.4.js")), false);
 });
 
 test("serviço: endereço conferido de novo na hora de abrir", async () => {
@@ -791,15 +778,16 @@ test("serviço: chave geral desligada e Pix desligado", async () => {
   const status = await settled(service);
   assert.deepEqual([status.available, status.state, status.reason, status.message], [false, "unavailable", "disabled", UNAVAILABLE]);
   assert.ok(!anyEnabled(status));
-  assert.throws(() => service.pix("10.00"), S.ValueError);
+  assert.equal(status.methods.pix.key, undefined);
   assert.throws(() => service.url("github_sponsors"), S.ValueError);
   const d = await context();
   const doc = documentOf();
   doc.pix.enabled = false;
   await d.server.publish(d.key, doc);
   const other = d.service();
-  assert.equal((await settled(other)).methods.pix.enabled, false);
-  assert.throws(() => other.pix("10.00"), S.ValueError);
+  const off = await settled(other);
+  assert.deepEqual(off.methods.pix, { enabled: false }, "Pix desligado: a chave não vai para a tela");
+  assert.ok(!JSON.stringify(off).includes(TEST_PIX_KEY));
 });
 
 test("serviço: logs sem dados sensíveis", async () => {
@@ -807,7 +795,6 @@ test("serviço: logs sem dados sensíveis", async () => {
   await c.server.publish(c.key, documentOf());
   const service = c.service();
   await settled(service);
-  service.pix("77.31");
   c.server.files[trust.CONFIG_URL] = bytes(new TextDecoder().decode(c.server.files[trust.CONFIG_URL]) + " ");
   c.clock[0] += trust.REFRESH_AFTER_SECONDS + 1;
   await settled(service);
@@ -835,11 +822,6 @@ test("serviço: o que fica guardado no navegador", async () => {
   assert.equal(state.max_version, 9);
   assert.equal(state.max_sha256, nodeCrypto.createHash("sha256").update(raw).digest("hex"));
   assert.deepEqual([...c.storage.items.keys()].sort(), ["pt2vhf-support-cache", "pt2vhf-support-state"]);
-  // Nada do que a pessoa escolhe (valor, Pix gerado) é gravado.
-  const service = c.service();
-  await settled(service);
-  service.pix("42,42");
-  assert.ok(![...c.storage.items.values()].join("").includes("42.42"));
 });
 
 test("serviço: navegador sem armazenamento (modo privado) funciona só em memória", async () => {
