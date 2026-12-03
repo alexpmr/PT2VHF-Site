@@ -2,6 +2,39 @@
 
 ## Pendentes
 
+### PENDENTE (03/12/2026) — PT2VHF Support no site: página "Apoie o projeto" (/apoie)
+
+- **Pedido do Alex:** levar ao site a tela "Apoie o projeto" (Pix, Buy Me a Coffee, GitHub Sponsors), portando o módulo do
+  PT2VHF Mesh Analyzer v0.7.0 (`mesh_analyzer/support/`, tag `v0.7.0`) para a tecnologia do site (HTML + JavaScript no
+  navegador), com o mesmo contrato, a mesma configuração (`/api/support.json` + `.sig`) e a mesma chave pública
+  (`key_id` `c166fd0e203c8a4c`). Sem chave nova, configuração nova, endereço novo ou formato novo.
+- **Branch:** `feature/pt2vhf-support-site`. Entrega em PR rascunho, **sem merge e sem deploy** até pedido explícito.
+- **Critérios de aceite:**
+  1. Botão "♥ Apoie o projeto" visível no cabeçalho de todas as páginas e cartão na página Sobre; página `/apoie`.
+  2. Nada é consultado até a pessoa abrir `/apoie`; a consulta roda em segundo plano e nenhuma outra função do site
+     depende dela.
+  3. Download de `support.json` (até 16 KiB) e `support.json.sig` (até 1 KiB) só por HTTPS de `www.pt2vhf.com`, 8 s de
+     tempo limite, sem seguir redirecionamento, sem cookies e sem identificador.
+  4. Assinatura Ed25519 conferida pela Web Crypto API do navegador sobre os bytes recebidos, antes de ler o JSON;
+     algoritmo fixo; chaves confiáveis = exatamente a chave de produção; revogadas = lista vazia (teste obrigatório).
+  5. JSON estrito, esquema fechado, validade (`expires_at`, `issued_at` até 4 h à frente, até 366 dias) e versão
+     (rollback e replay recusados), iguais à referência.
+  6. Cache e estado no navegador gravados de forma atômica; falha de rede usa cache revalidado de até 24 h; falha de
+     segurança desabilita, apaga o cache e bloqueia até nova validação; nova consulta após 1 h; recuo de 60 s até 1 h;
+     sem chave embutida, nada de rede.
+  7. Endereços por comparação exata (GitHub Sponsors, Buy Me a Coffee, site), conferidos de novo no clique, abertos em
+     aba nova do navegador, com o nome do servidor ao lado.
+  8. Pix Copia e Cola e QR Code gerados no navegador, idênticos caractere por caractere à referência
+     (`tests/test_support_pix.py`), valores em decimal exato, sugeridos, digitado de R$ 1,00 a R$ 10.000,00 e valor
+     livre; aviso do beneficiário sempre visível; cópia a partir do código em memória; nada sai do aparelho.
+  9. Textos nos 7 idiomas do site; dado recebido entra só como texto puro.
+  10. Sem fallback sem assinatura, sem criptografia própria, sem coleta de dados nem estatística na página `/apoie`.
+  11. Testes portados da referência (assinatura, JSON, esquema, validade, versão, cache, URLs, BR Code, logs) e teste
+      de interface no Chromium; suíte inteira do site rodada; CI do PR verde.
+  12. Documentação (`docs/support/`), README e backlog atualizados; relatório com o que não foi validado.
+- **Pendência que só o Alex pode fazer:** depois da publicação, ler o QR Code no aplicativo do banco e conferir o nome
+  do beneficiário antes de confirmar.
+
 ### FEITO (02/12/2026) — PT2VHF Support: configuração assinada publicada em /api/
 
 - **Pedido do Alex:** preparar o site para a tela "Apoie o projeto" (Pix, Buy Me a Coffee, GitHub Sponsors), que será
