@@ -446,8 +446,9 @@
     try {
       current = service.pix(amount);
     } catch (error) {
-      setStatus(MODULE_MESSAGES[error && error.message] || "unavailable");
-      if (!MODULE_MESSAGES[error && error.message]) refresh();
+      var known = error && Object.prototype.hasOwnProperty.call(MODULE_MESSAGES, error.message) ? MODULE_MESSAGES[error.message] : "";
+      setStatus(known || "unavailable");
+      if (!known) refresh();
       return;
     }
     setStatus("");

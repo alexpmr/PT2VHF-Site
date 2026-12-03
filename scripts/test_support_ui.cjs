@@ -14,7 +14,10 @@ const assert = require("node:assert/strict");
 const fs = require("node:fs");
 const path = require("node:path");
 const crypto = require("node:crypto");
-const { chromium } = require("playwright");
+const playwright = require("playwright");
+// Navegador: chromium (padrão), firefox ou webkit. O CI roda os três.
+const ENGINE = process.env.SUPPORT_UI_BROWSER || "chromium";
+if (!["chromium", "firefox", "webkit"].includes(ENGINE)) throw new Error("SUPPORT_UI_BROWSER inválido");
 
 const ROOT = path.resolve(__dirname, "..");
 const ORIGIN = "https://www.pt2vhf.com";
@@ -46,6 +49,13 @@ const testSignature = sign(testConfig);
 const realSupportJs = fs.readFileSync(path.join(ROOT, "assets/js/support.js"), "utf8");
 const PROD_LINE = '    c166fd0e203c8a4c: "wq5Jb4iLSJ4G1O1eb8aH+rUFa2HTVQFMLYbb8PUE9GQ="';
 assert.ok(realSupportJs.includes(PROD_LINE));
+// Cabeçalhos que o .htaccess manda junto com apoie.html (CSP etc.): o teste serve exatamente os mesmos.
+const htaccess = fs.readFileSync(path.join(ROOT, ".htaccess"), "utf8");
+const filesBlock = /<Files "apoie\.html">([\s\S]*?)<\/Files>/.exec(htaccess);
+assert.ok(filesBlock, ".htaccess sem os cabeçalhos da página /apoie");
+const PAGE_HEADERS = {};
+for (const m of filesBlock[1].matchAll(/Header set ([A-Za-z-]+) "([^"]*)"/g)) PAGE_HEADERS[m[1]] = m[2];
+assert.match(PAGE_HEADERS["Content-Security-Policy"], /frame-ancestors 'none'/);
 const testSupportJs = realSupportJs.replace(PROD_LINE, "    \"" + testKeyId + '": "' + testPublic.toString("base64") + '"');
 
 function fileFor(pathname) {
@@ -57,7 +67,8 @@ function fileFor(pathname) {
 
 async function newContext(browser, scenario) {
   const context = await browser.newContext({ locale: "pt-BR", acceptDownloads: true });
-  await context.grantPermissions(["clipboard-read", "clipboard-write"], { origin: ORIGIN });
+  // Só o Chromium deixa o teste ler a área de transferência; nos outros, confere-se a mensagem.
+  if (ENGINE === "chromium") await context.grantPermissions(["clipboard-read", "clipboard-write"], { origin: ORIGIN });
   await context.addCookies([{ name: "probe", value: "nao-deve-sair", domain: "www.pt2vhf.com", path: "/", secure: true }]);
   const log = { requests: [], blocked: [], api: [], errors: [] };
   await context.route("**/*", async (route) => {
@@ -84,7 +95,7 @@ async function newContext(browser, scenario) {
       return route.fulfill({ status: 404, body: "not found" });
     }
     return route.fulfill({ status: 200, contentType: TYPES[path.extname(file)] || "application/octet-stream",
-      body: fs.readFileSync(file) });
+      headers: path.basename(file) === "apoie.html" ? PAGE_HEADERS : {}, body: fs.readFileSync(file) });
   });
   context.on("page", (page) => {
     page.on("pageerror", (e) => log.errors.push(String(e)));
@@ -133,7 +144,8 @@ async function screenshot(page, name, options) {
 }
 
 (async () => {
-  const browser = await chromium.launch();
+  const browser = await playwright[ENGINE].launch();
+  console.log("# navegador: " + ENGINE + " " + browser.version());
   let results = [];
   const ok = (name) => { results.push(name); console.log("ok - " + name); };
   try {
@@ -162,7 +174,9 @@ async function screenshot(page, name, options) {
         assert.equal(a.headers.cookie, undefined, "cookie enviado");
         assert.equal(a.headers.referer, undefined, "referência enviada");
       }
-      ok("download: só os dois arquivos, GET, sem cookie e sem referência");
+      assert.deepEqual(log.requests.filter((u) => !u.startsWith(ORIGIN + "/")), [], "requisição fora do site");
+      assert.equal(await page.evaluate(() => document.referrer), "");
+      ok("download: só os dois arquivos, GET, sem cookie e sem referência; a página não acessa nenhum outro servidor");
 
       await page.click("#support-amounts button:nth-child(2)");
       const expected = S.pix.buildPayload(TEST_PIX_KEY, "TESTE NAO USAR", "BRASILIA", 2500n);
@@ -179,9 +193,15 @@ async function screenshot(page, name, options) {
       await page.$eval("#support-payload", (t) => { t.removeAttribute("readonly"); t.value = "ADULTERADO"; });
       await page.click("#support-copy");
       await page.waitForFunction(() => document.getElementById("support-copy-status").textContent !== "");
-      assert.equal(await page.evaluate(() => navigator.clipboard.readText()), expected);
-      assert.equal(await page.textContent("#support-copy-status"),
-        "Código Pix copiado. Copiar não confirma o pagamento: conclua no aplicativo do seu banco.");
+      const copyStatus = await page.textContent("#support-copy-status");
+      if (ENGINE === "chromium") {
+        assert.equal(await page.evaluate(() => navigator.clipboard.readText()), expected);
+        assert.equal(copyStatus, "Código Pix copiado. Copiar não confirma o pagamento: conclua no aplicativo do seu banco.");
+      } else {
+        assert.ok(["Código Pix copiado. Copiar não confirma o pagamento: conclua no aplicativo do seu banco.",
+          "Não foi possível copiar. Selecione o código e copie manualmente."].includes(copyStatus), copyStatus);
+        assert.equal(await page.inputValue("#support-payload"), expected, "o campo volta ao código em memória");
+      }
       ok("copiar usa o código em memória (campo adulterado não é copiado) e avisa que copiar não é pagar");
 
       const [download] = await Promise.all([page.waitForEvent("download"), page.click("#support-save")]);

@@ -2,7 +2,7 @@
 
 ## Pendentes
 
-### PENDENTE (03/12/2026) — PT2VHF Support no site: página "Apoie o projeto" (/apoie)
+### IMPLEMENTADO, AGUARDANDO REVISÃO E PUBLICAÇÃO (03/12/2026) — PT2VHF Support no site: página "Apoie o projeto" (/apoie)
 
 - **Pedido do Alex:** levar ao site a tela "Apoie o projeto" (Pix, Buy Me a Coffee, GitHub Sponsors), portando o módulo do
   PT2VHF Mesh Analyzer v0.7.0 (`mesh_analyzer/support/`, tag `v0.7.0`) para a tecnologia do site (HTML + JavaScript no
@@ -32,6 +32,10 @@
   11. Testes portados da referência (assinatura, JSON, esquema, validade, versão, cache, URLs, BR Code, logs) e teste
       de interface no Chromium; suíte inteira do site rodada; CI do PR verde.
   12. Documentação (`docs/support/`), README e backlog atualizados; relatório com o que não foi validado.
+- **Implementado (03/12/2026):** branch `feature/pt2vhf-support-site`, PR rascunho #68. Critérios 1 a 12 atendidos
+  com testes (`scripts/test_support_pix.cjs`, `scripts/test_support_core.cjs`, `scripts/test_support_ui.cjs`); a
+  página foi aberta no Chromium com os bytes reais de `api/` e a chave de produção, mostrando Pix e Buy Me a Coffee.
+  Detalhes e riscos: `docs/support/README.md`. **Não publicado:** merge na `main` só com pedido explícito.
 - **Pendência que só o Alex pode fazer:** depois da publicação, ler o QR Code no aplicativo do banco e conferir o nome
   do beneficiário antes de confirmar.
 
