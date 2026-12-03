@@ -2,7 +2,7 @@
 
 ## Pendentes
 
-### IMPLEMENTADO, AGUARDANDO PUBLICAÇÃO (03/12/2026) — Site em 14 idiomas: polonês, malaio, húngaro, turco, tcheco, indonésio e tailandês
+### PUBLICADO (03/12/2026) — Site em 14 idiomas: polonês, malaio, húngaro, turco, tcheco, indonésio e tailandês
 
 - **Pedido do Alex:** traduzir o site inteiro para os idiomas dos países que mais visitam o site e ainda não têm
   idioma próprio, com as bandeiras. Países já atendidos pelos idiomas atuais: Brasil e Portugal (pt), Estados Unidos e
@@ -15,10 +15,19 @@
 - **Testes:** menu com 14 idiomas e bandeiras em todas as páginas, arquivos de idioma carregados, listas de idiomas nos
   testes de navegação, Mesh e Apoie o projeto; páginas abertas no Chromium nos 7 idiomas novos, sem erro de script.
 - **Selo do Google Play:** o selo no idioma novo é buscado no Google; se não existir, volta para o selo em inglês.
+- **Publicado (03/12/2026):** PR alexpmr/PT2VHF-Site#73, squash `d634845` na `main`, CI verde (núcleo em Ubuntu,
+  Windows e macOS; página no Chromium, Firefox e WebKit). Conferido no ar depois da implantação na Hostinger (cerca de
+  4 min): scripts, arquivos de idioma, CSS e bandeiras idênticos ao repositório; /, /aprs, /android, /support,
+  /privacidade e /sobre com as 14 opções no seletor. No Chromium, com a rede real e o navegador em cada idioma novo:
+  idioma detectado sozinho, bandeira e nome certos, menu e títulos traduzidos, sem erro de script.
 - **Fora deste item (já hoje só em português, inclusive para quem escolhe inglês):** boa parte de /sonde, /cw, o
   passo a passo do Google Play em /speed e o texto em português de /privacidade-sonde.
 
-### IMPLEMENTADO, AGUARDANDO PUBLICAÇÃO (03/12/2026) — /support: QR Code Pix estático no lugar da marca e da chave
+### PUBLICADO (03/12/2026) — /support: QR Code Pix estático no lugar da marca e da chave
+
+- **Publicado (03/12/2026):** PR alexpmr/PT2VHF-Site#71, squash `1a367a6` na `main`. Conferido no ar: `pix-qr.webp`
+  servido sem recompressão (SHA-256 igual), `pix-marca.png` removido (404), QR Code lido das capturas da página no ar
+  igual ao BR Code da configuração assinada; 300 px no computador e 279 px no celular, sem erros no console.
 
 - **Pedidos do Alex:** (1) tirar o recurso de copiar a chave Pix junto com o campo e pôr a chave ao lado de "Chave Pix";
   (2) em seguida, tirar a marca Pix e a informação da chave e pôr a imagem enviada por ele (marca Pix, QR Code e chave).
