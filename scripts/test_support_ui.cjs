@@ -4,7 +4,7 @@
    rede; qualquer outro endereço é recusado e anotado). Cenários:
    1. configuração assinada por uma chave DESCARTÁVEL (TEST-ONLY), gerada na hora e nunca gravada: para isso, e só
       neste teste, o support.js servido troca a chave embutida pela de teste. Tela da v0.7.1 da referência: só a
-      chave Pix com um botão de copiar, a marca Pix, a faixa Verde Pix e os links lado a lado; temas claro e escuro;
+      chave Pix escrita ao lado de "Chave Pix" (sem botão de copiar), a marca Pix, a faixa Verde Pix e os links lado a lado; temas claro e escuro;
    2. a mesma configuração com um byte alterado e com redirecionamento: contribuições indisponíveis;
    3. os bytes REAIS publicados em api/ com o support.js sem alteração (chave de produção): prova de que chave e
       verificação estão corretas no navegador;
@@ -31,8 +31,6 @@ const TYPES = { ".html": "text/html; charset=utf-8", ".js": "text/javascript; ch
   ".json": "application/json; charset=utf-8", ".sig": "application/json; charset=utf-8", ".svg": "image/svg+xml",
   ".webp": "image/webp", ".png": "image/png", ".xml": "application/xml" };
 
-// Marca Pix completa: mesma imagem da v0.7.1 do Mesh Analyzer (elemento supportPixMark), copiada sem alteração.
-const PIX_MARK_SHA256 = "6caf53ff67ba4669d0e72988e0ed5b0715e5cf0d714e78e873b5bd0ff6f25dd4";
 
 // ---- chave descartável e configuração de teste -------------------------------------------------------------------
 const testKey = crypto.generateKeyPairSync("ed25519");
@@ -72,7 +70,6 @@ function fileFor(pathname) {
 async function newContext(browser, scenario, colorScheme) {
   const context = await browser.newContext({ locale: "pt-BR", colorScheme: colorScheme || "light" });
   // Só o Chromium deixa o teste ler a área de transferência; nos outros, confere-se a mensagem.
-  if (ENGINE === "chromium") await context.grantPermissions(["clipboard-read", "clipboard-write"], { origin: ORIGIN });
   await context.addCookies([{ name: "probe", value: "nao-deve-sair", domain: "www.pt2vhf.com", path: "/", secure: true }]);
   const log = { requests: [], blocked: [], api: [], errors: [], console: [] };
   await context.route("**/*", async (route) => {
@@ -163,59 +160,41 @@ async function screenshot(page, name, options) {
       assert.equal(await page.evaluate(() => document.referrer), "");
       ok("download: só os dois arquivos, GET, sem cookie e sem referência; a página não acessa nenhum outro servidor");
 
-      // Tela da v0.7.1: o Pix é só a chave, um botão de copiar e o beneficiário, num bloco com a faixa Verde Pix.
+      // O Pix é só a chave, escrita ao lado de "Chave Pix" (sem campo nem botão de copiar), e o beneficiário, num bloco
+      // com a faixa Verde Pix.
       const shape = await page.evaluate(() => {
         const $ = (id) => document.getElementById(id), pixBox = $("support-pix");
         return { key: $("support-pix-key").textContent, beneficiary: $("support-beneficiary").textContent,
-          copy: $("support-copy").textContent, title: $("support-pix-title").textContent,
+          copy: ["support-copy", "support-copy-status"].filter((id) => $(id)), title: $("support-pix-title").textContent,
+          keyInTitle: $("support-pix-title").contains($("support-pix-key")),
+          sameLine: Math.abs($("support-pix-key").getBoundingClientRect().top - $("support-pix-title").querySelector("span").getBoundingClientRect().top) < 4,
           gone: ["support-amounts", "support-custom", "support-custom-go", "support-range", "support-result", "support-qr",
-            "support-payload", "support-save", "support-amount-text"].filter((id) => $(id)),
+            "support-payload", "support-save", "support-amount-text", "support-copy", "support-copy-status"].filter((id) => $(id)),
           extra: pixBox.querySelectorAll("ol, canvas, input, textarea, select").length,
           buttons: pixBox.querySelectorAll("button").length,
           accent: getComputedStyle(pixBox).borderLeftColor, accentWidth: getComputedStyle(pixBox).borderLeftWidth,
           mono: /mono|consolas|menlo|courier/i.test(getComputedStyle($("support-pix-key")).fontFamily),
-          select: getComputedStyle($("support-pix-key")).userSelect || getComputedStyle($("support-pix-key")).webkitUserSelect,
           intro: Array.from($("support-intro").children).map((e) => [e.tagName, e.textContent]),
           others: $("support-links-title").textContent };
       });
-      assert.deepEqual([shape.key, shape.beneficiary, shape.copy, shape.title],
-        [TEST_PIX_KEY, "TESTE NAO USAR — BRASILIA", "Copiar chave Pix", "Chave Pix"], JSON.stringify(shape));
-      assert.deepEqual([shape.gone, shape.extra, shape.buttons], [[], 0, 1], "só a chave e um botão: " + JSON.stringify(shape));
+      assert.deepEqual([shape.key, shape.beneficiary, shape.copy, shape.title, shape.keyInTitle, shape.sameLine],
+        [TEST_PIX_KEY, "TESTE NAO USAR — BRASILIA", [], "Chave Pix: " + TEST_PIX_KEY, true, true], JSON.stringify(shape));
+      assert.deepEqual([shape.gone, shape.extra, shape.buttons], [[], 0, 0], "só a chave, sem botão: " + JSON.stringify(shape));
       assert.deepEqual([shape.accent, shape.accentWidth], ["rgb(119, 182, 168)", "4px"], "faixa Verde Pix (#77B6A8)");
       assert.equal(shape.mono, true, "chave em letra monoespaçada");
-      assert.equal(shape.select, "all", "chave fácil de selecionar");
       assert.deepEqual(shape.intro, [
         ["STRONG", "Todos os aplicativos PT2VHF são 100% gratuitos, sem publicidade, assinaturas obrigatórias ou limitações de funcionalidades."],
         ["SPAN", "Sua contribuição voluntária ajuda a manter a infraestrutura, os equipamentos de teste e o desenvolvimento de novas funcionalidades."]]);
       assert.equal(shape.others, "Outras formas de contribuir");
-      ok("Pix só com a chave (texto puro), um botão Copiar chave Pix, beneficiário e aviso; sem valores, QR Code nem Copia e Cola");
+      ok("Pix: chave (texto puro) ao lado de \"Chave Pix\", sem campo nem botão de copiar; beneficiário e aviso; sem valores, QR Code nem Copia e Cola");
 
-      // Marca Pix (imagem da v0.7.1, sem alteração): acima de "Chave Pix", sozinha na linha, 180 px, fundo branco,
-      // sem distorção nem efeito.
-      const markCheck = async (label) => {
-        const mark = await page.evaluate(() => {
-          const m = document.getElementById("support-pix-mark"), t = document.getElementById("support-pix-title");
-          if (!m) return null;
-          const r = m.getBoundingClientRect(), tr = t.getBoundingClientRect(), st = getComputedStyle(m);
-          return { tag: m.tagName, alt: m.alt, src: m.getAttribute("src"), loaded: m.complete && m.naturalWidth > 0,
-            width: r.width, ratio: Math.abs(r.width / r.height - m.naturalWidth / m.naturalHeight), bg: st.backgroundColor,
-            filter: st.filter, shadow: st.boxShadow, opacity: st.opacity, gap: tr.top - r.bottom,
-            alone: Array.from(m.parentElement.children).every((x) => x === m || x.getBoundingClientRect().top >= r.bottom ||
-              x.getBoundingClientRect().bottom <= r.top),
-            before: Boolean(m.compareDocumentPosition(document.getElementById("support-pix-key")) & Node.DOCUMENT_POSITION_FOLLOWING) };
-        });
-        assert.ok(mark, "marca Pix na tela");
-        assert.deepEqual([mark.tag, mark.alt, mark.loaded, mark.before, mark.alone], ["IMG", "Pix", true, true, true], label + JSON.stringify(mark));
-        assert.ok(mark.width === 180 && mark.ratio < 0.02, label + " tamanho e proporção: " + JSON.stringify(mark));
-        assert.ok(mark.gap >= 8, label + " título abaixo, sem encostar: " + mark.gap);
-        assert.deepEqual([mark.bg, mark.filter, mark.shadow, mark.opacity], ["rgb(255, 255, 255)", "none", "none", "1"], label);
-        return mark;
-      };
-      const mark = await markCheck("tema claro: ");
-      const markFile = path.join(ROOT, mark.src.split("?")[0]);
-      assert.equal(crypto.createHash("sha256").update(fs.readFileSync(markFile)).digest("hex"), PIX_MARK_SHA256,
-        "imagem da marca igual à da referência");
-      ok("marca Pix completa (imagem da referência, sem alteração) acima de \"Chave Pix\", 180 px, fundo branco, sem efeitos");
+      // Chave de teste ≠ chave do QR Code estático: nada de QR Code (nem a imagem é baixada); a chave fica em texto.
+      const noQr = await page.evaluate(() => { const q = document.getElementById("support-pix-qr");
+        return { hidden: q.hidden, src: q.getAttribute("src"), shown: q.getBoundingClientRect().height,
+          titleHidden: document.getElementById("support-pix-title").classList.contains("sr-only") }; });
+      assert.deepEqual(noQr, { hidden: true, src: null, shown: 0, titleHidden: false }, JSON.stringify(noQr));
+      assert.ok(!log.requests.some((u) => u.includes("pix-qr")), "imagem do QR Code baixada sem a chave certa");
+      ok("chave da configuração diferente da do QR Code: o QR Code não aparece nem é baixado; a chave fica em texto");
 
       // Outras formas de contribuir: blocos lado a lado (ícone, nome, descrição e servidor de destino).
       const boxes = await page.evaluate(() => ["support-bmc", "support-sponsors"].map((id) => {
@@ -226,21 +205,6 @@ async function screenshot(page, name, options) {
       assert.ok(boxes[1].left > boxes[0].left && boxes.every((b) => b.icon), JSON.stringify(boxes));
       ok("Buy Me a Coffee e GitHub Sponsors lado a lado, com ícone, descrição e servidor de destino");
       await screenshot(page, "apoie-teste-claro");
-
-      // Copiar: sai da chave em memória, não do texto que estiver na tela.
-      await page.$eval("#support-pix-key", (el) => { el.textContent = "chave-de-outra-pessoa@example.invalid"; });
-      await page.click("#support-copy");
-      await page.waitForFunction(() => document.getElementById("support-copy-status").textContent !== "");
-      const copyStatus = await page.textContent("#support-copy-status");
-      if (ENGINE === "chromium") {
-        assert.equal(await page.evaluate(() => navigator.clipboard.readText()), TEST_PIX_KEY, "copia a chave recebida");
-        assert.equal(copyStatus, "Chave Pix copiada. Cole no aplicativo do seu banco, na opção Pix.");
-      } else {
-        assert.ok(["Chave Pix copiada. Cole no aplicativo do seu banco, na opção Pix.",
-          "Não foi possível copiar. Selecione a chave e copie manualmente."].includes(copyStatus), copyStatus);
-      }
-      assert.equal(await page.textContent("#support-pix-key"), TEST_PIX_KEY, "texto adulterado é restaurado");
-      ok("copiar usa a chave em memória (texto adulterado na tela não é copiado) e orienta colar no banco");
 
       // Link: conferido de novo no clique e aberto em nova aba, sem acesso à página de origem.
       const [popup] = await Promise.all([context.waitForEvent("page"), page.click("#support-bmc")]);
@@ -262,8 +226,7 @@ async function screenshot(page, name, options) {
       await page.click('.language-quick-option[data-language="en"]');
       await page.waitForFunction(() => document.title === "Support the project — PT2VHF");
       assert.equal(await page.textContent(".site-nav-support"), "Support the project");
-      assert.equal(await page.textContent("#support-pix-title"), "Pix key");
-      assert.equal(await page.textContent("#support-copy"), "Copy Pix key");
+      assert.equal(await page.textContent("#support-pix-title"), "Pix key: " + TEST_PIX_KEY);
       assert.equal(await page.textContent("#support-pix-key"), TEST_PIX_KEY, "a chave não é traduzida");
       const titles = {};
       for (const lang of ["es", "fr", "de", "it", "zh", "pt"]) {
@@ -297,22 +260,21 @@ async function screenshot(page, name, options) {
       await context.close();
     }
 
-    // 1b. Tema escuro: a marca continua sobre fundo branco; celular sem rolagem horizontal --------------------------
+    // 1b. Tema escuro: faixa Verde Pix; celular sem rolagem horizontal --------------------------
     {
       const { context, log } = await newContext(browser, signedTest(), "dark");
       const page = await openSupport(context);
       const dark = await page.evaluate(() => ({ body: getComputedStyle(document.body).backgroundColor,
-        mark: getComputedStyle(document.getElementById("support-pix-mark")).backgroundColor,
         accent: getComputedStyle(document.getElementById("support-pix")).borderLeftColor }));
       assert.notEqual(dark.body, "rgb(255, 255, 255)", "tema escuro ativo: " + JSON.stringify(dark));
-      assert.deepEqual([dark.mark, dark.accent], ["rgb(255, 255, 255)", "rgb(119, 182, 168)"]);
+      assert.equal(dark.accent, "rgb(119, 182, 168)");
       await screenshot(page, "apoie-teste-escuro");
       await page.setViewportSize({ width: 360, height: 780 });
       await screenshot(page, "apoie-teste-escuro-celular");
       assert.ok(await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth) <= 1);
       assert.deepEqual(log.errors, []);
       await context.close();
-      ok("tema escuro (marca sobre fundo branco, faixa Verde Pix) e celular de 360 px sem rolagem horizontal");
+      ok("tema escuro (faixa Verde Pix) e celular de 360 px sem rolagem horizontal");
     }
 
     // 2. Um byte alterado, assinatura ausente e redirecionamento ------------------------------------------------------
@@ -360,11 +322,28 @@ async function screenshot(page, name, options) {
       const published = JSON.parse(fs.readFileSync(path.join(ROOT, "api/support.json"), "utf8"));
       assert.equal(await page.textContent("#support-pix-key"), published.pix.key, "chave da configuração publicada");
       assert.equal(await page.textContent("#support-beneficiary"), published.pix.merchant_name + " — " + published.pix.merchant_city);
+      // Chave publicada = chave do QR Code: a imagem (marca Pix, QR Code e chave) substitui o título visível.
+      await page.waitForFunction(() => { const q = document.getElementById("support-pix-qr"); return q.complete && q.naturalWidth > 0; });
+      const qr = await page.evaluate(() => { const q = document.getElementById("support-pix-qr"), r = q.getBoundingClientRect(),
+        title = document.getElementById("support-pix-title");
+        return { hidden: q.hidden, src: q.getAttribute("src"), alt: q.alt, width: r.width,
+          ratio: Math.abs(r.width / r.height - q.naturalWidth / q.naturalHeight), titleHidden: title.classList.contains("sr-only"),
+          titleHeight: title.getBoundingClientRect().height, title: title.textContent,
+          first: q.parentElement.firstElementChild === title && title.nextElementSibling === q }; });
+      assert.deepEqual([qr.hidden, qr.alt, qr.titleHidden, qr.title, qr.first],
+        [false, "QR Code Pix", true, "Chave Pix: " + published.pix.key, true], JSON.stringify(qr));
+      assert.match(qr.src, /^\/assets\/img\/pix-qr\.webp\?v=\d+$/);
+      assert.ok(qr.width === 300 && qr.ratio < 0.02 && qr.titleHeight <= 1, JSON.stringify(qr));
+      assert.equal(await page.$("#support-pix-mark"), null, "marca Pix antiga");
       await screenshot(page, "apoie-config-publicada");
+      await page.setViewportSize({ width: 360, height: 780 });
+      await screenshot(page, "apoie-config-publicada-celular");
+      assert.ok(await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth) <= 1, "rolagem no celular");
+      assert.ok(await page.evaluate(() => document.getElementById("support-pix-qr").getBoundingClientRect().width) <= 300);
       assert.deepEqual(log.blocked, []);
       assert.deepEqual(log.errors, []);
       await context.close();
-      ok("configuração publicada (bytes reais de api/, chave de produção): chave Pix e Buy Me a Coffee; GitHub Sponsors oculto");
+      ok("configuração publicada (bytes reais de api/, chave de produção): QR Code Pix (mesma chave) e Buy Me a Coffee; GitHub Sponsors oculto");
     }
 
     // 3b. Menu e idioma: "Apoie o projeto" fica ao lado de Contato, no mesmo nível e com o mesmo estilo; o idioma

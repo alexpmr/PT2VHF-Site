@@ -19,36 +19,39 @@ funcionalidade. Nada no site muda para quem contribui ou deixa de contribuir: **
 este módulo**. Uma falha dele só faz a página `/support` mostrar "Contribuições temporariamente indisponíveis. As demais
 funcionalidades permanecem operacionais."
 
-## A tela (desenho da v0.7.1)
+## A tela (desenho da v0.7.1, com o QR Code estático do mantenedor desde 03/12/2026)
 
 1. Introdução em duas frases: em destaque, "Todos os aplicativos PT2VHF são 100% gratuitos, sem publicidade, assinaturas
    obrigatórias ou limitações de funcionalidades."; abaixo, mais discreta, "Sua contribuição voluntária ajuda a manter a
    infraestrutura, os equipamentos de teste e o desenvolvimento de novas funcionalidades."
-2. Bloco do Pix, com faixa lateral Verde Pix (#77B6A8), nesta ordem: marca Pix; "Chave Pix"; a chave em letra
-   monoespaçada, fácil de selecionar, com o único botão do bloco, **Copiar chave Pix**; "Beneficiário esperado:
+2. Bloco do Pix, com faixa lateral Verde Pix (#77B6A8), nesta ordem: a imagem do QR Code Pix
+   estático (marca Pix, QR Code e a chave escrita; ver abaixo), com 300 px de largura (menos em tela estreita); o título
+   "Chave Pix: <chave>" fica só para leitores de tela; "Beneficiário esperado:
    NOME — CIDADE"; o aviso "Antes de confirmar o Pix, confira o nome e os dados do beneficiário apresentados pelo seu
    banco." (sempre visível).
 3. "Outras formas de contribuir": Buy Me a Coffee e GitHub Sponsors lado a lado, cada um com ícone, nome, descrição e o
    servidor de destino.
 4. Rodapé "Obrigado pelo apoio! 73 de PT2VHF" e o link `https://www.pt2vhf.com`.
 
-Não há valores sugeridos, campo de valor, "Gerar Pix", QR Code, Pix Copia e Cola nem "Salvar QR Code": isso existiu na
-v0.7.0 e foi retirado na v0.7.1 por decisão do mantenedor. O gerador de BR Code e a biblioteca de QR Code saíram do
+Não há valores sugeridos, campo de valor, "Gerar Pix", QR Code gerado no navegador, Pix Copia e Cola, "Salvar QR Code"
+nem botão de copiar (o botão saiu em 03/12/2026, a pedido do mantenedor). O gerador de BR Code e a biblioteca de QR Code saíram do
 site. O campo `suggested_amounts` continua no arquivo e continua validado (o esquema é fechado), mas a tela não o usa.
 
-A chave Pix vem só da configuração assinada; não está escrita em nenhum arquivo do site além de `api/support.json`.
-Copiar usa a chave guardada em memória, não o texto da tela; depois da cópia: "Chave Pix copiada. Cole no aplicativo
-do seu banco, na opção Pix." Copiar não é pagamento: o site não pede senha, token, código de autenticação nem dados de
+A chave Pix vem da configuração assinada. O QR Code estático só aparece (e a imagem só é baixada) quando a chave
+assinada é exatamente a chave gravada nele (`QR.key` em `support-ui.js`); se não for, a página mostra "Chave Pix:
+<chave>" em texto, sem QR Code. O site não pede senha, token, código de autenticação nem dados de
 cartão, não acompanha pagamentos e nunca diz que um pagamento foi confirmado.
 
-### Marca Pix
+### QR Code Pix estático
 
-Marca completa ("pix powered by Banco Central"), na mesma imagem usada pelo Mesh Analyzer v0.7.1 (elemento
-`supportPixMark` de `mesh_analyzer/ui.html`), copiada sem alteração para `assets/img/pix-marca.png` (PNG 360×160,
-SHA-256 `6caf53ff67ba4669d0e72988e0ed5b0715e5cf0d714e78e873b5bd0ff6f25dd4`, conferido em teste). Exibida com 180 px de
-largura (mínimo do manual: 145 px), proporção original, fundo branco nos temas claro e escuro, sozinha na linha e acima
-de "Chave Pix", sem sombra, filtro, contorno ou transparência (Manual de Uso da Marca Pix do Banco Central, versão
-1.6). Não há outra marca de pagamento na mesma tela.
+Imagem fornecida pelo mantenedor em 03/12/2026, copiada sem alteração para `assets/img/pix-qr.webp` (WebP 1122×1402,
+SHA-256 `b1efdfc610073f7d434fece541792add1118e5bf58f400fab1499c08912c4fdb`). Contém a marca Pix, o QR Code e a chave
+escrita. O QR Code foi lido com o OpenCV (dois detectores, mesmo resultado) e é um BR Code estático, sem valor, com CRC
+válido, chave igual à de `api/support.json`, nome "ALEX PMR" e cidade "BRASILIA". `scripts/test_support_pix.cjs`
+confere o SHA-256 da imagem, o CRC e os campos desse conteúdo e que a chave dele é a mesma da configuração assinada e
+de `support-ui.js`. Trocar a chave exige gerar uma imagem nova, ler o QR Code de novo e atualizar esse teste.
+
+A marca Pix antiga (`pix-marca.png`) saiu: a imagem nova já traz a marca.
 
 **Pendências:** a origem da imagem ainda não foi conferida contra o arquivo original do Banco Central (issue 249 do
 Mesh Analyzer); e não ficou confirmado em fonte oficial se quem só recebe doações precisa de licença para usar a marca.
@@ -59,8 +62,8 @@ Mesh Analyzer); e não ficou confirmado em fonte oficial se quem só recebe doa�
 |---|---|
 | `support.html` | A página. Só ela carrega o módulo. Não carrega `visit.js` nem fontes externas. |
 | `assets/js/support.js` | Núcleo, porte de `mesh_analyzer/support/*.py`: âncoras fixas (`trust`), erros, conferência dos dados do Pix (chave com CPF/CNPJ, beneficiário, valores), JSON estrito e esquema, endereços, assinatura (Web Crypto), download, armazenamento e serviço. |
-| `assets/js/support-ui.js` | A tela: textos nos 7 idiomas do site, chave Pix, copiar, links. Tudo que vem da configuração entra como texto (`textContent`). |
-| `assets/img/pix-marca.png` | Marca Pix (ver acima). |
+| `assets/js/support-ui.js` | A tela: textos nos 7 idiomas do site, chave Pix ao lado do título, links. Tudo que vem da configuração entra como texto (`textContent`). |
+| `assets/img/pix-qr.webp` | QR Code Pix estático (ver acima). |
 | `docs/support/support.example.json` | Exemplo da configuração (igual ao da referência; todos os meios desabilitados). |
 | `.htaccess` | Rota `/support` (e `/apoie` → `/support`, 301) e, só para `support.html`, CSP restritiva, `X-Frame-Options: DENY`, `Referrer-Policy: no-referrer`. |
 | Menu de todas as páginas | Item "♥ Apoie o projeto" (`.site-nav-support`), logo depois de Contato, com o mesmo estilo dos outros itens,, traduzido por `contact-data.js` + `main.js`. Também há um convite na página Sobre. O site não tem página de Ajuda. |
@@ -116,7 +119,7 @@ dependências injetadas só para os testes, como o da referência; a página usa
 |---|---|
 | `node --test scripts/test_support_pix.cjs` | chave Pix (tipos, dígitos verificadores de CPF e CNPJ, tamanho), nome e cidade do beneficiário, valores sugeridos; ausência do gerador de Pix Copia e Cola e QR Code |
 | `node --test scripts/test_support_core.cjs` | âncoras exatas (só a chave de produção, revogadas vazia); assinatura ausente, trocada, de outra chave, revogada, com um byte alterado; algoritmo diferente; JSON não estrito; campo desconhecido; vencida/futura; rollback e replay; cache revalidado e apagado quando adulterado; redirecionamento; cada endereço proibido; a situação só leva a chave Pix com configuração válida e Pix ligado; logs sem dados sensíveis; o que fica no navegador; nenhuma chave privada versionada; nenhum desvio da verificação; `api/` só com os dois arquivos |
-| `node scripts/test_support_ui.cjs` | página real no Chromium (no CI também Firefox e WebKit), com os mesmos cabeçalhos do `.htaccess` (CSP): configuração assinada por chave descartável; desenho da v0.7.1 (só a chave, um botão, faixa Verde Pix, introdução em duas frases, links lado a lado); marca Pix (mesma imagem, 180 px, fundo branco, acima do título, sem efeitos); copiar da memória com texto da tela adulterado; console sem a chave; sete idiomas; tema claro e escuro; celular; byte alterado, outra chave, sem assinatura, redirecionamento e campo desconhecido → indisponível; **bytes reais de `api/` com a chave de produção** → chave Pix e Buy Me a Coffee; outras páginas não consultam |
+| `node scripts/test_support_ui.cjs` | página real no Chromium (no CI também Firefox e WebKit), com os mesmos cabeçalhos do `.htaccess` (CSP): configuração assinada por chave descartável; desenho da tela (sem campo nem botão, faixa Verde Pix, introdução em duas frases, links lado a lado); chave de teste ≠ chave do QR Code → sem QR Code e sem baixar a imagem; console sem a chave; sete idiomas; tema claro e escuro; celular; byte alterado, outra chave, sem assinatura, redirecionamento e campo desconhecido → indisponível; **bytes reais de `api/` com a chave de produção** → QR Code Pix (300 px, também no celular) e Buy Me a Coffee; outras páginas não consultam |
 | `node scripts/test_site_navigation.cjs` | botão no menu de todas as páginas, rota, sitemap, traduções, só `/support` carrega o módulo, sem sobra de QR Code |
 
 Chaves usadas nos testes: só descartáveis, geradas na hora e nunca gravadas (marcadas TEST-ONLY). Nenhum teste faz
