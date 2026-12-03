@@ -1,4 +1,4 @@
-/* PT2VHF Support: página /apoie (Pix, Buy Me a Coffee, GitHub Sponsors), com a tela da v0.7.1 do Mesh Analyzer.
+/* PT2VHF Support: página /support (Pix, Buy Me a Coffee, GitHub Sponsors), com a tela da v0.7.1 do Mesh Analyzer.
  *
  * Só esta página carrega o módulo. Os meios vêm de PT2VHFSupport.SupportService (assets/js/support.js), que só
  * expõe o que passou pela assinatura Ed25519 da configuração publicada. O Pix é só a chave, com um botão de copiar:

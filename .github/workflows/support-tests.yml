@@ -1,11 +1,11 @@
 name: PT2VHF Support (testes)
-# Testes do módulo de contribuições da página /apoie. Só testa: não publica, não faz deploy e não usa segredos.
+# Testes do módulo de contribuições da página /support. Só testa: não publica, não faz deploy e não usa segredos.
 # Núcleo (assinatura, JSON estrito, esquema, endereços, cache, Pix) em Linux, Windows e macOS; página real em
 # Chromium, Firefox e WebKit. Chaves usadas: só as descartáveis que os próprios testes geram na hora.
 on:
   pull_request:
     paths:
-      - 'apoie.html'
+      - 'support.html'
       - 'assets/js/support*.js'
       - 'assets/img/pix-marca.png'
       - 'assets/js/main.js'
@@ -17,7 +17,7 @@ on:
   push:
     branches-ignore: [main]
     paths:
-      - 'apoie.html'
+      - 'support.html'
       - 'assets/js/support*.js'
       - 'assets/css/style.css'
       - 'assets/img/pix-marca.png'
@@ -61,7 +61,7 @@ jobs:
         run: |
           npm install --no-save --no-package-lock playwright@1.63.0
           npx playwright install --with-deps ${{ matrix.browser }}
-      - name: Página /apoie no navegador
+      - name: Página /support no navegador
         env:
           SUPPORT_UI_BROWSER: ${{ matrix.browser }}
         run: node scripts/test_support_ui.cjs

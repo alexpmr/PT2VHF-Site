@@ -36,14 +36,16 @@ RewriteRule ^stats/?$ stats.php [END,NC]
 
 # Estas páginas funcionam sem extensão e com barra final opcional.
 # A condição THE_REQUEST limita o redirecionamento a requisições .html externas.
-RewriteCond %{THE_REQUEST} "^[A-Z]+[ ]/+(aprs|android|prop|mesh|sat|sdr|prog|qsl|contato|sobre|privacidade|apoie)[.]html([ ?]|$)" [NC]
-RewriteRule ^(aprs|android|prop|mesh|sat|sdr|prog|qsl|contato|sobre|privacidade|apoie)[.]html$ /$1 [R=301,L,NC]
-RewriteRule ^(aprs|android|prop|mesh|sat|sdr|prog|qsl|contato|sobre|privacidade|apoie)/?$ $1.html [END,NC]
+RewriteCond %{THE_REQUEST} "^[A-Z]+[ ]/+(aprs|android|prop|mesh|sat|sdr|prog|qsl|contato|sobre|privacidade|support)[.]html([ ?]|$)" [NC]
+RewriteRule ^(aprs|android|prop|mesh|sat|sdr|prog|qsl|contato|sobre|privacidade|support)[.]html$ /$1 [R=301,L,NC]
+RewriteRule ^(aprs|android|prop|mesh|sat|sdr|prog|qsl|contato|sobre|privacidade|support)/?$ $1.html [END,NC]
+# Endereço em português da página de apoio: leva para /support.
+RewriteRule ^apoie(?:[.]html)?/?$ /support [R=301,L,NC]
 
-# PT2VHF Support (/apoie): a página só carrega scripts e estilos do próprio site e só consulta /api/support.json(.sig).
+# PT2VHF Support (/support): a página só carrega scripts e estilos do próprio site e só consulta /api/support.json(.sig).
 # Não pode ser embutida em outro site e não envia referência a ninguém. Testado em scripts/test_support_ui.cjs,
 # que serve exatamente estes cabeçalhos (lidos daqui).
-<Files "apoie.html">
+<Files "support.html">
   Header set Content-Security-Policy "default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data: blob:; connect-src 'self'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'"
   Header set X-Frame-Options "DENY"
   Header set Referrer-Policy "no-referrer"

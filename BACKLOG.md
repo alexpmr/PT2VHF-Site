@@ -2,7 +2,20 @@
 
 ## Pendentes
 
-### IMPLEMENTADO, AGUARDANDO REVISÃO E PUBLICAÇÃO (03/12/2026) — PT2VHF Support no site: alinhar /apoie à tela da v0.7.1 do Mesh Analyzer
+### IMPLEMENTADO, AGUARDANDO REVISÃO E PUBLICAÇÃO (03/12/2026) — Apoie o projeto: item do menu ao lado de Contato e endereço /support
+
+- **Pedido do Alex:** a página de contribuição fica no menu superior, ao lado de Contato, no mesmo nível, e aparece no
+  idioma selecionado — o item do menu e a página inteira. Endereço sugerido: `https://www.pt2vhf.com/support`.
+- **Feito:** o item "♥ Apoie o projeto" deixou de ser um botão com borda e cor próprias: tem o mesmo estilo dos outros
+  itens (e o mesmo destaque de página atual), logo depois de Contato, em todas as páginas. Em telas de 761 a 900 px os
+  itens ficam um pouco mais juntos em vez de esconder "Início". A página passou para `/support` (`support.html`);
+  `/apoie` leva para `/support` (301). O idioma escolhido em qualquer página vale para o menu e para a página inteira.
+- **Testes:** `scripts/test_site_navigation.cjs` (posição depois de Contato, rota, redirecionamento) e
+  `scripts/test_support_ui.cjs` (mesmo estilo dos itens do menu; idioma escolhido em /contato vale para /support, sem
+  texto em português, em 6 idiomas). O menu cabe numa linha de 761 a 1440 px nos 7 idiomas.
+- **Pendência:** o `.htaccess` (rota e redirecionamento) só pode ser conferido na Hostinger, depois da publicação.
+
+### IMPLEMENTADO, AGUARDANDO REVISÃO E PUBLICAÇÃO (03/12/2026) — PT2VHF Support no site: alinhar /support à tela da v0.7.1 do Mesh Analyzer
 
 Pedido do mantenedor: a tela "Apoie o projeto" deve seguir o desenho e o contrato da **tag v0.7.1** do
 PT2VHF Mesh Analyzer (o rascunho do PR alexpmr/PT2VHF-Site#68 segue a v0.7.0). Mesma configuração assinada
@@ -34,7 +47,7 @@ Critérios de aceite:
 - **Pendência que só o Alex pode fazer:** depois da publicação, copiar a chave Pix pela página, colar no aplicativo do
   banco e conferir o nome do beneficiário antes de confirmar.
 
-### IMPLEMENTADO, AGUARDANDO REVISÃO E PUBLICAÇÃO (03/12/2026) — PT2VHF Support no site: página "Apoie o projeto" (/apoie)
+### IMPLEMENTADO, AGUARDANDO REVISÃO E PUBLICAÇÃO (03/12/2026) — PT2VHF Support no site: página "Apoie o projeto" (/support)
 
 - **Pedido do Alex:** levar ao site a tela "Apoie o projeto" (Pix, Buy Me a Coffee, GitHub Sponsors), portando o módulo do
   PT2VHF Mesh Analyzer v0.7.0 (`mesh_analyzer/support/`, tag `v0.7.0`) para a tecnologia do site (HTML + JavaScript no
@@ -42,8 +55,8 @@ Critérios de aceite:
   (`key_id` `c166fd0e203c8a4c`). Sem chave nova, configuração nova, endereço novo ou formato novo.
 - **Branch:** `feature/pt2vhf-support-site`. Entrega em PR rascunho, **sem merge e sem deploy** até pedido explícito.
 - **Critérios de aceite:**
-  1. Botão "♥ Apoie o projeto" visível no cabeçalho de todas as páginas e cartão na página Sobre; página `/apoie`.
-  2. Nada é consultado até a pessoa abrir `/apoie`; a consulta roda em segundo plano e nenhuma outra função do site
+  1. Botão "♥ Apoie o projeto" visível no cabeçalho de todas as páginas e cartão na página Sobre; página `/support`.
+  2. Nada é consultado até a pessoa abrir `/support`; a consulta roda em segundo plano e nenhuma outra função do site
      depende dela.
   3. Download de `support.json` (até 16 KiB) e `support.json.sig` (até 1 KiB) só por HTTPS de `www.pt2vhf.com`, 8 s de
      tempo limite, sem seguir redirecionamento, sem cookies e sem identificador.
@@ -60,7 +73,7 @@ Critérios de aceite:
      (`tests/test_support_pix.py`), valores em decimal exato, sugeridos, digitado de R$ 1,00 a R$ 10.000,00 e valor
      livre; aviso do beneficiário sempre visível; cópia a partir do código em memória; nada sai do aparelho.
   9. Textos nos 7 idiomas do site; dado recebido entra só como texto puro.
-  10. Sem fallback sem assinatura, sem criptografia própria, sem coleta de dados nem estatística na página `/apoie`.
+  10. Sem fallback sem assinatura, sem criptografia própria, sem coleta de dados nem estatística na página `/support`.
   11. Testes portados da referência (assinatura, JSON, esquema, validade, versão, cache, URLs, BR Code, logs) e teste
       de interface no Chromium; suíte inteira do site rodada; CI do PR verde.
   12. Documentação (`docs/support/`), README e backlog atualizados; relatório com o que não foi validado.

@@ -582,13 +582,12 @@ table.compare-table { width: 100%; border-collapse: collapse; min-width: 560px; 
 .contact-field select:focus-visible { outline:2px solid var(--accent); outline-offset:1px; border-color:var(--accent); }
 .contact-field select[aria-invalid="true"] { border-color:#d97706; box-shadow:0 0 0 1px #d97706; }
 
-/* PT2VHF Support: botão "Apoie o projeto" no menu e página /apoie */
-.site-nav a.site-nav-support { color:#ffc2c5; border:1px solid rgba(255,138,143,.35); white-space:nowrap; }
-.site-nav a.site-nav-support:hover, .site-nav a.site-nav-support:focus-visible { color:#fff; background:rgba(229,72,77,.18); }
-.site-nav a.site-nav-support[aria-current="page"] { color:#fff; background:rgba(229,72,77,.22); }
-@media (max-width: 1080px) and (min-width: 761px) { .site-nav a { padding:8px 9px; font-size:.9rem; } }
-@media (max-width: 1000px) and (min-width: 761px) { .brand span { display:none; } }
-@media (max-width: 900px) and (min-width: 761px) { #languageQuickCurrentLabel, .site-nav a.site-nav-home { display:none; } }
+/* PT2VHF Support: item "Apoie o projeto" no menu, no mesmo nível e com o mesmo estilo de Contato; página /support */
+.site-nav a.site-nav-support { white-space:nowrap; }
+/* Menu em telas médias: mesmos itens, um pouco mais juntos (vence o aprs-language-menu.css, que carrega depois). */
+@media (max-width: 1080px) and (min-width: 761px) { .site-header .site-nav > a, .site-header .site-nav-projects-label { padding:8px 9px; font-size:.9rem; } }
+@media (max-width: 900px) and (min-width: 761px) { .brand span { display:none; } }
+@media (max-width: 900px) and (min-width: 761px) { #languageQuickCurrentLabel { display:none; } .site-header .site-nav > a, .site-header .site-nav-projects-label { padding:8px 6px; font-size:.86rem; } }
 .support-hero { padding:48px 0 8px; }
 .support-hero h1 { display:flex; align-items:center; gap:10px; margin:0 0 12px; }
 .support-heart { color:#e5484d; }

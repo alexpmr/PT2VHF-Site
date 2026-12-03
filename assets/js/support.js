@@ -1,4 +1,4 @@
-/* PT2VHF Support: contribuições voluntárias (Pix, Buy Me a Coffee, GitHub Sponsors) na página /apoie do site.
+/* PT2VHF Support: contribuições voluntárias (Pix, Buy Me a Coffee, GitHub Sponsors) na página /support do site.
  *
  * Porte para JavaScript (navegador) do módulo mesh_analyzer/support do PT2VHF Mesh Analyzer v0.7.1, com o mesmo
  * contrato: a mesma configuração assinada (https://www.pt2vhf.com/api/support.json e .sig), a mesma chave pública

@@ -1,7 +1,7 @@
-# PT2VHF Support no site — página `/apoie`
+# PT2VHF Support no site — página `/support`
 
 Contribuição voluntária ao projeto (Pix, Buy Me a Coffee, GitHub Sponsors) na página
-`https://www.pt2vhf.com/apoie`. É o porte, para JavaScript no navegador, do módulo `mesh_analyzer/support/` do
+`https://www.pt2vhf.com/support`. É o porte, para JavaScript no navegador, do módulo `mesh_analyzer/support/` do
 **PT2VHF Mesh Analyzer v0.7.1** (tag `v0.7.1`), com o **mesmo contrato**: a mesma configuração assinada
 (`/api/support.json` + `/api/support.json.sig`), a mesma chave pública Ed25519 (`key_id` `c166fd0e203c8a4c`), o mesmo
 formato, os mesmos limites e as mesmas regras. Nenhuma chave, configuração, endereço ou formato novo.
@@ -16,7 +16,7 @@ descreve só o que é próprio do site e as diferenças. A publicação da confi
 
 Os aplicativos PT2VHF e o site são 100% gratuitos, sem publicidade, sem assinatura obrigatória e sem limitação de
 funcionalidade. Nada no site muda para quem contribui ou deixa de contribuir: **nenhuma outra página ou função consulta
-este módulo**. Uma falha dele só faz a página `/apoie` mostrar "Contribuições temporariamente indisponíveis. As demais
+este módulo**. Uma falha dele só faz a página `/support` mostrar "Contribuições temporariamente indisponíveis. As demais
 funcionalidades permanecem operacionais."
 
 ## A tela (desenho da v0.7.1)
@@ -57,13 +57,13 @@ Mesh Analyzer); e não ficou confirmado em fonte oficial se quem só recebe doa�
 
 | Arquivo | Papel |
 |---|---|
-| `apoie.html` | A página. Só ela carrega o módulo. Não carrega `visit.js` nem fontes externas. |
+| `support.html` | A página. Só ela carrega o módulo. Não carrega `visit.js` nem fontes externas. |
 | `assets/js/support.js` | Núcleo, porte de `mesh_analyzer/support/*.py`: âncoras fixas (`trust`), erros, conferência dos dados do Pix (chave com CPF/CNPJ, beneficiário, valores), JSON estrito e esquema, endereços, assinatura (Web Crypto), download, armazenamento e serviço. |
 | `assets/js/support-ui.js` | A tela: textos nos 7 idiomas do site, chave Pix, copiar, links. Tudo que vem da configuração entra como texto (`textContent`). |
 | `assets/img/pix-marca.png` | Marca Pix (ver acima). |
 | `docs/support/support.example.json` | Exemplo da configuração (igual ao da referência; todos os meios desabilitados). |
-| `.htaccess` | Rota `/apoie` e, só para `apoie.html`, CSP restritiva, `X-Frame-Options: DENY`, `Referrer-Policy: no-referrer`. |
-| Menu de todas as páginas | Botão "♥ Apoie o projeto" (`.site-nav-support`), traduzido por `contact-data.js` + `main.js`. Também há um convite na página Sobre. O site não tem página de Ajuda. |
+| `.htaccess` | Rota `/support` (e `/apoie` → `/support`, 301) e, só para `support.html`, CSP restritiva, `X-Frame-Options: DENY`, `Referrer-Policy: no-referrer`. |
+| Menu de todas as páginas | Item "♥ Apoie o projeto" (`.site-nav-support`), logo depois de Contato, com o mesmo estilo dos outros itens,, traduzido por `contact-data.js` + `main.js`. Também há um convite na página Sobre. O site não tem página de Ajuda. |
 
 ## Bibliotecas e por quê
 
@@ -80,7 +80,7 @@ Mesh Analyzer); e não ficou confirmado em fonte oficial se quem só recebe doa�
 | Tema | Mesh Analyzer (Python) | Site (navegador) |
 |---|---|---|
 | Onde roda | backend local + janela; rotas `/api/support/*` só locais | tudo no navegador de quem visita; não há rota de servidor nova (o site só entrega os dois arquivos estáticos) |
-| Tela | janela modal aberta pelo botão | página própria `/apoie` aberta pelo botão do menu |
+| Tela | janela modal aberta pelo botão | página própria `/support` aberta pelo botão do menu |
 | Assinatura | biblioteca `cryptography` | Web Crypto do navegador |
 | TLS | contexto TLS do app, TLS ≥ 1.2, cadeia e nome conferidos | feito pelo navegador (o site só é servido em HTTPS); `fetch` com `redirect: "error"`, `credentials: "omit"`, `cache: "no-store"`, `referrerPolicy: "no-referrer"`, tempo limite de 8 s e teto de tamanho na leitura |
 | Identificação | `User-Agent: PT2VHF-Mesh-Analyzer/<versão>` | o navegador manda o próprio `User-Agent` (o JavaScript não pode trocá-lo); nenhum cabeçalho ou identificador é acrescentado |
@@ -94,7 +94,7 @@ Mesh Analyzer); e não ficou confirmado em fonte oficial se quem só recebe doa�
 
 ## Fluxo
 
-1. Nada é buscado até a pessoa abrir `/apoie`. A situação aparece na hora ("Verificando os meios de contribuição...") e
+1. Nada é buscado até a pessoa abrir `/support`. A situação aparece na hora ("Verificando os meios de contribuição...") e
    a busca roda em segundo plano.
 2. Baixa `support.json` (até 16 KiB) e `support.json.sig` (até 1 KiB) só de `https://www.pt2vhf.com/api/`.
 3. Confere a assinatura Ed25519 sobre os bytes recebidos **antes** de ler o JSON: `key_id` na lista embutida e não
@@ -117,7 +117,7 @@ dependências injetadas só para os testes, como o da referência; a página usa
 | `node --test scripts/test_support_pix.cjs` | chave Pix (tipos, dígitos verificadores de CPF e CNPJ, tamanho), nome e cidade do beneficiário, valores sugeridos; ausência do gerador de Pix Copia e Cola e QR Code |
 | `node --test scripts/test_support_core.cjs` | âncoras exatas (só a chave de produção, revogadas vazia); assinatura ausente, trocada, de outra chave, revogada, com um byte alterado; algoritmo diferente; JSON não estrito; campo desconhecido; vencida/futura; rollback e replay; cache revalidado e apagado quando adulterado; redirecionamento; cada endereço proibido; a situação só leva a chave Pix com configuração válida e Pix ligado; logs sem dados sensíveis; o que fica no navegador; nenhuma chave privada versionada; nenhum desvio da verificação; `api/` só com os dois arquivos |
 | `node scripts/test_support_ui.cjs` | página real no Chromium (no CI também Firefox e WebKit), com os mesmos cabeçalhos do `.htaccess` (CSP): configuração assinada por chave descartável; desenho da v0.7.1 (só a chave, um botão, faixa Verde Pix, introdução em duas frases, links lado a lado); marca Pix (mesma imagem, 180 px, fundo branco, acima do título, sem efeitos); copiar da memória com texto da tela adulterado; console sem a chave; sete idiomas; tema claro e escuro; celular; byte alterado, outra chave, sem assinatura, redirecionamento e campo desconhecido → indisponível; **bytes reais de `api/` com a chave de produção** → chave Pix e Buy Me a Coffee; outras páginas não consultam |
-| `node scripts/test_site_navigation.cjs` | botão no menu de todas as páginas, rota, sitemap, traduções, só `/apoie` carrega o módulo, sem sobra de QR Code |
+| `node scripts/test_site_navigation.cjs` | botão no menu de todas as páginas, rota, sitemap, traduções, só `/support` carrega o módulo, sem sobra de QR Code |
 
 Chaves usadas nos testes: só descartáveis, geradas na hora e nunca gravadas (marcadas TEST-ONLY). Nenhum teste faz
 pagamento. CI: `.github/workflows/support-tests.yml` (só testa; não publica nem usa segredos). No WebKit o Playwright

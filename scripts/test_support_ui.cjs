@@ -1,4 +1,4 @@
-/* PT2VHF Support: teste da página /apoie num Chromium de verdade (Playwright).
+/* PT2VHF Support: teste da página /support num Chromium de verdade (Playwright).
 
    O site é servido a partir dos arquivos deste repositório, interceptando https://www.pt2vhf.com/ (nada sai para a
    rede; qualquer outro endereço é recusado e anotado). Cenários:
@@ -53,10 +53,10 @@ const testSignature = sign(testConfig);
 const realSupportJs = fs.readFileSync(path.join(ROOT, "assets/js/support.js"), "utf8");
 const PROD_LINE = '    c166fd0e203c8a4c: "wq5Jb4iLSJ4G1O1eb8aH+rUFa2HTVQFMLYbb8PUE9GQ="';
 assert.ok(realSupportJs.includes(PROD_LINE));
-// Cabeçalhos que o .htaccess manda junto com apoie.html (CSP etc.): o teste serve exatamente os mesmos.
+// Cabeçalhos que o .htaccess manda junto com support.html (CSP etc.): o teste serve exatamente os mesmos.
 const htaccess = fs.readFileSync(path.join(ROOT, ".htaccess"), "utf8");
-const filesBlock = /<Files "apoie\.html">([\s\S]*?)<\/Files>/.exec(htaccess);
-assert.ok(filesBlock, ".htaccess sem os cabeçalhos da página /apoie");
+const filesBlock = /<Files "support\.html">([\s\S]*?)<\/Files>/.exec(htaccess);
+assert.ok(filesBlock, ".htaccess sem os cabeçalhos da página /support");
 const PAGE_HEADERS = {};
 for (const m of filesBlock[1].matchAll(/Header set ([A-Za-z-]+) "([^"]*)"/g)) PAGE_HEADERS[m[1]] = m[2];
 assert.match(PAGE_HEADERS["Content-Security-Policy"], /frame-ancestors 'none'/);
@@ -99,7 +99,7 @@ async function newContext(browser, scenario, colorScheme) {
       return route.fulfill({ status: 404, body: "not found" });
     }
     return route.fulfill({ status: 200, contentType: TYPES[path.extname(file)] || "application/octet-stream",
-      headers: path.basename(file) === "apoie.html" ? PAGE_HEADERS : {}, body: fs.readFileSync(file) });
+      headers: path.basename(file) === "support.html" ? PAGE_HEADERS : {}, body: fs.readFileSync(file) });
   });
   context.on("page", (page) => {
     page.on("pageerror", (e) => log.errors.push(String(e)));
@@ -116,7 +116,7 @@ const signedTest = (overrides = {}) => ({
 
 async function openSupport(context) {
   const page = await context.newPage();
-  await page.goto(ORIGIN + "/apoie");
+  await page.goto(ORIGIN + "/support");
   await page.waitForFunction(() => {
     const s = document.getElementById("support-status");
     return s && !/Verificando/.test(s.textContent);
@@ -367,6 +367,63 @@ async function screenshot(page, name, options) {
       ok("configuração publicada (bytes reais de api/, chave de produção): chave Pix e Buy Me a Coffee; GitHub Sponsors oculto");
     }
 
+    // 3b. Menu e idioma: "Apoie o projeto" fica ao lado de Contato, no mesmo nível e com o mesmo estilo; o idioma
+    //     escolhido em outra página vale para o item do menu e para a página /support inteira.
+    {
+      const { context, log } = await newContext(browser, signedTest());
+      const page = await context.newPage();
+      await page.setViewportSize({ width: 1280, height: 800 });
+      await page.goto(ORIGIN + "/support");
+      await page.waitForFunction(() => document.getElementById("support-pix-key").textContent !== "");
+      const visibleTexts = () => page.evaluate(() => {
+        const out = [], walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+        for (let n = walker.nextNode(); n; n = walker.nextNode()) {
+          const text = n.textContent.replace(/\s+/g, " ").trim(), el = n.parentElement;
+          if (!text || el.closest("script, style, noscript, [translate=no], .language-quick-switch")) continue;
+          if (el.closest("[hidden]") || getComputedStyle(el).display === "none") continue;
+          out.push(text);
+        }
+        return out;
+      });
+      const portuguese = new Set((await visibleTexts()).filter((t) => /[a-zà-ú]{4}/i.test(t)));
+      const NAMES = new Set(["PT2VHF", "APRS Client", "APRS Android", "Prop Tool", "Mesh Analyzer", "SAT Tool", "SDR Tool",
+        "Prog Tool", "QSL Manager", "Speed Alert", "Sonde Finder", "CW Decoder", "buymeacoffee.com", "github.com",
+        "www.pt2vhf.com", "73 de PT2VHF"]);
+      const navStyle = (selector) => page.evaluate((sel) => {
+        const el = document.querySelector(sel), st = getComputedStyle(el), r = el.getBoundingClientRect();
+        return { top: Math.round(r.top), height: Math.round(r.height), parent: el.parentElement.id, color: st.color,
+          fontSize: st.fontSize, fontWeight: st.fontWeight, padding: st.padding, border: st.borderTopWidth, bg: st.backgroundColor };
+      }, selector);
+      for (const lang of ["en", "es", "fr", "de", "it", "zh"]) {
+        await page.goto(ORIGIN + "/contato");
+        await page.click("#languageQuickCurrent");
+        await page.click('.language-quick-option[data-language="' + lang + '"]');
+        await page.waitForFunction((l) => document.documentElement.lang.slice(0, 2) === l, lang);
+        // Mesmo nível dos outros itens: mesma linha, mesmo pai (o <nav>), mesmo estilo de um item comum (Sobre, já que
+        // aqui Contato é a página atual), logo à direita de Contato.
+        const regular = await navStyle(".site-nav-about"), support = await navStyle(".site-nav-support");
+        assert.deepEqual(support, regular, lang + ": estilo do item diferente dos demais itens do menu");
+        assert.equal(await page.evaluate(() => document.querySelector(".site-nav-contact").nextElementSibling.className), "site-nav-support");
+        const label = await page.textContent(".site-nav-support");
+        assert.notEqual(label, "♥ Apoie o projeto", lang + ": menu não traduzido");
+        await page.click(".site-nav-support");
+        await page.waitForURL(ORIGIN + "/support");
+        await page.waitForFunction(() => document.getElementById("support-pix-key").textContent !== "");
+        assert.equal(await page.evaluate(() => document.documentElement.lang.slice(0, 2)), lang);
+        assert.equal(await page.textContent(".site-nav-support"), label);
+        const left = (await visibleTexts()).filter((t) => portuguese.has(t) && !NAMES.has(t));
+        assert.deepEqual(left, [], lang + ": texto em português na página /support");
+        assert.notEqual(await page.title(), "Apoie o projeto — PT2VHF", lang);
+        // Na própria /support, o destaque de página atual é o mesmo que Contato tem em /contato.
+        const current = await navStyle(".site-nav-support");
+        await page.goto(ORIGIN + "/contato");
+        assert.deepEqual(current, await navStyle(".site-nav-contact"), lang + ": destaque de página atual diferente");
+      }
+      assert.deepEqual(log.errors, []);
+      await context.close();
+      ok("menu: Apoie o projeto ao lado de Contato, mesmo nível e estilo; idioma escolhido vale para o menu e a página /support inteira (6 idiomas)");
+    }
+
     // 4. As demais páginas não consultam a configuração de apoio -------------------------------------------------------
     {
       const second = await newContext(browser, { api: () => ({ status: 500, body: "" }) });
@@ -378,10 +435,10 @@ async function screenshot(page, name, options) {
       }
       assert.equal(await p2.getAttribute(".about-support a", "href").catch(() => null), null);
       await p2.goto(ORIGIN + "/sobre");
-      assert.equal(await p2.getAttribute(".about-support a", "href"), "/apoie");
+      assert.equal(await p2.getAttribute(".about-support a", "href"), "/support");
       assert.equal(second.log.api.length, 0);
       await second.context.close();
-      ok("início, Sobre, Mesh, Contato e Speed não consultam a configuração; só /apoie consulta");
+      ok("início, Sobre, Mesh, Contato e Speed não consultam a configuração; só /support consulta");
     }
   } finally {
     await browser.close();
