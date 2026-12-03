@@ -2,7 +2,14 @@
 
 ## Pendentes
 
-### IMPLEMENTADO, AGUARDANDO PUBLICAÇÃO (03/12/2026) — /support: QR Code Pix estático no lugar da marca e da chave
+### PUBLICADO (03/12/2026) — /support: QR Code Pix estático no lugar da marca e da chave
+
+- **Publicado (03/12/2026):** PR alexpmr/PT2VHF-Site#71, squash `1a367a6` na `main`. Conferido no ar depois da
+  implantação na Hostinger (cerca de 6 min): `support.html`, `support-ui.js` e `style.css` idênticos ao repositório;
+  `pix-qr.webp` servido sem recompressão (SHA-256 igual); `pix-marca.png` removido (404); CSP e `X-Frame-Options`
+  mantidos. No Chromium, com a rede real: QR Code com 300 px no computador e 279 px no celular de 360 px, sem botão de
+  copiar nem marca antiga, sem rolagem horizontal e sem erros no console; o QR Code lido das capturas da página no ar
+  dá o mesmo BR Code (chave da configuração assinada, CRC válido).
 
 - **Pedidos do Alex:** (1) tirar o recurso de copiar a chave Pix junto com o campo e pôr a chave ao lado de "Chave Pix";
   (2) em seguida, tirar a marca Pix e a informação da chave e pôr a imagem enviada por ele (marca Pix, QR Code e chave).
