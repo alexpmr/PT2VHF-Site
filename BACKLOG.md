@@ -2,6 +2,15 @@
 
 ## Pendentes
 
+### IMPLEMENTADO, AGUARDANDO PUBLICAÇÃO (03/12/2026) — /support: chave Pix ao lado de "Chave Pix", sem botão de copiar
+
+- **Pedido do Alex:** tirar o recurso de copiar a chave Pix junto com o campo e colocar a chave ao lado de "Chave Pix".
+- **Feito:** saíram o campo com borda, o botão **Copiar chave Pix**, a mensagem de cópia e o código de cópia (com os
+  textos nos 7 idiomas). O título do bloco passou a ser "Chave Pix: <chave>", com a chave em letra monoespaçada; em
+  tela estreita (celular) a chave desce inteira para a linha de baixo. A chave continua vindo só da configuração
+  assinada, escrita como texto. Testes de interface atualizados (chave dentro do título e na mesma linha, nenhum botão
+  no bloco). Versões de cache de `style.css`, `support.js` e `support-ui.js` trocadas.
+
 ### PUBLICADO (03/12/2026) — Apoie o projeto: item do menu ao lado de Contato e endereço /support
 
 - **Pedido do Alex:** a página de contribuição fica no menu superior, ao lado de Contato, no mesmo nível, e aparece no

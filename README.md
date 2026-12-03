@@ -203,7 +203,7 @@ python3 -m http.server 8000
 
 ## PT2VHF Support — página "Apoie o projeto" (03/12/2026)
 
-- Nova página **`/support`** com contribuição voluntária por Pix (chave Pix com botão de copiar e beneficiário esperado),
+- Nova página **`/support`** com contribuição voluntária por Pix (chave Pix ao lado de "Chave Pix" e beneficiário esperado),
   Buy Me a Coffee e GitHub Sponsors, conforme a configuração assinada publicada em `api/` (hoje: Pix e Buy Me a Coffee).
   Desenho da tela igual ao da v0.7.1 do Mesh Analyzer: marca Pix, faixa Verde Pix, sem valores, QR Code nem Pix Copia
   e Cola (retirados na v0.7.1 por decisão do mantenedor).

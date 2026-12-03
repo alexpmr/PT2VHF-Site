@@ -24,8 +24,9 @@ funcionalidades permanecem operacionais."
 1. Introdução em duas frases: em destaque, "Todos os aplicativos PT2VHF são 100% gratuitos, sem publicidade, assinaturas
    obrigatórias ou limitações de funcionalidades."; abaixo, mais discreta, "Sua contribuição voluntária ajuda a manter a
    infraestrutura, os equipamentos de teste e o desenvolvimento de novas funcionalidades."
-2. Bloco do Pix, com faixa lateral Verde Pix (#77B6A8), nesta ordem: marca Pix; "Chave Pix"; a chave em letra
-   monoespaçada, fácil de selecionar, com o único botão do bloco, **Copiar chave Pix**; "Beneficiário esperado:
+2. Bloco do Pix, com faixa lateral Verde Pix (#77B6A8), nesta ordem: marca Pix; "Chave Pix:" com a chave
+   ao lado, em letra monoespaçada (em tela estreita a chave desce inteira para a linha de baixo), sem campo nem botão de
+   copiar (retirados em 03/12/2026 a pedido do mantenedor); "Beneficiário esperado:
    NOME — CIDADE"; o aviso "Antes de confirmar o Pix, confira o nome e os dados do beneficiário apresentados pelo seu
    banco." (sempre visível).
 3. "Outras formas de contribuir": Buy Me a Coffee e GitHub Sponsors lado a lado, cada um com ícone, nome, descrição e o
@@ -37,8 +38,7 @@ v0.7.0 e foi retirado na v0.7.1 por decisão do mantenedor. O gerador de BR Code
 site. O campo `suggested_amounts` continua no arquivo e continua validado (o esquema é fechado), mas a tela não o usa.
 
 A chave Pix vem só da configuração assinada; não está escrita em nenhum arquivo do site além de `api/support.json`.
-Copiar usa a chave guardada em memória, não o texto da tela; depois da cópia: "Chave Pix copiada. Cole no aplicativo
-do seu banco, na opção Pix." Copiar não é pagamento: o site não pede senha, token, código de autenticação nem dados de
+A página não tem botão de copiar; quem quiser copia a chave selecionando o texto. O site não pede senha, token, código de autenticação nem dados de
 cartão, não acompanha pagamentos e nunca diz que um pagamento foi confirmado.
 
 ### Marca Pix
@@ -59,7 +59,7 @@ Mesh Analyzer); e não ficou confirmado em fonte oficial se quem só recebe doa�
 |---|---|
 | `support.html` | A página. Só ela carrega o módulo. Não carrega `visit.js` nem fontes externas. |
 | `assets/js/support.js` | Núcleo, porte de `mesh_analyzer/support/*.py`: âncoras fixas (`trust`), erros, conferência dos dados do Pix (chave com CPF/CNPJ, beneficiário, valores), JSON estrito e esquema, endereços, assinatura (Web Crypto), download, armazenamento e serviço. |
-| `assets/js/support-ui.js` | A tela: textos nos 7 idiomas do site, chave Pix, copiar, links. Tudo que vem da configuração entra como texto (`textContent`). |
+| `assets/js/support-ui.js` | A tela: textos nos 7 idiomas do site, chave Pix ao lado do título, links. Tudo que vem da configuração entra como texto (`textContent`). |
 | `assets/img/pix-marca.png` | Marca Pix (ver acima). |
 | `docs/support/support.example.json` | Exemplo da configuração (igual ao da referência; todos os meios desabilitados). |
 | `.htaccess` | Rota `/support` (e `/apoie` → `/support`, 301) e, só para `support.html`, CSP restritiva, `X-Frame-Options: DENY`, `Referrer-Policy: no-referrer`. |
@@ -116,7 +116,7 @@ dependências injetadas só para os testes, como o da referência; a página usa
 |---|---|
 | `node --test scripts/test_support_pix.cjs` | chave Pix (tipos, dígitos verificadores de CPF e CNPJ, tamanho), nome e cidade do beneficiário, valores sugeridos; ausência do gerador de Pix Copia e Cola e QR Code |
 | `node --test scripts/test_support_core.cjs` | âncoras exatas (só a chave de produção, revogadas vazia); assinatura ausente, trocada, de outra chave, revogada, com um byte alterado; algoritmo diferente; JSON não estrito; campo desconhecido; vencida/futura; rollback e replay; cache revalidado e apagado quando adulterado; redirecionamento; cada endereço proibido; a situação só leva a chave Pix com configuração válida e Pix ligado; logs sem dados sensíveis; o que fica no navegador; nenhuma chave privada versionada; nenhum desvio da verificação; `api/` só com os dois arquivos |
-| `node scripts/test_support_ui.cjs` | página real no Chromium (no CI também Firefox e WebKit), com os mesmos cabeçalhos do `.htaccess` (CSP): configuração assinada por chave descartável; desenho da v0.7.1 (só a chave, um botão, faixa Verde Pix, introdução em duas frases, links lado a lado); marca Pix (mesma imagem, 180 px, fundo branco, acima do título, sem efeitos); copiar da memória com texto da tela adulterado; console sem a chave; sete idiomas; tema claro e escuro; celular; byte alterado, outra chave, sem assinatura, redirecionamento e campo desconhecido → indisponível; **bytes reais de `api/` com a chave de produção** → chave Pix e Buy Me a Coffee; outras páginas não consultam |
+| `node scripts/test_support_ui.cjs` | página real no Chromium (no CI também Firefox e WebKit), com os mesmos cabeçalhos do `.htaccess` (CSP): configuração assinada por chave descartável; desenho da v0.7.1 (chave ao lado de "Chave Pix", sem campo nem botão, faixa Verde Pix, introdução em duas frases, links lado a lado); marca Pix (mesma imagem, 180 px, fundo branco, acima do título, sem efeitos); console sem a chave; sete idiomas; tema claro e escuro; celular; byte alterado, outra chave, sem assinatura, redirecionamento e campo desconhecido → indisponível; **bytes reais de `api/` com a chave de produção** → chave Pix e Buy Me a Coffee; outras páginas não consultam |
 | `node scripts/test_site_navigation.cjs` | botão no menu de todas as páginas, rota, sitemap, traduções, só `/support` carrega o módulo, sem sobra de QR Code |
 
 Chaves usadas nos testes: só descartáveis, geradas na hora e nunca gravadas (marcadas TEST-ONLY). Nenhum teste faz

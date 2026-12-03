@@ -1,9 +1,9 @@
 /* PT2VHF Support: página /support (Pix, Buy Me a Coffee, GitHub Sponsors), com a tela da v0.7.1 do Mesh Analyzer.
  *
  * Só esta página carrega o módulo. Os meios vêm de PT2VHFSupport.SupportService (assets/js/support.js), que só
- * expõe o que passou pela assinatura Ed25519 da configuração publicada. O Pix é só a chave, com um botão de copiar:
- * sem valores, QR Code nem Pix Copia e Cola. Tudo que vem da configuração é escrito como texto (textContent), nunca
- * como HTML. Nada é enviado, gravado ou acompanhado; copiar a chave não é pagamento. Qualquer falha só mostra
+ * expõe o que passou pela assinatura Ed25519 da configuração publicada. O Pix é só a chave, escrita ao lado de "Chave Pix",
+ * sem botão de copiar, valores, QR Code nem Pix Copia e Cola. Tudo que vem da configuração é escrito como texto (textContent), nunca
+ * como HTML. Nada é enviado, gravado ou acompanhado. Qualquer falha só mostra
  * "Contribuições temporariamente indisponíveis"; o resto do site segue normal.
  */
 (function () {
@@ -20,9 +20,6 @@
       unavailable: "Contribuições temporariamente indisponíveis. As demais funcionalidades permanecem operacionais.",
       methodsLabel: "Meios de contribuição",
       pixTitle: "Chave Pix",
-      copy: "Copiar chave Pix",
-      copied: "Chave Pix copiada. Cole no aplicativo do seu banco, na opção Pix.",
-      copyFailed: "Não foi possível copiar. Selecione a chave e copie manualmente.",
       beneficiary: "Beneficiário esperado:",
       pixWarning: "Antes de confirmar o Pix, confira o nome e os dados do beneficiário apresentados pelo seu banco.",
       linksTitle: "Outras formas de contribuir",
@@ -41,9 +38,6 @@
       unavailable: "Contributions are temporarily unavailable. All other features remain operational.",
       methodsLabel: "Contribution methods",
       pixTitle: "Pix key",
-      copy: "Copy Pix key",
-      copied: "Pix key copied. Paste it in your banking app, under Pix.",
-      copyFailed: "Could not copy. Select the key and copy it manually.",
       beneficiary: "Expected recipient:",
       pixWarning: "Before confirming the Pix, check the recipient's name and details shown by your bank.",
       linksTitle: "Other ways to contribute",
@@ -62,9 +56,6 @@
       unavailable: "Contribuciones temporalmente no disponibles. Las demás funciones siguen operativas.",
       methodsLabel: "Medios de contribución",
       pixTitle: "Clave Pix",
-      copy: "Copiar clave Pix",
-      copied: "Clave Pix copiada. Péguela en la aplicación de su banco, en la opción Pix.",
-      copyFailed: "No se pudo copiar. Seleccione la clave y cópiela manualmente.",
       beneficiary: "Beneficiario esperado:",
       pixWarning: "Antes de confirmar el Pix, verifique el nombre y los datos del beneficiario que muestra su banco.",
       linksTitle: "Otras formas de contribuir",
@@ -83,9 +74,6 @@
       unavailable: "Contributions temporairement indisponibles. Toutes les autres fonctionnalités restent opérationnelles.",
       methodsLabel: "Moyens de contribution",
       pixTitle: "Clé Pix",
-      copy: "Copier la clé Pix",
-      copied: "Clé Pix copiée. Collez-la dans l'application de votre banque, dans l'option Pix.",
-      copyFailed: "Impossible de copier. Sélectionnez la clé et copiez-la manuellement.",
       beneficiary: "Bénéficiaire attendu :",
       pixWarning: "Avant de confirmer le Pix, vérifiez le nom et les données du bénéficiaire affichés par votre banque.",
       linksTitle: "Autres façons de contribuer",
@@ -104,9 +92,6 @@
       unavailable: "Beiträge sind vorübergehend nicht verfügbar. Alle anderen Funktionen bleiben in Betrieb.",
       methodsLabel: "Beitragsmöglichkeiten",
       pixTitle: "Pix-Schlüssel",
-      copy: "Pix-Schlüssel kopieren",
-      copied: "Pix-Schlüssel kopiert. Fügen Sie ihn in Ihrer Banking-App unter Pix ein.",
-      copyFailed: "Kopieren nicht möglich. Markieren Sie den Schlüssel und kopieren Sie ihn manuell.",
       beneficiary: "Erwarteter Empfänger:",
       pixWarning: "Prüfen Sie vor dem Bestätigen des Pix den Namen und die Daten des Empfängers, die Ihre Bank anzeigt.",
       linksTitle: "Weitere Möglichkeiten zu unterstützen",
@@ -125,9 +110,6 @@
       unavailable: "Contributi temporaneamente non disponibili. Tutte le altre funzioni restano operative.",
       methodsLabel: "Metodi di contributo",
       pixTitle: "Chiave Pix",
-      copy: "Copia chiave Pix",
-      copied: "Chiave Pix copiata. Incollala nell'app della tua banca, nell'opzione Pix.",
-      copyFailed: "Impossibile copiare. Seleziona la chiave e copiala manualmente.",
       beneficiary: "Beneficiario previsto:",
       pixWarning: "Prima di confermare il Pix, controlla il nome e i dati del beneficiario mostrati dalla tua banca.",
       linksTitle: "Altri modi per contribuire",
@@ -146,9 +128,6 @@
       unavailable: "捐助暂时不可用。其他所有功能照常运行。",
       methodsLabel: "捐助方式",
       pixTitle: "Pix 密钥",
-      copy: "复制 Pix 密钥",
-      copied: "Pix 密钥已复制。请粘贴到您银行应用的 Pix 选项中。",
-      copyFailed: "无法复制。请选中密钥后手动复制。",
       beneficiary: "预期收款人：",
       pixWarning: "确认 Pix 付款前，请核对您的银行显示的收款人姓名和信息。",
       linksTitle: "其他捐助方式",
@@ -166,7 +145,6 @@
   var lastStatus = null;
   var pixKey = "";             // chave Pix recebida da configuração validada (só em memória)
   var statusKey = "";          // mensagem da área de situação, como chave de TEXT
-  var copyKey = "";
 
   function $(id) { return document.getElementById(id); }
   function t(key) { return (TEXT[lang] && TEXT[lang][key]) || TEXT.pt[key] || ""; }
@@ -180,10 +158,6 @@
     box.textContent = key ? t(key) : "";
     box.classList.toggle("support-unavailable", key === "unavailable");
   }
-  function setCopyStatus(key) {
-    copyKey = key;
-    $("support-copy-status").textContent = key ? t(key) : "";
-  }
 
   function applyTexts() {
     lang = pageLanguage();
@@ -196,7 +170,6 @@
     var body = document.querySelector(".support-body");
     if (body) body.setAttribute("aria-label", t("methodsLabel"));
     setStatus(statusKey);
-    setCopyStatus(copyKey);
     if (lastStatus) render(lastStatus);
   }
 
@@ -211,7 +184,6 @@
     }
     // A chave vem da configuração assinada e entra na tela só como texto.
     var key = pix && pix.enabled === true && typeof pix.key === "string" ? pix.key : "";
-    if (key !== pixKey) setCopyStatus("");
     pixKey = key;
     $("support-pix").hidden = !pixKey;
     $("support-pix-key").textContent = pixKey;
@@ -237,28 +209,6 @@
     $("support-links").hidden = !anyLink;
   }
 
-  function copyKeyToClipboard() {
-    if (!pixKey) return;
-    // A cópia sai sempre da chave recebida, não do texto que estiver na tela.
-    var text = pixKey, shown = $("support-pix-key");
-    if (shown.textContent !== text) shown.textContent = text;
-    function fallback() {
-      var ok = false;
-      try {
-        var range = document.createRange(), picked = window.getSelection();
-        range.selectNodeContents(shown);
-        picked.removeAllRanges();
-        picked.addRange(range);
-        ok = document.execCommand("copy");
-      } catch (e) { ok = false; }
-      setCopyStatus(ok ? "copied" : "copyFailed");
-    }
-    if (navigator.clipboard && typeof navigator.clipboard.writeText === "function") {
-      navigator.clipboard.writeText(text).then(function () { setCopyStatus("copied"); }, fallback);
-    } else {
-      fallback();
-    }
-  }
   /** O endereço é conferido de novo na hora do clique e aberto em nova aba, sem janela interna. */
   function openLink(event) {
     event.preventDefault();
@@ -288,7 +238,6 @@
     }
     applyTexts();
     setStatus("loading");
-    $("support-copy").addEventListener("click", copyKeyToClipboard);
     LINKS.forEach(function (pair) { $(pair[0]).addEventListener("click", openLink); });
     // O main.js troca o idioma mudando o atributo lang do <html>: os textos desta página acompanham.
     new MutationObserver(function () { if (pageLanguage() !== lang) applyTexts(); })

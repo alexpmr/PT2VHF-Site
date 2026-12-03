@@ -4,7 +4,7 @@
    rede; qualquer outro endereço é recusado e anotado). Cenários:
    1. configuração assinada por uma chave DESCARTÁVEL (TEST-ONLY), gerada na hora e nunca gravada: para isso, e só
       neste teste, o support.js servido troca a chave embutida pela de teste. Tela da v0.7.1 da referência: só a
-      chave Pix com um botão de copiar, a marca Pix, a faixa Verde Pix e os links lado a lado; temas claro e escuro;
+      chave Pix escrita ao lado de "Chave Pix" (sem botão de copiar), a marca Pix, a faixa Verde Pix e os links lado a lado; temas claro e escuro;
    2. a mesma configuração com um byte alterado e com redirecionamento: contribuições indisponíveis;
    3. os bytes REAIS publicados em api/ com o support.js sem alteração (chave de produção): prova de que chave e
       verificação estão corretas no navegador;
@@ -72,7 +72,6 @@ function fileFor(pathname) {
 async function newContext(browser, scenario, colorScheme) {
   const context = await browser.newContext({ locale: "pt-BR", colorScheme: colorScheme || "light" });
   // Só o Chromium deixa o teste ler a área de transferência; nos outros, confere-se a mensagem.
-  if (ENGINE === "chromium") await context.grantPermissions(["clipboard-read", "clipboard-write"], { origin: ORIGIN });
   await context.addCookies([{ name: "probe", value: "nao-deve-sair", domain: "www.pt2vhf.com", path: "/", secure: true }]);
   const log = { requests: [], blocked: [], api: [], errors: [], console: [] };
   await context.route("**/*", async (route) => {
@@ -163,32 +162,33 @@ async function screenshot(page, name, options) {
       assert.equal(await page.evaluate(() => document.referrer), "");
       ok("download: só os dois arquivos, GET, sem cookie e sem referência; a página não acessa nenhum outro servidor");
 
-      // Tela da v0.7.1: o Pix é só a chave, um botão de copiar e o beneficiário, num bloco com a faixa Verde Pix.
+      // O Pix é só a chave, escrita ao lado de "Chave Pix" (sem campo nem botão de copiar), e o beneficiário, num bloco
+      // com a faixa Verde Pix.
       const shape = await page.evaluate(() => {
         const $ = (id) => document.getElementById(id), pixBox = $("support-pix");
         return { key: $("support-pix-key").textContent, beneficiary: $("support-beneficiary").textContent,
-          copy: $("support-copy").textContent, title: $("support-pix-title").textContent,
+          copy: ["support-copy", "support-copy-status"].filter((id) => $(id)), title: $("support-pix-title").textContent,
+          keyInTitle: $("support-pix-title").contains($("support-pix-key")),
+          sameLine: Math.abs($("support-pix-key").getBoundingClientRect().top - $("support-pix-title").querySelector("span").getBoundingClientRect().top) < 4,
           gone: ["support-amounts", "support-custom", "support-custom-go", "support-range", "support-result", "support-qr",
-            "support-payload", "support-save", "support-amount-text"].filter((id) => $(id)),
+            "support-payload", "support-save", "support-amount-text", "support-copy", "support-copy-status"].filter((id) => $(id)),
           extra: pixBox.querySelectorAll("ol, canvas, input, textarea, select").length,
           buttons: pixBox.querySelectorAll("button").length,
           accent: getComputedStyle(pixBox).borderLeftColor, accentWidth: getComputedStyle(pixBox).borderLeftWidth,
           mono: /mono|consolas|menlo|courier/i.test(getComputedStyle($("support-pix-key")).fontFamily),
-          select: getComputedStyle($("support-pix-key")).userSelect || getComputedStyle($("support-pix-key")).webkitUserSelect,
           intro: Array.from($("support-intro").children).map((e) => [e.tagName, e.textContent]),
           others: $("support-links-title").textContent };
       });
-      assert.deepEqual([shape.key, shape.beneficiary, shape.copy, shape.title],
-        [TEST_PIX_KEY, "TESTE NAO USAR — BRASILIA", "Copiar chave Pix", "Chave Pix"], JSON.stringify(shape));
-      assert.deepEqual([shape.gone, shape.extra, shape.buttons], [[], 0, 1], "só a chave e um botão: " + JSON.stringify(shape));
+      assert.deepEqual([shape.key, shape.beneficiary, shape.copy, shape.title, shape.keyInTitle, shape.sameLine],
+        [TEST_PIX_KEY, "TESTE NAO USAR — BRASILIA", [], "Chave Pix: " + TEST_PIX_KEY, true, true], JSON.stringify(shape));
+      assert.deepEqual([shape.gone, shape.extra, shape.buttons], [[], 0, 0], "só a chave, sem botão: " + JSON.stringify(shape));
       assert.deepEqual([shape.accent, shape.accentWidth], ["rgb(119, 182, 168)", "4px"], "faixa Verde Pix (#77B6A8)");
       assert.equal(shape.mono, true, "chave em letra monoespaçada");
-      assert.equal(shape.select, "all", "chave fácil de selecionar");
       assert.deepEqual(shape.intro, [
         ["STRONG", "Todos os aplicativos PT2VHF são 100% gratuitos, sem publicidade, assinaturas obrigatórias ou limitações de funcionalidades."],
         ["SPAN", "Sua contribuição voluntária ajuda a manter a infraestrutura, os equipamentos de teste e o desenvolvimento de novas funcionalidades."]]);
       assert.equal(shape.others, "Outras formas de contribuir");
-      ok("Pix só com a chave (texto puro), um botão Copiar chave Pix, beneficiário e aviso; sem valores, QR Code nem Copia e Cola");
+      ok("Pix: chave (texto puro) ao lado de \"Chave Pix\", sem campo nem botão de copiar; beneficiário e aviso; sem valores, QR Code nem Copia e Cola");
 
       // Marca Pix (imagem da v0.7.1, sem alteração): acima de "Chave Pix", sozinha na linha, 180 px, fundo branco,
       // sem distorção nem efeito.
@@ -227,21 +227,6 @@ async function screenshot(page, name, options) {
       ok("Buy Me a Coffee e GitHub Sponsors lado a lado, com ícone, descrição e servidor de destino");
       await screenshot(page, "apoie-teste-claro");
 
-      // Copiar: sai da chave em memória, não do texto que estiver na tela.
-      await page.$eval("#support-pix-key", (el) => { el.textContent = "chave-de-outra-pessoa@example.invalid"; });
-      await page.click("#support-copy");
-      await page.waitForFunction(() => document.getElementById("support-copy-status").textContent !== "");
-      const copyStatus = await page.textContent("#support-copy-status");
-      if (ENGINE === "chromium") {
-        assert.equal(await page.evaluate(() => navigator.clipboard.readText()), TEST_PIX_KEY, "copia a chave recebida");
-        assert.equal(copyStatus, "Chave Pix copiada. Cole no aplicativo do seu banco, na opção Pix.");
-      } else {
-        assert.ok(["Chave Pix copiada. Cole no aplicativo do seu banco, na opção Pix.",
-          "Não foi possível copiar. Selecione a chave e copie manualmente."].includes(copyStatus), copyStatus);
-      }
-      assert.equal(await page.textContent("#support-pix-key"), TEST_PIX_KEY, "texto adulterado é restaurado");
-      ok("copiar usa a chave em memória (texto adulterado na tela não é copiado) e orienta colar no banco");
-
       // Link: conferido de novo no clique e aberto em nova aba, sem acesso à página de origem.
       const [popup] = await Promise.all([context.waitForEvent("page"), page.click("#support-bmc")]);
       await popup.waitForLoadState();
@@ -262,8 +247,7 @@ async function screenshot(page, name, options) {
       await page.click('.language-quick-option[data-language="en"]');
       await page.waitForFunction(() => document.title === "Support the project — PT2VHF");
       assert.equal(await page.textContent(".site-nav-support"), "Support the project");
-      assert.equal(await page.textContent("#support-pix-title"), "Pix key");
-      assert.equal(await page.textContent("#support-copy"), "Copy Pix key");
+      assert.equal(await page.textContent("#support-pix-title"), "Pix key: " + TEST_PIX_KEY);
       assert.equal(await page.textContent("#support-pix-key"), TEST_PIX_KEY, "a chave não é traduzida");
       const titles = {};
       for (const lang of ["es", "fr", "de", "it", "zh", "pt"]) {
