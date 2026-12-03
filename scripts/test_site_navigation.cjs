@@ -61,7 +61,10 @@ for(const file of fs.readdirSync(root).filter((f)=>f.endsWith(".html"))){
 const supportPage=load("apoie.html");
 assert(/class="site-nav-support" href="\/apoie" aria-current="page"/.test(supportPage));
 assert(!supportPage.includes("visit.js"),"A página de apoio não registra visitas");
-for(const script of ["/assets/js/vendor/qrcode-generator-2.0.4.js","/assets/js/support.js","/assets/js/support-ui.js"])assert(supportPage.includes(script+"?v="),"apoie: falta "+script);
+for(const script of ["/assets/js/support.js","/assets/js/support-ui.js"])assert(supportPage.includes(script+"?v="),"apoie: falta "+script);
+// Tela da v0.7.1: só a chave Pix, sem gerador de QR Code nem Pix Copia e Cola.
+assert(!/qrcode|<canvas|<textarea|<input/.test(supportPage),"apoie: sobra do Pix Copia e Cola/QR Code");
+assert(supportPage.includes('src="/assets/img/pix-marca.png"'),"apoie: falta a marca Pix");
 assert(about.includes('href="/apoie"'),"Sobre: falta o convite para apoiar o projeto");
 assert(load("assets/js/main.js").includes('[".site-nav-support","navSupport"]'),"Menu Apoie o projeto sem tradução");
 for(const lang of ["pt","en","es","fr","de","it","zh"])for(const key of ["navSupport","supportCtaText","supportCtaButton"])assert(data[lang]?.[key],lang+": faltando "+key);

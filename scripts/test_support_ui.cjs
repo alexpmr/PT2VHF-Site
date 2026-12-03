@@ -3,7 +3,8 @@
    O site é servido a partir dos arquivos deste repositório, interceptando https://www.pt2vhf.com/ (nada sai para a
    rede; qualquer outro endereço é recusado e anotado). Cenários:
    1. configuração assinada por uma chave DESCARTÁVEL (TEST-ONLY), gerada na hora e nunca gravada: para isso, e só
-      neste teste, o support.js servido troca a chave embutida pela de teste;
+      neste teste, o support.js servido troca a chave embutida pela de teste. Tela da v0.7.1 da referência: só a
+      chave Pix com um botão de copiar, a marca Pix, a faixa Verde Pix e os links lado a lado; temas claro e escuro;
    2. a mesma configuração com um byte alterado e com redirecionamento: contribuições indisponíveis;
    3. os bytes REAIS publicados em api/ com o support.js sem alteração (chave de produção): prova de que chave e
       verificação estão corretas no navegador;
@@ -29,6 +30,9 @@ const TEST_PIX_KEY = "teste-nao-usar@example.invalid";
 const TYPES = { ".html": "text/html; charset=utf-8", ".js": "text/javascript; charset=utf-8", ".css": "text/css",
   ".json": "application/json; charset=utf-8", ".sig": "application/json; charset=utf-8", ".svg": "image/svg+xml",
   ".webp": "image/webp", ".png": "image/png", ".xml": "application/xml" };
+
+// Marca Pix completa: mesma imagem da v0.7.1 do Mesh Analyzer (elemento supportPixMark), copiada sem alteração.
+const PIX_MARK_SHA256 = "6caf53ff67ba4669d0e72988e0ed5b0715e5cf0d714e78e873b5bd0ff6f25dd4";
 
 // ---- chave descartável e configuração de teste -------------------------------------------------------------------
 const testKey = crypto.generateKeyPairSync("ed25519");
@@ -65,12 +69,12 @@ function fileFor(pathname) {
   return clean;
 }
 
-async function newContext(browser, scenario) {
-  const context = await browser.newContext({ locale: "pt-BR", acceptDownloads: true });
+async function newContext(browser, scenario, colorScheme) {
+  const context = await browser.newContext({ locale: "pt-BR", colorScheme: colorScheme || "light" });
   // Só o Chromium deixa o teste ler a área de transferência; nos outros, confere-se a mensagem.
   if (ENGINE === "chromium") await context.grantPermissions(["clipboard-read", "clipboard-write"], { origin: ORIGIN });
   await context.addCookies([{ name: "probe", value: "nao-deve-sair", domain: "www.pt2vhf.com", path: "/", secure: true }]);
-  const log = { requests: [], blocked: [], api: [], errors: [] };
+  const log = { requests: [], blocked: [], api: [], errors: [], console: [] };
   await context.route("**/*", async (route) => {
     const request = route.request(), url = new URL(request.url());
     log.requests.push(request.url());
@@ -99,7 +103,7 @@ async function newContext(browser, scenario) {
   });
   context.on("page", (page) => {
     page.on("pageerror", (e) => log.errors.push(String(e)));
-    page.on("console", (m) => { if (m.type() === "error") log.errors.push(m.text()); if (process.env.SUPPORT_UI_VERBOSE) console.log("[console]", m.type(), m.text()); });
+    page.on("console", (m) => { log.console.push(m.text()); if (m.type() === "error") log.errors.push(m.text()); if (process.env.SUPPORT_UI_VERBOSE) console.log("[console]", m.type(), m.text()); });
   });
   return { context, log };
 }
@@ -118,23 +122,6 @@ async function openSupport(context) {
     return s && !/Verificando/.test(s.textContent);
   });
   return page;
-}
-
-/** Lê o QR desenhado no canvas e devolve as linhas "0"/"1" (amostra no centro de cada módulo). */
-async function canvasRows(page, size) {
-  return page.evaluate((n) => {
-    const canvas = document.getElementById("support-qr"), ctx = canvas.getContext("2d");
-    const total = n + 8, scale = canvas.width / total, rows = [];
-    for (let r = 0; r < n; r++) {
-      let row = "";
-      for (let c = 0; c < n; c++) {
-        const d = ctx.getImageData(Math.floor((c + 4.5) * scale), Math.floor((r + 4.5) * scale), 1, 1).data;
-        row += d[0] < 128 ? "1" : "0";
-      }
-      rows.push(row);
-    }
-    return rows;
-  }, size);
 }
 
 async function screenshot(page, name, options) {
@@ -156,13 +143,11 @@ async function screenshot(page, name, options) {
       assert.equal(await page.textContent("#support-status"), "");
       assert.equal(await page.isVisible("#support-pix"), true);
       assert.equal(await page.isVisible("text=Antes de confirmar o Pix, confira o nome e os dados do beneficiário apresentados pelo seu banco."), true);
-      const amounts = await page.$$eval("#support-amounts button", (b) => b.map((x) => x.textContent.replace(/\s/g, " ")));
-      assert.deepEqual(amounts, ["R$ 10,00", "R$ 25,00", "R$ 50,00", "R$ 100,00", "Valor livre"]);
-      assert.match(await page.textContent("#support-range"), /Mínimo R\$\s1,00 · máximo R\$\s10\.000,00/);
       assert.equal(await page.getAttribute("#support-bmc", "href"), "https://buymeacoffee.com/pt2vhf");
       assert.equal(await page.getAttribute("#support-sponsors", "href"), "https://github.com/sponsors/alexpmr");
-      assert.equal(await page.textContent("#support-bmc .support-host"), "abre em buymeacoffee.com");
-      assert.equal(await page.textContent("#support-sponsors .support-host"), "abre em github.com");
+      assert.equal(await page.textContent("#support-bmc .support-host"), "buymeacoffee.com");
+      assert.equal(await page.textContent("#support-sponsors .support-host"), "github.com");
+      assert.equal(await page.getAttribute("#support-site", "href"), "https://www.pt2vhf.com");
       assert.equal(await page.textContent(".site-nav-support"), "♥ Apoie o projeto");
       assert.equal(await page.getAttribute(".site-nav-support", "aria-current"), "page");
       ok("configuração assinada (chave de teste): Pix, Buy Me a Coffee e GitHub Sponsors, com destino visível");
@@ -178,54 +163,84 @@ async function screenshot(page, name, options) {
       assert.equal(await page.evaluate(() => document.referrer), "");
       ok("download: só os dois arquivos, GET, sem cookie e sem referência; a página não acessa nenhum outro servidor");
 
-      await page.click("#support-amounts button:nth-child(2)");
-      const expected = S.pix.buildPayload(TEST_PIX_KEY, "TESTE NAO USAR", "BRASILIA", 2500n);
-      assert.equal(await page.inputValue("#support-payload"), expected);
-      assert.equal(await page.textContent("#support-beneficiary"), "TESTE NAO USAR — BRASILIA");
-      assert.match(await page.textContent("#support-amount-text"), /^R\$\s25,00$/);
-      assert.equal(await page.getAttribute("#support-amounts button:nth-child(2)", "aria-pressed"), "true");
-      const rows = S.pix.qrRows(expected);
-      assert.deepEqual(await canvasRows(page, rows.length), rows);
-      ok("Pix de R$ 25,00: BR Code igual ao da biblioteca e QR Code desenhado módulo a módulo igual à matriz");
-      await screenshot(page, "apoie-teste-pix-desktop");
+      // Tela da v0.7.1: o Pix é só a chave, um botão de copiar e o beneficiário, num bloco com a faixa Verde Pix.
+      const shape = await page.evaluate(() => {
+        const $ = (id) => document.getElementById(id), pixBox = $("support-pix");
+        return { key: $("support-pix-key").textContent, beneficiary: $("support-beneficiary").textContent,
+          copy: $("support-copy").textContent, title: $("support-pix-title").textContent,
+          gone: ["support-amounts", "support-custom", "support-custom-go", "support-range", "support-result", "support-qr",
+            "support-payload", "support-save", "support-amount-text"].filter((id) => $(id)),
+          extra: pixBox.querySelectorAll("ol, canvas, input, textarea, select").length,
+          buttons: pixBox.querySelectorAll("button").length,
+          accent: getComputedStyle(pixBox).borderLeftColor, accentWidth: getComputedStyle(pixBox).borderLeftWidth,
+          mono: /mono|consolas|menlo|courier/i.test(getComputedStyle($("support-pix-key")).fontFamily),
+          select: getComputedStyle($("support-pix-key")).userSelect || getComputedStyle($("support-pix-key")).webkitUserSelect,
+          intro: Array.from($("support-intro").children).map((e) => [e.tagName, e.textContent]),
+          others: $("support-links-title").textContent };
+      });
+      assert.deepEqual([shape.key, shape.beneficiary, shape.copy, shape.title],
+        [TEST_PIX_KEY, "TESTE NAO USAR — BRASILIA", "Copiar chave Pix", "Chave Pix"], JSON.stringify(shape));
+      assert.deepEqual([shape.gone, shape.extra, shape.buttons], [[], 0, 1], "só a chave e um botão: " + JSON.stringify(shape));
+      assert.deepEqual([shape.accent, shape.accentWidth], ["rgb(119, 182, 168)", "4px"], "faixa Verde Pix (#77B6A8)");
+      assert.equal(shape.mono, true, "chave em letra monoespaçada");
+      assert.equal(shape.select, "all", "chave fácil de selecionar");
+      assert.deepEqual(shape.intro, [
+        ["STRONG", "Todos os aplicativos PT2VHF são 100% gratuitos, sem publicidade, assinaturas obrigatórias ou limitações de funcionalidades."],
+        ["SPAN", "Sua contribuição voluntária ajuda a manter a infraestrutura, os equipamentos de teste e o desenvolvimento de novas funcionalidades."]]);
+      assert.equal(shape.others, "Outras formas de contribuir");
+      ok("Pix só com a chave (texto puro), um botão Copiar chave Pix, beneficiário e aviso; sem valores, QR Code nem Copia e Cola");
 
-      // Cópia sai da memória, não do campo.
-      await page.$eval("#support-payload", (t) => { t.removeAttribute("readonly"); t.value = "ADULTERADO"; });
+      // Marca Pix (imagem da v0.7.1, sem alteração): acima de "Chave Pix", sozinha na linha, 180 px, fundo branco,
+      // sem distorção nem efeito.
+      const markCheck = async (label) => {
+        const mark = await page.evaluate(() => {
+          const m = document.getElementById("support-pix-mark"), t = document.getElementById("support-pix-title");
+          if (!m) return null;
+          const r = m.getBoundingClientRect(), tr = t.getBoundingClientRect(), st = getComputedStyle(m);
+          return { tag: m.tagName, alt: m.alt, src: m.getAttribute("src"), loaded: m.complete && m.naturalWidth > 0,
+            width: r.width, ratio: Math.abs(r.width / r.height - m.naturalWidth / m.naturalHeight), bg: st.backgroundColor,
+            filter: st.filter, shadow: st.boxShadow, opacity: st.opacity, gap: tr.top - r.bottom,
+            alone: Array.from(m.parentElement.children).every((x) => x === m || x.getBoundingClientRect().top >= r.bottom ||
+              x.getBoundingClientRect().bottom <= r.top),
+            before: Boolean(m.compareDocumentPosition(document.getElementById("support-pix-key")) & Node.DOCUMENT_POSITION_FOLLOWING) };
+        });
+        assert.ok(mark, "marca Pix na tela");
+        assert.deepEqual([mark.tag, mark.alt, mark.loaded, mark.before, mark.alone], ["IMG", "Pix", true, true, true], label + JSON.stringify(mark));
+        assert.ok(mark.width === 180 && mark.ratio < 0.02, label + " tamanho e proporção: " + JSON.stringify(mark));
+        assert.ok(mark.gap >= 8, label + " título abaixo, sem encostar: " + mark.gap);
+        assert.deepEqual([mark.bg, mark.filter, mark.shadow, mark.opacity], ["rgb(255, 255, 255)", "none", "none", "1"], label);
+        return mark;
+      };
+      const mark = await markCheck("tema claro: ");
+      const markFile = path.join(ROOT, mark.src.split("?")[0]);
+      assert.equal(crypto.createHash("sha256").update(fs.readFileSync(markFile)).digest("hex"), PIX_MARK_SHA256,
+        "imagem da marca igual à da referência");
+      ok("marca Pix completa (imagem da referência, sem alteração) acima de \"Chave Pix\", 180 px, fundo branco, sem efeitos");
+
+      // Outras formas de contribuir: blocos lado a lado (ícone, nome, descrição e servidor de destino).
+      const boxes = await page.evaluate(() => ["support-bmc", "support-sponsors"].map((id) => {
+        const r = document.getElementById(id).getBoundingClientRect();
+        return { top: Math.round(r.top), left: Math.round(r.left), icon: document.querySelector("#" + id + " .support-link-icon") !== null };
+      }));
+      assert.equal(boxes[0].top, boxes[1].top, "lado a lado: " + JSON.stringify(boxes));
+      assert.ok(boxes[1].left > boxes[0].left && boxes.every((b) => b.icon), JSON.stringify(boxes));
+      ok("Buy Me a Coffee e GitHub Sponsors lado a lado, com ícone, descrição e servidor de destino");
+      await screenshot(page, "apoie-teste-claro");
+
+      // Copiar: sai da chave em memória, não do texto que estiver na tela.
+      await page.$eval("#support-pix-key", (el) => { el.textContent = "chave-de-outra-pessoa@example.invalid"; });
       await page.click("#support-copy");
       await page.waitForFunction(() => document.getElementById("support-copy-status").textContent !== "");
       const copyStatus = await page.textContent("#support-copy-status");
       if (ENGINE === "chromium") {
-        assert.equal(await page.evaluate(() => navigator.clipboard.readText()), expected);
-        assert.equal(copyStatus, "Código Pix copiado. Copiar não confirma o pagamento: conclua no aplicativo do seu banco.");
+        assert.equal(await page.evaluate(() => navigator.clipboard.readText()), TEST_PIX_KEY, "copia a chave recebida");
+        assert.equal(copyStatus, "Chave Pix copiada. Cole no aplicativo do seu banco, na opção Pix.");
       } else {
-        assert.ok(["Código Pix copiado. Copiar não confirma o pagamento: conclua no aplicativo do seu banco.",
-          "Não foi possível copiar. Selecione o código e copie manualmente."].includes(copyStatus), copyStatus);
-        assert.equal(await page.inputValue("#support-payload"), expected, "o campo volta ao código em memória");
+        assert.ok(["Chave Pix copiada. Cole no aplicativo do seu banco, na opção Pix.",
+          "Não foi possível copiar. Selecione a chave e copie manualmente."].includes(copyStatus), copyStatus);
       }
-      ok("copiar usa o código em memória (campo adulterado não é copiado) e avisa que copiar não é pagar");
-
-      const [download] = await Promise.all([page.waitForEvent("download"), page.click("#support-save")]);
-      assert.equal(download.suggestedFilename(), "PT2VHF-Pix-QRCode.png");
-      const png = fs.readFileSync(await download.path());
-      assert.equal(png.subarray(1, 4).toString("ascii"), "PNG");
-      ok("salvar QR Code gera PNG local");
-
-      // Valor livre e valores digitados.
-      await page.click("#support-amounts button[data-free]");
-      const free = await page.inputValue("#support-payload");
-      assert.equal(free, S.pix.buildPayload(TEST_PIX_KEY, "TESTE NAO USAR", "BRASILIA", null));
-      assert.ok(!free.includes("5405") && !free.includes("5406"), "valor livre não leva o campo 54");
-      for (const [typed, message] of [["", "Informe um valor."], ["abc", "Valor inválido."], ["0,50", "Valor fora da faixa permitida."],
-        ["10000,01", "Valor fora da faixa permitida."], ["1e3", "Valor inválido."]]) {
-        await page.fill("#support-custom", typed);
-        await page.click("#support-custom-go");
-        assert.equal(await page.textContent("#support-status"), message, typed);
-        assert.equal(await page.isVisible("#support-result"), false, typed);
-      }
-      await page.fill("#support-custom", "33,33");
-      await page.press("#support-custom", "Enter");
-      assert.ok((await page.inputValue("#support-payload")).includes("540533.33"));
-      ok("valor livre, valor digitado (33,33) e mensagens de valor ausente, inválido e fora da faixa");
+      assert.equal(await page.textContent("#support-pix-key"), TEST_PIX_KEY, "texto adulterado é restaurado");
+      ok("copiar usa a chave em memória (texto adulterado na tela não é copiado) e orienta colar no banco");
 
       // Link: conferido de novo no clique e aberto em nova aba, sem acesso à página de origem.
       const [popup] = await Promise.all([context.waitForEvent("page"), page.click("#support-bmc")]);
@@ -235,20 +250,21 @@ async function screenshot(page, name, options) {
       await popup.close();
       ok("Buy Me a Coffee abre em nova aba no endereço exato, sem window.opener");
 
-      // Armazenamento: só cache e estado; nada do valor escolhido.
+      // Armazenamento: só cache e estado; nada em sessionStorage. Logs: nunca a chave Pix.
       const stored = await page.evaluate(() => Object.keys(localStorage).sort());
       assert.deepEqual(stored, ["pt2vhf-support-cache", "pt2vhf-support-state"]);
-      const storedText = await page.evaluate(() => Object.values(localStorage).join("") + Object.values(sessionStorage).join(""));
-      assert.ok(!storedText.includes("33.33") && !storedText.includes("33,33"));
-      ok("navegador guarda só a configuração assinada e o estado; nada do valor escolhido");
+      assert.equal(await page.evaluate(() => sessionStorage.length), 0);
+      assert.ok(!log.console.join("\n").includes(TEST_PIX_KEY), "chave Pix no console");
+      ok("navegador guarda só a configuração assinada e o estado; a chave Pix não vai para o console");
 
       // Idiomas: a troca do menu reescreve a página.
       await page.click("#languageQuickCurrent");
       await page.click('.language-quick-option[data-language="en"]');
       await page.waitForFunction(() => document.title === "Support the project — PT2VHF");
       assert.equal(await page.textContent(".site-nav-support"), "♥ Support the project");
-      assert.equal(await page.textContent("#support-pix-title"), "Pix — contribution in Brazilian reais");
-      assert.match(await page.textContent("#support-amount-text"), /^R\$\s?33\.33$/);
+      assert.equal(await page.textContent("#support-pix-title"), "Pix key");
+      assert.equal(await page.textContent("#support-copy"), "Copy Pix key");
+      assert.equal(await page.textContent("#support-pix-key"), TEST_PIX_KEY, "a chave não é traduzida");
       const titles = {};
       for (const lang of ["es", "fr", "de", "it", "zh", "pt"]) {
         await page.click("#languageQuickCurrent");
@@ -256,6 +272,7 @@ async function screenshot(page, name, options) {
         await page.waitForFunction((l) => document.documentElement.lang.slice(0, 2) === l, lang);
         titles[lang] = await page.title();
         assert.ok((await page.textContent(".support-warning")).length > 20);
+        assert.equal((await page.$$eval("#support-intro > *", (e) => e.length)), 2, lang);
       }
       assert.equal(new Set(Object.values(titles)).size, 6);
       assert.equal(titles.pt, "Apoie o projeto — PT2VHF");
@@ -271,13 +288,31 @@ async function screenshot(page, name, options) {
       // Recarregar dentro de 1 h: usa o cache revalidado, sem rede.
       const before = log.api.length;
       await page.reload();
-      await page.waitForFunction(() => document.querySelectorAll("#support-amounts button").length === 5);
+      await page.waitForFunction(() => document.getElementById("support-pix-key").textContent !== "");
       assert.equal(log.api.length, before);
       ok("recarga dentro de 1 h usa o cache revalidado, sem nova consulta");
 
       assert.deepEqual(log.blocked, []);
       assert.deepEqual(log.errors, []);
       await context.close();
+    }
+
+    // 1b. Tema escuro: a marca continua sobre fundo branco; celular sem rolagem horizontal --------------------------
+    {
+      const { context, log } = await newContext(browser, signedTest(), "dark");
+      const page = await openSupport(context);
+      const dark = await page.evaluate(() => ({ body: getComputedStyle(document.body).backgroundColor,
+        mark: getComputedStyle(document.getElementById("support-pix-mark")).backgroundColor,
+        accent: getComputedStyle(document.getElementById("support-pix")).borderLeftColor }));
+      assert.notEqual(dark.body, "rgb(255, 255, 255)", "tema escuro ativo: " + JSON.stringify(dark));
+      assert.deepEqual([dark.mark, dark.accent], ["rgb(255, 255, 255)", "rgb(119, 182, 168)"]);
+      await screenshot(page, "apoie-teste-escuro");
+      await page.setViewportSize({ width: 360, height: 780 });
+      await screenshot(page, "apoie-teste-escuro-celular");
+      assert.ok(await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth) <= 1);
+      assert.deepEqual(log.errors, []);
+      await context.close();
+      ok("tema escuro (marca sobre fundo branco, faixa Verde Pix) e celular de 360 px sem rolagem horizontal");
     }
 
     // 2. Um byte alterado, assinatura ausente e redirecionamento ------------------------------------------------------
@@ -322,20 +357,14 @@ async function screenshot(page, name, options) {
       assert.equal(await page.isVisible("#support-pix"), true);
       assert.equal(await page.isVisible("#support-bmc"), true);
       assert.equal(await page.isVisible("#support-sponsors"), false);
-      await page.click("#support-amounts button:nth-child(1)");
-      assert.equal(await page.textContent("#support-beneficiary"), "Alex Rodrigues — BRASILIA");
-      const payload = await page.inputValue("#support-payload");
-      assert.match(payload, /^000201.*5802BR5914Alex Rodrigues6008BRASILIA.*6304[0-9A-F]{4}$/);
-      assert.ok(payload.includes("540510.00"));
-      const rows = S.pix.qrRows(payload);
-      assert.deepEqual(await canvasRows(page, rows.length), rows);
+      const published = JSON.parse(fs.readFileSync(path.join(ROOT, "api/support.json"), "utf8"));
+      assert.equal(await page.textContent("#support-pix-key"), published.pix.key, "chave da configuração publicada");
+      assert.equal(await page.textContent("#support-beneficiary"), published.pix.merchant_name + " — " + published.pix.merchant_city);
       await screenshot(page, "apoie-config-publicada");
-      if (SCREENS) fs.writeFileSync(path.join(SCREENS, "apoie-config-publicada-qr.png"),
-        Buffer.from((await page.evaluate(() => document.getElementById("support-qr").toDataURL("image/png"))).split(",")[1], "base64"));
       assert.deepEqual(log.blocked, []);
       assert.deepEqual(log.errors, []);
       await context.close();
-      ok("configuração publicada (bytes reais de api/, chave de produção): Pix e Buy Me a Coffee; GitHub Sponsors oculto");
+      ok("configuração publicada (bytes reais de api/, chave de produção): chave Pix e Buy Me a Coffee; GitHub Sponsors oculto");
     }
 
     // 4. As demais páginas não consultam a configuração de apoio -------------------------------------------------------
