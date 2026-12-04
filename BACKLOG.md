@@ -2,6 +2,18 @@
 
 ## Pendentes
 
+### IMPLEMENTADO, AGUARDANDO MERGE (04/12/2026) — Windows 7 Legacy descontinuado no APRS Client
+
+- **Pedido do Alex (04/12/2026):** descontinuar o Win7 Legacy. A **2.0.10** é a última versão para Windows 7 SP1 x64.
+- **Downloads:** as duas linhas Win7 de /aprs continuam, sempre na 2.0.10, com o texto "Descontinuado: a 2.0.10 é a
+  última versão para Windows 7" nos 14 idiomas. O comparativo de /aprs não cita mais o Windows 7.
+- **Publicação:** `scripts/publish_aprs_release.py` não procura mais arquivos Win7; mantém os dois da 2.0.10 no
+  manifesto (conferidos por tamanho e SHA-256) e nunca os apaga na limpeza de versões antigas.
+- **OTA:** o app escolhe o pacote pelo nome exato da versão nova, então um Win7 na 2.0.10 só vê "sem instalador
+  compatível" e nunca recebe o build do Windows 10/11. Os outros pacotes não mudam.
+- **Contadores:** `win7-setup-x64` e `win7-portable-x64` continuam aceitos no `download.php` (histórico preservado).
+- App: PR #207 do PT2VHF-APRS-Client tira o build Win7 dos workflows.
+
 ### IMPLEMENTADO, AGUARDANDO PUBLICAÇÃO (03/12/2026) — Site em 14 idiomas: polonês, malaio, húngaro, turco, tcheco, indonésio e tailandês
 
 - **Pedido do Alex:** traduzir o site inteiro para os idiomas dos países que mais visitam o site e ainda não têm
