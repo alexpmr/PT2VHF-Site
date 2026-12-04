@@ -2,6 +2,15 @@
 
 ## Pendentes
 
+### EM ANDAMENTO (04/12/2026) — Japonês e subpáginas traduzidas em todos os idiomas
+
+- **Pedido do Alex:** "página nestes idiomas, todas as subpáginas" (lista de países com Japão e China).
+- **Escopo:** acrescentar o japonês (日本語, bandeira do Japão) ao site inteiro, como os outros 14 idiomas; e traduzir
+  para todos os idiomas o conteúdo que hoje só existe em português: páginas /sonde, /cw, passos do Google Play em
+  /speed e a seção em português de /privacidade-sonde.
+- **Validação:** checagem de texto não traduzido por idioma (Playwright), testes do site e conferência no endereço
+  público depois da publicação. Tradução automática, sem revisão de falante nativo.
+
 ### IMPLEMENTADO, AGUARDANDO PUBLICAÇÃO (03/12/2026) — Site em 14 idiomas: polonês, malaio, húngaro, turco, tcheco, indonésio e tailandês
 
 - **Pedido do Alex:** traduzir o site inteiro para os idiomas dos países que mais visitam o site e ainda não têm
