@@ -52,6 +52,8 @@ window.PT2VHF_I18N["hu"] = {
     "installsActive": "Naponta kb. {n} aktív telepítés (7 napos átlag, a hívójelet nem jelentő régebbi verziókkal együtt).",
     "stationsEmpty": "Még nincs regisztrált állomás.",
     "downloadsTitle": "Letöltések",
+    "codeSigningNote": "A Windows-verziókat a SignPath Foundation ingyenes tanúsítványával írjuk alá (a kérelem folyamatban van).",
+    "codeSigningPolicy": "Kódaláírási szabályzat",
     "featuresTitle": "Funkciók",
     "supportedTitle": "Támogatott rádiók és berendezések",
     "requirementsTitle": "Követelmények",

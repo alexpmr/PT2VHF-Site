@@ -52,6 +52,8 @@ window.PT2VHF_I18N["en"] = {
     "installsActive": "About {n} active installations per day (7-day average, including older versions that do not report a callsign).",
     "stationsEmpty": "No stations registered yet.",
     "downloadsTitle": "Downloads",
+    "codeSigningNote": "Windows releases will be signed with a free certificate from SignPath Foundation (application in progress).",
+    "codeSigningPolicy": "Code signing policy",
     "featuresTitle": "Features",
     "supportedTitle": "Supported radios and equipment",
     "requirementsTitle": "Requirements",

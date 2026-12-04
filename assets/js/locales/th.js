@@ -52,6 +52,8 @@ window.PT2VHF_I18N["th"] = {
     "installsActive": "ประมาณ {n} การติดตั้งที่ใช้งานต่อวัน (ค่าเฉลี่ย 7 วัน รวมเวอร์ชันเก่าที่ไม่รายงานสัญญาณเรียกขาน)",
     "stationsEmpty": "ยังไม่มีสถานีที่ลงทะเบียน",
     "downloadsTitle": "ดาวน์โหลด",
+    "codeSigningNote": "รุ่นสำหรับ Windows จะได้รับการลงนามด้วยใบรับรองฟรีจาก SignPath Foundation (อยู่ระหว่างยื่นคำขอ)",
+    "codeSigningPolicy": "นโยบายการลงนามโค้ด",
     "featuresTitle": "คุณสมบัติ",
     "supportedTitle": "วิทยุและอุปกรณ์ที่รองรับ",
     "requirementsTitle": "ความต้องการของระบบ",
