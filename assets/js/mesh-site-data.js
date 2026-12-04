@@ -31,6 +31,15 @@ window.PT2VHF_MESH_SITE = {
     "historyIntro": "Novidades e correções documentadas no changelog oficial do projeto.",
     "changelog": [
       {
+        "version": "0.7.4",
+        "title": "Enlaces RF e MQTT separados no mapa",
+        "changes": [
+          "Mapa: o menu Ver agora separa Enlaces RF e Enlaces MQTT, cada um com o próprio contador. A legenda mostra a linha contínua (RF) e a tracejada (MQTT).",
+          "Windows: a versão nova é instalada assim que o rádio fica livre. Antes, se o aplicativo estivesse enviando uma consulta a um nó, a instalação só era tentada de novo 30 segundos depois.",
+          "O arquivo update.log passa a registrar cada busca por versão nova e cada etapa da atualização automática."
+        ]
+      },
+      {
         "version": "0.7.3",
         "title": "Apoie o projeto com QR Code do Pix",
         "changes": [
@@ -62,14 +71,6 @@ window.PT2VHF_MESH_SITE = {
           "Botão ♥ Apoie o projeto no topo, em Ajuda e em Sobre, para quem quiser contribuir voluntariamente por Pix (QR Code e Pix Copia e Cola gerados no próprio aplicativo) ou Buy Me a Coffee. O aplicativo continua 100% gratuito, sem publicidade e sem funções pagas: contribuir não muda nada no que ele faz. Antes de confirmar o Pix, confira o nome do beneficiário no aplicativo do seu banco.",
           "Mapa: o nó que tem apelido aparece com o apelido no rótulo, na dica e no mapa de calor, e a busca do mapa também encontra pelo apelido.",
           "Correção no acesso pela rede: para quem abria o aplicativo por outro aparelho, o mapa aparecia com \"Access blocked — 403\" e surgia uma janela \"Novidades da versão undefined\"."
-        ]
-      },
-      {
-        "version": "0.6.69",
-        "title": "Acesso pela rede com senha",
-        "changes": [
-          "Configurações → Sistema → Acesso pela rede: abra o Mesh Analyzer no navegador de outros computadores e celulares da sua rede e escolha, item por item, o que fica aberto a todos, com senha ou desligado. Mensagens particulares e envio pelo rádio nunca ficam abertos sem senha.",
-          "A janela do próprio computador continua com acesso completo e sem senha; configurações, ferramentas, backup, firmware e atualização ficam só nela. A conexão pela rede é HTTP, sem criptografia: use somente em rede local de confiança."
         ]
       }
     ],
@@ -114,6 +115,15 @@ window.PT2VHF_MESH_SITE = {
     "historyIntro": "Updates and fixes documented in the official project changelog.",
     "changelog": [
       {
+        "version": "0.7.4",
+        "title": "RF and MQTT links separated on the map",
+        "changes": [
+          "Map: the View menu now separates RF links and MQTT links, each with its own counter. The legend shows the solid line (RF) and the dashed line (MQTT).",
+          "Windows: the new version is installed as soon as the radio is free. Before, if the app was sending a query to a node, the installation was only retried 30 seconds later.",
+          "The update.log file now records every check for a new version and every step of the automatic update."
+        ]
+      },
+      {
         "version": "0.7.3",
         "title": "Support the project with a Pix QR code",
         "changes": [
@@ -145,14 +155,6 @@ window.PT2VHF_MESH_SITE = {
           "♥ Support the project button at the top, in Help and in About, for anyone who wants to contribute voluntarily by Pix (QR code and Pix copy-and-paste code generated inside the app) or Buy Me a Coffee. The app remains 100% free, with no ads and no paid features: contributing changes nothing in what it does. Before confirming a Pix, check the recipient’s name in your banking app.",
           "Map: a node that has a nickname is shown with it in the label, the tooltip and the heat map, and the map search also finds nodes by nickname.",
           "Network access fix: for anyone opening the app from another device, the map showed \"Access blocked — 403\" and a \"What’s new in version undefined\" window appeared."
-        ]
-      },
-      {
-        "version": "0.6.69",
-        "title": "Password-protected network access",
-        "changes": [
-          "Settings → System → Network access: open Mesh Analyzer in the browser of other computers and phones on your network and choose, item by item, what is open to everyone, password-protected or off. Private messages and sending over the radio are never open without a password.",
-          "The window on the computer itself keeps full access with no password; settings, tools, backup, firmware and updates stay there only. The network connection is plain HTTP, unencrypted: use it only on a trusted local network."
         ]
       }
     ],
@@ -197,6 +199,15 @@ window.PT2VHF_MESH_SITE = {
     "historyIntro": "Novedades y correcciones del registro oficial del proyecto.",
     "changelog": [
       {
+        "version": "0.7.4",
+        "title": "Enlaces RF y MQTT separados en el mapa",
+        "changes": [
+          "Mapa: el menú Ver ahora separa Enlaces RF y Enlaces MQTT, cada uno con su propio contador. La leyenda muestra la línea continua (RF) y la discontinua (MQTT).",
+          "Windows: la nueva versión se instala en cuanto la radio queda libre. Antes, si la aplicación estaba enviando una consulta a un nodo, la instalación solo se reintentaba 30 segundos después.",
+          "El archivo update.log ahora registra cada búsqueda de versión nueva y cada etapa de la actualización automática."
+        ]
+      },
+      {
         "version": "0.7.3",
         "title": "Apoye el proyecto con código QR de Pix",
         "changes": [
@@ -228,14 +239,6 @@ window.PT2VHF_MESH_SITE = {
           "Botón ♥ Apoye el proyecto en la parte superior, en Ayuda y en Acerca de, para quien quiera contribuir voluntariamente por Pix (código QR y Pix Copia y Pega generados en la propia aplicación) o Buy Me a Coffee. La aplicación sigue siendo 100% gratuita, sin publicidad y sin funciones de pago: contribuir no cambia nada de lo que hace. Antes de confirmar el Pix, verifique el nombre del beneficiario en la aplicación de su banco.",
           "Mapa: el nodo que tiene apodo aparece con el apodo en la etiqueta, en la sugerencia y en el mapa de calor, y la búsqueda del mapa también lo encuentra por el apodo.",
           "Corrección en el acceso por la red: para quien abría la aplicación desde otro dispositivo, el mapa aparecía con \"Access blocked — 403\" y surgía una ventana \"Novedades de la versión undefined\"."
-        ]
-      },
-      {
-        "version": "0.6.69",
-        "title": "Acceso por la red con contraseña",
-        "changes": [
-          "Configuración → Sistema → Acceso por la red: abra Mesh Analyzer en el navegador de otras computadoras y teléfonos de su red y elija, elemento por elemento, qué queda abierto a todos, con contraseña o apagado. Los mensajes privados y el envío por la radio nunca quedan abiertos sin contraseña.",
-          "La ventana de la propia computadora sigue con acceso completo y sin contraseña; configuración, herramientas, copia de seguridad, firmware y actualización quedan solo en ella. La conexión por la red es HTTP, sin cifrado: úsela solo en una red local de confianza."
         ]
       }
     ],
@@ -280,6 +283,15 @@ window.PT2VHF_MESH_SITE = {
     "historyIntro": "Améliorations et correctifs consignés dans le changelog officiel.",
     "changelog": [
       {
+        "version": "0.7.4",
+        "title": "Liaisons RF et MQTT séparées sur la carte",
+        "changes": [
+          "Carte : le menu Voir sépare désormais les liaisons RF et les liaisons MQTT, chacune avec son compteur. La légende montre la ligne continue (RF) et la ligne en tirets (MQTT).",
+          "Windows : la nouvelle version est installée dès que la radio est libre. Auparavant, si l’application envoyait une requête à un nœud, l’installation n’était retentée que 30 secondes plus tard.",
+          "Le fichier update.log enregistre désormais chaque recherche de nouvelle version et chaque étape de la mise à jour automatique."
+        ]
+      },
+      {
         "version": "0.7.3",
         "title": "Soutenez le projet avec le code QR Pix",
         "changes": [
@@ -311,14 +323,6 @@ window.PT2VHF_MESH_SITE = {
           "Bouton ♥ Soutenez le projet en haut, dans Aide et dans À propos, pour ceux qui souhaitent contribuer volontairement par Pix (code QR et code Pix à copier-coller générés dans l’application) ou Buy Me a Coffee. L’application reste 100 % gratuite, sans publicité et sans fonctions payantes : contribuer ne change rien à ce qu’elle fait. Avant de confirmer un Pix, vérifiez le nom du bénéficiaire dans l’application de votre banque.",
           "Carte : le nœud qui a un surnom s’affiche avec ce surnom dans l’étiquette, l’infobulle et la carte de chaleur, et la recherche de la carte le trouve aussi par son surnom.",
           "Correction de l’accès par le réseau : pour ceux qui ouvraient l’application depuis un autre appareil, la carte affichait « Access blocked — 403 » et une fenêtre « Nouveautés de la version undefined » apparaissait."
-        ]
-      },
-      {
-        "version": "0.6.69",
-        "title": "Accès par le réseau avec mot de passe",
-        "changes": [
-          "Paramètres → Système → Accès par le réseau : ouvrez Mesh Analyzer dans le navigateur d’autres ordinateurs et téléphones de votre réseau et choisissez, élément par élément, ce qui est ouvert à tous, protégé par mot de passe ou désactivé. Les messages privés et l’envoi par radio ne sont jamais ouverts sans mot de passe.",
-          "La fenêtre de l’ordinateur lui-même conserve un accès complet, sans mot de passe ; les paramètres, les outils, la sauvegarde, le firmware et les mises à jour restent uniquement dans celle-ci. La connexion par le réseau est en HTTP, sans chiffrement : utilisez-la uniquement sur un réseau local de confiance."
         ]
       }
     ],
@@ -362,6 +366,15 @@ window.PT2VHF_MESH_SITE = {
     "historyIntro": "Änderungen und Fehlerbehebungen aus dem offiziellen Changelog.",
     "changelog": [
       {
+        "version": "0.7.4",
+        "title": "RF- und MQTT-Verbindungen auf der Karte getrennt",
+        "changes": [
+          "Karte: Das Menü „Ansicht“ trennt jetzt RF-Verbindungen und MQTT-Verbindungen, jeweils mit eigenem Zähler. Die Legende zeigt die durchgezogene Linie (RF) und die gestrichelte Linie (MQTT).",
+          "Windows: Die neue Version wird installiert, sobald das Funkgerät frei ist. Bisher wurde die Installation erst 30 Sekunden später erneut versucht, wenn die App gerade eine Abfrage an einen Knoten sendete.",
+          "Die Datei update.log protokolliert jetzt jede Suche nach einer neuen Version und jeden Schritt des automatischen Updates."
+        ]
+      },
+      {
         "version": "0.7.3",
         "title": "Projekt unterstützen mit Pix-QR-Code",
         "changes": [
@@ -393,14 +406,6 @@ window.PT2VHF_MESH_SITE = {
           "Schaltfläche ♥ Projekt unterstützen oben, in Hilfe und in Über, für alle, die freiwillig per Pix (QR-Code und Pix-Code zum Kopieren, direkt in der Anwendung erzeugt) oder Buy Me a Coffee beitragen möchten. Die Anwendung bleibt zu 100 % kostenlos, ohne Werbung und ohne kostenpflichtige Funktionen: Ein Beitrag ändert nichts an ihrem Funktionsumfang. Prüfen Sie vor dem Bestätigen eines Pix den Namen des Empfängers in Ihrer Banking-App.",
           "Karte: Ein Knoten mit Spitznamen wird in der Beschriftung, im Tooltip und in der Heatmap mit dem Spitznamen angezeigt, und die Kartensuche findet ihn auch über den Spitznamen.",
           "Korrektur beim Netzwerkzugriff: Wer die Anwendung von einem anderen Gerät aus öffnete, sah auf der Karte „Access blocked — 403“ und ein Fenster „Neuigkeiten der Version undefined“."
-        ]
-      },
-      {
-        "version": "0.6.69",
-        "title": "Netzwerkzugriff mit Passwort",
-        "changes": [
-          "Einstellungen → System → Netzwerkzugriff: Öffnen Sie Mesh Analyzer im Browser anderer Computer und Telefone in Ihrem Netzwerk und legen Sie Punkt für Punkt fest, was für alle offen, passwortgeschützt oder ausgeschaltet ist. Private Nachrichten und das Senden über das Funkgerät sind nie ohne Passwort offen.",
-          "Das Fenster auf dem Computer selbst behält den vollen Zugriff ohne Passwort; Einstellungen, Werkzeuge, Sicherung, Firmware und Aktualisierung bleiben nur dort. Die Netzwerkverbindung ist unverschlüsseltes HTTP: Verwenden Sie sie nur in einem vertrauenswürdigen lokalen Netzwerk."
         ]
       }
     ],
@@ -444,6 +449,15 @@ window.PT2VHF_MESH_SITE = {
     "historyIntro": "Novità e correzioni del changelog ufficiale.",
     "changelog": [
       {
+        "version": "0.7.4",
+        "title": "Collegamenti RF e MQTT separati sulla mappa",
+        "changes": [
+          "Mappa: il menu Vedi ora separa i collegamenti RF e i collegamenti MQTT, ciascuno con il proprio contatore. La legenda mostra la linea continua (RF) e quella tratteggiata (MQTT).",
+          "Windows: la nuova versione viene installata appena la radio è libera. Prima, se l’app stava inviando una richiesta a un nodo, l’installazione veniva ritentata solo 30 secondi dopo.",
+          "Il file update.log ora registra ogni ricerca di una nuova versione e ogni fase dell’aggiornamento automatico."
+        ]
+      },
+      {
         "version": "0.7.3",
         "title": "Sostieni il progetto con il codice QR Pix",
         "changes": [
@@ -475,14 +489,6 @@ window.PT2VHF_MESH_SITE = {
           "Pulsante ♥ Sostieni il progetto in alto, in Aiuto e in Informazioni, per chi desidera contribuire volontariamente con Pix (codice QR e codice Pix da copiare e incollare generati nell’applicazione) o Buy Me a Coffee. L’applicazione resta gratuita al 100%, senza pubblicità e senza funzioni a pagamento: contribuire non cambia nulla di ciò che fa. Prima di confermare un Pix, controlla il nome del beneficiario nell’app della tua banca.",
           "Mappa: il nodo che ha un soprannome viene mostrato con il soprannome nell’etichetta, nel suggerimento e nella mappa di calore, e la ricerca della mappa lo trova anche per soprannome.",
           "Correzione dell’accesso dalla rete: per chi apriva l’applicazione da un altro dispositivo, la mappa mostrava \"Access blocked — 403\" e compariva una finestra \"Novità della versione undefined\"."
-        ]
-      },
-      {
-        "version": "0.6.69",
-        "title": "Accesso dalla rete con password",
-        "changes": [
-          "Impostazioni → Sistema → Accesso dalla rete: apri Mesh Analyzer nel browser di altri computer e telefoni della tua rete e scegli, voce per voce, che cosa resta aperto a tutti, protetto da password o disattivato. I messaggi privati e l’invio via radio non sono mai aperti senza password.",
-          "La finestra del computer stesso mantiene l’accesso completo senza password; impostazioni, strumenti, backup, firmware e aggiornamento restano solo lì. La connessione dalla rete è HTTP, senza crittografia: usala solo in una rete locale affidabile."
         ]
       }
     ],
@@ -526,6 +532,15 @@ window.PT2VHF_MESH_SITE = {
     "historyIntro": "根据项目官方更新日志整理的功能与修复。",
     "changelog": [
       {
+        "version": "0.7.4",
+        "title": "地图上分开显示 RF 链路和 MQTT 链路",
+        "changes": [
+          "地图：“查看”菜单现在把 RF 链路和 MQTT 链路分开，各有自己的计数。图例显示实线（RF）和虚线（MQTT）。",
+          "Windows：电台一空闲就安装新版本。此前，如果应用正在向节点发送查询，要等 30 秒后才会再次尝试安装。",
+          "update.log 文件现在会记录每次新版本检查和自动更新的每个步骤。"
+        ]
+      },
+      {
         "version": "0.7.3",
         "title": "使用 Pix 二维码支持本项目",
         "changes": [
@@ -557,14 +572,6 @@ window.PT2VHF_MESH_SITE = {
           "顶部、“帮助”和“关于”中新增 ♥ 支持本项目 按钮，供愿意自愿捐助的用户通过 Pix（二维码和 Pix 复制粘贴码均在本应用内生成）或 Buy Me a Coffee 捐助。本应用仍然 100% 免费，无广告、无付费功能：是否捐助不影响任何功能。确认 Pix 付款前，请在您的银行应用中核对收款人姓名。",
           "地图：设置了昵称的节点会在标签、提示和热力图中显示昵称，地图搜索也可以按昵称查找。",
           "网络访问修复：从其他设备打开本应用时，地图曾显示“Access blocked — 403”，并弹出“版本 undefined 的新功能”窗口。"
-        ]
-      },
-      {
-        "version": "0.6.69",
-        "title": "带密码的网络访问",
-        "changes": [
-          "设置 → 系统 → 网络访问：让同一网络中的其他电脑和手机通过浏览器打开 Mesh Analyzer，并逐项选择对所有人开放、需要密码或关闭。私聊消息和通过电台发送永远不会在无密码的情况下开放。",
-          "本机窗口仍可完整访问且无需密码；设置、工具、备份、固件和更新只保留在本机窗口。网络连接为未加密的 HTTP：请仅在可信的本地网络中使用。"
         ]
       }
     ],
@@ -608,6 +615,15 @@ window.PT2VHF_MESH_SITE = {
     "historyIntro": "Aktualizacje i poprawki opisane w oficjalnej historii zmian projektu.",
     "changelog": [
       {
+        "version": "0.7.4",
+        "title": "Łącza RF i MQTT rozdzielone na mapie",
+        "changes": [
+          "Mapa: menu Widok rozdziela teraz łącza RF i łącza MQTT, każde z własnym licznikiem. Legenda pokazuje linię ciągłą (RF) i przerywaną (MQTT).",
+          "Windows: nowa wersja jest instalowana, gdy tylko radio jest wolne. Wcześniej, jeśli aplikacja wysyłała zapytanie do węzła, instalacja była ponawiana dopiero po 30 sekundach.",
+          "Plik update.log zapisuje teraz każde sprawdzenie nowej wersji i każdy etap automatycznej aktualizacji."
+        ]
+      },
+      {
         "version": "0.7.3",
         "title": "Wesprzyj projekt kodem QR Pix",
         "changes": [
@@ -639,14 +655,6 @@ window.PT2VHF_MESH_SITE = {
           "Przycisk ♥ Wesprzyj projekt na górze, w Pomocy i w O programie, dla każdego, kto chce dobrowolnie wesprzeć przez Pix (kod QR i kod Pix „kopiuj i wklej” generowane w aplikacji) lub Buy Me a Coffee. Aplikacja pozostaje w 100% darmowa, bez reklam i bez płatnych funkcji: wsparcie niczego nie zmienia w jej działaniu. Przed potwierdzeniem Pix sprawdź nazwę odbiorcy w aplikacji bankowej.",
           "Mapa: węzeł z pseudonimem jest nim opisany w etykiecie, podpowiedzi i na mapie cieplnej, a wyszukiwarka mapy znajduje węzły także po pseudonimie.",
           "Poprawka dostępu sieciowego: osobom otwierającym aplikację z innego urządzenia mapa pokazywała „Access blocked — 403” i pojawiało się okno „What’s new in version undefined”."
-        ]
-      },
-      {
-        "version": "0.6.69",
-        "title": "Dostęp sieciowy chroniony hasłem",
-        "changes": [
-          "Ustawienia → System → Dostęp sieciowy: otwieraj Mesh Analyzer w przeglądarce na innych komputerach i telefonach w Twojej sieci i wybierz dla każdego elementu, czy jest otwarty dla wszystkich, chroniony hasłem czy wyłączony. Prywatne wiadomości i nadawanie przez radio nigdy nie są dostępne bez hasła.",
-          "Okno na samym komputerze zachowuje pełny dostęp bez hasła; ustawienia, narzędzia, kopia zapasowa, firmware i aktualizacje są dostępne tylko tam. Połączenie sieciowe to zwykłe HTTP, bez szyfrowania: używaj go tylko w zaufanej sieci lokalnej."
         ]
       }
     ],
@@ -691,6 +699,15 @@ window.PT2VHF_MESH_SITE = {
     "historyIntro": "Kemas kini dan pembaikan yang didokumenkan dalam log perubahan rasmi projek.",
     "changelog": [
       {
+        "version": "0.7.4",
+        "title": "Pautan RF dan MQTT diasingkan pada peta",
+        "changes": [
+          "Peta: menu Lihat kini mengasingkan pautan RF dan pautan MQTT, masing-masing dengan pembilang sendiri. Petunjuk memaparkan garisan padu (RF) dan garisan putus-putus (MQTT).",
+          "Windows: versi baharu dipasang sebaik sahaja radio lapang. Sebelum ini, jika aplikasi sedang menghantar pertanyaan kepada nod, pemasangan hanya dicuba semula 30 saat kemudian.",
+          "Fail update.log kini merekodkan setiap semakan versi baharu dan setiap langkah kemas kini automatik."
+        ]
+      },
+      {
         "version": "0.7.3",
         "title": "Sokong projek dengan kod QR Pix",
         "changes": [
@@ -722,14 +739,6 @@ window.PT2VHF_MESH_SITE = {
           "Butang ♥ Sokong projek di bahagian atas, dalam Bantuan dan dalam Perihal, untuk sesiapa yang ingin menyumbang secara sukarela melalui Pix (kod QR dan kod salin-tampal Pix yang dijana dalam aplikasi) atau Buy Me a Coffee. Aplikasi kekal 100% percuma, tanpa iklan dan tanpa ciri berbayar: menyumbang tidak mengubah apa-apa dalam fungsinya. Sebelum mengesahkan Pix, semak nama penerima dalam aplikasi perbankan anda.",
           "Peta: nod yang mempunyai nama samaran dipaparkan dengan nama itu pada label, petua alat dan peta haba, dan carian peta juga mencari nod mengikut nama samaran.",
           "Pembaikan akses rangkaian: bagi sesiapa yang membuka aplikasi dari peranti lain, peta menunjukkan \"Access blocked — 403\" dan tetingkap \"What’s new in version undefined\" muncul."
-        ]
-      },
-      {
-        "version": "0.6.69",
-        "title": "Akses rangkaian dilindungi kata laluan",
-        "changes": [
-          "Tetapan → Sistem → Akses rangkaian: buka Mesh Analyzer dalam pelayar komputer dan telefon lain pada rangkaian anda dan pilih, item demi item, apa yang terbuka kepada semua, dilindungi kata laluan atau dimatikan. Mesej peribadi dan penghantaran melalui radio tidak pernah dibuka tanpa kata laluan.",
-          "Tetingkap pada komputer itu sendiri mengekalkan akses penuh tanpa kata laluan; tetapan, alat, sandaran, perisian tegar dan kemas kini hanya kekal di situ. Sambungan rangkaian ialah HTTP biasa, tidak disulitkan: gunakannya hanya pada rangkaian tempatan yang dipercayai."
         ]
       }
     ],
@@ -774,6 +783,15 @@ window.PT2VHF_MESH_SITE = {
     "historyIntro": "A projekt hivatalos változásnaplójában dokumentált frissítések és javítások.",
     "changelog": [
       {
+        "version": "0.7.4",
+        "title": "RF- és MQTT-kapcsolatok külön a térképen",
+        "changes": [
+          "Térkép: a Nézet menü mostantól külön kezeli az RF- és az MQTT-kapcsolatokat, mindkettőt saját számlálóval. A jelmagyarázat a folytonos (RF) és a szaggatott (MQTT) vonalat mutatja.",
+          "Windows: az új verzió azonnal települ, amint a rádió szabad. Korábban, ha az alkalmazás éppen lekérdezést küldött egy csomópontnak, a telepítést csak 30 másodperc múlva próbálta újra.",
+          "Az update.log fájl mostantól rögzíti az új verzió minden keresését és az automatikus frissítés minden lépését."
+        ]
+      },
+      {
         "version": "0.7.3",
         "title": "Támogasd a projektet Pix QR-kóddal",
         "changes": [
@@ -805,14 +823,6 @@ window.PT2VHF_MESH_SITE = {
           "♥ Támogasd a projektet gomb felül, a Súgóban és a Névjegyben mindazoknak, akik önkéntesen hozzájárulnának Pixszel (az alkalmazásban generált QR-kód és Pix másol-és-beilleszt kód) vagy Buy Me a Coffee-n keresztül. Az alkalmazás továbbra is 100%-ban ingyenes, reklámok és fizetős funkciók nélkül: a hozzájárulás semmit nem változtat a működésén. Pix megerősítése előtt ellenőrizd a kedvezményezett nevét a banki alkalmazásodban.",
           "Térkép: a becenévvel rendelkező node a címkében, az eszköztippben és a hőtérképen is a becenevével jelenik meg, és a térképes keresés becenév alapján is megtalálja a node-okat.",
           "Hálózati hozzáférés javítása: aki egy másik eszközről nyitotta meg az alkalmazást, annak a térkép „Hozzáférés letiltva – 403” üzenetet mutatott, és megjelent egy „Újdonságok az undefined verzióban” ablak."
-        ]
-      },
-      {
-        "version": "0.6.69",
-        "title": "Jelszóval védett hálózati hozzáférés",
-        "changes": [
-          "Beállítások → Rendszer → Hálózati hozzáférés: nyisd meg a Mesh Analyzert a hálózatodon lévő más számítógépek és telefonok böngészőjében, és elemenként döntsd el, mi legyen mindenki számára nyitott, jelszóval védett vagy kikapcsolt. A privát üzenetek és a rádión keresztüli küldés jelszó nélkül soha nem nyitottak.",
-          "Magán a számítógépen futó ablak jelszó nélkül is teljes hozzáféréssel rendelkezik; a beállítások, eszközök, biztonsági mentés, firmware és frissítések csak ott érhetők el. A hálózati kapcsolat egyszerű, titkosítatlan HTTP: csak megbízható helyi hálózaton használd."
         ]
       }
     ],
@@ -857,6 +867,15 @@ window.PT2VHF_MESH_SITE = {
     "historyIntro": "Resmî proje değişiklik günlüğünde belgelenen güncellemeler ve düzeltmeler.",
     "changelog": [
       {
+        "version": "0.7.4",
+        "title": "Haritada RF ve MQTT bağlantıları ayrıldı",
+        "changes": [
+          "Harita: Görünüm menüsü artık RF bağlantılarını ve MQTT bağlantılarını ayırıyor; her birinin kendi sayacı var. Gösterge düz çizgiyi (RF) ve kesikli çizgiyi (MQTT) gösteriyor.",
+          "Windows: yeni sürüm, telsiz boşalır boşalmaz kurulur. Önceden uygulama bir düğüme sorgu gönderiyorsa kurulum ancak 30 saniye sonra yeniden deneniyordu.",
+          "update.log dosyası artık her yeni sürüm denetimini ve otomatik güncellemenin her adımını kaydediyor."
+        ]
+      },
+      {
         "version": "0.7.3",
         "title": "Pix QR koduyla projeyi destekleyin",
         "changes": [
@@ -888,14 +907,6 @@ window.PT2VHF_MESH_SITE = {
           "Pix (uygulama içinde oluşturulan QR kodu ve Pix kopyala-yapıştır kodu) veya Buy Me a Coffee ile gönüllü katkıda bulunmak isteyenler için üstte, Yardım'da ve Hakkında'da ♥ Projeyi destekle düğmesi. Uygulama reklamsız ve ücretli özellik olmadan %100 ücretsiz kalıyor: katkıda bulunmak işlevinde hiçbir şeyi değiştirmez. Bir Pix'i onaylamadan önce alıcının adını bankacılık uygulamanızda kontrol edin.",
           "Harita: takma adı olan bir düğüm etikette, araç ipucunda ve ısı haritasında takma adıyla gösterilir; harita araması da düğümleri takma ada göre bulur.",
           "Ağ erişimi düzeltmesi: uygulamayı başka bir cihazdan açanlar için harita \"Erişim engellendi — 403\" gösteriyor ve \"Sürüm undefined'daki yenilikler\" penceresi açılıyordu."
-        ]
-      },
-      {
-        "version": "0.6.69",
-        "title": "Parola korumalı ağ erişimi",
-        "changes": [
-          "Ayarlar → Sistem → Ağ erişimi: Mesh Analyzer'ı ağınızdaki diğer bilgisayar ve telefonların tarayıcısında açın ve neyin herkese açık, parola korumalı veya kapalı olacağını öğe öğe seçin. Özel mesajlar ve telsiz üzerinden gönderim asla parolasız açık değildir.",
-          "Bilgisayarın kendisindeki pencere parolasız tam erişimini korur; ayarlar, araçlar, yedekleme, firmware ve güncellemeler yalnızca orada kalır. Ağ bağlantısı şifresiz düz HTTP'dir: yalnızca güvenilir bir yerel ağda kullanın."
         ]
       }
     ],
@@ -940,6 +951,15 @@ window.PT2VHF_MESH_SITE = {
     "historyIntro": "Aktualizace a opravy zdokumentované v oficiální historii změn projektu.",
     "changelog": [
       {
+        "version": "0.7.4",
+        "title": "Spoje RF a MQTT na mapě odděleně",
+        "changes": [
+          "Mapa: nabídka Zobrazit nyní odděluje spoje RF a spoje MQTT, každý s vlastním počitadlem. Legenda ukazuje plnou čáru (RF) a přerušovanou čáru (MQTT).",
+          "Windows: nová verze se nainstaluje, jakmile je rádio volné. Dříve, pokud aplikace právě odesílala dotaz uzlu, se instalace zkusila znovu až za 30 sekund.",
+          "Soubor update.log nyní zaznamenává každou kontrolu nové verze a každý krok automatické aktualizace."
+        ]
+      },
+      {
         "version": "0.7.3",
         "title": "Podpořte projekt pomocí QR kódu Pix",
         "changes": [
@@ -971,14 +991,6 @@ window.PT2VHF_MESH_SITE = {
           "Tlačítko ♥ Podpořte projekt nahoře, v Nápovědě a v O aplikaci, pro každého, kdo chce dobrovolně přispět přes Pix (QR kód a kód Pix ke zkopírování vygenerovaný přímo v aplikaci) nebo Buy Me a Coffee. Aplikace zůstává 100% zdarma, bez reklam a bez placených funkcí: příspěvek nemění nic na tom, co umí. Před potvrzením platby Pix zkontrolujte v bankovní aplikaci jméno příjemce.",
           "Mapa: uzel, který má přezdívku, se s ní zobrazuje v popisku, nápovědě i tepelné mapě a vyhledávání na mapě najde uzly i podle přezdívky.",
           "Oprava síťového přístupu: kdo otevřel aplikaci z jiného zařízení, viděl na mapě „Přístup blokován — 403“ a objevilo se okno „Co je nového ve verzi undefined“."
-        ]
-      },
-      {
-        "version": "0.6.69",
-        "title": "Síťový přístup chráněný heslem",
-        "changes": [
-          "Nastavení → Systém → Síťový přístup: otevřete Mesh Analyzer v prohlížeči jiných počítačů a telefonů ve své síti a u každé položky zvolte, zda je otevřená pro všechny, chráněná heslem, nebo vypnutá. Soukromé zprávy a vysílání přes rádio nejsou nikdy dostupné bez hesla.",
-          "Okno přímo na počítači si ponechává plný přístup bez hesla; nastavení, nástroje, záloha, firmware a aktualizace zůstávají pouze tam. Síťové připojení je prosté HTTP, nešifrované: používejte jej jen v důvěryhodné místní síti."
         ]
       }
     ],
@@ -1023,6 +1035,15 @@ window.PT2VHF_MESH_SITE = {
     "historyIntro": "Pembaruan dan perbaikan yang didokumentasikan dalam catatan perubahan resmi proyek.",
     "changelog": [
       {
+        "version": "0.7.4",
+        "title": "Tautan RF dan MQTT dipisah di peta",
+        "changes": [
+          "Peta: menu Lihat kini memisahkan tautan RF dan tautan MQTT, masing-masing dengan penghitungnya sendiri. Legenda menampilkan garis utuh (RF) dan garis putus-putus (MQTT).",
+          "Windows: versi baru dipasang begitu radio bebas. Sebelumnya, jika aplikasi sedang mengirim kueri ke sebuah node, pemasangan baru dicoba lagi 30 detik kemudian.",
+          "Berkas update.log kini mencatat setiap pemeriksaan versi baru dan setiap langkah pembaruan otomatis."
+        ]
+      },
+      {
         "version": "0.7.3",
         "title": "Dukung proyek dengan kode QR Pix",
         "changes": [
@@ -1054,14 +1075,6 @@ window.PT2VHF_MESH_SITE = {
           "Tombol ♥ Dukung proyek di bagian atas, di Bantuan, dan di Tentang, bagi siapa saja yang ingin berkontribusi secara sukarela melalui Pix (kode QR dan kode Pix salin-tempel yang dibuat di dalam aplikasi) atau Buy Me a Coffee. Aplikasi tetap 100% gratis, tanpa iklan dan tanpa fitur berbayar: berkontribusi tidak mengubah apa pun pada fungsinya. Sebelum mengonfirmasi Pix, periksa nama penerima di aplikasi bank Anda.",
           "Peta: node yang memiliki nama panggilan ditampilkan dengan nama tersebut di label, tooltip, dan peta panas, dan pencarian peta juga menemukan node berdasarkan nama panggilan.",
           "Perbaikan akses jaringan: bagi yang membuka aplikasi dari perangkat lain, peta menampilkan \"Access blocked — 403\" dan muncul jendela \"What’s new in version undefined\"."
-        ]
-      },
-      {
-        "version": "0.6.69",
-        "title": "Akses jaringan yang dilindungi kata sandi",
-        "changes": [
-          "Pengaturan → Sistem → Akses jaringan: buka Mesh Analyzer di browser komputer dan ponsel lain di jaringan Anda dan pilih, item demi item, apa yang terbuka untuk semua orang, dilindungi kata sandi, atau dimatikan. Pesan pribadi dan pengiriman melalui radio tidak pernah terbuka tanpa kata sandi.",
-          "Jendela di komputer itu sendiri tetap memiliki akses penuh tanpa kata sandi; pengaturan, alat, cadangan, firmware, dan pembaruan hanya tersedia di sana. Koneksi jaringan menggunakan HTTP biasa tanpa enkripsi: gunakan hanya di jaringan lokal yang tepercaya."
         ]
       }
     ],
@@ -1106,6 +1119,15 @@ window.PT2VHF_MESH_SITE = {
     "historyIntro": "การอัปเดตและการแก้ไขที่บันทึกไว้ในบันทึกการเปลี่ยนแปลงอย่างเป็นทางการของโปรเจกต์",
     "changelog": [
       {
+        "version": "0.7.4",
+        "title": "แยกลิงก์ RF และลิงก์ MQTT บนแผนที่",
+        "changes": [
+          "แผนที่: เมนูมุมมองแยกลิงก์ RF และลิงก์ MQTT ออกจากกัน แต่ละแบบมีตัวนับของตัวเอง คำอธิบายสัญลักษณ์แสดงเส้นทึบ (RF) และเส้นประ (MQTT)",
+          "Windows: ติดตั้งเวอร์ชันใหม่ทันทีที่วิทยุว่าง ก่อนหน้านี้ หากแอปกำลังส่งคำขอไปยังโหนด จะลองติดตั้งอีกครั้งหลังจาก 30 วินาที",
+          "ไฟล์ update.log จะบันทึกการตรวจหาเวอร์ชันใหม่ทุกครั้งและทุกขั้นตอนของการอัปเดตอัตโนมัติ"
+        ]
+      },
+      {
         "version": "0.7.3",
         "title": "สนับสนุนโปรเจกต์ด้วย QR code ของ Pix",
         "changes": [
@@ -1137,14 +1159,6 @@ window.PT2VHF_MESH_SITE = {
           "ปุ่ม ♥ สนับสนุนโปรเจกต์ ที่ด้านบน ในวิธีใช้ และในเกี่ยวกับ สำหรับผู้ที่ต้องการสนับสนุนโดยสมัครใจผ่าน Pix (QR code และรหัส Pix แบบคัดลอกและวางที่สร้างภายในแอป) หรือ Buy Me a Coffee แอปยังคงฟรี 100% ไม่มีโฆษณาและไม่มีคุณสมบัติแบบชำระเงิน การสนับสนุนไม่ได้เปลี่ยนแปลงการทำงานใดๆ ก่อนยืนยัน Pix โปรดตรวจสอบชื่อผู้รับในแอปธนาคารของคุณ",
           "แผนที่: โหนดที่มีชื่อเล่นจะแสดงชื่อเล่นนั้นในป้ายกำกับ คำแนะนำเครื่องมือ และแผนที่ความร้อน และการค้นหาบนแผนที่ยังค้นหาโหนดจากชื่อเล่นได้ด้วย",
           "แก้ไขการเข้าถึงผ่านเครือข่าย: สำหรับผู้ที่เปิดแอปจากอุปกรณ์อื่น แผนที่แสดง \"Access blocked — 403\" และมีหน้าต่าง \"What’s new in version undefined\" ปรากฏขึ้น"
-        ]
-      },
-      {
-        "version": "0.6.69",
-        "title": "การเข้าถึงผ่านเครือข่ายที่ป้องกันด้วยรหัสผ่าน",
-        "changes": [
-          "การตั้งค่า → ระบบ → การเข้าถึงผ่านเครือข่าย: เปิด Mesh Analyzer ในเบราว์เซอร์ของคอมพิวเตอร์และโทรศัพท์เครื่องอื่นในเครือข่ายของคุณ และเลือกทีละรายการว่าสิ่งใดเปิดให้ทุกคน ป้องกันด้วยรหัสผ่าน หรือปิด ข้อความส่วนตัวและการส่งทางวิทยุจะไม่เปิดโดยไม่มีรหัสผ่านเด็ดขาด",
-          "หน้าต่างบนคอมพิวเตอร์เครื่องนั้นเองยังเข้าถึงได้เต็มที่โดยไม่ต้องใช้รหัสผ่าน การตั้งค่า เครื่องมือ การสำรองข้อมูล เฟิร์มแวร์ และการอัปเดตใช้ได้เฉพาะที่นั่น การเชื่อมต่อผ่านเครือข่ายเป็น HTTP ธรรมดาที่ไม่เข้ารหัส: ใช้เฉพาะบนเครือข่ายภายในที่เชื่อถือได้เท่านั้น"
         ]
       }
     ],

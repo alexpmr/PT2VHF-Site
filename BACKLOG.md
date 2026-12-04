@@ -138,6 +138,7 @@ Critérios de aceite:
   produção (`key_id` `c166fd0e203c8a4c`). Conferido no ar em 02/12/2026: 200 sem redirecionamento, cabeçalhos corretos,
   mesmos SHA-256 dos arquivos assinados e assinatura válida.
 - **Mesh Analyzer v0.7.0 publicado em 02/12/2026** (traz a chave pública).
+- **Mesh Analyzer v0.7.4 publicado em 04/12/2026:** o menu Ver do mapa separa Enlaces RF e Enlaces MQTT e a legenda mostra as duas linhas (issue 260 do Mesh Analyzer); a atualização automática no Windows instala assim que o rádio fica livre e o `update.log` registra cada busca por versão e cada etapa (issue 252 do Mesh Analyzer, que segue aberta: falta confirmar em uma atualização real e explicar a demora para perceber a versão nova).
 - **Mesh Analyzer v0.7.3 publicado em 03/12/2026:** a tela de apoio mostra um cartão Pix com a marca, o QR Code e a chave (issue 254 do Mesh Analyzer). O QR Code é gerado pelo aplicativo a partir da configuração assinada, que não mudou. Falta ler o QR Code no aplicativo de um banco.
 - **Mesh Analyzer v0.7.2 publicado em 03/12/2026:** no Windows, a atualização automática baixa e instala a versão nova assim que a encontra, sem clique em "Nova Versão" (issue 252 do Mesh Analyzer). Falta a validação no aplicativo instalado, na atualização para a versão seguinte.
 - **Mesh Analyzer v0.7.1 publicado em 02/12/2026:** a tela de apoio passou a mostrar a marca Pix e a chave Pix com o botão de copiar; saíram os valores, o "Gerar Pix" e o QR Code. A configuração assinada não mudou.
