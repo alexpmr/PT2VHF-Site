@@ -106,6 +106,6 @@ jobs:
           echo "SHA-256 esperado: $expected"
           echo "SHA-256 no ar:    $got"
           [ "$got" = "$expected" ]
-          curl -fsS "https://www.pt2vhf.com/cw" | grep -q "$expected"
-          curl -fsS "https://www.pt2vhf.com/cw" | grep -q "$name"
+          curl -fsS -o /tmp/cw.html "https://www.pt2vhf.com/cw"   # em arquivo: grep -q fecharia o pipe e o curl falharia
+          grep -q "$expected" /tmp/cw.html && grep -q "$name" /tmp/cw.html
           echo "PT2VHF_CW_PUBLICADO=$VERSION" | tee -a "$GITHUB_STEP_SUMMARY"
