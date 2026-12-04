@@ -157,6 +157,28 @@
       creditsTitle: "贡献者与支持者",
       creditsText: "感谢所有测试、提出改进建议和支持 PT2VHF APRS Client 的朋友。贡献者：<strong>PU2PYC、PP5AU、PU2MUS、PP5PK 和 PY6TL</strong>。支持者：<strong>PY4XV</strong>。"
     },
+    ja: {
+      badge: "ja", badgeAlt: "Google Playで手に入れよう",
+      heroNotice: 'お知らせ：今後、アプリの名称は<strong>PT2VHF APRS Client</strong>となり、新しいAndroid版は<strong>Google Play</strong>でのみ配信されます。いち早くテストするには、下から登録してください。',
+      playTitle: "Google Playで配信中（クローズドテスト）",
+      playIntro: "Android向けPT2VHF APRS Clientは現在<strong>Google Play</strong>でのみ配信され、ストアから自動更新されます。アプリはクローズドテスト中です。メールアドレスがすでにテスターリストにある場合は、バッジをタップしてテスターになり、Play Storeからインストールしてください。まだの場合は、下から登録してください。すでにAPKをお使いの場合、ストア版を上書きインストールしても設定は保持されます。",
+      playNote: "インストールやテストへの参加で問題がありましたか？<a href=\"https://wa.me/5561984023634\" target=\"_blank\" rel=\"noopener\">WhatsApp（+55 61 98402 3634）</a>またはメール<a href=\"mailto:alexpmr@gmail.com\">alexpmr@gmail.com</a>でご連絡ください。",
+      testersTitle: "新しいバージョンをテストしたい",
+      testersIntro: "Google Playでは、アプリを全員に公開する前にクローズドテストが必要です。メールアドレス（できればPlayで使っているGoogleアカウントのもの）を入力していただければ、テスターリストに追加します。",
+      emailLabel: "Googleアカウントのメールアドレス", callLabel: "コールサイン（任意）", submit: "テストしたい",
+      privacyNote: 'メールアドレスはGoogle Playのテストにのみ使用します。<a href="/privacidade">プライバシーポリシー</a>をご覧ください。',
+      step1N: "ステップ1", step1Title: "Googleアカウントのメールアドレスで登録",
+      step2N: "ステップ2", step2Title: "テストに参加してGoogle Playからインストール",
+      step2List: "<li>メールアドレスがテスターリストに追加されたという確認を待ちます（数時間かかることがあります）。</li><li>スマートフォンで、登録したのと<strong>同じGoogleアカウント</strong>を使って下のバッジをタップします。</li><li><strong>「テスターになる」</strong>をタップします。</li><li><strong>「Google Playでダウンロード」</strong>をタップし、続けて<strong>「インストール」</strong>をタップします。</li>",
+      step2Help: "Google Playでアプリが利用できないと表示される場合は、まだリストに追加されていないか、別のGoogleアカウントでログインしています。ステップ1に戻ってください。",
+      ok: "登録を受け付けました！メールアドレスをテスターリストに追加します。その後はステップ2に従い、下のGoogle Playバッジをタップするだけです。",
+      dup: "このメールアドレスはすでに登録されています。", erro: "登録できませんでした。メールアドレスを確認して、もう一度お試しください。",
+      iosTitle: "iPhoneとiPad（iOS）",
+      iosP1: 'iOS 17以降向けのネイティブ版をテスト中：マップ（標準、ダーク、衛星、ハイブリッド）、APRS-IS、局、受信確認付きメッセージ、トラッカー付きGPSビーコン、<strong>Bluetooth LE</strong>経由のKISS TNC。クラシックBluetooth（SPP）、USB、オーディオモデムのTNCはiPhoneでは動作しません。',
+      iosP2: 'Appleでは、Android APKのようにWebサイトからダウンロードしたアプリをインストールすることはできません。iOS版は<strong>TestFlight</strong>（Appleの無料ベータプログラム）で配布され、テストが始まり次第、インストールリンクをここに掲載します。',
+      creditsTitle: "貢献者と支援者",
+      creditsText: "PT2VHF APRS Clientをテストし、改善を提案し、支援してくださるすべての皆さんに感謝します。貢献者：<strong>PU2PYC、PP5AU、PU2MUS、PP5PK、PY6TL</strong>。支援者：<strong>PY4XV</strong>。"
+    },
     pl: {
       badge: "pl", badgeAlt: "Pobierz z Google Play",
       heroNotice: 'Nowość: od teraz aplikacja nazywa się <strong>PT2VHF APRS Client</strong>, a nowe wersje na Androida będą dystrybuowane wyłącznie przez <strong>Google Play</strong>. Zapisz się poniżej, aby testować je jako pierwszy.',
@@ -330,7 +352,7 @@
       img.alt = d.badgeAlt;
     });
     // Link do teste no idioma da página (hl do Google Play).
-    var HL = { pt: "pt-BR", en: "en", es: "es", fr: "fr", de: "de", it: "it", zh: "zh-CN", pl: "pl", ms: "ms", hu: "hu", tr: "tr", cs: "cs", id: "id", th: "th" };
+    var HL = { pt: "pt-BR", en: "en", es: "es", fr: "fr", de: "de", it: "it", zh: "zh-CN", ja: "ja", pl: "pl", ms: "ms", hu: "hu", tr: "tr", cs: "cs", id: "id", th: "th" };
     Array.prototype.forEach.call(document.querySelectorAll('a.gp-badge[href*="/apps/testing/"]'), function (a) {
       a.href = a.href.split("?")[0] + "?hl=" + (HL[code] || "pt-BR"); // mantém o pacote de cada app
     });

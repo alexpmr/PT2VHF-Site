@@ -2,7 +2,7 @@
 
 ## Pendentes
 
-### EM ANDAMENTO (04/12/2026) — Japonês e subpáginas traduzidas em todos os idiomas
+### IMPLEMENTADO, AGUARDANDO PUBLICAÇÃO (04/12/2026) — Japonês e subpáginas traduzidas em todos os idiomas
 
 - **Pedido do Alex:** "página nestes idiomas, todas as subpáginas" (lista de países com Japão e China).
 - **Escopo:** acrescentar o japonês (日本語, bandeira do Japão) ao site inteiro, como os outros 14 idiomas; e traduzir
@@ -10,6 +10,14 @@
   /speed e a seção em português de /privacidade-sonde.
 - **Validação:** checagem de texto não traduzido por idioma (Playwright), testes do site e conferência no endereço
   público depois da publicação. Tradução automática, sem revisão de falante nativo.
+- **Feito:** japonês (日本語, bandeira do Japão) em todas as páginas e scripts de idioma (15 idiomas); 114 textos que
+  estavam só em português traduzidos para os 14 outros idiomas. Motor de tradução separado dos dados
+  (`page-i18n-run.js`; dados em `page-i18n.js`, `page-i18n-cw.js` e `page-i18n-privacidade-sonde.js`); valores
+  de versão/tamanho (`data-ota`) mantidos ao trocar de idioma. Na política do Sonde, fora do português, a seção em
+  inglês duplicada fica escondida. Teste novo: `scripts/test_page_i18n.cjs`.
+- **Pendências conhecidas:** selos e rótulos do Google Play e da janela do Windows (SmartScreen) citados nos textos
+  vêm de memória, não conferidos em aparelho; rótulos de menus do app CW foram traduzidos e podem não bater com o
+  app; nas páginas /sonde em alemão, a parte comum com /speed usa "Sie" e o resto "du".
 
 ### IMPLEMENTADO, AGUARDANDO PUBLICAÇÃO (03/12/2026) — Site em 14 idiomas: polonês, malaio, húngaro, turco, tcheco, indonésio e tailandês
 

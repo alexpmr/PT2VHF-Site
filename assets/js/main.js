@@ -4,8 +4,8 @@
   var baseProducts = window.PT2VHF_PRODUCTS || [];
   var products = baseProducts.slice();
   var programId = document.body.getAttribute("data-program") || "";
-  var LANGS = ["pt", "en", "es", "fr", "de", "it", "zh", "pl", "ms", "hu", "tr", "cs", "id", "th"];
-  var LOCALES = { pt:"pt-BR", en:"en-US", es:"es-ES", fr:"fr-FR", de:"de-DE", it:"it-IT", zh:"zh-CN", pl:"pl-PL", ms:"ms-MY", hu:"hu-HU", tr:"tr-TR", cs:"cs-CZ", id:"id-ID", th:"th-TH" };
+  var LANGS = ["pt", "en", "es", "fr", "de", "it", "zh", "ja", "pl", "ms", "hu", "tr", "cs", "id", "th"];
+  var LOCALES = { pt:"pt-BR", en:"en-US", es:"es-ES", fr:"fr-FR", de:"de-DE", it:"it-IT", zh:"zh-CN", ja:"ja-JP", pl:"pl-PL", ms:"ms-MY", hu:"hu-HU", tr:"tr-TR", cs:"cs-CZ", id:"id-ID", th:"th-TH" };
   var LANG_DICT = window.PT2VHF_I18N || {};
   var selectedLang = "pt";
   var manifestData = null;
@@ -186,7 +186,7 @@
     var meta = document.querySelector('meta[name="description"]');
     var currentProduct = products.filter(function (p) { return p.id === programId; })[0];
     if (currentProduct) {
-      var suffixes = { pt:"Recursos e downloads", en:"Features and downloads", es:"Funciones y descargas", fr:"Fonctions et téléchargements", de:"Funktionen und Downloads", it:"Funzioni e download", zh:"功能与下载", pl:"Funkcje i pobieranie", ms:"Ciri dan muat turun", hu:"Funkciók és letöltések", tr:"Özellikler ve indirmeler", cs:"Funkce a stažení", id:"Fitur dan unduhan", th:"คุณสมบัติและดาวน์โหลด" };
+      var suffixes = { pt:"Recursos e downloads", en:"Features and downloads", es:"Funciones y descargas", fr:"Fonctions et téléchargements", de:"Funktionen und Downloads", it:"Funzioni e download", zh:"功能与下载", ja:"機能とダウンロード", pl:"Funkcje i pobieranie", ms:"Ciri dan muat turun", hu:"Funkciók és letöltések", tr:"Özellikler ve indirmeler", cs:"Funkce a stažení", id:"Fitur dan unduhan", th:"คุณสมบัติและดาวน์โหลด" };
       document.title = currentProduct.name + " — " + suffixes[selectedLang];
       if (meta) meta.setAttribute("content", currentProduct.summary || currentProduct.tagline);
     } else if (document.body.hasAttribute("data-own-title")) {
@@ -461,6 +461,7 @@
     de:{close:"Bild schließen",previous:"Vorheriges Bild",next:"Nächstes Bild",count:"Bild"},
     it:{close:"Chiudi immagine",previous:"Immagine precedente",next:"Immagine successiva",count:"Immagine"},
     zh:{close:"关闭图片",previous:"上一张图片",next:"下一张图片",count:"图片"},
+    ja:{close:"画像を閉じる",previous:"前の画像",next:"次の画像",count:"画像"},
     pl:{close:"Zamknij obraz",previous:"Poprzedni obraz",next:"Następny obraz",count:"Obraz"},
     ms:{close:"Tutup imej",previous:"Imej sebelumnya",next:"Imej seterusnya",count:"Imej"},
     hu:{close:"Kép bezárása",previous:"Előző kép",next:"Következő kép",count:"Kép"},
@@ -868,6 +869,7 @@
     de: {name:"Deutsch",file:"de.svg",alt:"Alemanha"},
     it: {name:"Italiano",file:"it.svg",alt:"Itália"},
     zh: {name:"简体中文",file:"cn.svg",alt:"China"},
+    ja: {name:"日本語",file:"jp.svg",alt:"Japão"},
     pl: {name:"Polski",file:"pl.svg",alt:"Polônia"},
     ms: {name:"Bahasa Melayu",file:"my.svg",alt:"Malásia"},
     hu: {name:"Magyar",file:"hu.svg",alt:"Hungria"},

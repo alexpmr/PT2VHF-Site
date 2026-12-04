@@ -13,6 +13,14 @@ on:
       - 'assets/css/style.css'
       - 'api/**'
       - 'scripts/test_support_*.cjs'
+      - 'assets/js/page-i18n*.js'
+      - 'assets/js/locales/**'
+      - 'sonde.html'
+      - 'speed.html'
+      - 'cw.html'
+      - 'privacidade-sonde.html'
+      - 'scripts/test_page_i18n.cjs'
+      - 'scripts/test_site_navigation.cjs'
       - '.github/workflows/support-tests.yml'
   push:
     branches-ignore: [main]
@@ -46,6 +54,7 @@ jobs:
         run: |
           node scripts/test_site_navigation.cjs
           node scripts/test_mesh_page.cjs
+          node scripts/test_page_i18n.cjs
   page:
     strategy:
       fail-fast: false

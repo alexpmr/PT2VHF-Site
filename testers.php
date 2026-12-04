@@ -65,7 +65,7 @@ function pt2vhf_testers_received_mail(array $app, string $email, string $lang): 
 function pt2vhf_testers_mail(array $app, string $email, string $call, string $lang): bool {
     $hi = $call !== '' ? ' ' . $call : '';
     $name = $app['name'];
-    $hl = ['pt' => 'pt-BR', 'en' => 'en', 'es' => 'es', 'fr' => 'fr', 'de' => 'de', 'it' => 'it', 'zh' => 'zh-CN', 'pl' => 'pl', 'ms' => 'ms', 'hu' => 'hu', 'tr' => 'tr', 'cs' => 'cs', 'id' => 'id', 'th' => 'th'];
+    $hl = ['pt' => 'pt-BR', 'en' => 'en', 'es' => 'es', 'fr' => 'fr', 'de' => 'de', 'it' => 'it', 'zh' => 'zh-CN', 'ja' => 'ja', 'pl' => 'pl', 'ms' => 'ms', 'hu' => 'hu', 'tr' => 'tr', 'cs' => 'cs', 'id' => 'id', 'th' => 'th'];
     $optin = 'https://play.google.com/apps/testing/' . $app['package'] . '?hl=' . ($hl[$lang] ?? 'en');
     $store = 'https://play.google.com/store/apps/details?id=' . $app['package'];
     $page = 'https://www.pt2vhf.com' . $app['page'];

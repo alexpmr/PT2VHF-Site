@@ -16,8 +16,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/assets/css/style.css?v=20261203-i18n14">
-  <link rel="stylesheet" href="/assets/css/aprs-language-menu.css?v=20261203-i18n14">
+  <link rel="stylesheet" href="/assets/css/style.css?v=20261204-i18n15">
+  <link rel="stylesheet" href="/assets/css/aprs-language-menu.css?v=20261204-i18n15">
 </head>
 <body class="contact-page privacy-page">
   <a class="skip" href="#conteudo">Pular para o conteúdo</a>
@@ -86,6 +86,10 @@
             <button type="button" class="language-quick-option" data-language="zh" role="menuitemradio" aria-checked="false">
               <img class="language-quick-img" src="/assets/img/flags/cn.svg" alt="China" width="18" height="12">
               <span>简体中文</span>
+            </button>
+            <button type="button" class="language-quick-option" data-language="ja" role="menuitemradio" aria-checked="false">
+              <img class="language-quick-img" src="/assets/img/flags/jp.svg" alt="Japão" width="18" height="12">
+              <span>日本語</span>
             </button>
             <button type="button" class="language-quick-option" data-language="pl" role="menuitemradio" aria-checked="false">
               <img class="language-quick-img" src="/assets/img/flags/pl.svg" alt="Polônia" width="18" height="12">
@@ -379,6 +383,42 @@
           <h2>联系方式</h2>
           <p>电子邮件：<a href="mailto:alexpmr@gmail.com">alexpmr@gmail.com</a> · <a href="/contato">联系</a>页面。</p>
         </div>
+        <div class="privacy-lang" data-lang-block="ja" lang="ja" data-title="プライバシーポリシー – PT2VHF APRS Client" data-description="PT2VHF APRS Clientによるデータの取り扱い：APRSネットワークとWebサイトに送信される情報、デバイスに残る情報、削除の依頼方法。" hidden>
+          <p class="eyebrow mono">PT2VHF APRS CLIENT · プライバシー</p>
+          <h1>プライバシーポリシー – PT2VHF APRS Client</h1>
+          <p><em>最終更新日：2026年11月24日</em></p>
+          <p>PT2VHF APRS Clientは、免許を持つアマチュア無線家向けのAPRSクライアントで、Alex Rodrigues（PT2VHF）が開発しています。アプリには広告がなく、分析やトラッキングのSDKを使用せず、データを販売することもありません。</p>
+          <h2>アプリが送信する情報と送信先</h2>
+          <ul>
+            <li><strong>APRSネットワーク（無線およびAPRS-IS）：</strong>ビーコンまたはトラッカーをオンにすると、アプリはあなたのコールサイン、位置、コメント、送信したメッセージを送信します。これはAPRSの仕組みによるもので、これらの情報は公開され、暗号化されずに伝送され、誰でも、またaprs.fiなどのWebサイトでも閲覧できます。</li>
+            <li><strong>pt2vhf.comサイト：</strong>アプリは局リストを取得するためにWebサイトに問い合わせます。「局リストに自分を表示」がオンの場合、送信するのはコールサインのみです（SSIDや位置は含みません）。このオプションはいつでもオフにできます。</li>
+            <li><strong>マップ：</strong>マップは地図プロバイダー（OpenStreetMapなど）からダウンロードされ、プロバイダーはあなたのIPアドレスと表示したエリアを受け取ります。</li>
+          </ul>
+          <h2>デバイスにのみ保存される情報</h2>
+          <p>設定、メッセージ、受信した局、ログ、軌跡。アプリをアンインストールするとすべて削除されます。</p>
+          <h2>権限</h2>
+          <ul>
+            <li><strong>位置情報：</strong>ビーコン送信とマップへの位置表示のため。フォアグラウンドで使用し、トラッカーがオンの間は通知が表示されます。</li>
+            <li><strong>BluetoothとUSB：</strong>無線機のTNCに接続するため。</li>
+            <li><strong>マイク：</strong>オーディオTNCモード（AFSK）でのみ使用。音声はデバイス上で処理され、録音や送信は一切されません。</li>
+            <li><strong>通知：</strong>受信したメッセージとサービスの状態。</li>
+          </ul>
+          <h2>エラーレポート</h2>
+          <p>「ログを送信」をタップした場合にのみ、あなたが選んだメールアプリまたは共有アプリを通じて送信されます。</p>
+          <h2>テスターの登録</h2>
+          <p>Google Playで新しいバージョンのテストに登録した場合、Google Playのテスターリストに追加する目的でのみ、メールアドレス（と、入力された場合はコールサイン）を保管します。公開したり、第三者と共有したりすることはありません。</p>
+          <h2>Webサイトの訪問統計</h2>
+          <p>www.pt2vhf.comサイトでは、どのページが読まれているかを知るために訪問数をカウントしています：閲覧したページ、参照元サイト、ブラウザーの言語とタイムゾーン、デバイスの種類、ブラウザーとOS、国（Webサイト自体に保持しているデータベースを使ってIPアドレスから推定）。Cookieや第三者のサービスは使用せず、IPアドレスは保存しません。IPアドレスは国の推定とその日のユニーク訪問者数のカウントにのみ使用し、その日の終わりに破棄します。</p>
+          <h2>データの削除を依頼する方法</h2>
+          <ol>
+            <li><strong>Webサイトの局リスト：</strong>アプリで「設定 → システム」を開き、「局リストに自分を表示」をオフにしてから、コールサインを明記してメール（下記アドレス）で削除をご依頼ください。</li>
+            <li><strong>テスターの登録：</strong>登録したアドレスから、削除を依頼するメールをお送りください。</li>
+            <li><strong>デバイス上のデータ：</strong>アプリをアンインストールするか、Androidの設定でアプリのデータを消去してください。</li>
+          </ol>
+          <p>メールでのご依頼には30日以内に対応し、コールサインまたはメールアドレスはコピーを残さず完全に削除します。APRSネットワークですでに送信されたパケットは公開されており、aprs.fiなどの第三者サービスに残ります。これらのサービスには独自の規約があります。</p>
+          <h2>お問い合わせ</h2>
+          <p>メール：<a href="mailto:alexpmr@gmail.com">alexpmr@gmail.com</a> · <a href="/contato">お問い合わせ</a>ページ。</p>
+        </div>
         <div class="privacy-lang" data-lang-block="pl" lang="pl" data-title="Polityka prywatności – PT2VHF APRS Client" data-description="Jak PT2VHF APRS Client postępuje z Twoimi danymi: co jest wysyłane do sieci APRS i na stronę, co pozostaje na urządzeniu i jak zażądać usunięcia." hidden>
           <p class="eyebrow mono">PT2VHF APRS CLIENT · PRYWATNOŚĆ</p>
           <h1>Polityka prywatności – PT2VHF APRS Client</h1>
@@ -649,16 +689,17 @@
   <script src="/assets/js/locales/de.js?v=20261127-sdr108"></script>
   <script src="/assets/js/locales/it.js?v=20261127-sdr108"></script>
   <script src="/assets/js/locales/zh.js?v=20261127-sdr108"></script>
-  <script src="/assets/js/locales/pl.js?v=20261203-i18n14"></script>
-  <script src="/assets/js/locales/ms.js?v=20261203-i18n14"></script>
-  <script src="/assets/js/locales/hu.js?v=20261203-i18n14"></script>
-  <script src="/assets/js/locales/tr.js?v=20261203-i18n14"></script>
-  <script src="/assets/js/locales/cs.js?v=20261203-i18n14"></script>
-  <script src="/assets/js/locales/id.js?v=20261203-i18n14"></script>
-  <script src="/assets/js/locales/th.js?v=20261203-i18n14"></script>
+  <script src="/assets/js/locales/ja.js?v=20261204-i18n15"></script>
+  <script src="/assets/js/locales/pl.js?v=20261204-i18n15"></script>
+  <script src="/assets/js/locales/ms.js?v=20261204-i18n15"></script>
+  <script src="/assets/js/locales/hu.js?v=20261204-i18n15"></script>
+  <script src="/assets/js/locales/tr.js?v=20261204-i18n15"></script>
+  <script src="/assets/js/locales/cs.js?v=20261204-i18n15"></script>
+  <script src="/assets/js/locales/id.js?v=20261204-i18n15"></script>
+  <script src="/assets/js/locales/th.js?v=20261204-i18n15"></script>
   <script src="/assets/js/products.js?v=20261129-sdr1010"></script>
-  <script src="/assets/js/contact-data.js?v=20261203-i18n14"></script>
-  <script src="/assets/js/main.js?v=20261203-i18n14"></script>
+  <script src="/assets/js/contact-data.js?v=20261204-i18n15"></script>
+  <script src="/assets/js/main.js?v=20261204-i18n15"></script>
   <script src="/assets/js/visit.js?v=20261123-stats" defer></script>
 </body>
 </html>

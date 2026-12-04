@@ -66,7 +66,7 @@ $ts = (int)($_POST['ts'] ?? 0);
 if ($ts > 0 && (int)(microtime(true) * 1000) - $ts < PT2VHF_CONTACT_MIN_SECONDS * 1000) pt2vhf_contact_reply('ok');
 
 $lang = strtolower(substr(trim((string)($_POST['lang'] ?? 'pt')), 0, 2));
-if (!in_array($lang, array('pt', 'en', 'es', 'fr', 'de', 'it', 'zh', 'pl', 'ms', 'hu', 'tr', 'cs', 'id', 'th'), true)) $lang = 'pt';
+if (!in_array($lang, array('pt', 'en', 'es', 'fr', 'de', 'it', 'zh', 'ja', 'pl', 'ms', 'hu', 'tr', 'cs', 'id', 'th'), true)) $lang = 'pt';
 $raw = array();
 foreach (PT2VHF_CONTACT_MAX as $f => $_) $raw[$f] = (string)($_POST[$f] ?? '');
 $name = pt2vhf_contact_clean('nome');

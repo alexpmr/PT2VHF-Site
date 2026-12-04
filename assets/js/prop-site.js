@@ -94,6 +94,17 @@
         {version:"0.2.19",title:"可靠的太阳活动数据",changes:["缺失的 Kp 数值不再被误当作零。","添加回归测试并更新手册。"]}
       ]
     },
+    ja: {
+      historyTitle: "変更履歴 — 最新5バージョン",
+      historyIntro: "プロジェクトの変更履歴に基づく公式の変更点。",
+      changelog: [
+        {version:"0.2.23",title:"公式サイトのお知らせ",changes:["起動時に、ダウンロードと更新はwww.pt2vhf.comからのみ提供されることをお知らせします。","お知らせを閉じるとすぐに、新バージョンの案内が表示されます。"]},
+        {version:"0.2.22",title:"PT2VHFサイト経由のOTA",changes:["更新確認でpt2vhf.comを使用するようになりました。","バージョン、パッケージ、サイズ、SHA-256の厳格なチェック。ポータブル版のアップグレードとロールバックのテスト。"]},
+        {version:"0.2.21",title:"新しい更新通知",changes:["すぐに更新するか、同じバージョンを24時間延期できます。","ローカライズされた通知が他のダイアログに重なることはありません。"]},
+        {version:"0.2.20",title:"バンドのハイライトとドキュメント",changes:["最適バンドの金色ハイライトを改善し、穏やかなパルス表示と、同率の明示に対応。","欠けていたNOAAの項目と、図解マニュアルのスクリーンショットを修正。"]},
+        {version:"0.2.19",title:"信頼できる太陽観測値",changes:["Kpの値が欠けている場合に、誤ってゼロとして扱われなくなりました。","回帰テストの追加と図解マニュアルの改善。"]}
+      ]
+    },
     pl: {
       historyTitle: "Historia zmian — ostatnie 5 wersji",
       historyIntro: "Oficjalne zmiany projektu na podstawie jego historii zmian.",

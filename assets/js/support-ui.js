@@ -143,6 +143,25 @@
       linksNote: "链接将在新的浏览器标签页中打开。付款在该服务的网站上完成，绝不在 PT2VHF 网站上进行。",
       thanks: "感谢您的支持！73 de PT2VHF"
     },
+    ja: {
+      pageTitle: "プロジェクトを支援 — PT2VHF",
+      pageDescription: "PT2VHFのアプリは100%無料で、広告も有料機能もありません。PixまたはBuy Me a Coffeeによる任意の寄付。",
+      title: "プロジェクトを支援",
+      introLead: "PT2VHFのアプリケーションはすべて100%無料で、広告、必須のサブスクリプション、機能制限はありません。",
+      introMore: "皆さまからの任意のご支援は、インフラ、テスト機器の維持と新機能の開発に役立てられます。",
+      loading: "寄付方法を確認しています...",
+      unavailable: "寄付は一時的にご利用いただけません。その他の機能はすべて引き続きご利用いただけます。",
+      methodsLabel: "寄付方法",
+      pixTitle: "Pixキー",
+      qrAlt: "PixのQRコード",
+      beneficiary: "想定される受取人：",
+      pixWarning: "Pixを確定する前に、銀行に表示される受取人の名前と詳細を確認してください。",
+      linksTitle: "その他の支援方法",
+      bmcDesc: "海外からの寄付",
+      sponsorsDesc: "1回または定期的な寄付",
+      linksNote: "リンクはブラウザーの新しいタブで開きます。支払いは各サービスのWebサイトで行われ、PT2VHFのWebサイトで行われることはありません。",
+      thanks: "ご支援ありがとうございます！ 73 de PT2VHF"
+    },
     pl: {
       pageTitle: "Wesprzyj projekt — PT2VHF",
       pageDescription: "Aplikacje PT2VHF są w 100% darmowe, bez reklam i bez płatnych funkcji. Dobrowolne wsparcie przez Pix lub Buy Me a Coffee.",

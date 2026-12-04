@@ -373,7 +373,7 @@ async function screenshot(page, name, options) {
         return { top: Math.round(r.top), height: Math.round(r.height), parent: el.parentElement.id, color: st.color,
           fontSize: st.fontSize, fontWeight: st.fontWeight, padding: st.padding, border: st.borderTopWidth, bg: st.backgroundColor };
       }, selector);
-      for (const lang of ["en", "es", "fr", "de", "it", "zh", "pl", "ms", "hu", "tr", "cs", "id", "th"]) {
+      for (const lang of ["en", "es", "fr", "de", "it", "zh", "ja", "pl", "ms", "hu", "tr", "cs", "id", "th"]) {
         await page.goto(ORIGIN + "/contato");
         await page.click("#languageQuickCurrent");
         await page.click('.language-quick-option[data-language="' + lang + '"]');
@@ -408,7 +408,7 @@ async function screenshot(page, name, options) {
       }
       assert.deepEqual(log.errors, []);
       await context.close();
-      ok("menu: Apoie o projeto ao lado de Contato, mesmo nível e estilo; idioma escolhido vale para o menu e a página /support inteira (13 idiomas)");
+      ok("menu: Apoie o projeto ao lado de Contato, mesmo nível e estilo; idioma escolhido vale para o menu e a página /support inteira (14 idiomas)");
     }
 
     // 4. As demais páginas não consultam a configuração de apoio -------------------------------------------------------
