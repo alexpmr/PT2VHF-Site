@@ -1,4 +1,4 @@
-/* Tradução das páginas que não usam o main.js (/speed, /speed-ios e /404).
+/* Textos traduzidos das páginas /sonde, /speed e /404 (o motor é o page-i18n-run.js).
  * Cada bloco (título, parágrafo, item, célula...) é reconhecido pelo seu HTML em português, com os espaços
  * normalizados; sem tradução, fica como está. Ao mudar um texto dessas páginas, atualize aqui a chave em
  * português e as traduções. "@title:", "@desc:" e "@cta" tratam o título, a descrição e o botão de download.
@@ -1867,58 +1867,3 @@ window.PT2VHF_PAGE_I18N = {
   "Em breve. A versão do Speed Alert para iPhone está em preparação e será anunciada aqui.": "เร็วๆ นี้ เวอร์ชัน iPhone ของ Speed Alert กำลังอยู่ระหว่างเตรียมการและจะประกาศที่นี่"
  }
 };
-
-(function () {
-  var LANGS = ["pt", "en", "es", "fr", "de", "it", "zh", "pl", "ms", "hu", "tr", "cs", "id", "th"];
-  var LOC = { pt: "pt-BR", en: "en", es: "es", fr: "fr", de: "de", it: "it", zh: "zh-CN", pl: "pl", ms: "ms", hu: "hu", tr: "tr", cs: "cs", id: "id", th: "th" };
-  var ALL = window.PT2VHF_PAGE_I18N;
-  function norm(s) { return s.replace(/\s+/g, " ").trim(); }
-  function detect() {
-    // Com o main.js na página, o idioma já foi escolhido por ele (mesma regra); senão, escolhe aqui.
-    if (window.PT2VHF_I18N_T) return String(document.documentElement.lang || "pt").toLowerCase().split("-")[0];
-    var lang = "";
-    try { lang = sessionStorage.getItem("pt2vhf-language") || ""; } catch (e) {}
-    if (LANGS.indexOf(lang) !== -1) return lang;
-    var list = navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language || ""];
-    for (var i = 0; i < list.length; i++) {
-      var code = String(list[i] || "").toLowerCase().split("-")[0];
-      if (LANGS.indexOf(code) !== -1) return code;
-    }
-    return "en";
-  }
-  // Guarda o texto original (português) dos blocos que têm tradução, para trocar de idioma sem recarregar.
-  var keys = {};
-  LANGS.forEach(function (l) { if (ALL[l]) Object.keys(ALL[l]).forEach(function (k) { keys[k] = true; }); });
-  var sel = "main h1,main h2,main h3,main p,main li,main th,main td,main .eyebrow,main .tag,main .sub,main .road,main .status > strong,main nav a,main a.btn,main a.cta,main label > span,main button";
-  var blocks = [];
-  Array.prototype.forEach.call(document.querySelectorAll(sel), function (el) {
-    var key = norm(el.innerHTML);
-    if (keys[key]) blocks.push({ el: el, key: key, html: el.innerHTML });
-  });
-  var meta = document.querySelector('meta[name="description"]');
-  var original = { title: document.title, desc: meta ? meta.content : "" };
-  var current = "";
-  function apply(lang) {
-    if (LANGS.indexOf(lang) === -1) lang = "en";
-    if (lang === current) return;
-    current = lang;
-    var D = lang === "pt" ? {} : (ALL[lang] || {});
-    window.PT2VHF_PAGE_LANG = lang;
-    window.PT2VHF_PAGE_T = function (pt) { return D[pt] || pt; };
-    document.title = D["@title:" + original.title] || original.title;
-    if (meta) meta.content = D["@desc:" + original.desc] || original.desc;
-    blocks.forEach(function (b) { if (b.el.isConnected) b.el.innerHTML = D[b.key] || b.html; });
-    // Botão de download do Speed (se existir): a versão vem do link.
-    var cta = document.getElementById("release-link");
-    var m = cta && /-v?(\d[\w.\-]*?)\.apk$/i.exec(cta.getAttribute("href") || "");
-    if (cta && D["@cta"]) cta.textContent = D["@cta"] + (m ? " v" + m[1] : "");
-  }
-  var first = detect();
-  if (!window.PT2VHF_I18N_T) document.documentElement.lang = LOC[first];
-  apply(first);
-  // Troca de idioma pelo seletor do site (o main.js muda <html lang>).
-  if (window.MutationObserver) {
-    new MutationObserver(function () { apply(String(document.documentElement.lang || "pt").toLowerCase().split("-")[0]); })
-      .observe(document.documentElement, { attributes: true, attributeFilter: ["lang"] });
-  }
-})();
