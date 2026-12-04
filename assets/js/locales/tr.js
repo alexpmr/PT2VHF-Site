@@ -52,6 +52,8 @@ window.PT2VHF_I18N["tr"] = {
     "installsActive": "Günde yaklaşık {n} aktif kurulum (7 günlük ortalama; çağrı işareti bildirmeyen eski sürümler dahil).",
     "stationsEmpty": "Henüz kayıtlı istasyon yok.",
     "downloadsTitle": "İndirmeler",
+    "codeSigningNote": "Windows sürümleri SignPath Foundation'ın ücretsiz sertifikasıyla imzalanacak (başvuru sürüyor).",
+    "codeSigningPolicy": "Kod imzalama politikası",
     "featuresTitle": "Özellikler",
     "supportedTitle": "Desteklenen telsizler ve ekipmanlar",
     "requirementsTitle": "Gereksinimler",

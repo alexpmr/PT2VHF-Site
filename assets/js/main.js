@@ -643,6 +643,7 @@
           '<div class="program-downloads" id="' + esc(p.id) + '-downloads">' +
           '<h3 id="downloads">' + esc(t("downloadsTitle")) + '</h3>' +
           downloadTable(p) +
+          (p.id === "aprs" ? codeSigningNote() : "") +
           "</div>" +
           (p.id === "qsl" ? screenshotGallery(p) : "") +
           meshChangelog(p) +
@@ -651,6 +652,12 @@
         );
       })
       .join("");
+  }
+
+  // Exigência da SignPath Foundation: atribuição e link da política na página de download.
+  // Depois da aprovação, trocar codeSigningNote por "Free code signing provided by SignPath.io, certificate by SignPath Foundation".
+  function codeSigningNote() {
+    return '<p class="note code-signing-note">' + esc(t("codeSigningNote")) + ' <a href="https://github.com/alexpmr/PT2VHF-APRS-Client/blob/main/CODE_SIGNING_POLICY.md" target="_blank" rel="noopener">' + esc(t("codeSigningPolicy")) + "</a></p>";
   }
 
   // Junta os textos de products.js com versões e arquivos de updates.json

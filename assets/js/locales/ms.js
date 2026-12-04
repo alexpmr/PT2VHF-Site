@@ -52,6 +52,8 @@ window.PT2VHF_I18N["ms"] = {
     "installsActive": "Kira-kira {n} pemasangan aktif sehari (purata 7 hari, termasuk versi lama yang tidak melaporkan tanda panggilan).",
     "stationsEmpty": "Belum ada stesen yang berdaftar.",
     "downloadsTitle": "Muat turun",
+    "codeSigningNote": "Keluaran Windows akan ditandatangani dengan sijil percuma daripada SignPath Foundation (permohonan sedang diproses).",
+    "codeSigningPolicy": "Dasar tandatangan kod",
     "featuresTitle": "Ciri-ciri",
     "supportedTitle": "Radio dan peralatan yang disokong",
     "requirementsTitle": "Keperluan",

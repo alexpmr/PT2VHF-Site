@@ -52,6 +52,8 @@ window.PT2VHF_I18N["cs"] = {
     "installsActive": "Přibližně {n} aktivních instalací denně (průměr za 7 dní, včetně starších verzí, které nehlásí volací znak).",
     "stationsEmpty": "Zatím nejsou zaregistrovány žádné stanice.",
     "downloadsTitle": "Ke stažení",
+    "codeSigningNote": "Verze pro Windows budou podepsány bezplatným certifikátem od SignPath Foundation (žádost se vyřizuje).",
+    "codeSigningPolicy": "Zásady podepisování kódu",
     "featuresTitle": "Funkce",
     "supportedTitle": "Podporovaná rádia a vybavení",
     "requirementsTitle": "Požadavky",

@@ -52,6 +52,8 @@ window.PT2VHF_I18N["zh"] = {
     "installsActive": "每天约 {n} 个活跃安装（最近 7 天平均值，包括不报告呼号的旧版本）。",
     "stationsEmpty": "尚无已登记的电台。",
     "downloadsTitle": "下载",
+    "codeSigningNote": "Windows 版本将使用 SignPath Foundation 提供的免费证书签名（申请中）。",
+    "codeSigningPolicy": "代码签名政策",
     "featuresTitle": "功能",
     "supportedTitle": "支持的电台和设备",
     "requirementsTitle": "系统要求",

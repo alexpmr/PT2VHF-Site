@@ -52,6 +52,8 @@ window.PT2VHF_I18N["it"] = {
     "installsActive": "Circa {n} installazioni attive al giorno (media degli ultimi 7 giorni, comprese le versioni precedenti che non inviano il nominativo).",
     "stationsEmpty": "Nessuna stazione ancora registrata.",
     "downloadsTitle": "Download",
+    "codeSigningNote": "Le versioni per Windows saranno firmate con un certificato gratuito della SignPath Foundation (richiesta in corso).",
+    "codeSigningPolicy": "Politica di firma del codice",
     "featuresTitle": "Funzioni",
     "supportedTitle": "Radio e dispositivi supportati",
     "requirementsTitle": "Requisiti",

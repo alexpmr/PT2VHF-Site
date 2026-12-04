@@ -52,6 +52,8 @@ window.PT2VHF_I18N["id"] = {
     "installsActive": "Sekitar {n} instalasi aktif per hari (rata-rata 7 hari, termasuk versi lama yang tidak melaporkan tanda panggil).",
     "stationsEmpty": "Belum ada stasiun yang terdaftar.",
     "downloadsTitle": "Unduhan",
+    "codeSigningNote": "Rilis Windows akan ditandatangani dengan sertifikat gratis dari SignPath Foundation (pengajuan sedang diproses).",
+    "codeSigningPolicy": "Kebijakan penandatanganan kode",
     "featuresTitle": "Fitur",
     "supportedTitle": "Radio dan perangkat yang didukung",
     "requirementsTitle": "Persyaratan",

@@ -52,6 +52,8 @@ window.PT2VHF_I18N["pl"] = {
     "installsActive": "Około {n} aktywnych instalacji dziennie (średnia z 7 dni, łącznie ze starszymi wersjami, które nie przekazują znaku wywoławczego).",
     "stationsEmpty": "Brak jeszcze zarejestrowanych stacji.",
     "downloadsTitle": "Pliki do pobrania",
+    "codeSigningNote": "Wersje dla Windows będą podpisywane bezpłatnym certyfikatem od SignPath Foundation (wniosek w toku).",
+    "codeSigningPolicy": "Zasady podpisywania kodu",
     "featuresTitle": "Funkcje",
     "supportedTitle": "Obsługiwane radiotelefony i sprzęt",
     "requirementsTitle": "Wymagania",
