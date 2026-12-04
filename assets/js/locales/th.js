@@ -422,7 +422,7 @@ window.PT2VHF_I18N["th"] = {
     "Android 8+; APK experimental. Certificado debug diferente das versões anteriores: requer desinstalação prévia.": "Android 8+; APK ทดลอง ใบรับรอง debug ต่างจากเวอร์ชันก่อนหน้า: ต้องถอนการติดตั้งเวอร์ชันเก่าก่อน",
     "Linux x64 (glibc 2.35+, ex.: Ubuntu 22.04+); extraia e execute ./pt2vhf-sdr na pasta PT2VHF-SDR-Tool": "Linux x64 (glibc 2.35+ เช่น Ubuntu 22.04+); แตกไฟล์แล้วรัน ./pt2vhf-sdr ในโฟลเดอร์ PT2VHF-SDR-Tool",
     "Linux x64 (glibc 2.35+, ex.: Ubuntu 22.04+); extraia e execute o arquivo PT2VHF-Sat-Tool-v<versão> da pasta": "Linux x64 (glibc 2.35+ เช่น Ubuntu 22.04+); แตกไฟล์แล้วรันไฟล์ PT2VHF-Sat-Tool-v<version> ในโฟลเดอร์",
-    "Windows 7 SP1 64 bits (edição Legacy): a interface abre numa janela do Chrome, Chromium ou Brave. Windows XP e Windows 7 32 bits não são suportados.": "Windows 7 SP1 64-bit (รุ่น Legacy): อินเทอร์เฟซเปิดในหน้าต่าง Chrome, Chromium หรือ Brave ไม่รองรับ Windows XP และ Windows 7 32-bit",
+    "Descontinuado: a 2.0.10 é a última versão para Windows 7. Windows 7 SP1 64 bits (edição Legacy): a interface abre numa janela do Chrome, Chromium ou Brave. Windows XP e Windows 7 32 bits não são suportados.": "ยุติการพัฒนาแล้ว: 2.0.10 เป็นเวอร์ชันสุดท้ายสำหรับ Windows 7 Windows 7 SP1 64-bit (รุ่น Legacy): อินเทอร์เฟซเปิดในหน้าต่าง Chrome, Chromium หรือ Brave ไม่รองรับ Windows XP และ Windows 7 32-bit",
     "Mac Apple Silicon (M1/M2/M3/M4 etc.), macOS 11 ou superior. Não funciona em Macs Intel.": "Mac Apple Silicon (M1/M2/M3/M4 ฯลฯ) macOS 11 ขึ้นไป ใช้ไม่ได้กับ Mac Intel",
     "Outras distribuições e macOS (Python 3.10+ com Tkinter)": "ดิสทริบิวชันอื่นและ macOS (Python 3.10+ พร้อม Tkinter)",
     "SHA-256 dos arquivos da versão": "SHA-256 ของไฟล์ในเวอร์ชันนี้",
