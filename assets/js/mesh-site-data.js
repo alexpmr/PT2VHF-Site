@@ -31,6 +31,16 @@ window.PT2VHF_MESH_SITE = {
     "historyIntro": "Novidades e correções documentadas no changelog oficial do projeto.",
     "changelog": [
       {
+        "version": "0.7.5",
+        "title": "Botão Apresentação, atualização com prioridade e correção do apelido",
+        "changes": [
+          "Mapa: novo botão Apresentação, entre Enquadrar e Atualizar, deixa o aplicativo em tela cheia, como o F11 do navegador. Funciona na janela do aplicativo e no acesso pela rede. Para sair, tecle Esc ou clique no mesmo botão.",
+          "Corrigido o erro \"Token de segurança inválido\" ao dar um apelido quando a página tinha ficado aberta enquanto o aplicativo reiniciava.",
+          "Windows: só a gravação de firmware adia a atualização automática. Consultas ao rádio, Mesh Gateway e análise de cobertura não seguram mais a instalação.",
+          "O botão Apoie o projeto aparece também no acesso pela rede, mesmo sem senha, e abre a página oficial de apoio."
+        ]
+      },
+      {
         "version": "0.7.4",
         "title": "Enlaces RF e MQTT separados no mapa",
         "changes": [
@@ -62,15 +72,6 @@ window.PT2VHF_MESH_SITE = {
           "Apoie o projeto: a tela ficou mais simples. O Pix agora é a chave Pix, com o botão de copiar e o nome do beneficiário para conferir no banco. Saíram os valores, o \"Gerar Pix\" e o QR Code.",
           "Linux: ao abrir, o aplicativo deixou de mostrar o erro falso \"Não foi possível iniciar a janela desktop … Reinstale o aplicativo\". No Linux ele abre no navegador padrão, de propósito.",
           "Correção: um pedido que não é HTTP na porta do aplicativo (por exemplo, um navegador tentando HTTPS) recebe \"400\" em vez de encher o terminal de mensagens de erro."
-        ]
-      },
-      {
-        "version": "0.7.0",
-        "title": "Apoie o projeto",
-        "changes": [
-          "Botão ♥ Apoie o projeto no topo, em Ajuda e em Sobre, para quem quiser contribuir voluntariamente por Pix (QR Code e Pix Copia e Cola gerados no próprio aplicativo) ou Buy Me a Coffee. O aplicativo continua 100% gratuito, sem publicidade e sem funções pagas: contribuir não muda nada no que ele faz. Antes de confirmar o Pix, confira o nome do beneficiário no aplicativo do seu banco.",
-          "Mapa: o nó que tem apelido aparece com o apelido no rótulo, na dica e no mapa de calor, e a busca do mapa também encontra pelo apelido.",
-          "Correção no acesso pela rede: para quem abria o aplicativo por outro aparelho, o mapa aparecia com \"Access blocked — 403\" e surgia uma janela \"Novidades da versão undefined\"."
         ]
       }
     ],
@@ -115,6 +116,16 @@ window.PT2VHF_MESH_SITE = {
     "historyIntro": "Updates and fixes documented in the official project changelog.",
     "changelog": [
       {
+        "version": "0.7.5",
+        "title": "Presentation button, updates take priority and nickname fix",
+        "changes": [
+          "Map: the new Presentation button, between Fit and Refresh, puts the app in full screen, like F11 in a browser. It works in the app window and over network access. Press Esc or click the same button to exit.",
+          "Fixed the \"Token de segurança inválido\" (invalid security token) error when setting a nickname on a page left open while the app restarted.",
+          "Windows: only firmware flashing delays the automatic update. Radio queries, the Mesh Gateway and coverage analysis no longer hold the installation.",
+          "The Support the project button now also appears over network access, even without the password, and opens the official support page."
+        ]
+      },
+      {
         "version": "0.7.4",
         "title": "RF and MQTT links separated on the map",
         "changes": [
@@ -146,15 +157,6 @@ window.PT2VHF_MESH_SITE = {
           "Support the project: the screen is simpler. Pix is now the Pix key, with a copy button and the recipient’s name to check in your banking app. The amounts, \"Generate Pix\" and the QR code were removed.",
           "Linux: on startup the app no longer shows the false error \"Não foi possível iniciar a janela desktop … Reinstale o aplicativo\". On Linux it opens in the default browser, by design.",
           "Fix: a request that is not HTTP on the app’s port (for example, a browser trying HTTPS) gets a \"400\" instead of filling the terminal with error messages."
-        ]
-      },
-      {
-        "version": "0.7.0",
-        "title": "Support the project",
-        "changes": [
-          "♥ Support the project button at the top, in Help and in About, for anyone who wants to contribute voluntarily by Pix (QR code and Pix copy-and-paste code generated inside the app) or Buy Me a Coffee. The app remains 100% free, with no ads and no paid features: contributing changes nothing in what it does. Before confirming a Pix, check the recipient’s name in your banking app.",
-          "Map: a node that has a nickname is shown with it in the label, the tooltip and the heat map, and the map search also finds nodes by nickname.",
-          "Network access fix: for anyone opening the app from another device, the map showed \"Access blocked — 403\" and a \"What’s new in version undefined\" window appeared."
         ]
       }
     ],
@@ -199,6 +201,16 @@ window.PT2VHF_MESH_SITE = {
     "historyIntro": "Novedades y correcciones del registro oficial del proyecto.",
     "changelog": [
       {
+        "version": "0.7.5",
+        "title": "Botón Presentación, actualización con prioridad y corrección del apodo",
+        "changes": [
+          "Mapa: el nuevo botón Presentación, entre Encuadrar y Actualizar, pone la aplicación en pantalla completa, como F11 en el navegador. Funciona en la ventana de la aplicación y en el acceso por la red. Para salir, pulse Esc o el mismo botón.",
+          "Corregido el error \"Token de segurança inválido\" (token de seguridad no válido) al poner un apodo cuando la página había quedado abierta mientras la aplicación se reiniciaba.",
+          "Windows: solo la grabación de firmware aplaza la actualización automática. Las consultas a la radio, el Mesh Gateway y el análisis de cobertura ya no retienen la instalación.",
+          "El botón Apoya el proyecto aparece también en el acceso por la red, incluso sin contraseña, y abre la página oficial de apoyo."
+        ]
+      },
+      {
         "version": "0.7.4",
         "title": "Enlaces RF y MQTT separados en el mapa",
         "changes": [
@@ -230,15 +242,6 @@ window.PT2VHF_MESH_SITE = {
           "Apoye el proyecto: la pantalla es más sencilla. El Pix ahora es la clave Pix, con el botón de copiar y el nombre del beneficiario para verificar en su banco. Se quitaron los valores, \"Generar Pix\" y el código QR.",
           "Linux: al abrir, la aplicación ya no muestra el error falso \"Não foi possível iniciar a janela desktop … Reinstale o aplicativo\". En Linux se abre en el navegador predeterminado, a propósito.",
           "Corrección: una petición que no es HTTP en el puerto de la aplicación (por ejemplo, un navegador intentando HTTPS) recibe \"400\" en lugar de llenar el terminal de mensajes de error."
-        ]
-      },
-      {
-        "version": "0.7.0",
-        "title": "Apoye el proyecto",
-        "changes": [
-          "Botón ♥ Apoye el proyecto en la parte superior, en Ayuda y en Acerca de, para quien quiera contribuir voluntariamente por Pix (código QR y Pix Copia y Pega generados en la propia aplicación) o Buy Me a Coffee. La aplicación sigue siendo 100% gratuita, sin publicidad y sin funciones de pago: contribuir no cambia nada de lo que hace. Antes de confirmar el Pix, verifique el nombre del beneficiario en la aplicación de su banco.",
-          "Mapa: el nodo que tiene apodo aparece con el apodo en la etiqueta, en la sugerencia y en el mapa de calor, y la búsqueda del mapa también lo encuentra por el apodo.",
-          "Corrección en el acceso por la red: para quien abría la aplicación desde otro dispositivo, el mapa aparecía con \"Access blocked — 403\" y surgía una ventana \"Novedades de la versión undefined\"."
         ]
       }
     ],
@@ -283,6 +286,16 @@ window.PT2VHF_MESH_SITE = {
     "historyIntro": "Améliorations et correctifs consignés dans le changelog officiel.",
     "changelog": [
       {
+        "version": "0.7.5",
+        "title": "Bouton Présentation, mise à jour prioritaire et correction du surnom",
+        "changes": [
+          "Carte : le nouveau bouton Présentation, entre Cadrer et Actualiser, met l’application en plein écran, comme F11 dans le navigateur. Il fonctionne dans la fenêtre de l’application et dans l’accès par le réseau. Pour quitter, appuyez sur Échap ou sur le même bouton.",
+          "Correction de l’erreur « Token de segurança inválido » (jeton de sécurité non valide) lors de l’attribution d’un surnom quand la page était restée ouverte pendant le redémarrage de l’application.",
+          "Windows : seule l’écriture du firmware reporte la mise à jour automatique. Les requêtes radio, le Mesh Gateway et l’analyse de couverture ne retiennent plus l’installation.",
+          "Le bouton Soutenir le projet apparaît aussi dans l’accès par le réseau, même sans mot de passe, et ouvre la page officielle de soutien."
+        ]
+      },
+      {
         "version": "0.7.4",
         "title": "Liaisons RF et MQTT séparées sur la carte",
         "changes": [
@@ -314,15 +327,6 @@ window.PT2VHF_MESH_SITE = {
           "Soutenez le projet : l’écran est plus simple. Le Pix est maintenant la clé Pix, avec le bouton pour la copier et le nom du bénéficiaire à vérifier dans votre banque. Les montants, « Générer Pix » et le code QR ont été retirés.",
           "Linux : au démarrage, l’application n’affiche plus la fausse erreur « Não foi possível iniciar a janela desktop … Reinstale o aplicativo ». Sous Linux, elle s’ouvre dans le navigateur par défaut, volontairement.",
           "Correction : une requête qui n’est pas du HTTP sur le port de l’application (par exemple, un navigateur essayant HTTPS) reçoit « 400 » au lieu de remplir le terminal de messages d’erreur."
-        ]
-      },
-      {
-        "version": "0.7.0",
-        "title": "Soutenez le projet",
-        "changes": [
-          "Bouton ♥ Soutenez le projet en haut, dans Aide et dans À propos, pour ceux qui souhaitent contribuer volontairement par Pix (code QR et code Pix à copier-coller générés dans l’application) ou Buy Me a Coffee. L’application reste 100 % gratuite, sans publicité et sans fonctions payantes : contribuer ne change rien à ce qu’elle fait. Avant de confirmer un Pix, vérifiez le nom du bénéficiaire dans l’application de votre banque.",
-          "Carte : le nœud qui a un surnom s’affiche avec ce surnom dans l’étiquette, l’infobulle et la carte de chaleur, et la recherche de la carte le trouve aussi par son surnom.",
-          "Correction de l’accès par le réseau : pour ceux qui ouvraient l’application depuis un autre appareil, la carte affichait « Access blocked — 403 » et une fenêtre « Nouveautés de la version undefined » apparaissait."
         ]
       }
     ],
@@ -366,6 +370,16 @@ window.PT2VHF_MESH_SITE = {
     "historyIntro": "Änderungen und Fehlerbehebungen aus dem offiziellen Changelog.",
     "changelog": [
       {
+        "version": "0.7.5",
+        "title": "Präsentations-Schaltfläche, Update mit Vorrang und Korrektur beim Spitznamen",
+        "changes": [
+          "Karte: Die neue Schaltfläche „Präsentation“ zwischen „Einpassen“ und „Aktualisieren“ schaltet die App in den Vollbildmodus, wie F11 im Browser. Sie funktioniert im App-Fenster und beim Zugriff über das Netzwerk. Zum Beenden Esc drücken oder dieselbe Schaltfläche anklicken.",
+          "Behoben: Fehler „Token de segurança inválido“ (ungültiges Sicherheitstoken) beim Vergeben eines Spitznamens, wenn die Seite während eines Neustarts der App geöffnet geblieben war.",
+          "Windows: Nur das Flashen der Firmware verschiebt das automatische Update. Funkabfragen, das Mesh Gateway und die Abdeckungsanalyse halten die Installation nicht mehr auf.",
+          "Die Schaltfläche „Projekt unterstützen“ erscheint jetzt auch beim Zugriff über das Netzwerk, auch ohne Passwort, und öffnet die offizielle Unterstützungsseite."
+        ]
+      },
+      {
         "version": "0.7.4",
         "title": "RF- und MQTT-Verbindungen auf der Karte getrennt",
         "changes": [
@@ -397,15 +411,6 @@ window.PT2VHF_MESH_SITE = {
           "Projekt unterstützen: Der Bildschirm ist einfacher. Pix ist jetzt der Pix-Schlüssel, mit Schaltfläche zum Kopieren und dem Namen des Empfängers zur Prüfung in Ihrer Bank. Die Beträge, „Pix erzeugen“ und der QR-Code wurden entfernt.",
           "Linux: Beim Start zeigt die Anwendung nicht mehr die falsche Fehlermeldung „Não foi possível iniciar a janela desktop … Reinstale o aplicativo“. Unter Linux öffnet sie sich absichtlich im Standardbrowser.",
           "Korrektur: Eine Anfrage, die kein HTTP ist, am Port der Anwendung (zum Beispiel ein Browser, der HTTPS versucht) erhält „400“, statt das Terminal mit Fehlermeldungen zu füllen."
-        ]
-      },
-      {
-        "version": "0.7.0",
-        "title": "Projekt unterstützen",
-        "changes": [
-          "Schaltfläche ♥ Projekt unterstützen oben, in Hilfe und in Über, für alle, die freiwillig per Pix (QR-Code und Pix-Code zum Kopieren, direkt in der Anwendung erzeugt) oder Buy Me a Coffee beitragen möchten. Die Anwendung bleibt zu 100 % kostenlos, ohne Werbung und ohne kostenpflichtige Funktionen: Ein Beitrag ändert nichts an ihrem Funktionsumfang. Prüfen Sie vor dem Bestätigen eines Pix den Namen des Empfängers in Ihrer Banking-App.",
-          "Karte: Ein Knoten mit Spitznamen wird in der Beschriftung, im Tooltip und in der Heatmap mit dem Spitznamen angezeigt, und die Kartensuche findet ihn auch über den Spitznamen.",
-          "Korrektur beim Netzwerkzugriff: Wer die Anwendung von einem anderen Gerät aus öffnete, sah auf der Karte „Access blocked — 403“ und ein Fenster „Neuigkeiten der Version undefined“."
         ]
       }
     ],
@@ -449,6 +454,16 @@ window.PT2VHF_MESH_SITE = {
     "historyIntro": "Novità e correzioni del changelog ufficiale.",
     "changelog": [
       {
+        "version": "0.7.5",
+        "title": "Pulsante Presentazione, aggiornamento con priorità e correzione del soprannome",
+        "changes": [
+          "Mappa: il nuovo pulsante Presentazione, tra Inquadra e Aggiorna, mette l’app a schermo intero, come F11 nel browser. Funziona nella finestra dell’app e nell’accesso dalla rete. Per uscire, premi Esc o lo stesso pulsante.",
+          "Corretto l’errore \"Token de segurança inválido\" (token di sicurezza non valido) quando si assegnava un soprannome con la pagina rimasta aperta durante il riavvio dell’app.",
+          "Windows: solo la scrittura del firmware rinvia l’aggiornamento automatico. Le richieste alla radio, il Mesh Gateway e l’analisi di copertura non trattengono più l’installazione.",
+          "Il pulsante Sostieni il progetto compare anche nell’accesso dalla rete, anche senza password, e apre la pagina ufficiale di sostegno."
+        ]
+      },
+      {
         "version": "0.7.4",
         "title": "Collegamenti RF e MQTT separati sulla mappa",
         "changes": [
@@ -480,15 +495,6 @@ window.PT2VHF_MESH_SITE = {
           "Sostieni il progetto: la schermata è più semplice. Il Pix ora è la chiave Pix, con il pulsante per copiarla e il nome del beneficiario da controllare nella tua banca. Sono stati rimossi gli importi, \"Genera Pix\" e il codice QR.",
           "Linux: all’avvio l’applicazione non mostra più il falso errore \"Não foi possível iniciar a janela desktop … Reinstale o aplicativo\". Su Linux si apre nel browser predefinito, di proposito.",
           "Correzione: una richiesta che non è HTTP sulla porta dell’applicazione (per esempio, un browser che tenta HTTPS) riceve \"400\" invece di riempire il terminale di messaggi di errore."
-        ]
-      },
-      {
-        "version": "0.7.0",
-        "title": "Sostieni il progetto",
-        "changes": [
-          "Pulsante ♥ Sostieni il progetto in alto, in Aiuto e in Informazioni, per chi desidera contribuire volontariamente con Pix (codice QR e codice Pix da copiare e incollare generati nell’applicazione) o Buy Me a Coffee. L’applicazione resta gratuita al 100%, senza pubblicità e senza funzioni a pagamento: contribuire non cambia nulla di ciò che fa. Prima di confermare un Pix, controlla il nome del beneficiario nell’app della tua banca.",
-          "Mappa: il nodo che ha un soprannome viene mostrato con il soprannome nell’etichetta, nel suggerimento e nella mappa di calore, e la ricerca della mappa lo trova anche per soprannome.",
-          "Correzione dell’accesso dalla rete: per chi apriva l’applicazione da un altro dispositivo, la mappa mostrava \"Access blocked — 403\" e compariva una finestra \"Novità della versione undefined\"."
         ]
       }
     ],
@@ -532,6 +538,16 @@ window.PT2VHF_MESH_SITE = {
     "historyIntro": "根据项目官方更新日志整理的功能与修复。",
     "changelog": [
       {
+        "version": "0.7.5",
+        "title": "演示按钮、更新优先和昵称错误修复",
+        "changes": [
+          "地图：在“适应范围”和“刷新”之间新增“演示”按钮，可让应用全屏显示，类似浏览器的 F11。在应用窗口和通过网络访问时都可使用。按 Esc 或再次点击该按钮即可退出。",
+          "修复：应用重启期间页面一直开着时，设置昵称会出现“Token de segurança inválido”（安全令牌无效）错误。",
+          "Windows：只有固件写入会推迟自动更新。电台查询、Mesh Gateway 和覆盖分析不再阻止安装。",
+          "“支持本项目”按钮现在在通过网络访问时也会显示（无需密码），并打开官方支持页面。"
+        ]
+      },
+      {
         "version": "0.7.4",
         "title": "地图上分开显示 RF 链路和 MQTT 链路",
         "changes": [
@@ -563,15 +579,6 @@ window.PT2VHF_MESH_SITE = {
           "支持本项目：界面更简洁。Pix 现在只显示 Pix 密钥、复制按钮和收款人姓名，便于在银行应用中核对。金额选项、“生成 Pix”和二维码已移除。",
           "Linux：启动时不再显示虚假错误“Não foi possível iniciar a janela desktop … Reinstale o aplicativo”。在 Linux 上，本应用按设计在默认浏览器中打开。",
           "修复：发到本应用端口的非 HTTP 请求（例如浏览器尝试 HTTPS）现在返回“400”，不再让终端充满错误信息。"
-        ]
-      },
-      {
-        "version": "0.7.0",
-        "title": "支持本项目",
-        "changes": [
-          "顶部、“帮助”和“关于”中新增 ♥ 支持本项目 按钮，供愿意自愿捐助的用户通过 Pix（二维码和 Pix 复制粘贴码均在本应用内生成）或 Buy Me a Coffee 捐助。本应用仍然 100% 免费，无广告、无付费功能：是否捐助不影响任何功能。确认 Pix 付款前，请在您的银行应用中核对收款人姓名。",
-          "地图：设置了昵称的节点会在标签、提示和热力图中显示昵称，地图搜索也可以按昵称查找。",
-          "网络访问修复：从其他设备打开本应用时，地图曾显示“Access blocked — 403”，并弹出“版本 undefined 的新功能”窗口。"
         ]
       }
     ],
@@ -615,6 +622,16 @@ window.PT2VHF_MESH_SITE = {
     "historyIntro": "Aktualizacje i poprawki opisane w oficjalnej historii zmian projektu.",
     "changelog": [
       {
+        "version": "0.7.5",
+        "title": "Przycisk Prezentacja, aktualizacja z priorytetem i poprawka pseudonimu",
+        "changes": [
+          "Mapa: nowy przycisk Prezentacja, między Dopasuj a Odśwież, przełącza aplikację na pełny ekran, jak F11 w przeglądarce. Działa w oknie aplikacji i przy dostępie przez sieć. Aby wyjść, naciśnij Esc lub ten sam przycisk.",
+          "Naprawiono błąd „Token de segurança inválido” (nieprawidłowy token bezpieczeństwa) przy nadawaniu pseudonimu, gdy strona pozostała otwarta podczas ponownego uruchamiania aplikacji.",
+          "Windows: tylko wgrywanie firmware’u odracza automatyczną aktualizację. Zapytania do radia, Mesh Gateway i analiza zasięgu nie wstrzymują już instalacji.",
+          "Przycisk Wesprzyj projekt jest widoczny także przy dostępie przez sieć, nawet bez hasła, i otwiera oficjalną stronę wsparcia."
+        ]
+      },
+      {
         "version": "0.7.4",
         "title": "Łącza RF i MQTT rozdzielone na mapie",
         "changes": [
@@ -646,15 +663,6 @@ window.PT2VHF_MESH_SITE = {
           "Wesprzyj projekt: ekran jest prostszy. Pix to teraz klucz Pix z przyciskiem kopiowania i nazwą odbiorcy do sprawdzenia w aplikacji bankowej. Usunięto kwoty, „Generuj Pix” i kod QR.",
           "Linux: przy uruchomieniu aplikacja nie pokazuje już fałszywego błędu „Não foi possível iniciar a janela desktop … Reinstale o aplicativo”. W Linuksie otwiera się celowo w domyślnej przeglądarce.",
           "Poprawka: żądanie inne niż HTTP na porcie aplikacji (na przykład przeglądarka próbująca HTTPS) dostaje „400” zamiast zapełniać terminal komunikatami o błędach."
-        ]
-      },
-      {
-        "version": "0.7.0",
-        "title": "Wesprzyj projekt",
-        "changes": [
-          "Przycisk ♥ Wesprzyj projekt na górze, w Pomocy i w O programie, dla każdego, kto chce dobrowolnie wesprzeć przez Pix (kod QR i kod Pix „kopiuj i wklej” generowane w aplikacji) lub Buy Me a Coffee. Aplikacja pozostaje w 100% darmowa, bez reklam i bez płatnych funkcji: wsparcie niczego nie zmienia w jej działaniu. Przed potwierdzeniem Pix sprawdź nazwę odbiorcy w aplikacji bankowej.",
-          "Mapa: węzeł z pseudonimem jest nim opisany w etykiecie, podpowiedzi i na mapie cieplnej, a wyszukiwarka mapy znajduje węzły także po pseudonimie.",
-          "Poprawka dostępu sieciowego: osobom otwierającym aplikację z innego urządzenia mapa pokazywała „Access blocked — 403” i pojawiało się okno „What’s new in version undefined”."
         ]
       }
     ],
@@ -699,6 +707,16 @@ window.PT2VHF_MESH_SITE = {
     "historyIntro": "Kemas kini dan pembaikan yang didokumenkan dalam log perubahan rasmi projek.",
     "changelog": [
       {
+        "version": "0.7.5",
+        "title": "Butang Persembahan, kemas kini diutamakan dan pembetulan nama panggilan",
+        "changes": [
+          "Peta: butang baharu Persembahan, di antara Muatkan dan Muat semula, menjadikan aplikasi skrin penuh, seperti F11 pada pelayar. Ia berfungsi pada tetingkap aplikasi dan pada akses melalui rangkaian. Untuk keluar, tekan Esc atau butang yang sama.",
+          "Dibetulkan: ralat \"Token de segurança inválido\" (token keselamatan tidak sah) semasa memberi nama panggilan apabila halaman dibiarkan terbuka ketika aplikasi dimulakan semula.",
+          "Windows: hanya penulisan perisian tegar yang menangguhkan kemas kini automatik. Pertanyaan radio, Mesh Gateway dan analisis liputan tidak lagi menahan pemasangan.",
+          "Butang Sokong projek kini turut dipaparkan pada akses melalui rangkaian, walaupun tanpa kata laluan, dan membuka halaman sokongan rasmi."
+        ]
+      },
+      {
         "version": "0.7.4",
         "title": "Pautan RF dan MQTT diasingkan pada peta",
         "changes": [
@@ -730,15 +748,6 @@ window.PT2VHF_MESH_SITE = {
           "Sokong projek: skrin kini lebih ringkas. Pix kini ialah kunci Pix, dengan butang salin dan nama penerima untuk disemak dalam aplikasi perbankan anda. Jumlah, \"Jana Pix\" dan kod QR telah dibuang.",
           "Linux: semasa permulaan aplikasi tidak lagi menunjukkan ralat palsu \"Não foi possível iniciar a janela desktop … Reinstale o aplicativo\". Pada Linux ia dibuka dalam pelayar lalai, mengikut reka bentuk.",
           "Pembaikan: permintaan yang bukan HTTP pada port aplikasi (contohnya, pelayar yang mencuba HTTPS) menerima \"400\" dan bukannya memenuhkan terminal dengan mesej ralat."
-        ]
-      },
-      {
-        "version": "0.7.0",
-        "title": "Sokong projek",
-        "changes": [
-          "Butang ♥ Sokong projek di bahagian atas, dalam Bantuan dan dalam Perihal, untuk sesiapa yang ingin menyumbang secara sukarela melalui Pix (kod QR dan kod salin-tampal Pix yang dijana dalam aplikasi) atau Buy Me a Coffee. Aplikasi kekal 100% percuma, tanpa iklan dan tanpa ciri berbayar: menyumbang tidak mengubah apa-apa dalam fungsinya. Sebelum mengesahkan Pix, semak nama penerima dalam aplikasi perbankan anda.",
-          "Peta: nod yang mempunyai nama samaran dipaparkan dengan nama itu pada label, petua alat dan peta haba, dan carian peta juga mencari nod mengikut nama samaran.",
-          "Pembaikan akses rangkaian: bagi sesiapa yang membuka aplikasi dari peranti lain, peta menunjukkan \"Access blocked — 403\" dan tetingkap \"What’s new in version undefined\" muncul."
         ]
       }
     ],
@@ -783,6 +792,16 @@ window.PT2VHF_MESH_SITE = {
     "historyIntro": "A projekt hivatalos változásnaplójában dokumentált frissítések és javítások.",
     "changelog": [
       {
+        "version": "0.7.5",
+        "title": "Bemutató gomb, elsőbbséget élvező frissítés és a becenév javítása",
+        "changes": [
+          "Térkép: az új Bemutató gomb az Igazítás és a Frissítés között teljes képernyőre váltja az alkalmazást, mint a böngészőben az F11. Működik az alkalmazás ablakában és a hálózati hozzáférésnél is. Kilépés: Esc vagy ugyanaz a gomb.",
+          "Javítva: „Token de segurança inválido” (érvénytelen biztonsági token) hiba becenév megadásakor, ha az oldal nyitva maradt, miközben az alkalmazás újraindult.",
+          "Windows: csak a firmware írása halasztja el az automatikus frissítést. A rádiólekérdezések, a Mesh Gateway és a lefedettségelemzés már nem tartják vissza a telepítést.",
+          "A Támogasd a projektet gomb a hálózati hozzáférésnél is megjelenik, jelszó nélkül is, és a hivatalos támogatási oldalt nyitja meg."
+        ]
+      },
+      {
         "version": "0.7.4",
         "title": "RF- és MQTT-kapcsolatok külön a térképen",
         "changes": [
@@ -814,15 +833,6 @@ window.PT2VHF_MESH_SITE = {
           "Támogasd a projektet: a képernyő egyszerűbb lett. A Pix mostantól a Pix-kulcs, másolás gombbal és a kedvezményezett nevével, amelyet a banki alkalmazásodban ellenőrizhetsz. Az összegek, a „Pix generálása” és a QR-kód kikerültek.",
           "Linux: induláskor az alkalmazás már nem mutatja a téves „Não foi possível iniciar a janela desktop … Reinstale o aplicativo” hibaüzenetet. Linuxon szándékosan az alapértelmezett böngészőben nyílik meg.",
           "Javítás: az alkalmazás portjára érkező nem HTTP-kérés (például egy HTTPS-t próbáló böngésző) „400” választ kap, ahelyett hogy hibaüzenetekkel árasztaná el a terminált."
-        ]
-      },
-      {
-        "version": "0.7.0",
-        "title": "Támogasd a projektet",
-        "changes": [
-          "♥ Támogasd a projektet gomb felül, a Súgóban és a Névjegyben mindazoknak, akik önkéntesen hozzájárulnának Pixszel (az alkalmazásban generált QR-kód és Pix másol-és-beilleszt kód) vagy Buy Me a Coffee-n keresztül. Az alkalmazás továbbra is 100%-ban ingyenes, reklámok és fizetős funkciók nélkül: a hozzájárulás semmit nem változtat a működésén. Pix megerősítése előtt ellenőrizd a kedvezményezett nevét a banki alkalmazásodban.",
-          "Térkép: a becenévvel rendelkező node a címkében, az eszköztippben és a hőtérképen is a becenevével jelenik meg, és a térképes keresés becenév alapján is megtalálja a node-okat.",
-          "Hálózati hozzáférés javítása: aki egy másik eszközről nyitotta meg az alkalmazást, annak a térkép „Hozzáférés letiltva – 403” üzenetet mutatott, és megjelent egy „Újdonságok az undefined verzióban” ablak."
         ]
       }
     ],
@@ -867,6 +877,16 @@ window.PT2VHF_MESH_SITE = {
     "historyIntro": "Resmî proje değişiklik günlüğünde belgelenen güncellemeler ve düzeltmeler.",
     "changelog": [
       {
+        "version": "0.7.5",
+        "title": "Sunum düğmesi, öncelikli güncelleme ve takma ad düzeltmesi",
+        "changes": [
+          "Harita: Sığdır ile Yenile arasındaki yeni Sunum düğmesi, tarayıcıdaki F11 gibi uygulamayı tam ekran yapar. Uygulama penceresinde ve ağ üzerinden erişimde çalışır. Çıkmak için Esc tuşuna veya aynı düğmeye basın.",
+          "Düzeltildi: Uygulama yeniden başlarken sayfa açık kaldıysa takma ad verirken çıkan \"Token de segurança inválido\" (geçersiz güvenlik belirteci) hatası.",
+          "Windows: otomatik güncellemeyi yalnızca aygıt yazılımı yazma işlemi erteler. Telsiz sorguları, Mesh Gateway ve kapsama analizi artık kurulumu bekletmez.",
+          "Projeyi destekle düğmesi artık ağ üzerinden erişimde de, parola olmadan bile görünür ve resmi destek sayfasını açar."
+        ]
+      },
+      {
         "version": "0.7.4",
         "title": "Haritada RF ve MQTT bağlantıları ayrıldı",
         "changes": [
@@ -898,15 +918,6 @@ window.PT2VHF_MESH_SITE = {
           "Projeyi destekle: ekran daha basit. Pix artık kopyala düğmesi ve bankacılık uygulamanızda kontrol etmeniz için alıcı adıyla birlikte Pix anahtarı. Tutarlar, \"Pix oluştur\" ve QR kodu kaldırıldı.",
           "Linux: başlangıçta uygulama artık yanlış \"Não foi possível iniciar a janela desktop … Reinstale o aplicativo\" hatasını göstermiyor. Linux'ta tasarım gereği varsayılan tarayıcıda açılır.",
           "Düzeltme: uygulamanın portuna gelen HTTP olmayan bir istek (örneğin HTTPS deneyen bir tarayıcı), terminali hata mesajlarıyla doldurmak yerine \"400\" yanıtı alır."
-        ]
-      },
-      {
-        "version": "0.7.0",
-        "title": "Projeyi destekle",
-        "changes": [
-          "Pix (uygulama içinde oluşturulan QR kodu ve Pix kopyala-yapıştır kodu) veya Buy Me a Coffee ile gönüllü katkıda bulunmak isteyenler için üstte, Yardım'da ve Hakkında'da ♥ Projeyi destekle düğmesi. Uygulama reklamsız ve ücretli özellik olmadan %100 ücretsiz kalıyor: katkıda bulunmak işlevinde hiçbir şeyi değiştirmez. Bir Pix'i onaylamadan önce alıcının adını bankacılık uygulamanızda kontrol edin.",
-          "Harita: takma adı olan bir düğüm etikette, araç ipucunda ve ısı haritasında takma adıyla gösterilir; harita araması da düğümleri takma ada göre bulur.",
-          "Ağ erişimi düzeltmesi: uygulamayı başka bir cihazdan açanlar için harita \"Erişim engellendi — 403\" gösteriyor ve \"Sürüm undefined'daki yenilikler\" penceresi açılıyordu."
         ]
       }
     ],
@@ -951,6 +962,16 @@ window.PT2VHF_MESH_SITE = {
     "historyIntro": "Aktualizace a opravy zdokumentované v oficiální historii změn projektu.",
     "changelog": [
       {
+        "version": "0.7.5",
+        "title": "Tlačítko Prezentace, aktualizace s předností a oprava přezdívky",
+        "changes": [
+          "Mapa: nové tlačítko Prezentace mezi tlačítky Přizpůsobit a Obnovit přepne aplikaci na celou obrazovku, jako F11 v prohlížeči. Funguje v okně aplikace i při přístupu přes síť. Ukončíte ho klávesou Esc nebo stejným tlačítkem.",
+          "Opraveno: chyba „Token de segurança inválido“ (neplatný bezpečnostní token) při zadávání přezdívky, pokud stránka zůstala otevřená během restartu aplikace.",
+          "Windows: automatickou aktualizaci odkládá jen zápis firmwaru. Dotazy na rádio, Mesh Gateway a analýza pokrytí už instalaci nezdržují.",
+          "Tlačítko Podpořte projekt se nyní zobrazuje i při přístupu přes síť, i bez hesla, a otevírá oficiální stránku podpory."
+        ]
+      },
+      {
         "version": "0.7.4",
         "title": "Spoje RF a MQTT na mapě odděleně",
         "changes": [
@@ -982,15 +1003,6 @@ window.PT2VHF_MESH_SITE = {
           "Podpořte projekt: obrazovka je jednodušší. Pix je nyní klíč Pix s tlačítkem kopírování a jménem příjemce ke kontrole v bankovní aplikaci. Částky, „Vygenerovat Pix“ a QR kód byly odstraněny.",
           "Linux: při spuštění už aplikace nezobrazuje falešnou chybu „Não foi possível iniciar a janela desktop … Reinstale o aplicativo“. V Linuxu se záměrně otevírá ve výchozím prohlížeči.",
           "Oprava: požadavek, který není HTTP, na portu aplikace (například prohlížeč zkoušející HTTPS) dostane „400“, místo aby zaplnil terminál chybovými hlášeními."
-        ]
-      },
-      {
-        "version": "0.7.0",
-        "title": "Podpořte projekt",
-        "changes": [
-          "Tlačítko ♥ Podpořte projekt nahoře, v Nápovědě a v O aplikaci, pro každého, kdo chce dobrovolně přispět přes Pix (QR kód a kód Pix ke zkopírování vygenerovaný přímo v aplikaci) nebo Buy Me a Coffee. Aplikace zůstává 100% zdarma, bez reklam a bez placených funkcí: příspěvek nemění nic na tom, co umí. Před potvrzením platby Pix zkontrolujte v bankovní aplikaci jméno příjemce.",
-          "Mapa: uzel, který má přezdívku, se s ní zobrazuje v popisku, nápovědě i tepelné mapě a vyhledávání na mapě najde uzly i podle přezdívky.",
-          "Oprava síťového přístupu: kdo otevřel aplikaci z jiného zařízení, viděl na mapě „Přístup blokován — 403“ a objevilo se okno „Co je nového ve verzi undefined“."
         ]
       }
     ],
@@ -1035,6 +1047,16 @@ window.PT2VHF_MESH_SITE = {
     "historyIntro": "Pembaruan dan perbaikan yang didokumentasikan dalam catatan perubahan resmi proyek.",
     "changelog": [
       {
+        "version": "0.7.5",
+        "title": "Tombol Presentasi, pembaruan diprioritaskan, dan perbaikan nama panggilan",
+        "changes": [
+          "Peta: tombol baru Presentasi, di antara Sesuaikan dan Segarkan, membuat aplikasi tampil layar penuh, seperti F11 di browser. Berfungsi di jendela aplikasi dan pada akses lewat jaringan. Untuk keluar, tekan Esc atau tombol yang sama.",
+          "Diperbaiki: galat \"Token de segurança inválido\" (token keamanan tidak valid) saat memberi nama panggilan ketika halaman dibiarkan terbuka selama aplikasi dimulai ulang.",
+          "Windows: hanya penulisan firmware yang menunda pembaruan otomatis. Kueri radio, Mesh Gateway, dan analisis cakupan tidak lagi menahan pemasangan.",
+          "Tombol Dukung proyek kini juga muncul pada akses lewat jaringan, bahkan tanpa kata sandi, dan membuka halaman dukungan resmi."
+        ]
+      },
+      {
         "version": "0.7.4",
         "title": "Tautan RF dan MQTT dipisah di peta",
         "changes": [
@@ -1066,15 +1088,6 @@ window.PT2VHF_MESH_SITE = {
           "Dukung proyek: layarnya lebih sederhana. Pix kini berupa kunci Pix, dengan tombol salin dan nama penerima untuk diperiksa di aplikasi bank Anda. Nominal, \"Buat Pix\", dan kode QR telah dihapus.",
           "Linux: saat dimulai, aplikasi tidak lagi menampilkan galat palsu \"Não foi possível iniciar a janela desktop … Reinstale o aplicativo\". Di Linux, aplikasi memang dirancang untuk terbuka di browser bawaan.",
           "Perbaikan: permintaan yang bukan HTTP pada port aplikasi (misalnya, browser yang mencoba HTTPS) mendapat respons \"400\" alih-alih memenuhi terminal dengan pesan galat."
-        ]
-      },
-      {
-        "version": "0.7.0",
-        "title": "Dukung proyek",
-        "changes": [
-          "Tombol ♥ Dukung proyek di bagian atas, di Bantuan, dan di Tentang, bagi siapa saja yang ingin berkontribusi secara sukarela melalui Pix (kode QR dan kode Pix salin-tempel yang dibuat di dalam aplikasi) atau Buy Me a Coffee. Aplikasi tetap 100% gratis, tanpa iklan dan tanpa fitur berbayar: berkontribusi tidak mengubah apa pun pada fungsinya. Sebelum mengonfirmasi Pix, periksa nama penerima di aplikasi bank Anda.",
-          "Peta: node yang memiliki nama panggilan ditampilkan dengan nama tersebut di label, tooltip, dan peta panas, dan pencarian peta juga menemukan node berdasarkan nama panggilan.",
-          "Perbaikan akses jaringan: bagi yang membuka aplikasi dari perangkat lain, peta menampilkan \"Access blocked — 403\" dan muncul jendela \"What’s new in version undefined\"."
         ]
       }
     ],
@@ -1119,6 +1132,16 @@ window.PT2VHF_MESH_SITE = {
     "historyIntro": "การอัปเดตและการแก้ไขที่บันทึกไว้ในบันทึกการเปลี่ยนแปลงอย่างเป็นทางการของโปรเจกต์",
     "changelog": [
       {
+        "version": "0.7.5",
+        "title": "ปุ่มนำเสนอ การอัปเดตมาก่อน และแก้ไขข้อผิดพลาดชื่อเล่น",
+        "changes": [
+          "แผนที่: ปุ่มใหม่ \"นำเสนอ\" ระหว่างปุ่มจัดพอดีและรีเฟรช ทำให้แอปแสดงเต็มหน้าจอ เหมือน F11 ในเบราว์เซอร์ ใช้ได้ทั้งในหน้าต่างแอปและเมื่อเข้าผ่านเครือข่าย กด Esc หรือกดปุ่มเดิมเพื่อออก",
+          "แก้ไขข้อผิดพลาด \"Token de segurança inválido\" (โทเค็นความปลอดภัยไม่ถูกต้อง) เมื่อตั้งชื่อเล่นในหน้าที่เปิดค้างไว้ระหว่างที่แอปเริ่มใหม่",
+          "Windows: มีเพียงการเขียนเฟิร์มแวร์เท่านั้นที่เลื่อนการอัปเดตอัตโนมัติ การสอบถามวิทยุ Mesh Gateway และการวิเคราะห์พื้นที่ครอบคลุมจะไม่หน่วงการติดตั้งอีกต่อไป",
+          "ปุ่มสนับสนุนโครงการจะแสดงเมื่อเข้าผ่านเครือข่ายด้วย แม้ไม่มีรหัสผ่าน และเปิดหน้าสนับสนุนอย่างเป็นทางการ"
+        ]
+      },
+      {
         "version": "0.7.4",
         "title": "แยกลิงก์ RF และลิงก์ MQTT บนแผนที่",
         "changes": [
@@ -1150,15 +1173,6 @@ window.PT2VHF_MESH_SITE = {
           "สนับสนุนโปรเจกต์: หน้าจอเรียบง่ายขึ้น Pix เป็นคีย์ Pix พร้อมปุ่มคัดลอกและชื่อผู้รับให้ตรวจสอบในแอปธนาคาร จำนวนเงิน ปุ่ม \"สร้าง Pix\" และ QR code ถูกนำออกแล้ว",
           "Linux: เมื่อเริ่มต้น แอปจะไม่แสดงข้อผิดพลาดที่ไม่จริง \"Não foi possível iniciar a janela desktop … Reinstale o aplicativo\" อีกต่อไป บน Linux แอปจะเปิดในเบราว์เซอร์เริ่มต้นตามการออกแบบ",
           "แก้ไข: คำขอที่ไม่ใช่ HTTP บนพอร์ตของแอป (เช่น เบราว์เซอร์ที่พยายามใช้ HTTPS) จะได้รับ \"400\" แทนที่จะทำให้เทอร์มินัลเต็มไปด้วยข้อความแสดงข้อผิดพลาด"
-        ]
-      },
-      {
-        "version": "0.7.0",
-        "title": "สนับสนุนโปรเจกต์",
-        "changes": [
-          "ปุ่ม ♥ สนับสนุนโปรเจกต์ ที่ด้านบน ในวิธีใช้ และในเกี่ยวกับ สำหรับผู้ที่ต้องการสนับสนุนโดยสมัครใจผ่าน Pix (QR code และรหัส Pix แบบคัดลอกและวางที่สร้างภายในแอป) หรือ Buy Me a Coffee แอปยังคงฟรี 100% ไม่มีโฆษณาและไม่มีคุณสมบัติแบบชำระเงิน การสนับสนุนไม่ได้เปลี่ยนแปลงการทำงานใดๆ ก่อนยืนยัน Pix โปรดตรวจสอบชื่อผู้รับในแอปธนาคารของคุณ",
-          "แผนที่: โหนดที่มีชื่อเล่นจะแสดงชื่อเล่นนั้นในป้ายกำกับ คำแนะนำเครื่องมือ และแผนที่ความร้อน และการค้นหาบนแผนที่ยังค้นหาโหนดจากชื่อเล่นได้ด้วย",
-          "แก้ไขการเข้าถึงผ่านเครือข่าย: สำหรับผู้ที่เปิดแอปจากอุปกรณ์อื่น แผนที่แสดง \"Access blocked — 403\" และมีหน้าต่าง \"What’s new in version undefined\" ปรากฏขึ้น"
         ]
       }
     ],
