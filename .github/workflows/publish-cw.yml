@@ -1,0 +1,111 @@
+name: Publish PT2VHF CW Decoder to the site (from a GitHub Actions build)
+
+# Publica no site oficial o instalador gerado pelo workflow "Instalador Windows (teste)" do
+# repositório alexpmr/PT2VHF-Decoder-Encoder. Só roda quando o mantenedor dispara, informando
+# o número do run, a versão e as notas. O push na main daqui publica na Hostinger; o último
+# passo confere o site de verdade (manifesto e download com SHA-256).
+on:
+  workflow_dispatch:
+    inputs:
+      run_id:
+        description: 'Número do run "Instalador Windows (teste)" no repositório do app'
+        required: true
+      version:
+        description: 'Versão esperada (ex.: 0.1.0-beta.6)'
+        required: true
+      notes:
+        description: 'Notas da versão (uma linha, 10 a 600 caracteres)'
+        required: true
+
+permissions:
+  contents: write
+
+concurrency:
+  group: pt2vhf-cw-site
+  cancel-in-progress: false
+
+env:
+  APP_REPO: alexpmr/PT2VHF-Decoder-Encoder
+  RUN_ID: ${{ inputs.run_id }}
+  VERSION: ${{ inputs.version }}
+  NOTES: ${{ inputs.notes }}
+
+jobs:
+  publish:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - name: Conferir os dados informados
+        run: |
+          set -euo pipefail
+          [[ "$RUN_ID" =~ ^[0-9]{6,20}$ ]] || { echo "run_id inválido"; exit 1; }
+          [[ "$VERSION" =~ ^[0-9]+\.[0-9]+\.[0-9]+(-(beta|rc)\.[0-9]+)?$ ]] || { echo "versão inválida"; exit 1; }
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            scripts
+            downloads/cw-decoder
+      - name: O build de origem precisa ter terminado com sucesso
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          gh api "repos/$APP_REPO/actions/runs/$RUN_ID" --jq '{name, status, conclusion, head_sha, head_branch}' | tee /tmp/source.json
+          jq -e '.status == "completed" and .conclusion == "success" and (.name | startswith("Instalador Windows"))' /tmp/source.json
+      - name: Baixar o instalador gerado pelo Actions
+        uses: actions/download-artifact@v4
+        with:
+          repository: ${{ env.APP_REPO }}
+          run-id: ${{ inputs.run_id }}
+          name: PT2VHF-CW-Setup-windows-x64
+          path: artifacts
+          github-token: ${{ github.token }}
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: '7.4'
+      - name: Conferir, dividir em partes e atualizar updates.json e a página
+        run: |
+          set -euo pipefail
+          printf '%s' "$NOTES" > /tmp/notes.txt
+          node scripts/publish_cw.cjs artifacts "$VERSION" /tmp/notes.txt
+      - name: Validar o site antes de publicar
+        run: |
+          set -euo pipefail
+          node -e "JSON.parse(require('fs').readFileSync('updates.json','utf8'))"
+          php -l update.php
+          php -l download.php
+          php -l prop_parts.php
+          php scripts/test_cw_download.php
+      - name: Publicar (commit na main)
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A updates.json cw.html downloads/cw-decoder
+          if git diff --cached --quiet; then echo "Nada a publicar: o site já está nesta versão."; exit 0; fi
+          git commit -m "release(cw): publicar PT2VHF CW Decoder $VERSION no site oficial" -m "Artefato do Actions: $APP_REPO, run $RUN_ID, commit $(jq -r .head_sha /tmp/source.json)."
+          git push origin HEAD:main
+      - name: Conferir o site de verdade (manifesto e download com SHA-256)
+        run: |
+          set -euo pipefail
+          expected=$(node -e "console.log(require('./updates.json').products.cw.files[0].sha256)")
+          name="PT2VHF-CW-Setup-$VERSION.exe"
+          for i in $(seq 1 45); do
+            live=$(curl -fsS "https://www.pt2vhf.com/update.php?product=cw&platform=windows-x64&kind=installer&nc=$i" || true)
+            if echo "$live" | jq -e --arg v "$VERSION" --arg s "$expected" '.status == "available" and .version == $v and .files[0].sha256 == $s' >/dev/null 2>&1; then
+              echo "Manifesto no ar: $VERSION"; break
+            fi
+            [ "$i" = 45 ] && { echo "A Hostinger não publicou em 15 minutos"; echo "$live" | head -c 600; exit 1; }
+            sleep 20
+          done
+          curl -fsS -A "verificacao-publicacao" -o /tmp/live.exe "https://www.pt2vhf.com/downloads/cw-decoder/$name"
+          got=$(sha256sum /tmp/live.exe | cut -d' ' -f1)
+          echo "SHA-256 esperado: $expected"
+          echo "SHA-256 no ar:    $got"
+          [ "$got" = "$expected" ]
+          curl -fsS "https://www.pt2vhf.com/cw" | grep -q "$expected"
+          curl -fsS "https://www.pt2vhf.com/cw" | grep -q "$name"
+          echo "PT2VHF_CW_PUBLICADO=$VERSION" | tee -a "$GITHUB_STEP_SUMMARY"
