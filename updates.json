@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "updated": "2026-12-04",
+  "updated": "2026-12-05",
   "products": {
     "prog": {
       "name": "PT2VHF Prog Tool",
@@ -519,10 +519,10 @@
     },
     "sdr": {
       "name": "PT2VHF SDR Tool",
-      "version": "1.0.11",
-      "date": "2026-12-01",
+      "version": "1.0.12",
+      "date": "2026-12-05",
       "page": "https://www.pt2vhf.com/sdr",
-      "notes": "v1.0.11: CAT bidirecional com rádio físico (girou o dial do rádio, o SDR acompanha; sintonizou no SDR, o rádio acompanha), por USB/serial direto para Kenwood/Elecraft, Yaesu (FT-991, FT-710, FTDX10, FT-891) e Icom CI-V, ou Hamlib rigctld; somente recepção, sem PTT, porta serial com RTS/DTR desligados. Novas fontes: \"Áudio do computador\" (áudio já demodulado direto para filtros, gravação e APRS/DTMF/CTCSS, ou IQ estéreo) e \"Rádio físico (CAT + áudio)\". Testes Linux/Qt, suíte Windows, autoteste do Setup/Portable, instalação silenciosa e teste OTA aprovados no CI #46723534479; Linux x86_64 (.deb/.tgz) e macOS Apple Silicon (.dmg) autotestados no CI #46726560617; hashes verificados. OBSERVAÇÃO: testado com rádios simulados e com o rádio fictício do Hamlib; homologação com rádio e placa de som reais pendente. O fechamento no Windows real e o OTA ponta a ponta ainda sem homologação; RS41/ADS-B/AIS/ACARS e o HF do V4L ainda sem teste com RF real. macOS sem assinatura da Apple; Mac Intel ainda não disponível.",
+      "notes": "v1.0.12: nova aba Decodificação > ISM 433/868 · rtl_433 (no estilo do BlueWatch 2.0, somente recepção): sensores meteorológicos, TPMS, campainhas, controles e medidores Wireless M-Bus em 433,92/315/868/915 MHz pelo rtl_433 incluído e pelo mesmo SDR, com destaque para dispositivos novos e alerta de possível jammer quando o ruído de fundo da faixa fica muito acima do normal. Nova tela Apoie o projeto, igual à do Mesh Analyzer (Pix com QR Code, Buy Me a Coffee e GitHub Sponsors). Testes Linux/Qt, suíte Windows, autoteste do Setup/Portable (incluindo o rtl_433), instalação silenciosa e teste OTA aprovados no CI #47463406151; Linux x86_64 (.deb/.tgz) e macOS Apple Silicon (.dmg) com rtl_433 autotestados no CI #47464994498; hashes verificados. OBSERVAÇÃO: ISM testado com sinais sintéticos e gravações reais do projeto rtl_433; teste com RF real pendente. Fechamento no Windows real, OTA ponta a ponta, RS41/ADS-B/AIS/ACARS e HF do V4L ainda sem homologação com RF real. macOS sem assinatura da Apple; Mac Intel ainda não disponível.",
       "files": [
         {
           "category": "windows-installer",
@@ -532,10 +532,10 @@
           "detail": "Windows 10/11 x64; instalação por usuário",
           "architecture": "x64",
           "platform": "windows-x64",
-          "name": "PT2VHF-SDR-Tool-v1.0.11-Win11-x64-Setup.exe",
-          "url": "https://www.pt2vhf.com/downloads/sdr-tool/PT2VHF-SDR-Tool-v1.0.11-Win11-x64-Setup.exe",
-          "size": 155248913,
-          "sha256": "779c12ec1600a385c776e667558401128e7f0f2f84b7e831b9d7c136c1b4811b",
+          "name": "PT2VHF-SDR-Tool-v1.0.12-Win11-x64-Setup.exe",
+          "url": "https://www.pt2vhf.com/downloads/sdr-tool/PT2VHF-SDR-Tool-v1.0.12-Win11-x64-Setup.exe",
+          "size": 159724463,
+          "sha256": "b0c854ad605fb620dc3142e5a2f36938673376c74aa262b35a2df27185151cd1",
           "delivery": "github-release"
         },
         {
@@ -546,10 +546,10 @@
           "detail": "Windows 10/11 x64; executável portátil",
           "architecture": "x64",
           "platform": "windows-x64",
-          "name": "PT2VHF-SDR-Tool-v1.0.11-Win11-x64-Portable.exe",
-          "url": "https://www.pt2vhf.com/downloads/sdr-tool/PT2VHF-SDR-Tool-v1.0.11-Win11-x64-Portable.exe",
-          "size": 221401693,
-          "sha256": "3982f15c993762b9a5cf0aa5a24b4dbc1741819827dbf1f5b9f9cc325c6a1515",
+          "name": "PT2VHF-SDR-Tool-v1.0.12-Win11-x64-Portable.exe",
+          "url": "https://www.pt2vhf.com/downloads/sdr-tool/PT2VHF-SDR-Tool-v1.0.12-Win11-x64-Portable.exe",
+          "size": 227040330,
+          "sha256": "dc9e2b18944370a4ccf5478f5a2cb7b6ec1da06a25712ae63d76ef911e13b00b",
           "delivery": "github-release"
         },
         {
@@ -557,13 +557,13 @@
           "counterKey": "linux-deb-x64",
           "kind": "deb",
           "label": "Linux — .deb (Ubuntu/Mint)",
-          "detail": "Ubuntu 22.04+ / Linux Mint 21+ 64 bits; instale com: sudo apt install ./pt2vhf-sdr-tool_1.0.11_amd64.deb",
+          "detail": "Ubuntu 22.04+ / Linux Mint 21+ 64 bits; instale com: sudo apt install ./pt2vhf-sdr-tool_1.0.12_amd64.deb",
           "architecture": "x64",
           "platform": "linux-x64",
-          "name": "pt2vhf-sdr-tool_1.0.11_amd64.deb",
-          "size": 224944838,
-          "sha256": "7e3f1bae9e95c602d9eb26ba336fbfa548761827632949c1c0a70a78eb7a11c5",
-          "url": "https://www.pt2vhf.com/downloads/sdr-tool/pt2vhf-sdr-tool_1.0.11_amd64.deb",
+          "name": "pt2vhf-sdr-tool_1.0.12_amd64.deb",
+          "size": 231161086,
+          "sha256": "da2c1602b6b6e614f866adb007214953b91456caa5ef5124bffbb66f3022f502",
+          "url": "https://www.pt2vhf.com/downloads/sdr-tool/pt2vhf-sdr-tool_1.0.12_amd64.deb",
           "delivery": "github-release"
         },
         {
@@ -574,10 +574,10 @@
           "detail": "Linux x64 (glibc 2.35+, ex.: Ubuntu 22.04+); extraia e execute ./pt2vhf-sdr na pasta PT2VHF-SDR-Tool",
           "architecture": "x64",
           "platform": "linux-x64",
-          "name": "PT2VHF-SDR-Tool-v1.0.11-Linux-x86_64.tgz",
-          "size": 286891298,
-          "sha256": "78e9c2334ef55d4b837dbb69a5ba6fba3188bf9654e7bb7226b0125b73929a38",
-          "url": "https://www.pt2vhf.com/downloads/sdr-tool/PT2VHF-SDR-Tool-v1.0.11-Linux-x86_64.tgz",
+          "name": "PT2VHF-SDR-Tool-v1.0.12-Linux-x86_64.tgz",
+          "size": 294007079,
+          "sha256": "6f01510360ac37703a4740ed19cac5985b018d45ead2e79ae44ea97a47b266cc",
+          "url": "https://www.pt2vhf.com/downloads/sdr-tool/PT2VHF-SDR-Tool-v1.0.12-Linux-x86_64.tgz",
           "delivery": "github-release"
         },
         {
@@ -588,10 +588,10 @@
           "detail": "macOS 13+ Apple Silicon (M1 ou superior); arraste para Aplicativos. Sem assinatura da Apple: na primeira vez, clique com o botão direito e escolha Abrir",
           "architecture": "Apple Silicon",
           "platform": "macos-arm64",
-          "name": "PT2VHF-SDR-Tool-v1.0.11-macOS-arm64.dmg",
-          "size": 174137596,
-          "sha256": "b8b05f77233572516e9ba448d0e88acd31b00c5ecef9aeee966bde0c7ccef881",
-          "url": "https://www.pt2vhf.com/downloads/sdr-tool/PT2VHF-SDR-Tool-v1.0.11-macOS-arm64.dmg",
+          "name": "PT2VHF-SDR-Tool-v1.0.12-macOS-arm64.dmg",
+          "size": 183334988,
+          "sha256": "adb4fd518780c7d0660f3e355a4be20a1b2848251034d687a7f69da89160c070",
+          "url": "https://www.pt2vhf.com/downloads/sdr-tool/PT2VHF-SDR-Tool-v1.0.12-macOS-arm64.dmg",
           "delivery": "github-release"
         }
       ],
