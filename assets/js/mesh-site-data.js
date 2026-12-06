@@ -31,6 +31,14 @@ window.PT2VHF_MESH_SITE = {
     "historyIntro": "Novidades e correções documentadas no changelog oficial do projeto.",
     "changelog": [
       {
+        "version": "0.7.6",
+        "title": "Idioma no cabeçalho e seis idiomas novos",
+        "changes": [
+          "Novo botão de idioma no canto superior direito, com bandeira e nome, como no PT2VHF APRS Client. No acesso pela rede, cada visitante escolhe o seu idioma.",
+          "Seis idiomas novos: alemão, francês, italiano, polonês, malaio e turco, além de português, inglês e espanhol. A interface inteira está traduzida."
+        ]
+      },
+      {
         "version": "0.7.5",
         "title": "Botão Apresentação, atualização com prioridade e correção do apelido",
         "changes": [
@@ -63,15 +71,6 @@ window.PT2VHF_MESH_SITE = {
         "changes": [
           "Windows: com a atualização automática ligada, o aplicativo baixa a versão nova assim que a encontra e instala logo que o pacote é conferido. Não é mais preciso clicar em \"Nova Versão\".",
           "O botão do topo mostra \"Atualizando...\" enquanto a atualização automática está agindo."
-        ]
-      },
-      {
-        "version": "0.7.1",
-        "title": "Tela de apoio mais simples e correções no Linux",
-        "changes": [
-          "Apoie o projeto: a tela ficou mais simples. O Pix agora é a chave Pix, com o botão de copiar e o nome do beneficiário para conferir no banco. Saíram os valores, o \"Gerar Pix\" e o QR Code.",
-          "Linux: ao abrir, o aplicativo deixou de mostrar o erro falso \"Não foi possível iniciar a janela desktop … Reinstale o aplicativo\". No Linux ele abre no navegador padrão, de propósito.",
-          "Correção: um pedido que não é HTTP na porta do aplicativo (por exemplo, um navegador tentando HTTPS) recebe \"400\" em vez de encher o terminal de mensagens de erro."
         ]
       }
     ],
@@ -116,6 +115,14 @@ window.PT2VHF_MESH_SITE = {
     "historyIntro": "Updates and fixes documented in the official project changelog.",
     "changelog": [
       {
+        "version": "0.7.6",
+        "title": "Language in the header and six new languages",
+        "changes": [
+          "New language button in the top right corner, with flag and name, as in the PT2VHF APRS Client. Over network access, each visitor picks their own language.",
+          "Six new languages: German, French, Italian, Polish, Malay and Turkish, besides Portuguese, English and Spanish. The whole interface is translated."
+        ]
+      },
+      {
         "version": "0.7.5",
         "title": "Presentation button, updates take priority and nickname fix",
         "changes": [
@@ -148,15 +155,6 @@ window.PT2VHF_MESH_SITE = {
         "changes": [
           "Windows: with automatic update on, the app downloads the new version as soon as it finds it and installs it as soon as the package is verified. You no longer need to click \"Nova Versão\" (New version).",
           "The top button shows \"Atualizando...\" (Updating) while the automatic update is working."
-        ]
-      },
-      {
-        "version": "0.7.1",
-        "title": "Simpler support screen and Linux fixes",
-        "changes": [
-          "Support the project: the screen is simpler. Pix is now the Pix key, with a copy button and the recipient’s name to check in your banking app. The amounts, \"Generate Pix\" and the QR code were removed.",
-          "Linux: on startup the app no longer shows the false error \"Não foi possível iniciar a janela desktop … Reinstale o aplicativo\". On Linux it opens in the default browser, by design.",
-          "Fix: a request that is not HTTP on the app’s port (for example, a browser trying HTTPS) gets a \"400\" instead of filling the terminal with error messages."
         ]
       }
     ],
@@ -201,6 +199,14 @@ window.PT2VHF_MESH_SITE = {
     "historyIntro": "Novedades y correcciones del registro oficial del proyecto.",
     "changelog": [
       {
+        "version": "0.7.6",
+        "title": "Idioma en la cabecera y seis idiomas nuevos",
+        "changes": [
+          "Nuevo botón de idioma en la esquina superior derecha, con bandera y nombre, como en el PT2VHF APRS Client. En el acceso por la red, cada visitante elige su idioma.",
+          "Seis idiomas nuevos: alemán, francés, italiano, polaco, malayo y turco, además de portugués, inglés y español. Toda la interfaz está traducida."
+        ]
+      },
+      {
         "version": "0.7.5",
         "title": "Botón Presentación, actualización con prioridad y corrección del apodo",
         "changes": [
@@ -233,15 +239,6 @@ window.PT2VHF_MESH_SITE = {
         "changes": [
           "Windows: con la actualización automática activada, la aplicación descarga la versión nueva en cuanto la encuentra y la instala en cuanto se verifica el paquete. Ya no hace falta pulsar \"Nova Versão\" (Nueva versión).",
           "El botón superior muestra \"Atualizando...\" (Actualizando) mientras la actualización automática está en curso."
-        ]
-      },
-      {
-        "version": "0.7.1",
-        "title": "Pantalla de apoyo más sencilla y correcciones en Linux",
-        "changes": [
-          "Apoye el proyecto: la pantalla es más sencilla. El Pix ahora es la clave Pix, con el botón de copiar y el nombre del beneficiario para verificar en su banco. Se quitaron los valores, \"Generar Pix\" y el código QR.",
-          "Linux: al abrir, la aplicación ya no muestra el error falso \"Não foi possível iniciar a janela desktop … Reinstale o aplicativo\". En Linux se abre en el navegador predeterminado, a propósito.",
-          "Corrección: una petición que no es HTTP en el puerto de la aplicación (por ejemplo, un navegador intentando HTTPS) recibe \"400\" en lugar de llenar el terminal de mensajes de error."
         ]
       }
     ],
@@ -286,6 +283,14 @@ window.PT2VHF_MESH_SITE = {
     "historyIntro": "Améliorations et correctifs consignés dans le changelog officiel.",
     "changelog": [
       {
+        "version": "0.7.6",
+        "title": "Langue dans l’en-tête et six nouvelles langues",
+        "changes": [
+          "Nouveau bouton de langue en haut à droite, avec drapeau et nom, comme dans le PT2VHF APRS Client. Dans l’accès par le réseau, chaque visiteur choisit sa langue.",
+          "Six nouvelles langues : allemand, français, italien, polonais, malais et turc, en plus du portugais, de l’anglais et de l’espagnol. Toute l’interface est traduite."
+        ]
+      },
+      {
         "version": "0.7.5",
         "title": "Bouton Présentation, mise à jour prioritaire et correction du surnom",
         "changes": [
@@ -318,15 +323,6 @@ window.PT2VHF_MESH_SITE = {
         "changes": [
           "Windows : avec la mise à jour automatique activée, l’application télécharge la nouvelle version dès qu’elle la trouve et l’installe dès que le paquet est vérifié. Il n’est plus nécessaire de cliquer sur « Nova Versão » (Nouvelle version).",
           "Le bouton du haut affiche « Atualizando... » (Mise à jour) pendant que la mise à jour automatique est en cours."
-        ]
-      },
-      {
-        "version": "0.7.1",
-        "title": "Écran de soutien simplifié et corrections sous Linux",
-        "changes": [
-          "Soutenez le projet : l’écran est plus simple. Le Pix est maintenant la clé Pix, avec le bouton pour la copier et le nom du bénéficiaire à vérifier dans votre banque. Les montants, « Générer Pix » et le code QR ont été retirés.",
-          "Linux : au démarrage, l’application n’affiche plus la fausse erreur « Não foi possível iniciar a janela desktop … Reinstale o aplicativo ». Sous Linux, elle s’ouvre dans le navigateur par défaut, volontairement.",
-          "Correction : une requête qui n’est pas du HTTP sur le port de l’application (par exemple, un navigateur essayant HTTPS) reçoit « 400 » au lieu de remplir le terminal de messages d’erreur."
         ]
       }
     ],
@@ -370,6 +366,14 @@ window.PT2VHF_MESH_SITE = {
     "historyIntro": "Änderungen und Fehlerbehebungen aus dem offiziellen Changelog.",
     "changelog": [
       {
+        "version": "0.7.6",
+        "title": "Sprache in der Kopfzeile und sechs neue Sprachen",
+        "changes": [
+          "Neue Sprachschaltfläche oben rechts, mit Flagge und Namen, wie im PT2VHF APRS Client. Beim Netzwerkzugriff wählt jeder Besucher seine eigene Sprache.",
+          "Sechs neue Sprachen: Deutsch, Französisch, Italienisch, Polnisch, Malaiisch und Türkisch, zusätzlich zu Portugiesisch, Englisch und Spanisch. Die gesamte Oberfläche ist übersetzt."
+        ]
+      },
+      {
         "version": "0.7.5",
         "title": "Präsentations-Schaltfläche, Update mit Vorrang und Korrektur beim Spitznamen",
         "changes": [
@@ -402,15 +406,6 @@ window.PT2VHF_MESH_SITE = {
         "changes": [
           "Windows: Bei eingeschalteter automatischer Aktualisierung lädt die Anwendung die neue Version herunter, sobald sie sie findet, und installiert sie, sobald das Paket geprüft ist. Ein Klick auf „Nova Versão“ (Neue Version) ist nicht mehr nötig.",
           "Die Schaltfläche oben zeigt „Atualizando...“ (Aktualisierung läuft), solange die automatische Aktualisierung arbeitet."
-        ]
-      },
-      {
-        "version": "0.7.1",
-        "title": "Einfacherer Unterstützungsbildschirm und Linux-Korrekturen",
-        "changes": [
-          "Projekt unterstützen: Der Bildschirm ist einfacher. Pix ist jetzt der Pix-Schlüssel, mit Schaltfläche zum Kopieren und dem Namen des Empfängers zur Prüfung in Ihrer Bank. Die Beträge, „Pix erzeugen“ und der QR-Code wurden entfernt.",
-          "Linux: Beim Start zeigt die Anwendung nicht mehr die falsche Fehlermeldung „Não foi possível iniciar a janela desktop … Reinstale o aplicativo“. Unter Linux öffnet sie sich absichtlich im Standardbrowser.",
-          "Korrektur: Eine Anfrage, die kein HTTP ist, am Port der Anwendung (zum Beispiel ein Browser, der HTTPS versucht) erhält „400“, statt das Terminal mit Fehlermeldungen zu füllen."
         ]
       }
     ],
@@ -454,6 +449,14 @@ window.PT2VHF_MESH_SITE = {
     "historyIntro": "Novità e correzioni del changelog ufficiale.",
     "changelog": [
       {
+        "version": "0.7.6",
+        "title": "Lingua nell’intestazione e sei nuove lingue",
+        "changes": [
+          "Nuovo pulsante della lingua in alto a destra, con bandiera e nome, come nel PT2VHF APRS Client. Nell’accesso via rete, ogni visitatore sceglie la propria lingua.",
+          "Sei nuove lingue: tedesco, francese, italiano, polacco, malese e turco, oltre a portoghese, inglese e spagnolo. L’intera interfaccia è tradotta."
+        ]
+      },
+      {
         "version": "0.7.5",
         "title": "Pulsante Presentazione, aggiornamento con priorità e correzione del soprannome",
         "changes": [
@@ -486,15 +489,6 @@ window.PT2VHF_MESH_SITE = {
         "changes": [
           "Windows: con l’aggiornamento automatico attivo, l’applicazione scarica la nuova versione appena la trova e la installa appena il pacchetto è verificato. Non serve più fare clic su \"Nova Versão\" (Nuova versione).",
           "Il pulsante in alto mostra \"Atualizando...\" (Aggiornamento in corso) mentre l’aggiornamento automatico è in corso."
-        ]
-      },
-      {
-        "version": "0.7.1",
-        "title": "Schermata di sostegno più semplice e correzioni su Linux",
-        "changes": [
-          "Sostieni il progetto: la schermata è più semplice. Il Pix ora è la chiave Pix, con il pulsante per copiarla e il nome del beneficiario da controllare nella tua banca. Sono stati rimossi gli importi, \"Genera Pix\" e il codice QR.",
-          "Linux: all’avvio l’applicazione non mostra più il falso errore \"Não foi possível iniciar a janela desktop … Reinstale o aplicativo\". Su Linux si apre nel browser predefinito, di proposito.",
-          "Correzione: una richiesta che non è HTTP sulla porta dell’applicazione (per esempio, un browser che tenta HTTPS) riceve \"400\" invece di riempire il terminale di messaggi di errore."
         ]
       }
     ],
@@ -538,6 +532,14 @@ window.PT2VHF_MESH_SITE = {
     "historyIntro": "根据项目官方更新日志整理的功能与修复。",
     "changelog": [
       {
+        "version": "0.7.6",
+        "title": "页眉语言切换与六种新语言",
+        "changes": [
+          "右上角新增语言按钮，带国旗和名称，与 PT2VHF APRS Client 相同。通过网络访问时，每位访客可选择自己的语言。",
+          "新增六种语言：德语、法语、意大利语、波兰语、马来语和土耳其语，另有葡萄牙语、英语和西班牙语。整个界面均已翻译。"
+        ]
+      },
+      {
         "version": "0.7.5",
         "title": "演示按钮、更新优先和昵称错误修复",
         "changes": [
@@ -570,15 +572,6 @@ window.PT2VHF_MESH_SITE = {
         "changes": [
           "Windows：开启自动更新后，本应用一发现新版本就开始下载，安装包校验通过后立即安装。不再需要点击“Nova Versão”（新版本）。",
           "自动更新进行时，顶部按钮显示“Atualizando...”（正在更新）。"
-        ]
-      },
-      {
-        "version": "0.7.1",
-        "title": "更简洁的支持界面和 Linux 修复",
-        "changes": [
-          "支持本项目：界面更简洁。Pix 现在只显示 Pix 密钥、复制按钮和收款人姓名，便于在银行应用中核对。金额选项、“生成 Pix”和二维码已移除。",
-          "Linux：启动时不再显示虚假错误“Não foi possível iniciar a janela desktop … Reinstale o aplicativo”。在 Linux 上，本应用按设计在默认浏览器中打开。",
-          "修复：发到本应用端口的非 HTTP 请求（例如浏览器尝试 HTTPS）现在返回“400”，不再让终端充满错误信息。"
         ]
       }
     ],
@@ -622,6 +615,14 @@ window.PT2VHF_MESH_SITE = {
     "historyIntro": "Aktualizacje i poprawki opisane w oficjalnej historii zmian projektu.",
     "changelog": [
       {
+        "version": "0.7.6",
+        "title": "Język w nagłówku i sześć nowych języków",
+        "changes": [
+          "Nowy przycisk języka w prawym górnym rogu, z flagą i nazwą, jak w PT2VHF APRS Client. Przy dostępie przez sieć każdy odwiedzający wybiera własny język.",
+          "Sześć nowych języków: niemiecki, francuski, włoski, polski, malajski i turecki, oprócz portugalskiego, angielskiego i hiszpańskiego. Cały interfejs jest przetłumaczony."
+        ]
+      },
+      {
         "version": "0.7.5",
         "title": "Przycisk Prezentacja, aktualizacja z priorytetem i poprawka pseudonimu",
         "changes": [
@@ -654,15 +655,6 @@ window.PT2VHF_MESH_SITE = {
         "changes": [
           "Windows: przy włączonej automatycznej aktualizacji aplikacja pobiera nową wersję, gdy tylko ją znajdzie, i instaluje ją zaraz po weryfikacji pakietu. Nie trzeba już klikać „Nova Versão” (Nowa wersja).",
           "Górny przycisk pokazuje „Atualizando...” (Aktualizowanie), gdy trwa automatyczna aktualizacja."
-        ]
-      },
-      {
-        "version": "0.7.1",
-        "title": "Prostszy ekran wsparcia i poprawki dla Linuksa",
-        "changes": [
-          "Wesprzyj projekt: ekran jest prostszy. Pix to teraz klucz Pix z przyciskiem kopiowania i nazwą odbiorcy do sprawdzenia w aplikacji bankowej. Usunięto kwoty, „Generuj Pix” i kod QR.",
-          "Linux: przy uruchomieniu aplikacja nie pokazuje już fałszywego błędu „Não foi possível iniciar a janela desktop … Reinstale o aplicativo”. W Linuksie otwiera się celowo w domyślnej przeglądarce.",
-          "Poprawka: żądanie inne niż HTTP na porcie aplikacji (na przykład przeglądarka próbująca HTTPS) dostaje „400” zamiast zapełniać terminal komunikatami o błędach."
         ]
       }
     ],
@@ -707,6 +699,14 @@ window.PT2VHF_MESH_SITE = {
     "historyIntro": "Kemas kini dan pembaikan yang didokumenkan dalam log perubahan rasmi projek.",
     "changelog": [
       {
+        "version": "0.7.6",
+        "title": "Bahasa di pengepala dan enam bahasa baharu",
+        "changes": [
+          "Butang bahasa baharu di penjuru kanan atas, dengan bendera dan nama, seperti dalam PT2VHF APRS Client. Melalui akses rangkaian, setiap pelawat memilih bahasa sendiri.",
+          "Enam bahasa baharu: Jerman, Perancis, Itali, Poland, Melayu dan Turki, selain Portugis, Inggeris dan Sepanyol. Seluruh antara muka telah diterjemahkan."
+        ]
+      },
+      {
         "version": "0.7.5",
         "title": "Butang Persembahan, kemas kini diutamakan dan pembetulan nama panggilan",
         "changes": [
@@ -739,15 +739,6 @@ window.PT2VHF_MESH_SITE = {
         "changes": [
           "Windows: dengan kemas kini automatik dihidupkan, aplikasi memuat turun versi baharu sebaik sahaja ia ditemui dan memasangnya sebaik sahaja pakej disahkan. Anda tidak perlu lagi klik \"Nova Versão\" (Versi baharu).",
           "Butang atas menunjukkan \"Atualizando...\" (Mengemas kini) semasa kemas kini automatik sedang berjalan."
-        ]
-      },
-      {
-        "version": "0.7.1",
-        "title": "Skrin sokongan yang lebih ringkas dan pembaikan Linux",
-        "changes": [
-          "Sokong projek: skrin kini lebih ringkas. Pix kini ialah kunci Pix, dengan butang salin dan nama penerima untuk disemak dalam aplikasi perbankan anda. Jumlah, \"Jana Pix\" dan kod QR telah dibuang.",
-          "Linux: semasa permulaan aplikasi tidak lagi menunjukkan ralat palsu \"Não foi possível iniciar a janela desktop … Reinstale o aplicativo\". Pada Linux ia dibuka dalam pelayar lalai, mengikut reka bentuk.",
-          "Pembaikan: permintaan yang bukan HTTP pada port aplikasi (contohnya, pelayar yang mencuba HTTPS) menerima \"400\" dan bukannya memenuhkan terminal dengan mesej ralat."
         ]
       }
     ],
@@ -792,6 +783,14 @@ window.PT2VHF_MESH_SITE = {
     "historyIntro": "A projekt hivatalos változásnaplójában dokumentált frissítések és javítások.",
     "changelog": [
       {
+        "version": "0.7.6",
+        "title": "Nyelv a fejlécben és hat új nyelv",
+        "changes": [
+          "Új nyelvválasztó gomb a jobb felső sarokban, zászlóval és névvel, mint a PT2VHF APRS Clientben. Hálózati hozzáférésnél minden látogató a saját nyelvét választja.",
+          "Hat új nyelv: német, francia, olasz, lengyel, maláj és török, a portugál, angol és spanyol mellett. A teljes felület le van fordítva."
+        ]
+      },
+      {
         "version": "0.7.5",
         "title": "Bemutató gomb, elsőbbséget élvező frissítés és a becenév javítása",
         "changes": [
@@ -824,15 +823,6 @@ window.PT2VHF_MESH_SITE = {
         "changes": [
           "Windows: bekapcsolt automatikus frissítésnél az alkalmazás az új verziót azonnal letölti, amint megtalálja, és telepíti, amint a csomag ellenőrzése megtörtént. Már nem kell a „Nova Versão” (Új verzió) gombra kattintanod.",
           "A felső gomb „Atualizando...” (Frissítés folyamatban) feliratot mutat, amíg az automatikus frissítés fut."
-        ]
-      },
-      {
-        "version": "0.7.1",
-        "title": "Egyszerűbb támogatási képernyő és Linux-javítások",
-        "changes": [
-          "Támogasd a projektet: a képernyő egyszerűbb lett. A Pix mostantól a Pix-kulcs, másolás gombbal és a kedvezményezett nevével, amelyet a banki alkalmazásodban ellenőrizhetsz. Az összegek, a „Pix generálása” és a QR-kód kikerültek.",
-          "Linux: induláskor az alkalmazás már nem mutatja a téves „Não foi possível iniciar a janela desktop … Reinstale o aplicativo” hibaüzenetet. Linuxon szándékosan az alapértelmezett böngészőben nyílik meg.",
-          "Javítás: az alkalmazás portjára érkező nem HTTP-kérés (például egy HTTPS-t próbáló böngésző) „400” választ kap, ahelyett hogy hibaüzenetekkel árasztaná el a terminált."
         ]
       }
     ],
@@ -877,6 +867,14 @@ window.PT2VHF_MESH_SITE = {
     "historyIntro": "Resmî proje değişiklik günlüğünde belgelenen güncellemeler ve düzeltmeler.",
     "changelog": [
       {
+        "version": "0.7.6",
+        "title": "Başlıkta dil seçimi ve altı yeni dil",
+        "changes": [
+          "Sağ üst köşede bayrak ve adıyla yeni dil düğmesi, PT2VHF APRS Client’taki gibi. Ağ üzerinden erişimde her ziyaretçi kendi dilini seçer.",
+          "Altı yeni dil: Almanca, Fransızca, İtalyanca, Lehçe, Malayca ve Türkçe; Portekizce, İngilizce ve İspanyolcaya ek olarak. Arayüzün tamamı çevrildi."
+        ]
+      },
+      {
         "version": "0.7.5",
         "title": "Sunum düğmesi, öncelikli güncelleme ve takma ad düzeltmesi",
         "changes": [
@@ -909,15 +907,6 @@ window.PT2VHF_MESH_SITE = {
         "changes": [
           "Windows: otomatik güncelleme açıkken uygulama yeni sürümü bulur bulmaz indirir ve paket doğrulanır doğrulanmaz kurar. Artık \"Nova Versão\" (Yeni sürüm) düğmesine tıklamanız gerekmiyor.",
           "Otomatik güncelleme çalışırken üst düğme \"Atualizando...\" (Güncelleniyor) gösterir."
-        ]
-      },
-      {
-        "version": "0.7.1",
-        "title": "Daha basit destek ekranı ve Linux düzeltmeleri",
-        "changes": [
-          "Projeyi destekle: ekran daha basit. Pix artık kopyala düğmesi ve bankacılık uygulamanızda kontrol etmeniz için alıcı adıyla birlikte Pix anahtarı. Tutarlar, \"Pix oluştur\" ve QR kodu kaldırıldı.",
-          "Linux: başlangıçta uygulama artık yanlış \"Não foi possível iniciar a janela desktop … Reinstale o aplicativo\" hatasını göstermiyor. Linux'ta tasarım gereği varsayılan tarayıcıda açılır.",
-          "Düzeltme: uygulamanın portuna gelen HTTP olmayan bir istek (örneğin HTTPS deneyen bir tarayıcı), terminali hata mesajlarıyla doldurmak yerine \"400\" yanıtı alır."
         ]
       }
     ],
@@ -962,6 +951,14 @@ window.PT2VHF_MESH_SITE = {
     "historyIntro": "Aktualizace a opravy zdokumentované v oficiální historii změn projektu.",
     "changelog": [
       {
+        "version": "0.7.6",
+        "title": "Jazyk v záhlaví a šest nových jazyků",
+        "changes": [
+          "Nové tlačítko jazyka v pravém horním rohu, s vlajkou a názvem, jako v PT2VHF APRS Client. Při přístupu přes síť si každý návštěvník volí vlastní jazyk.",
+          "Šest nových jazyků: němčina, francouzština, italština, polština, malajština a turečtina, vedle portugalštiny, angličtiny a španělštiny. Celé rozhraní je přeloženo."
+        ]
+      },
+      {
         "version": "0.7.5",
         "title": "Tlačítko Prezentace, aktualizace s předností a oprava přezdívky",
         "changes": [
@@ -994,15 +991,6 @@ window.PT2VHF_MESH_SITE = {
         "changes": [
           "Windows: se zapnutou automatickou aktualizací aplikace stáhne novou verzi, jakmile ji najde, a nainstaluje ji, jakmile je balíček ověřen. Už nemusíte klikat na „Nova Versão“ (Nová verze).",
           "Horní tlačítko ukazuje „Atualizando...“ (Aktualizuje se), zatímco probíhá automatická aktualizace."
-        ]
-      },
-      {
-        "version": "0.7.1",
-        "title": "Jednodušší obrazovka podpory a opravy pro Linux",
-        "changes": [
-          "Podpořte projekt: obrazovka je jednodušší. Pix je nyní klíč Pix s tlačítkem kopírování a jménem příjemce ke kontrole v bankovní aplikaci. Částky, „Vygenerovat Pix“ a QR kód byly odstraněny.",
-          "Linux: při spuštění už aplikace nezobrazuje falešnou chybu „Não foi possível iniciar a janela desktop … Reinstale o aplicativo“. V Linuxu se záměrně otevírá ve výchozím prohlížeči.",
-          "Oprava: požadavek, který není HTTP, na portu aplikace (například prohlížeč zkoušející HTTPS) dostane „400“, místo aby zaplnil terminál chybovými hlášeními."
         ]
       }
     ],
@@ -1047,6 +1035,14 @@ window.PT2VHF_MESH_SITE = {
     "historyIntro": "Pembaruan dan perbaikan yang didokumentasikan dalam catatan perubahan resmi proyek.",
     "changelog": [
       {
+        "version": "0.7.6",
+        "title": "Bahasa di header dan enam bahasa baru",
+        "changes": [
+          "Tombol bahasa baru di pojok kanan atas, dengan bendera dan nama, seperti di PT2VHF APRS Client. Melalui akses jaringan, setiap pengunjung memilih bahasanya sendiri.",
+          "Enam bahasa baru: Jerman, Prancis, Italia, Polandia, Melayu, dan Turki, selain Portugis, Inggris, dan Spanyol. Seluruh antarmuka sudah diterjemahkan."
+        ]
+      },
+      {
         "version": "0.7.5",
         "title": "Tombol Presentasi, pembaruan diprioritaskan, dan perbaikan nama panggilan",
         "changes": [
@@ -1079,15 +1075,6 @@ window.PT2VHF_MESH_SITE = {
         "changes": [
           "Windows: dengan pembaruan otomatis aktif, aplikasi mengunduh versi baru begitu menemukannya dan memasangnya begitu paket terverifikasi. Anda tidak perlu lagi mengklik \"Nova Versão\" (Versi baru).",
           "Tombol di bagian atas menampilkan \"Atualizando...\" (Memperbarui) selama pembaruan otomatis berjalan."
-        ]
-      },
-      {
-        "version": "0.7.1",
-        "title": "Layar dukungan yang lebih sederhana dan perbaikan Linux",
-        "changes": [
-          "Dukung proyek: layarnya lebih sederhana. Pix kini berupa kunci Pix, dengan tombol salin dan nama penerima untuk diperiksa di aplikasi bank Anda. Nominal, \"Buat Pix\", dan kode QR telah dihapus.",
-          "Linux: saat dimulai, aplikasi tidak lagi menampilkan galat palsu \"Não foi possível iniciar a janela desktop … Reinstale o aplicativo\". Di Linux, aplikasi memang dirancang untuk terbuka di browser bawaan.",
-          "Perbaikan: permintaan yang bukan HTTP pada port aplikasi (misalnya, browser yang mencoba HTTPS) mendapat respons \"400\" alih-alih memenuhi terminal dengan pesan galat."
         ]
       }
     ],
@@ -1132,6 +1119,14 @@ window.PT2VHF_MESH_SITE = {
     "historyIntro": "การอัปเดตและการแก้ไขที่บันทึกไว้ในบันทึกการเปลี่ยนแปลงอย่างเป็นทางการของโปรเจกต์",
     "changelog": [
       {
+        "version": "0.7.6",
+        "title": "ภาษาบนแถบหัวและหกภาษาใหม่",
+        "changes": [
+          "ปุ่มเลือกภาษาใหม่ที่มุมขวาบน พร้อมธงและชื่อภาษา เหมือนใน PT2VHF APRS Client เมื่อเข้าผ่านเครือข่าย ผู้เยี่ยมชมแต่ละคนเลือกภาษาของตนเองได้",
+          "หกภาษาใหม่: เยอรมัน ฝรั่งเศส อิตาลี โปแลนด์ มลายู และตุรกี นอกเหนือจากโปรตุเกส อังกฤษ และสเปน ส่วนติดต่อทั้งหมดได้รับการแปลแล้ว"
+        ]
+      },
+      {
         "version": "0.7.5",
         "title": "ปุ่มนำเสนอ การอัปเดตมาก่อน และแก้ไขข้อผิดพลาดชื่อเล่น",
         "changes": [
@@ -1164,15 +1159,6 @@ window.PT2VHF_MESH_SITE = {
         "changes": [
           "Windows: เมื่อเปิดการอัปเดตอัตโนมัติ แอปจะดาวน์โหลดเวอร์ชันใหม่ทันทีที่พบและติดตั้งทันทีที่ตรวจสอบแพ็กเกจแล้ว คุณไม่ต้องคลิก \"Nova Versão\" (เวอร์ชันใหม่) อีกต่อไป",
           "ปุ่มด้านบนแสดง \"Atualizando...\" (กำลังอัปเดต) ขณะที่การอัปเดตอัตโนมัติกำลังทำงาน"
-        ]
-      },
-      {
-        "version": "0.7.1",
-        "title": "หน้าจอสนับสนุนที่เรียบง่ายขึ้นและการแก้ไขบน Linux",
-        "changes": [
-          "สนับสนุนโปรเจกต์: หน้าจอเรียบง่ายขึ้น Pix เป็นคีย์ Pix พร้อมปุ่มคัดลอกและชื่อผู้รับให้ตรวจสอบในแอปธนาคาร จำนวนเงิน ปุ่ม \"สร้าง Pix\" และ QR code ถูกนำออกแล้ว",
-          "Linux: เมื่อเริ่มต้น แอปจะไม่แสดงข้อผิดพลาดที่ไม่จริง \"Não foi possível iniciar a janela desktop … Reinstale o aplicativo\" อีกต่อไป บน Linux แอปจะเปิดในเบราว์เซอร์เริ่มต้นตามการออกแบบ",
-          "แก้ไข: คำขอที่ไม่ใช่ HTTP บนพอร์ตของแอป (เช่น เบราว์เซอร์ที่พยายามใช้ HTTPS) จะได้รับ \"400\" แทนที่จะทำให้เทอร์มินัลเต็มไปด้วยข้อความแสดงข้อผิดพลาด"
         ]
       }
     ],
