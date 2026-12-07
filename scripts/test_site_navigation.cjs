@@ -31,7 +31,8 @@ assert(!index.includes('id="contato"'),"Contato deve estar somente na pagina exc
 const contact=load("contato.html");
 assert(contact.includes('class="contact-page"'));
 assert(contact.includes('href="mailto:alexpmr@gmail.com"'));
-assert(contact.includes('href="https://wa.me/5561984023634"'));
+for(const f of fs.readdirSync(root).filter((f)=>f.endsWith(".html")))assert(!/wa\.me|whatsapp|98402/i.test(load(f)),f+": não deve ter WhatsApp");
+for(const f of ["assets/js/contact-data.js","assets/js/android-play-i18n.js"])assert(!/wa\.me|whatsapp|98402/i.test(load(f)),f+": não deve ter WhatsApp");
 assert(!contact.includes('id="sobre"'),"Sobre deve ficar em /sobre");
 assert(/class="site-nav-contact" href="\/contato" aria-current="page"/.test(contact));
 const about=load("sobre.html");

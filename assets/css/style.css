@@ -469,7 +469,7 @@ table.downloads { width: 100%; border-collapse: collapse; }
 .contact-callout { max-width:900px; margin:0 auto; text-align:center; }
 .contact-callout h2 { font-size:clamp(1.6rem,3vw,2.3rem); margin:0 0 15px; }
 .contact-callout > p:not(.contact-73) { max-width:680px; margin:0 auto 30px; line-height:1.7; }
-.contact-channel-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:16px; }
+.contact-channel-grid { display:grid; grid-template-columns:minmax(0,460px); justify-content:center; gap:16px; }
 .contact-channel { display:flex; align-items:center; gap:16px; padding:21px; border-radius:14px; background:var(--surface); border:1px solid var(--border); text-decoration:none; color:var(--text); text-align:left; transition:transform .15s,border-color .15s; }
 .contact-channel:hover,.contact-channel:focus-visible { transform:translateY(-2px); border-color:var(--signal); }
 .contact-channel-icon { width:45px; height:45px; display:grid; place-items:center; flex:none; border-radius:11px; background:rgba(53,214,182,.13); color:var(--signal); font-size:24px; }
@@ -481,7 +481,6 @@ table.downloads { width: 100%; border-collapse: collapse; }
 .contact-profile-copy .contact-signoff { margin:1.4em 0 .2em; font-weight:700; font-size:1.1rem; color:var(--text); }
 .contact-profile-copy .contact-tagline { font-style:italic; color:var(--muted); }
 .contact-channel-icon svg { width:26px; height:26px; fill:currentColor; }
-.contact-channel-whatsapp .contact-channel-icon { background:rgba(37,211,102,.14); color:#25d366; }
 @media(max-width:780px){.contact-profile { grid-template-columns:1fr; }.contact-profile-photo { max-width:600px; }.contact-page-hero { padding-top:30px; }.contact-channel-grid { grid-template-columns:1fr; } }
 
 
