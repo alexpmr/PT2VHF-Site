@@ -1,0 +1,27 @@
+{
+  "name": "PT2VHF-Sat-Tool-v1.9.9-Linux-x64.deb",
+  "size": 191586832,
+  "sha256": "2ca2e922adbcd250bd4c8fbc41585d342c138ef3faafbd8d02508903417a9c78",
+  "parts": [
+    {
+      "name": "PT2VHF-Sat-Tool-v1.9.9-Linux-x64.deb.part00",
+      "size": 50331648,
+      "sha256": "981228a0d3f4d7aff2c4e8cc1f6b7bfb0dcb398c5cba11b32d5f1dfb0b19bd6c"
+    },
+    {
+      "name": "PT2VHF-Sat-Tool-v1.9.9-Linux-x64.deb.part01",
+      "size": 50331648,
+      "sha256": "7889d68ec3d55787d5b5b8938b23d68f0877daad30ef0c380062180b2f58fc7e"
+    },
+    {
+      "name": "PT2VHF-Sat-Tool-v1.9.9-Linux-x64.deb.part02",
+      "size": 50331648,
+      "sha256": "1249734805c14c89276592727b1cc4dd513e75818c228b4fbd918c0582eb7e78"
+    },
+    {
+      "name": "PT2VHF-Sat-Tool-v1.9.9-Linux-x64.deb.part03",
+      "size": 40591888,
+      "sha256": "d1f3c1fd82480f2519817bf3d669dfadf81d2fb69545dc2a4f886dcbf78daa1b"
+    }
+  ]
+}
