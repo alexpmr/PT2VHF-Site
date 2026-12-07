@@ -2,6 +2,13 @@
 
 ## Pendentes
 
+### EM ANDAMENTO (07/12/2026) — Tirar o WhatsApp do site
+
+- **Pedido do Alex:** "tire meu whatsapp de todo o site. Deixe só o formulário e o e-mail."
+- **Escopo:** cartão do WhatsApp em /contato (e a descrição da página), frase "Fale comigo pelo WhatsApp…" dos passos
+  do Google Play em /android, /sonde e /speed, e as traduções em todos os idiomas. Os contatos passam a ser o
+  formulário de /contato e o e-mail.
+
 ### IMPLEMENTADO, AGUARDANDO PUBLICAÇÃO (03/12/2026) — Site em 14 idiomas: polonês, malaio, húngaro, turco, tcheco, indonésio e tailandês
 
 - **Pedido do Alex:** traduzir o site inteiro para os idiomas dos países que mais visitam o site e ainda não têm
