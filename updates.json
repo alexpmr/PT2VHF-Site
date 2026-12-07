@@ -433,8 +433,8 @@
     },
     "sat": {
       "name": "PT2VHF Sat Tool",
-      "version": "1.9.8",
-      "developmentVersion": "1.9.8",
+      "version": "1.9.9",
+      "developmentVersion": "1.9.9",
       "page": "https://www.pt2vhf.com/sat",
       "files": [
         {
@@ -444,10 +444,10 @@
           "platform": "windows-x64",
           "architecture": "x64",
           "label": "Windows — Instalador",
-          "name": "PT2VHF-Sat-Tool-v1.9.8-Win11-x64-Setup.exe",
-          "url": "https://www.pt2vhf.com/downloads/sat-tool/PT2VHF-Sat-Tool-v1.9.8-Win11-x64-Setup.exe",
-          "size": 166845079,
-          "sha256": "fa59783c236c0f461fbb31a856a94dbe7290348e0ec1fdc77ca9222e15a165da",
+          "name": "PT2VHF-Sat-Tool-v1.9.9-Win11-x64-Setup.exe",
+          "url": "https://www.pt2vhf.com/downloads/sat-tool/PT2VHF-Sat-Tool-v1.9.9-Win11-x64-Setup.exe",
+          "size": 169554161,
+          "sha256": "1d33f9e902b8c13edc36d283b7eac0e832b77064f4f857f2480fb58f2e2af077",
           "detail": "Windows 10 1809+ / 11 64 bits (recomendado)"
         },
         {
@@ -457,10 +457,10 @@
           "platform": "windows-x64",
           "architecture": "x64",
           "label": "Windows — Portátil",
-          "name": "PT2VHF-Sat-Tool-v1.9.8-Win11-x64-Portable.exe",
-          "url": "https://www.pt2vhf.com/downloads/sat-tool/PT2VHF-Sat-Tool-v1.9.8-Win11-x64-Portable.exe",
-          "size": 245098378,
-          "sha256": "88f65debd5e7d889b1a140691179b02349fe07ddc47ffe3eceda7326602d49b9",
+          "name": "PT2VHF-Sat-Tool-v1.9.9-Win11-x64-Portable.exe",
+          "url": "https://www.pt2vhf.com/downloads/sat-tool/PT2VHF-Sat-Tool-v1.9.9-Win11-x64-Portable.exe",
+          "size": 248869696,
+          "sha256": "21d0fd647bea3143dc77b94294c06b303e1d0eaba9667fe626fee9ae7d7f2852",
           "detail": "Windows 10 1809+ / 11 64 bits, EXE único sem instalar"
         },
         {
@@ -470,10 +470,10 @@
           "platform": "linux-x64",
           "architecture": "x64",
           "label": "Linux — .tar.gz",
-          "name": "PT2VHF-Sat-Tool-v1.9.8-Linux-x64.tar.gz",
-          "url": "https://www.pt2vhf.com/downloads/sat-tool/PT2VHF-Sat-Tool-v1.9.8-Linux-x64.tar.gz",
-          "size": 263450168,
-          "sha256": "a1f2cb56364733372acf5557ee1a0dd9b1f6b0761d60e7178ead0f2179190317",
+          "name": "PT2VHF-Sat-Tool-v1.9.9-Linux-x64.tar.gz",
+          "url": "https://www.pt2vhf.com/downloads/sat-tool/PT2VHF-Sat-Tool-v1.9.9-Linux-x64.tar.gz",
+          "size": 268258820,
+          "sha256": "4c3e2084b8327144ca80aac8868ec1fb2909dd9a548e7842225e9deea133e0c0",
           "detail": "Linux x64 (glibc 2.35+, ex.: Ubuntu 22.04+); extraia e execute o arquivo PT2VHF-Sat-Tool-v<versão> da pasta"
         },
         {
@@ -483,10 +483,10 @@
           "platform": "linux-x64",
           "architecture": "x64",
           "label": "Linux — .deb (Ubuntu/Mint)",
-          "name": "PT2VHF-Sat-Tool-v1.9.8-Linux-x64.deb",
-          "url": "https://www.pt2vhf.com/downloads/sat-tool/PT2VHF-Sat-Tool-v1.9.8-Linux-x64.deb",
-          "size": 188017016,
-          "sha256": "38a5bac4811684e227c0b0774759092189dfe2b652dec26402d9775b01e2b7ad",
+          "name": "PT2VHF-Sat-Tool-v1.9.9-Linux-x64.deb",
+          "url": "https://www.pt2vhf.com/downloads/sat-tool/PT2VHF-Sat-Tool-v1.9.9-Linux-x64.deb",
+          "size": 191586832,
+          "sha256": "2ca2e922adbcd250bd4c8fbc41585d342c138ef3faafbd8d02508903417a9c78",
           "detail": "Ubuntu 22.04+ / Linux Mint 21+ 64 bits; instale com: sudo apt install ./PT2VHF-Sat-Tool-v<versão>-Linux-x64.deb"
         },
         {
@@ -496,25 +496,25 @@
           "platform": "macos-arm64",
           "architecture": "Apple Silicon",
           "label": "macOS — .dmg",
-          "name": "PT2VHF-Sat-Tool-v1.9.8-macOS-arm64.dmg",
-          "url": "https://www.pt2vhf.com/downloads/sat-tool/PT2VHF-Sat-Tool-v1.9.8-macOS-arm64.dmg",
-          "size": 255619173,
-          "sha256": "e62f1588196235acd0a4097856351bf40d2d09cd1a323426b224b91b92cba755",
+          "name": "PT2VHF-Sat-Tool-v1.9.9-macOS-arm64.dmg",
+          "url": "https://www.pt2vhf.com/downloads/sat-tool/PT2VHF-Sat-Tool-v1.9.9-macOS-arm64.dmg",
+          "size": 257700838,
+          "sha256": "f70d0a0245222c00433501ca18232c6f8b3d7cf6e0483bb16f352cbfcd9bfc04",
           "detail": "macOS 14+ Apple Silicon (M1 ou superior); arraste para Aplicativos"
         },
         {
           "category": "checksums",
           "label": "Somas de verificação",
-          "name": "PT2VHF-Sat-Tool-v1.9.8-SHA256.txt",
-          "url": "https://www.pt2vhf.com/downloads/sat-tool/PT2VHF-Sat-Tool-v1.9.8-SHA256.txt",
+          "name": "PT2VHF-Sat-Tool-v1.9.9-SHA256.txt",
+          "url": "https://www.pt2vhf.com/downloads/sat-tool/PT2VHF-Sat-Tool-v1.9.9-SHA256.txt",
           "size": 535,
-          "sha256": "052b82c9142cb08a0894ded4760940769d401a3f33e6ca50f75d506198f99847",
+          "sha256": "cf99e5454e74228d0a880f9d4a831515a776d5ef1362d0b57821f48ed5684a98",
           "detail": "SHA-256 dos arquivos da versão"
         }
       ],
       "releaseStatus": "Pacotes oficiais para Windows 10/11 x64, Linux x64 e macOS Apple Silicon. Confira o SHA-256 antes da instalação.",
-      "date": "2026-11-27",
-      "notes": "v1.9.8: correções de estabilidade encontradas numa análise completa do código: configurações corrompidas não impedem mais o programa de abrir (abre com os padrões e guarda uma cópia); parar a gravação do RTL-SDR não derruba mais a recepção; FT-817/818 e Hamlib rigctld liberam a porta quando a conexão falha e o rigctld não troca mais as respostas depois de uma demora; painel web só no computador recusa endereços de outros sites; telemetria sem internet não fica consultando o SatNOGS a cada quadro. Windows x64, Linux x64 (.tar.gz e .deb) e macOS ARM64.",
+      "date": "2026-12-07",
+      "notes": "v1.9.9: SO-131 (UNNE-1B/HADES-E2, NORAD 101101, repetidor FM 145,925/436,888 MHz) marcado por padrão, também nas instalações existentes; abrir o programa de novo traz para a frente a janela já aberta (uma cópia só); nova tela Apoie o projeto (Pix com QR Code, Buy Me a Coffee e GitHub Sponsors); faixa de 70 cm a partir de 400 MHz; edição Windows 7 aposentada. Windows 10/11 x64, Linux x64 (.tar.gz e .deb) e macOS ARM64.",
       "updateEndpoint": "https://www.pt2vhf.com/update.php?product=sat"
     },
     "sdr": {
