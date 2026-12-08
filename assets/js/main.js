@@ -403,6 +403,17 @@
   }
 
 
+  // Aviso de assinatura SignPath Foundation (exigência do programa OSS). Só aparece com p.signing.
+  function signingNotice(p) {
+    var s = p.signing;
+    if (!s) return "";
+    return '<p class="signing-notice"><strong>' + esc(s.label) + "</strong> " +
+      'Free code signing provided by <a href="https://signpath.io" rel="noopener">SignPath.io</a>, ' +
+      'certificate by <a href="https://signpath.org" rel="noopener">SignPath Foundation</a>. ' +
+      esc(s.status) + ' <a href="https://github.com/alexpmr/PT2VHF-Mesh-Analyzer/blob/main/CODE_SIGNING_POLICY.md" rel="noopener">' +
+      esc(s.policy) + "</a>.</p>";
+  }
+
   function meshChangelog(p) {
     if (!Array.isArray(p.changelog) || !p.changelog.length) return "";
     var rows=p.changelog.slice(0,5).map(function (entry) {
@@ -643,6 +654,7 @@
           '<div class="program-downloads" id="' + esc(p.id) + '-downloads">' +
           '<h3 id="downloads">' + esc(t("downloadsTitle")) + '</h3>' +
           downloadTable(p) +
+          signingNotice(p) +
           "</div>" +
           (p.id === "qsl" ? screenshotGallery(p) : "") +
           meshChangelog(p) +

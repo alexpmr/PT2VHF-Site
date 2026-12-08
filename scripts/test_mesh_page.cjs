@@ -76,3 +76,15 @@ for(const shot of screenshots){
 }
 assert(main.includes("large.src=shot.full||shot.src"),"Lightbox deve exibir PNG original quando houver");
 console.log("Full-size gallery links OK. Original PNGs serão validados no importador.");
+
+// Aviso de assinatura SignPath Foundation na área de downloads (14 idiomas).
+for(const lang of ["pt","en","es","fr","de","it","zh","pl","ms","hu","tr","cs","id","th"]){
+ const s=dict[lang].signing;
+ assert(s&&s.label&&s.status&&s.policy,lang+": aviso de assinatura incompleto");
+}
+assert(main.includes("signingNotice(p) +"),"Aviso de assinatura não renderizado");
+assert(main.indexOf("signingNotice(p) +")>download&&main.indexOf("signingNotice(p) +")<history,"Aviso deve ficar logo após a tabela de downloads");
+assert(main.includes("Free code signing provided by"),"Frase de atribuição SignPath ausente");
+assert(main.includes('href="https://signpath.io"')&&main.includes('href="https://signpath.org"'),"Links SignPath ausentes");
+assert(main.includes("https://github.com/alexpmr/PT2VHF-Mesh-Analyzer/blob/main/CODE_SIGNING_POLICY.md"),"Link da política de assinatura ausente");
+console.log("Mesh assinatura OK: aviso SignPath nos 14 idiomas, após os downloads.");

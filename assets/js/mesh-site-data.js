@@ -28,6 +28,7 @@ window.PT2VHF_MESH_SITE = {
       "Relatórios e exportação: geração de PDF e CSV para documentação das análises de rede."
     ],
     "historyTitle": "Changelog — últimas 5 versões",
+    "signing": {"label":"Assinatura de código (Windows):","status":"Em implantação: as versões atuais ainda não são assinadas.","policy":"Política de assinatura de código"},
     "historyIntro": "Novidades e correções documentadas no changelog oficial do projeto.",
     "changelog": [
       {
@@ -112,6 +113,7 @@ window.PT2VHF_MESH_SITE = {
       "Reports and exports: PDF and CSV output for documenting network analysis."
     ],
     "historyTitle": "Changelog — last 5 versions",
+    "signing": {"label":"Code signing (Windows):","status":"Being set up: current releases are not signed yet.","policy":"Code signing policy"},
     "historyIntro": "Updates and fixes documented in the official project changelog.",
     "changelog": [
       {
@@ -196,6 +198,7 @@ window.PT2VHF_MESH_SITE = {
       "Informes y exportación: salida PDF y CSV para documentar el análisis de la red."
     ],
     "historyTitle": "Changelog — últimas 5 versiones",
+    "signing": {"label":"Firma de código (Windows):","status":"En implantación: las versiones actuales todavía no están firmadas.","policy":"Política de firma de código"},
     "historyIntro": "Novedades y correcciones del registro oficial del proyecto.",
     "changelog": [
       {
@@ -280,6 +283,7 @@ window.PT2VHF_MESH_SITE = {
       "Rapports : exports PDF et CSV pour documenter l'analyse du réseau."
     ],
     "historyTitle": "Changelog — 5 dernières versions",
+    "signing": {"label":"Signature de code (Windows) :","status":"En cours de mise en place : les versions actuelles ne sont pas encore signées.","policy":"Politique de signature de code"},
     "historyIntro": "Améliorations et correctifs consignés dans le changelog officiel.",
     "changelog": [
       {
@@ -363,6 +367,7 @@ window.PT2VHF_MESH_SITE = {
       "Berichte: PDF- und CSV-Export zur Dokumentation der Netzanalyse."
     ],
     "historyTitle": "Changelog — letzte 5 Versionen",
+    "signing": {"label":"Codesignierung (Windows):","status":"Wird eingerichtet: Die aktuellen Versionen sind noch nicht signiert.","policy":"Richtlinie zur Codesignierung"},
     "historyIntro": "Änderungen und Fehlerbehebungen aus dem offiziellen Changelog.",
     "changelog": [
       {
@@ -446,6 +451,7 @@ window.PT2VHF_MESH_SITE = {
       "Report: esportazione PDF e CSV per documentare l'analisi della rete."
     ],
     "historyTitle": "Changelog — ultime 5 versioni",
+    "signing": {"label":"Firma del codice (Windows):","status":"In fase di attivazione: le versioni attuali non sono ancora firmate.","policy":"Politica di firma del codice"},
     "historyIntro": "Novità e correzioni del changelog ufficiale.",
     "changelog": [
       {
@@ -529,6 +535,7 @@ window.PT2VHF_MESH_SITE = {
       "报表：导出 PDF 与 CSV 以记录网络分析结果。"
     ],
     "historyTitle": "更新日志 — 最近 5 个版本",
+    "signing": {"label":"代码签名（Windows）：","status":"正在配置中：当前版本尚未签名。","policy":"代码签名政策"},
     "historyIntro": "根据项目官方更新日志整理的功能与修复。",
     "changelog": [
       {
@@ -612,6 +619,7 @@ window.PT2VHF_MESH_SITE = {
       "Raporty i eksport: wyniki w PDF i CSV do dokumentowania analizy sieci."
     ],
     "historyTitle": "Historia zmian — ostatnie 5 wersji",
+    "signing": {"label":"Podpisywanie kodu (Windows):","status":"W trakcie wdrażania: obecne wersje nie są jeszcze podpisane.","policy":"Zasady podpisywania kodu"},
     "historyIntro": "Aktualizacje i poprawki opisane w oficjalnej historii zmian projektu.",
     "changelog": [
       {
@@ -696,6 +704,7 @@ window.PT2VHF_MESH_SITE = {
       "Laporan dan eksport: output PDF dan CSV untuk mendokumentasikan analisis rangkaian."
     ],
     "historyTitle": "Log perubahan — 5 versi terakhir",
+    "signing": {"label":"Tandatangan kod (Windows):","status":"Sedang disediakan: versi semasa belum ditandatangani.","policy":"Dasar tandatangan kod"},
     "historyIntro": "Kemas kini dan pembaikan yang didokumenkan dalam log perubahan rasmi projek.",
     "changelog": [
       {
@@ -780,6 +789,7 @@ window.PT2VHF_MESH_SITE = {
       "Jelentések és exportálás: PDF és CSV kimenet a hálózatelemzés dokumentálásához."
     ],
     "historyTitle": "Változásnapló – az utolsó 5 verzió",
+    "signing": {"label":"Kódaláírás (Windows):","status":"Bevezetés alatt: a jelenlegi verziók még nincsenek aláírva.","policy":"Kódaláírási szabályzat"},
     "historyIntro": "A projekt hivatalos változásnaplójában dokumentált frissítések és javítások.",
     "changelog": [
       {
@@ -864,6 +874,7 @@ window.PT2VHF_MESH_SITE = {
       "Raporlar ve dışa aktarmalar: ağ analizini belgelemek için PDF ve CSV çıktısı."
     ],
     "historyTitle": "Değişiklik günlüğü — son 5 sürüm",
+    "signing": {"label":"Kod imzalama (Windows):","status":"Kurulum aşamasında: mevcut sürümler henüz imzalı değil.","policy":"Kod imzalama politikası"},
     "historyIntro": "Resmî proje değişiklik günlüğünde belgelenen güncellemeler ve düzeltmeler.",
     "changelog": [
       {
@@ -948,6 +959,7 @@ window.PT2VHF_MESH_SITE = {
       "Přehledy a exporty: výstup do PDF a CSV pro dokumentaci analýzy sítě."
     ],
     "historyTitle": "Historie změn — posledních 5 verzí",
+    "signing": {"label":"Podepisování kódu (Windows):","status":"Probíhá zavádění: aktuální verze zatím nejsou podepsané.","policy":"Zásady podepisování kódu"},
     "historyIntro": "Aktualizace a opravy zdokumentované v oficiální historii změn projektu.",
     "changelog": [
       {
@@ -1032,6 +1044,7 @@ window.PT2VHF_MESH_SITE = {
       "Laporan dan ekspor: keluaran PDF dan CSV untuk mendokumentasikan analisis jaringan."
     ],
     "historyTitle": "Catatan perubahan — 5 versi terakhir",
+    "signing": {"label":"Penandatanganan kode (Windows):","status":"Sedang disiapkan: versi saat ini belum ditandatangani.","policy":"Kebijakan penandatanganan kode"},
     "historyIntro": "Pembaruan dan perbaikan yang didokumentasikan dalam catatan perubahan resmi proyek.",
     "changelog": [
       {
@@ -1116,6 +1129,7 @@ window.PT2VHF_MESH_SITE = {
       "รายงานและการส่งออก: ผลลัพธ์ PDF และ CSV สำหรับจัดทำเอกสารการวิเคราะห์เครือข่าย"
     ],
     "historyTitle": "บันทึกการเปลี่ยนแปลง — 5 เวอร์ชันล่าสุด",
+    "signing": {"label":"การลงนามโค้ด (Windows):","status":"อยู่ระหว่างการตั้งค่า: เวอร์ชันปัจจุบันยังไม่ได้ลงนาม","policy":"นโยบายการลงนามโค้ด"},
     "historyIntro": "การอัปเดตและการแก้ไขที่บันทึกไว้ในบันทึกการเปลี่ยนแปลงอย่างเป็นทางการของโปรเจกต์",
     "changelog": [
       {
