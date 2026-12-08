@@ -2,7 +2,7 @@
 
 ## Pendentes
 
-### IMPLEMENTADO, AGUARDANDO PUBLICAÇÃO (07/12/2026) — Tirar o WhatsApp do site
+### PUBLICADO (08/12/2026, PR #81) — Tirar o WhatsApp do site
 
 - **Pedido do Alex:** "tire meu whatsapp de todo o site. Deixe só o formulário e o e-mail."
 - **Escopo:** cartão do WhatsApp em /contato (e a descrição da página), frase "Fale comigo pelo WhatsApp…" dos passos
