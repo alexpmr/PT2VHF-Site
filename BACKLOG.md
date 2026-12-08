@@ -2,6 +2,17 @@
 
 ## Pendentes
 
+### IMPLEMENTADO, AGUARDANDO PUBLICAÇÃO (07/12/2026) — Tirar o WhatsApp do site
+
+- **Pedido do Alex:** "tire meu whatsapp de todo o site. Deixe só o formulário e o e-mail."
+- **Escopo:** cartão do WhatsApp em /contato (e a descrição da página), frase "Fale comigo pelo WhatsApp…" dos passos
+  do Google Play em /android, /sonde e /speed, e as traduções em todos os idiomas. Os contatos passam a ser o
+  formulário de /contato e o e-mail.
+- **Feito:** cartão e descrição de /contato sem WhatsApp (cartão do e-mail centralizado); "Fale comigo pelo
+  formulário de contato ou pelo e-mail" em /android, /sonde e /speed, nos 14 idiomas; teste que impede WhatsApp nas
+  páginas e nas traduções. Fica de fora: o filtro de robôs de `visits_lib.php` (só reconhece a prévia de links do
+  WhatsApp para não contar como visita; não mostra nada).
+
 ### IMPLEMENTADO, AGUARDANDO PUBLICAÇÃO (03/12/2026) — Site em 14 idiomas: polonês, malaio, húngaro, turco, tcheco, indonésio e tailandês
 
 - **Pedido do Alex:** traduzir o site inteiro para os idiomas dos países que mais visitam o site e ainda não têm
