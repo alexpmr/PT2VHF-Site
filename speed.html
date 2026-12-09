@@ -19,14 +19,10 @@
   <link rel="stylesheet" href="/assets/css/style.css?v=20261207-nowa">
   <link rel="stylesheet" href="/assets/css/aprs-language-menu.css?v=20261203-i18n14">
   <style>
-    /* Speed Alert: recursos com o velocímetro ilustrativo e botão da loja oficial do Google Play. */
-    .speed-features{display:grid;grid-template-columns:minmax(220px,280px) repeat(3,minmax(0,1fr));gap:16px;align-items:stretch}
+    /* Speed Alert: recursos em lista e botão da loja oficial do Google Play. */
+    .speed-features{margin:0;padding-left:1.4rem;max-width:760px;line-height:1.7}.speed-features li{margin-bottom:8px}.speed-features span{color:var(--muted)}
     .speed-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:20px}
     .speed-card h3{margin:0 0 8px;font-size:1.08rem}.speed-card p{margin:0;color:var(--muted);line-height:1.6}
-    .speed-visual{background:#102235;border-color:#34516a;text-align:center;color:#f0f6ff}
-    .speed-plate{display:grid;place-items:center;margin:auto;width:150px;height:150px;border-radius:50%;border:15px solid #ee353c;background:#fff;color:#091522;font-size:4rem;font-weight:800;line-height:1}
-    .speed-now{margin-top:16px;border-radius:14px;background:#167b41;color:#fff;font-size:3.2rem;font-weight:800;line-height:1.3}.speed-now span{font-size:1rem}
-    .speed-visual .road{color:#d1e1f2;margin-top:10px;font-size:.92rem}
     .speed-osm{margin-top:14px;color:var(--muted);font-size:.88rem}
     .speed-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin:18px 0}
     .speed-stats .stat-number{font-size:2rem;font-weight:800;color:var(--accent)}
@@ -36,8 +32,7 @@
     .speed-shots figure{margin:0;flex:0 1 260px;text-align:center}
     .speed-shots img{width:100%;height:auto;border-radius:18px;border:1px solid var(--border);box-shadow:0 8px 24px rgba(0,0,0,.35)}
     .speed-shots figcaption{margin-top:10px;color:var(--muted);font-size:.92rem}
-    @media(max-width:900px){.speed-features{grid-template-columns:1fr 1fr}}
-    @media(max-width:600px){.speed-features,.speed-stats{grid-template-columns:1fr}}
+    @media(max-width:600px){.speed-stats{grid-template-columns:1fr}}
   </style>
 </head>
 <body class="speed-page" data-own-title>
@@ -166,16 +161,11 @@
     <section class="section" id="recursos" aria-labelledby="features-title">
       <div class="container">
         <div class="section-head"><h2 id="features-title">Recursos</h2></div>
-        <div class="speed-features">
-          <div class="speed-card speed-visual" aria-label="Exemplo ilustrativo: limite 60, velocidade 52 km/h">
-            <div class="speed-plate">60</div>
-            <div class="speed-now">52 <span>km/h</span></div>
-            <p class="road">Via em curso · velocidade ilustrativa</p>
-          </div>
-          <article class="speed-card"><h3>Alerta contínuo</h3><p>Bipes ao ultrapassar o limite identificado. Com opção de silenciar apenas o som.</p></article>
-          <article class="speed-card"><h3>Base offline</h3><p>GPS e limites locais sem necessidade de dados móveis. Se o limite não puder ser identificado, o aplicativo informa a ausência de dados.</p></article>
-          <article class="speed-card"><h3>Configurações</h3><p>Ajuste o volume, tolerância, limite manual e outras opções do monitoramento.</p></article>
-        </div>
+        <ul class="speed-features">
+          <li><strong>Alerta contínuo</strong>: <span>Bipes ao ultrapassar o limite identificado. Com opção de silenciar apenas o som.</span></li>
+          <li><strong>Base offline</strong>: <span>GPS e limites locais sem necessidade de dados móveis. Se o limite não puder ser identificado, o aplicativo informa a ausência de dados.</span></li>
+          <li><strong>Configurações</strong>: <span>Ajuste o volume, tolerância, limite manual e outras opções do monitoramento.</span></li>
+        </ul>
         <p class="speed-osm">Dados de vias: © OpenStreetMap contributors (ODbL). A sinalização oficial sempre prevalece.</p>
       </div>
     </section>
