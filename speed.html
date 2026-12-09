@@ -21,18 +21,11 @@
   <style>
     /* Speed Alert: recursos em lista e botão da loja oficial do Google Play. */
     .speed-features{margin:0;padding-left:1.4rem;max-width:760px;line-height:1.7}.speed-features li{margin-bottom:8px}.speed-features span{color:var(--muted)}
-    .speed-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:20px}
-    .speed-card h3{margin:0 0 8px;font-size:1.08rem}.speed-card p{margin:0;color:var(--muted);line-height:1.6}
     .speed-osm{margin-top:14px;color:var(--muted);font-size:.88rem}
-    .speed-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin:18px 0}
-    .speed-stats .stat-number{font-size:2rem;font-weight:800;color:var(--accent)}
-    .speed-table{width:100%;border-collapse:collapse;margin-top:8px}.speed-table th,.speed-table td{border-bottom:1px solid var(--border);text-align:left;padding:10px}
-    .speed-table th:last-child,.speed-table td:last-child{text-align:right}
     .speed-shots{display:flex;gap:24px;flex-wrap:wrap;justify-content:center}
     .speed-shots figure{margin:0;flex:0 1 260px;text-align:center}
     .speed-shots img{width:100%;height:auto;border-radius:18px;border:1px solid var(--border);box-shadow:0 8px 24px rgba(0,0,0,.35)}
     .speed-shots figcaption{margin-top:10px;color:var(--muted);font-size:.92rem}
-    @media(max-width:600px){.speed-stats{grid-template-columns:1fr}}
   </style>
 </head>
 <body class="speed-page" data-own-title>
@@ -202,19 +195,6 @@
       </div>
     </section>
 
-    <section class="section section-alt" id="instalacoes" aria-labelledby="stats-title">
-      <div class="container">
-        <h2 id="stats-title">Instalações e países</h2>
-        <p class="sub" id="stats-state">Preparando estatísticas de instalações identificadas durante a consulta de atualizações. Os dados só são enviados mediante participação voluntária.</p>
-        <div class="speed-stats">
-          <div class="speed-card"><div class="stat-number" id="total">—</div><div class="sub">instalações identificadas</div></div>
-          <div class="speed-card"><div class="stat-number" id="active7">—</div><div class="sub">ativas em 7 dias (consultas OTA)</div></div>
-          <div class="speed-card"><div class="stat-number" id="countries">—</div><div class="sub">países identificados</div></div>
-        </div>
-        <table class="speed-table" aria-label="Instalações por país"><thead><tr><th>País</th><th>Instalações</th></tr></thead><tbody id="country-rows"><tr><td colspan="2">Estatísticas ainda não disponíveis</td></tr></tbody></table>
-        <p class="speed-osm">Ativo = instalação que realizou consulta de atualização no período, não prova uso contínuo. A identificação de país depende da disponibilidade de geolocalização aproximada do servidor.</p>
-      </div>
-    </section>
   </main>
 
   <footer class="site-footer">
@@ -242,21 +222,6 @@
   <script src="/assets/js/main.js?v=20261203-i18n14"></script>
   <script src="/assets/js/android-play-i18n.js?v=20261207-nowa"></script>
   <script src="/assets/js/page-i18n.js?v=20261203-i18n14"></script>
-  <script>
-  // Estatísticas de instalações do Speed Alert (speed_stats.php), com textos traduzidos por page-i18n.js.
-  (function () {
-    var T = function (x) { return (window.PT2VHF_PAGE_T || function (y) { return y; })(x); };
-    fetch('/speed_stats.php', { cache: 'no-store' }).then(function (r) { if (!r.ok) throw Error('sem dados'); return r.json(); }).then(function (d) {
-      document.getElementById('total').textContent = d.totalUnique ?? 0;
-      document.getElementById('active7').textContent = d.active7 ?? 0;
-      document.getElementById('countries').textContent = d.countryCount ?? 0;
-      document.getElementById('stats-state').textContent = T('Instalações com telemetria de atualização voluntária.');
-      var rows = document.getElementById('country-rows'); rows.textContent = '';
-      if (!(d.countries || []).length) { var tr = document.createElement('tr'); var td = document.createElement('td'); td.colSpan = 2; td.textContent = T('Ainda sem registros por país'); tr.appendChild(td); rows.appendChild(tr); return; }
-      (d.countries || []).forEach(function (c) { var tr = document.createElement('tr'); var a = document.createElement('td'); a.textContent = c.name; var b = document.createElement('td'); b.textContent = c.count; tr.append(a, b); rows.appendChild(tr); });
-    }).catch(function () { document.getElementById('stats-state').textContent = T('Estatísticas indisponíveis no momento.'); });
-  })();
-  </script>
   <script src="/assets/js/visit.js?v=20261123-stats" defer></script>
 </body>
 </html>
