@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "updated": "2026-12-07",
+  "updated": "2026-12-09",
   "products": {
     "prog": {
       "name": "PT2VHF Prog Tool",
@@ -519,10 +519,10 @@
     },
     "sdr": {
       "name": "PT2VHF SDR Tool",
-      "version": "1.0.15",
-      "date": "2026-12-07",
+      "version": "1.0.16",
+      "date": "2026-12-09",
       "page": "https://www.pt2vhf.com/sdr",
-      "notes": "v1.0.15: a interface agora aparece inteira no idioma escolhido (English, Español, Français, Deutsch, Italiano, 中文), sem mistura com português: menus, painéis, configurações, decodificadores, CAT, transcrição, Apoie o projeto, barra de status, diálogos e mensagens de erro. As opções das listas aparecem traduzidas e os ajustes salvos não mudam. Testes Linux/Qt, suíte Windows, autoteste do Setup/Portable, instalação silenciosa e teste OTA aprovados no CI #47895379477; Linux x86_64 (.deb/.tgz) e macOS Apple Silicon (.dmg) autotestados no CI #47898135364; hashes verificados. OBSERVAÇÃO: conferência visual no Windows e teste com SDR real pendentes. Fechamento no Windows real, OTA ponta a ponta, RS41/ADS-B/AIS/ACARS/ISM e HF do V4L ainda sem homologação com RF real. macOS sem assinatura da Apple; Mac Intel ainda não disponível.",
+      "notes": "v1.0.16: o RTL-SDR Blog V4L volta a receber 15 m e as demais bandas abaixo de 24 MHz no Windows. O programa não reconhecia o V4L com o receptor ligado e o tratava como um RTL comum (24–1766 MHz); agora o modelo é lido pela conexão aberta, as teclas de banda reconhecem o V4/V4L antes de ligar e a informação do receptor mostra o modelo do dongle. Recepção VHF/FM sem alteração. Testes Linux/Qt, suíte Windows, autoteste do Setup/Portable, instalação silenciosa e teste OTA aprovados no CI #48368850042; Linux x86_64 (.deb/.tgz) e macOS Apple Silicon (.dmg) autotestados no CI #48371922962; hashes verificados. OBSERVAÇÃO: teste com o V4L real em 15 m e 10 m pendente. RS41/ADS-B/AIS/ACARS/ISM ainda sem homologação com RF real. macOS sem assinatura da Apple; Mac Intel ainda não disponível.",
       "files": [
         {
           "category": "windows-installer",
@@ -532,10 +532,10 @@
           "detail": "Windows 10/11 x64; instalação por usuário",
           "architecture": "x64",
           "platform": "windows-x64",
-          "name": "PT2VHF-SDR-Tool-v1.0.15-Win11-x64-Setup.exe",
-          "url": "https://www.pt2vhf.com/downloads/sdr-tool/PT2VHF-SDR-Tool-v1.0.15-Win11-x64-Setup.exe",
-          "size": 159845930,
-          "sha256": "42184d7d3d8af1479361a961f29767d202ea08602ef267ae68b0f3bc7edd5bd9",
+          "name": "PT2VHF-SDR-Tool-v1.0.16-Win11-x64-Setup.exe",
+          "url": "https://www.pt2vhf.com/downloads/sdr-tool/PT2VHF-SDR-Tool-v1.0.16-Win11-x64-Setup.exe",
+          "size": 160018371,
+          "sha256": "3e9c56c891ffe56f1255c794d633d186c8b8cb9e8720107aeb6ec8c1a6879684",
           "delivery": "github-release"
         },
         {
@@ -546,10 +546,10 @@
           "detail": "Windows 10/11 x64; executável portátil",
           "architecture": "x64",
           "platform": "windows-x64",
-          "name": "PT2VHF-SDR-Tool-v1.0.15-Win11-x64-Portable.exe",
-          "url": "https://www.pt2vhf.com/downloads/sdr-tool/PT2VHF-SDR-Tool-v1.0.15-Win11-x64-Portable.exe",
-          "size": 227177681,
-          "sha256": "7d397b52574e1e074ba81b1c486eec325203ae971861925166395db236b7e619",
+          "name": "PT2VHF-SDR-Tool-v1.0.16-Win11-x64-Portable.exe",
+          "url": "https://www.pt2vhf.com/downloads/sdr-tool/PT2VHF-SDR-Tool-v1.0.16-Win11-x64-Portable.exe",
+          "size": 227407361,
+          "sha256": "5ca85ac847fa2dbffbefb583e45cf097cedf2fffd9aa594d0ef6609cce78f8f8",
           "delivery": "github-release"
         },
         {
@@ -557,13 +557,13 @@
           "counterKey": "linux-deb-x64",
           "kind": "deb",
           "label": "Linux — .deb (Ubuntu/Mint)",
-          "detail": "Ubuntu 22.04+ / Linux Mint 21+ 64 bits; instale com: sudo apt install ./pt2vhf-sdr-tool_1.0.15_amd64.deb",
+          "detail": "Ubuntu 22.04+ / Linux Mint 21+ 64 bits; instale com: sudo apt install ./pt2vhf-sdr-tool_1.0.16_amd64.deb",
           "architecture": "x64",
           "platform": "linux-x64",
-          "name": "pt2vhf-sdr-tool_1.0.15_amd64.deb",
-          "size": 231276814,
-          "sha256": "f1f86b979e34fe2284f50d9b1426ec05a2a05e814f1d195571cddccbf1a44446",
-          "url": "https://www.pt2vhf.com/downloads/sdr-tool/pt2vhf-sdr-tool_1.0.15_amd64.deb",
+          "name": "pt2vhf-sdr-tool_1.0.16_amd64.deb",
+          "size": 231382128,
+          "sha256": "65a053b1a84469935600efe5fced3a5ae9ad8c4de68c18995302e009a5fc0f19",
+          "url": "https://www.pt2vhf.com/downloads/sdr-tool/pt2vhf-sdr-tool_1.0.16_amd64.deb",
           "delivery": "github-release"
         },
         {
@@ -574,10 +574,10 @@
           "detail": "Linux x64 (glibc 2.35+, ex.: Ubuntu 22.04+); extraia e execute ./pt2vhf-sdr na pasta PT2VHF-SDR-Tool",
           "architecture": "x64",
           "platform": "linux-x64",
-          "name": "PT2VHF-SDR-Tool-v1.0.15-Linux-x86_64.tgz",
-          "size": 294149005,
-          "sha256": "ac45311462cd33684172415fc1a0f8efb3ca7c76ca8077224e9d54c3f63290ed",
-          "url": "https://www.pt2vhf.com/downloads/sdr-tool/PT2VHF-SDR-Tool-v1.0.15-Linux-x86_64.tgz",
+          "name": "PT2VHF-SDR-Tool-v1.0.16-Linux-x86_64.tgz",
+          "size": 294279755,
+          "sha256": "bca53b3eaad8804d880f87cb8efc8eb92fd85ae4d4e87d09f734abc9b63f0144",
+          "url": "https://www.pt2vhf.com/downloads/sdr-tool/PT2VHF-SDR-Tool-v1.0.16-Linux-x86_64.tgz",
           "delivery": "github-release"
         },
         {
@@ -588,10 +588,10 @@
           "detail": "macOS 13+ Apple Silicon (M1 ou superior); arraste para Aplicativos. Sem assinatura da Apple: na primeira vez, clique com o botão direito e escolha Abrir",
           "architecture": "Apple Silicon",
           "platform": "macos-arm64",
-          "name": "PT2VHF-SDR-Tool-v1.0.15-macOS-arm64.dmg",
-          "size": 182381223,
-          "sha256": "9ec705d159cec048c710ebf836520a598a33a5d1443cd638ea6057f11a4c79ec",
-          "url": "https://www.pt2vhf.com/downloads/sdr-tool/PT2VHF-SDR-Tool-v1.0.15-macOS-arm64.dmg",
+          "name": "PT2VHF-SDR-Tool-v1.0.16-macOS-arm64.dmg",
+          "size": 182479854,
+          "sha256": "467485b393008cfe5af251aee7337c8737d849fb1484c06f73b125f1a802a410",
+          "url": "https://www.pt2vhf.com/downloads/sdr-tool/PT2VHF-SDR-Tool-v1.0.16-macOS-arm64.dmg",
           "delivery": "github-release"
         }
       ],
