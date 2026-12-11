@@ -28,6 +28,9 @@
     .gp-step{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:28px 0 8px;font-size:1.3rem}
     .gp-step-n{background:var(--accent);color:#06111c;border-radius:999px;padding:4px 14px;font-size:.95rem;font-weight:800;white-space:nowrap}
     .gp-steps{margin:0 0 14px;padding-left:1.4rem;line-height:1.7;max-width:760px}
+    /* Vídeo de apresentação (YouTube, sem cookies até tocar). */
+    .app-video-frame{position:relative;width:100%;max-width:960px;aspect-ratio:16/9;margin:0 auto;border-radius:14px;overflow:hidden;border:1px solid var(--line,#334);background:#000}
+    .app-video-frame iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
   </style>
 </head>
 <body class="program-page" data-program="aprs-android">
@@ -155,6 +158,20 @@
                  alt="Disponível no Google Play" width="200" height="77" style="height:66px;width:auto;margin:-9px 0;vertical-align:middle">
           </a>
         </div>
+      </div>
+    </section>
+    <section class="section app-video" id="video" aria-labelledby="video-title">
+      <div class="container">
+        <div class="section-head">
+          <h2 id="video-title" data-gp-i18n="videoTitle">Veja o app em ação</h2>
+          <p data-gp-i18n="videoIntro">Um passeio pelo PT2VHF APRS Client para Android: mapa, estações, mensagens, beacon e conexão com o rádio.</p>
+        </div>
+        <div class="app-video-frame">
+          <iframe src="https://www.youtube-nocookie.com/embed/dPuZt7jmOLU?rel=0" title="Vídeo de apresentação do PT2VHF APRS Client para Android"
+                  loading="lazy" referrerpolicy="strict-origin-when-cross-origin"
+                  allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+        </div>
+        <p style="text-align:center;margin-top:10px"><a href="https://www.youtube.com/watch?v=dPuZt7jmOLU" target="_blank" rel="noopener" data-gp-i18n="videoLink">Assistir no YouTube</a></p>
       </div>
     </section>
     <section class="section google-play" id="google-play" aria-labelledby="play-title">
@@ -289,7 +306,7 @@
   <script src="/assets/js/changelog-data.js?v=20261209-sat199-sdr1016"></script>
   <script src="/assets/js/compare-data.js?v=20261203-i18n14"></script>
   <script src="/assets/js/main.js?v=20261203-i18n14"></script>
-  <script src="/assets/js/android-play-i18n.js?v=20261207-nowa"></script>
+  <script src="/assets/js/android-play-i18n.js?v=20261211-video"></script>
   <script src="/assets/js/visit.js?v=20261123-stats" defer></script>
 </body>
 </html>

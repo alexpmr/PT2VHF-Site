@@ -4,6 +4,7 @@
   var PLAY = "https://play.google.com/intl/en_us/badges/static/images/badges/";
   var T = {
     pt: {
+      videoTitle: "Veja o app em ação", videoIntro: "Um passeio pelo PT2VHF APRS Client para Android: mapa, estações, mensagens, beacon e conexão com o rádio.", videoLink: "Assistir no YouTube", videoFrameTitle: "Vídeo de apresentação do PT2VHF APRS Client para Android",
       badge: "pt-br", badgeAlt: "Disponível no Google Play",
       heroNotice: 'Novidade: daqui para frente o app se chama <strong>PT2VHF APRS Client</strong> e as novas versões para Android serão distribuídas somente pelo <strong>Google Play</strong>. Cadastre-se abaixo para testar antes de todos.',
       playTitle: "Disponível no Google Play (teste fechado)",
@@ -26,6 +27,7 @@
       creditsText: "Obrigado a quem testa, sugere melhorias e apoia o PT2VHF APRS Client. Colaboradores: <strong>PU2PYC, PP5AU, PU2MUS, PP5PK e PY6TL</strong>. Apoiador: <strong>PY4XV</strong>."
     },
     en: {
+      videoTitle: "See the app in action", videoIntro: "A tour of PT2VHF APRS Client for Android: map, stations, messages, beacon and radio connection.", videoLink: "Watch on YouTube", videoFrameTitle: "PT2VHF APRS Client for Android overview video",
       badge: "en", badgeAlt: "Get it on Google Play",
       heroNotice: 'New: from now on the app is called <strong>PT2VHF APRS Client</strong> and new Android versions will be distributed only through <strong>Google Play</strong>. Sign up below to test them first.',
       playTitle: "Available on Google Play (closed test)",
@@ -48,6 +50,7 @@
       creditsText: "Thanks to everyone who tests, suggests improvements and supports PT2VHF APRS Client. Contributors: <strong>PU2PYC, PP5AU, PU2MUS, PP5PK and PY6TL</strong>. Supporter: <strong>PY4XV</strong>."
     },
     es: {
+      videoTitle: "Mira la app en acción", videoIntro: "Un recorrido por PT2VHF APRS Client para Android: mapa, estaciones, mensajes, baliza y conexión con la radio.", videoLink: "Ver en YouTube", videoFrameTitle: "Vídeo de presentación de PT2VHF APRS Client para Android",
       badge: "es", badgeAlt: "Disponible en Google Play",
       heroNotice: 'Novedad: a partir de ahora la app se llama <strong>PT2VHF APRS Client</strong> y las nuevas versiones para Android se distribuirán solo a través de <strong>Google Play</strong>. Regístrate abajo para probarlas antes que nadie.',
       playTitle: "Disponible en Google Play (prueba cerrada)",
@@ -70,6 +73,7 @@
       creditsText: "Gracias a quienes prueban, sugieren mejoras y apoyan PT2VHF APRS Client. Colaboradores: <strong>PU2PYC, PP5AU, PU2MUS, PP5PK y PY6TL</strong>. Apoyo: <strong>PY4XV</strong>."
     },
     fr: {
+      videoTitle: "Découvrez l’application en action", videoIntro: "Une visite de PT2VHF APRS Client pour Android : carte, stations, messages, balise et connexion à la radio.", videoLink: "Regarder sur YouTube", videoFrameTitle: "Vidéo de présentation de PT2VHF APRS Client pour Android",
       badge: "fr", badgeAlt: "Disponible sur Google Play",
       heroNotice: 'Nouveau : désormais l\'application s\'appelle <strong>PT2VHF APRS Client</strong> et les nouvelles versions Android seront distribuées uniquement via <strong>Google Play</strong>. Inscrivez-vous ci-dessous pour les tester en avant-première.',
       playTitle: "Disponible sur Google Play (test fermé)",
@@ -92,6 +96,7 @@
       creditsText: "Merci à tous ceux qui testent, proposent des améliorations et soutiennent PT2VHF APRS Client. Contributeurs : <strong>PU2PYC, PP5AU, PU2MUS, PP5PK et PY6TL</strong>. Soutien : <strong>PY4XV</strong>."
     },
     de: {
+      videoTitle: "Die App in Aktion", videoIntro: "Ein Rundgang durch PT2VHF APRS Client für Android: Karte, Stationen, Nachrichten, Bake und Funkgeräteverbindung.", videoLink: "Auf YouTube ansehen", videoFrameTitle: "Vorstellungsvideo von PT2VHF APRS Client für Android",
       badge: "de", badgeAlt: "Jetzt bei Google Play",
       heroNotice: 'Neu: Ab sofort heißt die App <strong>PT2VHF APRS Client</strong>, und neue Android-Versionen werden nur noch über <strong>Google Play</strong> verteilt. Melden Sie sich unten an, um sie als Erste zu testen.',
       playTitle: "Bei Google Play verfügbar (geschlossener Test)",
@@ -114,6 +119,7 @@
       creditsText: "Danke an alle, die PT2VHF APRS Client testen, Verbesserungen vorschlagen und unterstützen. Mitwirkende: <strong>PU2PYC, PP5AU, PU2MUS, PP5PK und PY6TL</strong>. Unterstützer: <strong>PY4XV</strong>."
     },
     it: {
+      videoTitle: "Guarda l’app in azione", videoIntro: "Un tour di PT2VHF APRS Client per Android: mappa, stazioni, messaggi, beacon e collegamento alla radio.", videoLink: "Guarda su YouTube", videoFrameTitle: "Video di presentazione di PT2VHF APRS Client per Android",
       badge: "it", badgeAlt: "Disponibile su Google Play",
       heroNotice: 'Novità: d\'ora in poi l\'app si chiama <strong>PT2VHF APRS Client</strong> e le nuove versioni Android saranno distribuite solo tramite <strong>Google Play</strong>. Iscriviti qui sotto per provarle per primo.',
       playTitle: "Disponibile su Google Play (test chiuso)",
@@ -136,6 +142,7 @@
       creditsText: "Grazie a chi prova, suggerisce miglioramenti e sostiene PT2VHF APRS Client. Collaboratori: <strong>PU2PYC, PP5AU, PU2MUS, PP5PK e PY6TL</strong>. Sostenitore: <strong>PY4XV</strong>."
     },
     zh: {
+      videoTitle: "观看应用演示", videoIntro: "PT2VHF APRS Client Android 版导览：地图、电台、消息、信标以及与电台的连接。", videoLink: "在 YouTube 上观看", videoFrameTitle: "PT2VHF APRS Client Android 版介绍视频",
       badge: "zh-cn", badgeAlt: "在 Google Play 上获取",
       heroNotice: '新消息：今后应用名称为 <strong>PT2VHF APRS Client</strong>，新的 Android 版本将只通过 <strong>Google Play</strong> 发布。请在下方报名，抢先测试。',
       playTitle: "已在 Google Play 上架（封闭测试）",
@@ -158,6 +165,7 @@
       creditsText: "感谢所有测试、提出改进建议和支持 PT2VHF APRS Client 的朋友。贡献者：<strong>PU2PYC、PP5AU、PU2MUS、PP5PK 和 PY6TL</strong>。支持者：<strong>PY4XV</strong>。"
     },
     pl: {
+      videoTitle: "Zobacz aplikację w działaniu", videoIntro: "Przegląd PT2VHF APRS Client na Androida: mapa, stacje, wiadomości, beacon i połączenie z radiem.", videoLink: "Obejrzyj w YouTube", videoFrameTitle: "Film prezentujący PT2VHF APRS Client na Androida",
       badge: "pl", badgeAlt: "Pobierz z Google Play",
       heroNotice: 'Nowość: od teraz aplikacja nazywa się <strong>PT2VHF APRS Client</strong>, a nowe wersje na Androida będą dystrybuowane wyłącznie przez <strong>Google Play</strong>. Zapisz się poniżej, aby testować je jako pierwszy.',
       playTitle: "Dostępna w Google Play (test zamknięty)",
@@ -180,6 +188,7 @@
       creditsText: "Dziękuję wszystkim, którzy testują, proponują ulepszenia i wspierają PT2VHF APRS Client. Współtwórcy: <strong>PU2PYC, PP5AU, PU2MUS, PP5PK i PY6TL</strong>. Wspierający: <strong>PY4XV</strong>."
     },
     ms: {
+      videoTitle: "Lihat aplikasi beraksi", videoIntro: "Lawatan PT2VHF APRS Client untuk Android: peta, stesen, mesej, beacon dan sambungan radio.", videoLink: "Tonton di YouTube", videoFrameTitle: "Video pengenalan PT2VHF APRS Client untuk Android",
       badge: "ms", badgeAlt: "Dapatkan di Google Play",
       heroNotice: 'Baharu: mulai sekarang aplikasi ini dinamakan <strong>PT2VHF APRS Client</strong> dan versi Android baharu hanya akan diedarkan melalui <strong>Google Play</strong>. Daftar di bawah untuk mengujinya terlebih dahulu.',
       playTitle: "Tersedia di Google Play (ujian tertutup)",
@@ -202,6 +211,7 @@
       creditsText: "Terima kasih kepada semua yang menguji, mencadangkan penambahbaikan dan menyokong PT2VHF APRS Client. Penyumbang: <strong>PU2PYC, PP5AU, PU2MUS, PP5PK dan PY6TL</strong>. Penyokong: <strong>PY4XV</strong>."
     },
     hu: {
+      videoTitle: "Nézd meg az alkalmazást működés közben", videoIntro: "Bemutató a PT2VHF APRS Client Android-alkalmazásról: térkép, állomások, üzenetek, beacon és rádiókapcsolat.", videoLink: "Megtekintés a YouTube-on", videoFrameTitle: "A PT2VHF APRS Client Android bemutatóvideója",
       badge: "hu", badgeAlt: "Szerezd be a Google Playen",
       heroNotice: 'Újdonság: mostantól az alkalmazás neve <strong>PT2VHF APRS Client</strong>, és az új Android-verziók kizárólag a <strong>Google Playen</strong> keresztül lesznek elérhetők. Jelentkezz alább, hogy elsőként tesztelhesd őket.',
       playTitle: "Elérhető a Google Playen (zárt teszt)",
@@ -224,6 +234,7 @@
       creditsText: "Köszönet mindenkinek, aki teszteli, fejlesztési javaslatokkal segíti és támogatja a PT2VHF APRS Clientet. Közreműködők: <strong>PU2PYC, PP5AU, PU2MUS, PP5PK és PY6TL</strong>. Támogató: <strong>PY4XV</strong>."
     },
     tr: {
+      videoTitle: "Uygulamayı iş başında görün", videoIntro: "Android için PT2VHF APRS Client turu: harita, istasyonlar, mesajlar, beacon ve telsiz bağlantısı.", videoLink: "YouTube'da izle", videoFrameTitle: "Android için PT2VHF APRS Client tanıtım videosu",
       badge: "tr", badgeAlt: "Google Play'den edinin",
       heroNotice: 'Yeni: bundan sonra uygulamanın adı <strong>PT2VHF APRS Client</strong> ve yeni Android sürümleri yalnızca <strong>Google Play</strong> üzerinden dağıtılacak. İlk deneyenlerden olmak için aşağıdan kaydolun.',
       playTitle: "Google Play'de mevcut (kapalı test)",
@@ -246,6 +257,7 @@
       creditsText: "PT2VHF APRS Client'ı test eden, iyileştirme öneren ve destekleyen herkese teşekkürler. Katkıda bulunanlar: <strong>PU2PYC, PP5AU, PU2MUS, PP5PK ve PY6TL</strong>. Destekçi: <strong>PY4XV</strong>."
     },
     cs: {
+      videoTitle: "Podívejte se na aplikaci v akci", videoIntro: "Prohlídka PT2VHF APRS Client pro Android: mapa, stanice, zprávy, maják a připojení k rádiu.", videoLink: "Sledovat na YouTube", videoFrameTitle: "Představení PT2VHF APRS Client pro Android",
       badge: "cs", badgeAlt: "Stáhnout na Google Play",
       heroNotice: 'Novinka: od nynějška se aplikace jmenuje <strong>PT2VHF APRS Client</strong> a nové verze pro Android budou distribuovány pouze přes <strong>Google Play</strong>. Přihlaste se níže a testujte je jako první.',
       playTitle: "K dispozici na Google Play (uzavřený test)",
@@ -268,6 +280,7 @@
       creditsText: "Díky všem, kdo testují, navrhují vylepšení a podporují PT2VHF APRS Client. Přispěvatelé: <strong>PU2PYC, PP5AU, PU2MUS, PP5PK a PY6TL</strong>. Podporovatel: <strong>PY4XV</strong>."
     },
     id: {
+      videoTitle: "Lihat aplikasi beraksi", videoIntro: "Tur PT2VHF APRS Client untuk Android: peta, stasiun, pesan, beacon, dan koneksi radio.", videoLink: "Tonton di YouTube", videoFrameTitle: "Video pengenalan PT2VHF APRS Client untuk Android",
       badge: "id", badgeAlt: "Dapatkan di Google Play",
       heroNotice: 'Baru: mulai sekarang aplikasi ini bernama <strong>PT2VHF APRS Client</strong> dan versi Android baru hanya akan didistribusikan melalui <strong>Google Play</strong>. Daftar di bawah untuk mengujinya lebih dulu.',
       playTitle: "Tersedia di Google Play (uji tertutup)",
@@ -290,6 +303,7 @@
       creditsText: "Terima kasih kepada semua yang menguji, menyarankan perbaikan, dan mendukung PT2VHF APRS Client. Kontributor: <strong>PU2PYC, PP5AU, PU2MUS, PP5PK, dan PY6TL</strong>. Pendukung: <strong>PY4XV</strong>."
     },
     th: {
+      videoTitle: "ชมแอปขณะใช้งานจริง", videoIntro: "พาชม PT2VHF APRS Client สำหรับ Android: แผนที่ สถานี ข้อความ บีคอน และการเชื่อมต่อกับวิทยุ", videoLink: "ดูบน YouTube", videoFrameTitle: "วิดีโอแนะนำ PT2VHF APRS Client สำหรับ Android",
       badge: "th", badgeAlt: "ดาวน์โหลดจาก Google Play",
       heroNotice: 'ใหม่: นับจากนี้แอปใช้ชื่อ <strong>PT2VHF APRS Client</strong> และ Android เวอร์ชันใหม่จะเผยแพร่ผ่าน <strong>Google Play</strong> เท่านั้น ลงทะเบียนด้านล่างเพื่อทดสอบก่อนใคร',
       playTitle: "มีให้ใช้บน Google Play (ทดสอบแบบปิด)",
@@ -334,6 +348,8 @@
     Array.prototype.forEach.call(document.querySelectorAll('a.gp-badge[href*="/apps/testing/"]'), function (a) {
       a.href = a.href.split("?")[0] + "?hl=" + (HL[code] || "pt-BR"); // mantém o pacote de cada app
     });
+    var vf = document.querySelector(".app-video-frame iframe");
+    if (vf && d.videoFrameTitle) vf.title = d.videoFrameTitle;
     var langInput = document.querySelector('.testers-form input[name="lang"]');
     if (langInput) langInput.value = code;
     var st = new URLSearchParams(location.search).get("testers");
