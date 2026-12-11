@@ -634,7 +634,7 @@ table.compare-table { width: 100%; border-collapse: collapse; min-width: 560px; 
 .about-support { padding:40px 0; }
 
 /* Vídeo embutido (YouTube nocookie) na página do produto: 16:9 responsivo. */
-.product-video .section-head { margin-bottom: 22px; }
+.sdr-video .section-head { margin-bottom: 22px; }
 .video-embed { position: relative; max-width: 960px; aspect-ratio: 16 / 9; border-radius: var(--radius); overflow: hidden; border: 1px solid var(--border); box-shadow: var(--shadow); background: #000; }
 .video-embed iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
 .video-link { margin-top: 10px; font-size: .9rem; }
