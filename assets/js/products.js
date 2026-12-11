@@ -164,6 +164,7 @@ window.PT2VHF_PRODUCTS = [
     "cardSummary": "Converse com outras pessoas e analise como as redes estão se comportando: enlaces RF, tráfego, telemetria etc. Compatível com Meshtastic e MeshCore.",
     "name": "PT2VHF Mesh Analyzer",
     "tagline": "Entenda o que acontece na sua rede mesh — do rádio ao mapa",
+    "video": {"id": "Pxrysh7hVQg", "start": 2, "title": "PT2VHF Mesh Analyzer | See What Your Meshtastic & MeshCore Network Really Hears (Free)"},
     "description": [
       "O PT2VHF Mesh Analyzer é um aplicativo independente de monitoramento e análise de redes mesh. Ele reúne dados de rádios Meshtastic e integrações MeshCore em um banco SQLite próprio, sem depender do MeshMonitor.",
       "Conecte seu rádio por USB/serial, Bluetooth LE ou Wi-Fi/TCP; use MQTT para monitoramento somente de recepção. Veja no mapa os nós, a atividade de rádio e os enlaces observados, distinguindo evidências de RF direto de caminhos inferidos.",

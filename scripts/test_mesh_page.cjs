@@ -88,3 +88,19 @@ assert(main.includes("Free code signing provided by"),"Frase de atribuição Sig
 assert(main.includes('href="https://signpath.io"')&&main.includes('href="https://signpath.org"'),"Links SignPath ausentes");
 assert(main.includes("https://github.com/alexpmr/PT2VHF-Mesh-Analyzer/blob/main/CODE_SIGNING_POLICY.md"),"Link da política de assinatura ausente");
 console.log("Mesh assinatura OK: aviso SignPath nos 14 idiomas, após os downloads.");
+
+// Vídeo de apresentação (YouTube), antes da lista de recursos, carregado só após clique (privacidade).
+{
+ const prodSrc=fs.readFileSync(path.join(root,"assets/js/products.js"),"utf8");
+ const pc={window:{}};vm.runInNewContext(prodSrc,pc,{filename:"products.js",timeout:1000});
+ const list=pc.window.PT2VHF_PRODUCTS||[];
+ const mesh=list.find(p=>p.id==="mesh");
+ assert(mesh&&mesh.video&&mesh.video.id==="Pxrysh7hVQg","Mesh: vídeo de apresentação ausente");
+ assert(/^[A-Za-z0-9_-]{11}$/.test(mesh.video.id),"ID de vídeo inválido");
+ assert(main.includes("videoEmbed(p) +"),"Vídeo não renderizado");
+ const v=main.indexOf("videoEmbed(p) +"),feat=main.indexOf('<h3 id="recursos">');
+ assert(v>0&&v<feat,"Vídeo deve ficar antes das características");
+ assert(main.includes("youtube-nocookie.com/embed/"),"Usar o domínio sem cookies do YouTube");
+ assert(!/<iframe[^>]*youtube/.test(main.slice(main.indexOf("function videoEmbed"),main.indexOf("function videoEmbed")+1500)),"O iframe não pode vir no HTML inicial; só após clique");
+}
+console.log("Mesh vídeo OK: antes das características, carregado após clique.");
