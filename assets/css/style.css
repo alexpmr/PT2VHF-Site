@@ -169,6 +169,14 @@ code { font-size: .9em; background: var(--bg-alt); padding: .1em .35em; border-r
 .program-body { display: grid; gap: 8px 48px; grid-template-columns: minmax(0, 1fr); align-items: start; }
 @media (min-width: 900px) { .program-body:not(.no-aside) { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); } }
 .description p { color: var(--muted); font-size: 1.05rem; max-width: 720px; }
+.video-embed { margin: 8px 0 28px; }
+.video-facade, .video-embed iframe { display: block; width: 100%; aspect-ratio: 16 / 9; border: 0; border-radius: var(--radius); }
+.video-facade { cursor: pointer; background: var(--hero-bg); color: var(--hero-text); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; font: inherit; font-weight: 600; font-size: 1.05rem; padding: 16px; }
+.video-facade:focus-visible { outline: 3px solid var(--signal); outline-offset: 3px; }
+.video-play { position: relative; width: 72px; height: 72px; border-radius: 50%; background: var(--accent); transition: background .15s; }
+.video-facade:hover .video-play, .video-facade:focus-visible .video-play { background: var(--accent-strong); }
+.video-play::after { content: ""; position: absolute; left: 29px; top: 22px; border-style: solid; border-width: 14px 0 14px 22px; border-color: transparent transparent transparent var(--on-accent); }
+.video-note { margin: 8px 0 0; font-size: .88rem; color: var(--muted); }
 .features { list-style: none; padding: 0; margin: 0; }
 .features li { position: relative; padding-left: 24px; margin-bottom: 8px; }
 .features li::before { content: ""; position: absolute; left: 4px; top: .6em; width: 8px; height: 8px; border-radius: 50%; background: var(--accent); }
