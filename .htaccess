@@ -28,6 +28,7 @@ RewriteRule ^sonde/?$ sonde.html [END,NC]
 # Página oficial do CW Decoder
 RewriteRule ^cw/?$ cw.html [END,NC]
 RewriteRule ^privacidade-sonde/?$ privacidade-sonde.html [END,NC]
+RewriteRule ^privacidade-sat/?$ privacidade-sat.html [END,NC]
 # A edição iOS ainda não existe: a antiga página /speed-ios leva à seção "em breve" do /speed.
 RewriteRule ^speed-ios(/|\.html)?$ /speed#ios [R=301,L,NC,NE]
 
