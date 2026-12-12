@@ -643,6 +643,27 @@
       '</div>';
   }
 
+  // Política de assinatura de código (SignPath Foundation), exigida na página de download dos programas assinados
+  var SIGNPATH_PRODUCTS = { sat: true };
+  function codeSigningPolicy(p) {
+    if (!SIGNPATH_PRODUCTS[p.id]) return "";
+    function link(href, text) {
+      return '<a href="' + href + '" target="_blank" rel="noopener noreferrer">' + text + "</a>";
+    }
+    var free = esc(t("signFree"))
+      .replace("%1", link("https://about.signpath.io/", "SignPath.io"))
+      .replace("%2", link("https://signpath.org/", "SignPath Foundation"));
+    var roles = esc(t("signRoles"))
+      .replace("%3", link("https://github.com/alexpmr", "Alex Rodrigues (PT2VHF)"));
+    return '<div class="code-signing" id="code-signing-policy">' +
+      '<h4>' + esc(t("signTitle")) + "</h4>" +
+      "<p>" + free + "</p>" +
+      "<p>" + roles + "</p>" +
+      "<p>" + esc(t("signPrivacy")) + ' <a href="/privacidade-sat">' + esc(t("signPrivacyLink")) + "</a>.</p>" +
+      '<p class="code-signing-terms">' + link("https://signpath.org/terms", esc(t("signTerms"))) + "</p>" +
+      "</div>";
+  }
+
   function renderSections(el) {
     el.innerHTML = products
       .filter(function (p) { return p.id === programId; })
@@ -686,6 +707,7 @@
           '<h3 id="downloads">' + esc(t("downloadsTitle")) + '</h3>' +
           downloadTable(p) +
           signingNotice(p) +
+          codeSigningPolicy(p) +
           "</div>" +
           (p.id === "qsl" ? screenshotGallery(p) : "") +
           meshChangelog(p) +
