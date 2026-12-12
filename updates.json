@@ -433,8 +433,8 @@
     },
     "sat": {
       "name": "PT2VHF Sat Tool",
-      "version": "1.10.0",
-      "developmentVersion": "1.10.0",
+      "version": "1.10.1",
+      "developmentVersion": "1.10.1",
       "page": "https://www.pt2vhf.com/sat",
       "files": [
         {
@@ -444,10 +444,10 @@
           "platform": "windows-x64",
           "architecture": "x64",
           "label": "Windows — Instalador",
-          "name": "PT2VHF-Sat-Tool-v1.10.0-Win11-x64-Setup.exe",
-          "url": "https://www.pt2vhf.com/downloads/sat-tool/PT2VHF-Sat-Tool-v1.10.0-Win11-x64-Setup.exe",
-          "size": 169519041,
-          "sha256": "b5f3ff1aeabedffe46eb3ab42fd01b6817fb07be99e36e7964d39dee6e79bf48",
+          "name": "PT2VHF-Sat-Tool-v1.10.1-Win11-x64-Setup.exe",
+          "url": "https://www.pt2vhf.com/downloads/sat-tool/PT2VHF-Sat-Tool-v1.10.1-Win11-x64-Setup.exe",
+          "size": 169540476,
+          "sha256": "842fd699254870880b64aa95f0121d6a13e3fbbc6b429f3f9801da5d22ca1cbc",
           "detail": "Windows 10 1809+ / 11 64 bits (recomendado)"
         },
         {
@@ -457,10 +457,10 @@
           "platform": "windows-x64",
           "architecture": "x64",
           "label": "Windows — Portátil",
-          "name": "PT2VHF-Sat-Tool-v1.10.0-Win11-x64-Portable.exe",
-          "url": "https://www.pt2vhf.com/downloads/sat-tool/PT2VHF-Sat-Tool-v1.10.0-Win11-x64-Portable.exe",
-          "size": 248871896,
-          "sha256": "616666e8c1d781a0ae9e8fadba3134bd491dfec0a23830da2c29345042f9f623",
+          "name": "PT2VHF-Sat-Tool-v1.10.1-Win11-x64-Portable.exe",
+          "url": "https://www.pt2vhf.com/downloads/sat-tool/PT2VHF-Sat-Tool-v1.10.1-Win11-x64-Portable.exe",
+          "size": 248895356,
+          "sha256": "0834b37d01ff3704c3f5310e12b4d2ee7dc5ce9b75f3f00ad51765b609a327f3",
           "detail": "Windows 10 1809+ / 11 64 bits, EXE único sem instalar"
         },
         {
@@ -470,10 +470,10 @@
           "platform": "linux-x64",
           "architecture": "x64",
           "label": "Linux — .tar.gz",
-          "name": "PT2VHF-Sat-Tool-v1.10.0-Linux-x64.tar.gz",
-          "url": "https://www.pt2vhf.com/downloads/sat-tool/PT2VHF-Sat-Tool-v1.10.0-Linux-x64.tar.gz",
-          "size": 268251060,
-          "sha256": "faaaa6fb97b99ac8fc9a2d485949df4137bbf153241a11c450d16c6cfbc2cbea",
+          "name": "PT2VHF-Sat-Tool-v1.10.1-Linux-x64.tar.gz",
+          "url": "https://www.pt2vhf.com/downloads/sat-tool/PT2VHF-Sat-Tool-v1.10.1-Linux-x64.tar.gz",
+          "size": 268282070,
+          "sha256": "9ffdbc7bc9d1d54daa2ca02a77416f07caa53013741fa457e34ef1485fdb9263",
           "detail": "Linux x64 (glibc 2.35+, ex.: Ubuntu 22.04+); extraia e execute o arquivo PT2VHF-Sat-Tool-v<versão> da pasta"
         },
         {
@@ -483,10 +483,10 @@
           "platform": "linux-x64",
           "architecture": "x64",
           "label": "Linux — .deb (Ubuntu/Mint)",
-          "name": "PT2VHF-Sat-Tool-v1.10.0-Linux-x64.deb",
-          "url": "https://www.pt2vhf.com/downloads/sat-tool/PT2VHF-Sat-Tool-v1.10.0-Linux-x64.deb",
-          "size": 191551448,
-          "sha256": "a8eae454e74a22dc14ade147fc2d8a78b9915c971b349062dac43ff8abfec86c",
+          "name": "PT2VHF-Sat-Tool-v1.10.1-Linux-x64.deb",
+          "url": "https://www.pt2vhf.com/downloads/sat-tool/PT2VHF-Sat-Tool-v1.10.1-Linux-x64.deb",
+          "size": 191555408,
+          "sha256": "13cd27a8fa2fa29e55d6b055555d8ce61c9a695fce77ffd9b47daa9f1fbbc93d",
           "detail": "Ubuntu 22.04+ / Linux Mint 21+ 64 bits; instale com: sudo apt install ./PT2VHF-Sat-Tool-v<versão>-Linux-x64.deb"
         },
         {
@@ -496,25 +496,25 @@
           "platform": "macos-arm64",
           "architecture": "Apple Silicon",
           "label": "macOS — .dmg",
-          "name": "PT2VHF-Sat-Tool-v1.10.0-macOS-arm64.dmg",
-          "url": "https://www.pt2vhf.com/downloads/sat-tool/PT2VHF-Sat-Tool-v1.10.0-macOS-arm64.dmg",
-          "size": 253588303,
-          "sha256": "a5512c899028ca933476bf87c53664a48b6a2391fddb6bb744c916766c076a0e",
+          "name": "PT2VHF-Sat-Tool-v1.10.1-macOS-arm64.dmg",
+          "url": "https://www.pt2vhf.com/downloads/sat-tool/PT2VHF-Sat-Tool-v1.10.1-macOS-arm64.dmg",
+          "size": 254212172,
+          "sha256": "149fc244c0484e2023db6198bf6a82eaf08b8b646dec6054a227ae2861e6d3d9",
           "detail": "macOS 14+ Apple Silicon (M1 ou superior); arraste para Aplicativos"
         },
         {
           "category": "checksums",
           "label": "Somas de verificação",
-          "name": "PT2VHF-Sat-Tool-v1.10.0-SHA256.txt",
-          "url": "https://www.pt2vhf.com/downloads/sat-tool/PT2VHF-Sat-Tool-v1.10.0-SHA256.txt",
+          "name": "PT2VHF-Sat-Tool-v1.10.1-SHA256.txt",
+          "url": "https://www.pt2vhf.com/downloads/sat-tool/PT2VHF-Sat-Tool-v1.10.1-SHA256.txt",
           "size": 540,
-          "sha256": "077aa04e1f5f3d4af736702e89c88f84e7dc2192f944f848bf11fced4171428a",
+          "sha256": "c65793d0bded97e8b97c81dfa6c6b0453c381d3ac804b2e1d1e03c729226e349",
           "detail": "SHA-256 dos arquivos da versão"
         }
       ],
       "releaseStatus": "Pacotes oficiais para Windows 10/11 x64, Linux x64 e macOS Apple Silicon. Confira o SHA-256 antes da instalação.",
       "date": "2026-12-12",
-      "notes": "v1.10.0: política de privacidade mostrada no instalador, com a opção de não informar o indicativo à lista de usuários do site; aviso claro de que o driver opcional do RTL-SDR instala um certificado autoassinado; executáveis com nome do produto e versão e CI preparado para a assinatura de código da SignPath Foundation. Windows 10/11 x64, Linux x64 e macOS Apple Silicon.",
+      "notes": "v1.10.1: novo cadastro de satélite manual (nome, TLE e frequências à mão) para satélites recém-lançados que ainda não estão na CelesTrak nem no SatNOGS, com conferência do TLE, Doppler pelo CAT e troca automática pelo TLE oficial mais novo. Windows 10/11 x64, Linux x64 (.tar.gz e .deb) e macOS ARM64.",
       "updateEndpoint": "https://www.pt2vhf.com/update.php?product=sat"
     },
     "sdr": {

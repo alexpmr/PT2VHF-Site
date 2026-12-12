@@ -1,0 +1,37 @@
+{
+  "name": "PT2VHF-Sat-Tool-v1.10.1-macOS-arm64.dmg",
+  "size": 254212172,
+  "sha256": "149fc244c0484e2023db6198bf6a82eaf08b8b646dec6054a227ae2861e6d3d9",
+  "parts": [
+    {
+      "name": "PT2VHF-Sat-Tool-v1.10.1-macOS-arm64.dmg.part00",
+      "size": 50331648,
+      "sha256": "f0992f9243d8d08ae9a7ea6c9179771db7d1c08d64fe042eab39e273477a7196"
+    },
+    {
+      "name": "PT2VHF-Sat-Tool-v1.10.1-macOS-arm64.dmg.part01",
+      "size": 50331648,
+      "sha256": "1e47fd71a2a542ec77de6e50fb0432caf4326c904054af0a2bc47825dff31646"
+    },
+    {
+      "name": "PT2VHF-Sat-Tool-v1.10.1-macOS-arm64.dmg.part02",
+      "size": 50331648,
+      "sha256": "ab854e6234fdc9af4581750851846ad7e3dc63b9cf7c15b49a79d4fc8c743990"
+    },
+    {
+      "name": "PT2VHF-Sat-Tool-v1.10.1-macOS-arm64.dmg.part03",
+      "size": 50331648,
+      "sha256": "f35ab754232d302c0e842c39ab3c0b2fc7e2b747078d5ad68bd5a15b12a03ae8"
+    },
+    {
+      "name": "PT2VHF-Sat-Tool-v1.10.1-macOS-arm64.dmg.part04",
+      "size": 50331648,
+      "sha256": "5411de843eb6fd428dd9846e7ab8a52015d430dd54c0e99179ec98b0abcfaa4b"
+    },
+    {
+      "name": "PT2VHF-Sat-Tool-v1.10.1-macOS-arm64.dmg.part05",
+      "size": 2553932,
+      "sha256": "c62b27ba081ee4addb299858ef4e2006aee9f027193940c1d6851c1a360fd8c4"
+    }
+  ]
+}

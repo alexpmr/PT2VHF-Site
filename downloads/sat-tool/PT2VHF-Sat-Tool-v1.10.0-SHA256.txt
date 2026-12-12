@@ -1,5 +1,0 @@
-b5f3ff1aeabedffe46eb3ab42fd01b6817fb07be99e36e7964d39dee6e79bf48  PT2VHF-Sat-Tool-v1.10.0-Win11-x64-Setup.exe
-616666e8c1d781a0ae9e8fadba3134bd491dfec0a23830da2c29345042f9f623  PT2VHF-Sat-Tool-v1.10.0-Win11-x64-Portable.exe
-faaaa6fb97b99ac8fc9a2d485949df4137bbf153241a11c450d16c6cfbc2cbea  PT2VHF-Sat-Tool-v1.10.0-Linux-x64.tar.gz
-a8eae454e74a22dc14ade147fc2d8a78b9915c971b349062dac43ff8abfec86c  PT2VHF-Sat-Tool-v1.10.0-Linux-x64.deb
-a5512c899028ca933476bf87c53664a48b6a2391fddb6bb744c916766c076a0e  PT2VHF-Sat-Tool-v1.10.0-macOS-arm64.dmg
