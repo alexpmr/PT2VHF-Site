@@ -1,0 +1,198 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Política de privacidade — PT2VHF Sat Tool</title>
+  <meta name="description" content="Como o PT2VHF Sat Tool trata seus dados / How PT2VHF Sat Tool handles your data.">
+  <link rel="canonical" href="https://www.pt2vhf.com/privacidade-sat">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="PT2VHF Sat Tool — Privacidade">
+  <meta property="og:description" content="Rastreamento de satélites de radioamador com Doppler, CAT, rotor e RTL-SDR.">
+  <meta property="og:url" content="https://www.pt2vhf.com/privacidade-sat">
+  <meta property="og:image" content="https://www.pt2vhf.com/assets/img/og-image.svg">
+  <meta name="theme-color" content="#0b1220">
+  <link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/assets/css/style.css?v=20261207-nowa">
+  <link rel="stylesheet" href="/assets/css/aprs-language-menu.css?v=20261203-i18n14">
+</head>
+<body class="speed-page" data-own-title>
+  <a class="skip" href="#conteudo">Pular para o conteúdo</a>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="/" aria-label="PT2VHF, início">
+        <img src="/assets/img/favicon.svg" alt="" width="32" height="32">
+        <span>PT2VHF</span>
+      </a>
+
+      <nav id="site-nav" class="site-nav" aria-label="Principal">
+        <a class="site-nav-home" href="/">Início</a>
+        <details class="site-nav-projects">
+          <summary class="site-nav-projects-label" aria-label="Projetos">Projetos <span class="site-nav-caret" aria-hidden="true">▾</span></summary>
+          <div class="site-nav-dropdown">
+            <a href="/aprs">APRS Client</a>
+            <a href="/aprs-android">APRS Android</a>
+            <a href="/prop">Prop Tool</a>
+            <a href="/mesh">Mesh Analyzer</a>
+            <a href="/sat">SAT Tool</a>
+            <a href="/sdr">SDR Tool</a>
+            <a href="/prog">Prog Tool</a>
+            <a href="/qsl">QSL Manager</a>
+            <a href="/speed">Speed Alert</a>
+            <a href="/sonde">Sonde Finder</a>
+            <a href="/cw">CW Decoder</a>
+          </div>
+        </details>
+        <a class="site-nav-about" href="/sobre">Sobre</a>
+        <a class="site-nav-contact" href="/contato">Contato</a>
+        <a class="site-nav-support" href="/support">Apoie o projeto</a>
+      </nav>
+      <div class="header-controls">
+        <div id="languageQuickSwitch" class="language-quick-switch" aria-label="Idioma / Language">
+          <button id="languageQuickCurrent" type="button" class="language-quick-current" aria-haspopup="menu" aria-controls="languageQuickMenu" aria-expanded="false" title="Trocar idioma">
+            <img id="languageQuickCurrentFlag" class="language-quick-img" src="/assets/img/flags/br.svg" alt="Brasil" width="18" height="12">
+            <span id="languageQuickCurrentLabel">Português (Brasil)</span>
+            <span class="language-quick-caret" aria-hidden="true">▾</span>
+          </button>
+          <div id="languageQuickMenu" class="language-quick-menu" role="menu" aria-label="Idioma / Language" hidden>
+            <button type="button" class="language-quick-option" data-language="pt" role="menuitemradio" aria-checked="true">
+              <img class="language-quick-img" src="/assets/img/flags/br.svg" alt="Brasil" width="18" height="12">
+              <span>Português (Brasil)</span>
+            </button>
+            <button type="button" class="language-quick-option" data-language="en" role="menuitemradio" aria-checked="false">
+              <img class="language-quick-img" src="/assets/img/flags/gb.svg" alt="Reino Unido" width="18" height="12">
+              <span>English</span>
+            </button>
+            <button type="button" class="language-quick-option" data-language="es" role="menuitemradio" aria-checked="false">
+              <img class="language-quick-img" src="/assets/img/flags/es.svg" alt="Espanha" width="18" height="12">
+              <span>Español</span>
+            </button>
+            <button type="button" class="language-quick-option" data-language="fr" role="menuitemradio" aria-checked="false">
+              <img class="language-quick-img" src="/assets/img/flags/fr.svg" alt="França" width="18" height="12">
+              <span>Français</span>
+            </button>
+            <button type="button" class="language-quick-option" data-language="de" role="menuitemradio" aria-checked="false">
+              <img class="language-quick-img" src="/assets/img/flags/de.svg" alt="Alemanha" width="18" height="12">
+              <span>Deutsch</span>
+            </button>
+            <button type="button" class="language-quick-option" data-language="it" role="menuitemradio" aria-checked="false">
+              <img class="language-quick-img" src="/assets/img/flags/it.svg" alt="Itália" width="18" height="12">
+              <span>Italiano</span>
+            </button>
+            <button type="button" class="language-quick-option" data-language="zh" role="menuitemradio" aria-checked="false">
+              <img class="language-quick-img" src="/assets/img/flags/cn.svg" alt="China" width="18" height="12">
+              <span>简体中文</span>
+            </button>
+            <button type="button" class="language-quick-option" data-language="pl" role="menuitemradio" aria-checked="false">
+              <img class="language-quick-img" src="/assets/img/flags/pl.svg" alt="Polônia" width="18" height="12">
+              <span>Polski</span>
+            </button>
+            <button type="button" class="language-quick-option" data-language="ms" role="menuitemradio" aria-checked="false">
+              <img class="language-quick-img" src="/assets/img/flags/my.svg" alt="Malásia" width="18" height="12">
+              <span>Bahasa Melayu</span>
+            </button>
+            <button type="button" class="language-quick-option" data-language="hu" role="menuitemradio" aria-checked="false">
+              <img class="language-quick-img" src="/assets/img/flags/hu.svg" alt="Hungria" width="18" height="12">
+              <span>Magyar</span>
+            </button>
+            <button type="button" class="language-quick-option" data-language="tr" role="menuitemradio" aria-checked="false">
+              <img class="language-quick-img" src="/assets/img/flags/tr.svg" alt="Turquia" width="18" height="12">
+              <span>Türkçe</span>
+            </button>
+            <button type="button" class="language-quick-option" data-language="cs" role="menuitemradio" aria-checked="false">
+              <img class="language-quick-img" src="/assets/img/flags/cz.svg" alt="Tchéquia" width="18" height="12">
+              <span>Čeština</span>
+            </button>
+            <button type="button" class="language-quick-option" data-language="id" role="menuitemradio" aria-checked="false">
+              <img class="language-quick-img" src="/assets/img/flags/id.svg" alt="Indonésia" width="18" height="12">
+              <span>Bahasa Indonesia</span>
+            </button>
+            <button type="button" class="language-quick-option" data-language="th" role="menuitemradio" aria-checked="false">
+              <img class="language-quick-img" src="/assets/img/flags/th.svg" alt="Tailândia" width="18" height="12">
+              <span>ไทย</span>
+            </button>
+          </div>
+        </div>
+      <button class="nav-toggle" aria-expanded="false" aria-controls="site-nav" aria-label="Abrir menu">
+        <span></span><span></span><span></span>
+      </button>
+      </div>
+    </div>
+  </header>
+  <main id="conteudo">
+    <section class="section" id="privacidade">
+      <div class="container" style="max-width: 820px;">
+        <p class="eyebrow mono">PT2VHF SAT TOOL · PRIVACIDADE</p>
+        <h1>Política de privacidade — PT2VHF Sat Tool</h1>
+        <p><em>Última atualização: 12/12/2026 (v1.10.0) · <a href="#en">English below</a></em></p>
+        <p>O PT2VHF Sat Tool é um programa gratuito para Windows, Linux e macOS que rastreia satélites de radioamador, corrige o Doppler pelo CAT do rádio e comanda o rotor. É desenvolvido por Alex Rodrigues (PT2VHF). O programa não tem anúncios, não usa SDKs de análise ou rastreamento, não pede conta, não cria identificador do computador e não vende dados.</p>
+        <h2>O que o programa envia e para onde</h2>
+        <ul>
+          <li><strong>Consulta de versão nova (www.pt2vhf.com/update.php):</strong> por padrão a cada 15 minutos, o programa pergunta ao site se há versão nova, informando o produto e a edição. Como em qualquer acesso a um site, o servidor recebe o endereço IP e o nome do programa (User-Agent). Para contar instalações por dia, o site guarda só um código cifrado (HMAC) desses dois dados, com uma chave aleatória que é trocada e apagada todo dia; o IP em si não é gravado.</li>
+          <li><strong>Indicativo da estação (opcional):</strong> se a opção estiver ligada, o indicativo vai junto com a consulta de versão para a <a href="/sat#estacoes">lista pública de usuários</a> na página do SAT Tool, que mostra o indicativo, o país (pelo prefixo) e a data da primeira e da última vez em que apareceu. Nenhum outro dado vai junto. A opção vem ligada; dá para desmarcar na instalação ("Informar meu indicativo à lista de usuários") ou depois em Configurações → Geral.</li>
+          <li><strong>Dados públicos de satélites:</strong> elementos orbitais da CelesTrak, AMSAT e R4UAB e frequências do SatNOGS são apenas baixados; nenhum dado seu é enviado a esses serviços além do que qualquer acesso pela internet envolve (o endereço IP).</li>
+          <li><strong>Só quando você liga:</strong> envio de telemetria decodificada ao SatNOGS (desligado por padrão, com o seu indicativo); localização aproximada da estação pelo IP no serviço ipwho.is (só depois de você pedir); tela "Apoie o projeto", que lê a configuração assinada publicada em www.pt2vhf.com sem enviar identificador; e o painel web na rede local, que roda no seu próprio computador.</li>
+        </ul>
+        <h2>O que fica só no computador</h2>
+        <p>Configurações (estação, coordenadas, rádio, rotor, satélites escolhidos), logs de CAT e de diagnóstico e gravações ficam em <code>%APPDATA%\PT2VHF\SatTool</code> (Windows) ou <code>~/.config/PT2VHF/SatTool</code> (Linux e macOS); na versão portátil, na pasta <code>data</code> ao lado do programa. O programa nunca envia logs sozinho: o ZIP de log só é criado quando você pede e só sai do computador se você mesmo o enviar.</p>
+        <h2>Alterações no sistema</h2>
+        <p>O instalador do Windows não pede administrador. A tarefa opcional "Preparar RTL-SDR" instala o driver WinUSB só na interface 0 do dongle RTL-SDR e, para isso, coloca um certificado autoassinado (criado só para esse driver) nos repositórios de certificados confiáveis do Windows. Ela nunca roda nas atualizações automáticas.</p>
+        <h2>Exclusão dos seus dados</h2>
+        <p>Desmarque a opção do indicativo para ele deixar de ser atualizado. Para tirar o seu indicativo da lista, peça pelo <a href="/contato">formulário de contato</a>; atendemos em até 30 dias. Desinstalar o programa e apagar a pasta de configurações remove tudo o que ficou no computador.</p>
+        <h2>Contato</h2>
+        <p><a href="/contato">Formulário de contato</a> · <a href="/sat">página do programa</a> · <a href="/sat#code-signing-policy">política de assinatura de código</a>.</p>
+
+        <h2 id="en" lang="en" style="margin-top:48px">Privacy policy — PT2VHF Sat Tool (English)</h2>
+        <div lang="en">
+        <p><em>Last updated: December 12, 2026 (v1.10.0)</em></p>
+        <p>PT2VHF Sat Tool is a free program for Windows, Linux and macOS that tracks amateur radio satellites, corrects Doppler through the radio's CAT port and drives the antenna rotator. It is developed by Alex Rodrigues (PT2VHF). The program has no ads, uses no analytics or tracking SDKs, needs no account, creates no machine identifier and does not sell data.</p>
+        <h3>What the program sends and where</h3>
+        <ul>
+          <li><strong>New version check (www.pt2vhf.com/update.php):</strong> every 15 minutes by default the program asks the site whether there is a new version, sending the product and edition. As with any website, the server receives the IP address and the client name (User-Agent). To count installations per day the site keeps only a keyed hash (HMAC) of these two values, with a random key that is replaced and deleted every day; the IP itself is not stored.</li>
+          <li><strong>Station callsign (optional):</strong> when the option is on, the callsign is sent with the version check for the <a href="/sat#estacoes">public user list</a> on the SAT Tool page, which shows the callsign, the country (from the prefix) and the dates it was first and last seen. Nothing else is sent with it. The option is on by default; untick it during installation ("Share my callsign") or later in Settings → General.</li>
+          <li><strong>Public satellite data:</strong> orbital elements from CelesTrak, AMSAT and R4UAB and frequencies from SatNOGS are only downloaded; none of your data is sent to these services beyond what any internet request involves (the IP address).</li>
+          <li><strong>Only when you turn it on:</strong> upload of decoded telemetry to SatNOGS (off by default, with your callsign); approximate station location by IP through ipwho.is (only after you ask); the "Support the project" screen, which reads the signed configuration published at www.pt2vhf.com without sending any identifier; and the web panel on your local network, which runs on your own computer.</li>
+        </ul>
+        <h3>What stays only on your computer</h3>
+        <p>Settings (station, coordinates, radio, rotator, chosen satellites), CAT and diagnostic logs and recordings are kept in <code>%APPDATA%\PT2VHF\SatTool</code> (Windows) or <code>~/.config/PT2VHF/SatTool</code> (Linux and macOS); in the portable edition, in the <code>data</code> folder next to the program. The program never sends logs on its own: the log ZIP is only created when you ask, and only leaves your computer if you send it yourself.</p>
+        <h3>System changes</h3>
+        <p>The Windows installer does not ask for administrator rights. The optional "Prepare RTL-SDR" task installs the WinUSB driver only on interface 0 of the RTL-SDR dongle and, to do so, places a self-signed certificate (created only for this driver) in the Windows trusted certificate stores. It never runs during automatic updates.</p>
+        <h3>Deleting your data</h3>
+        <p>Turn the callsign option off and it stops being updated. To remove your callsign from the list, ask through the <a href="/contato">contact form</a>; requests are handled within 30 days. Uninstalling the program and deleting the settings folder removes everything kept on your computer.</p>
+        <h3>Contact</h3>
+        <p><a href="/contato">Contact form</a> · <a href="/sat">program page</a> · <a href="/sat#code-signing-policy">code signing policy</a>.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>© <span id="year">2026</span> PT2VHF. Todos os direitos reservados.</p>
+      <p class="mono">73 de PT2VHF</p>
+    </div>
+  </footer>
+  <script src="/assets/js/locales/pt.js?v=20261124-win7"></script>
+  <script src="/assets/js/locales/en.js?v=20261127-sdr108"></script>
+  <script src="/assets/js/locales/es.js?v=20261127-sdr108"></script>
+  <script src="/assets/js/locales/fr.js?v=20261127-sdr108"></script>
+  <script src="/assets/js/locales/de.js?v=20261127-sdr108"></script>
+  <script src="/assets/js/locales/it.js?v=20261127-sdr108"></script>
+  <script src="/assets/js/locales/zh.js?v=20261127-sdr108"></script>
+  <script src="/assets/js/locales/pl.js?v=20261203-i18n14"></script>
+  <script src="/assets/js/locales/ms.js?v=20261203-i18n14"></script>
+  <script src="/assets/js/locales/hu.js?v=20261203-i18n14"></script>
+  <script src="/assets/js/locales/tr.js?v=20261203-i18n14"></script>
+  <script src="/assets/js/locales/cs.js?v=20261203-i18n14"></script>
+  <script src="/assets/js/locales/id.js?v=20261203-i18n14"></script>
+  <script src="/assets/js/locales/th.js?v=20261203-i18n14"></script>
+  <script src="/assets/js/products.js?v=20261129-sdr1010"></script>
+  <script src="/assets/js/contact-data.js?v=20261207-nowa"></script>
+  <script src="/assets/js/main.js?v=20261203-i18n14"></script>
+  <script src="/assets/js/android-play-i18n.js?v=20261207-nowa"></script>
+  <script src="/assets/js/visit.js?v=20261123-stats" defer></script>
+</body>
+</html>
