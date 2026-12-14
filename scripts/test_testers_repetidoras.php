@@ -4,7 +4,7 @@
  * o mail() do PHP grava cada mensagem num arquivo (sendmail_path falso).
  * - indicativo obrigatório; e-mail e indicativo vão para testers-repetidoras.csv;
  * - antes do teste abrir no Google Play: o inscrito recebe só a confirmação e a inscrição fica pendente;
- * - com o teste aberto: o e-mail traz o Google Group, o link "Tornar-se testador" e a loja, sem passo manual.
+ * - com o teste aberto: o e-mail traz o link "Tornar-se testador" e a loja; inclusão manual na Play Console, como nos demais.
  * Uso: php scripts/test_testers_repetidoras.php
  */
 declare(strict_types=1);
@@ -67,13 +67,13 @@ try {
     $loc = post($port, array('product' => 'repetidoras', 'email' => 'tester@example.com', 'call' => 'PY2ABC', 'lang' => 'pt'));
     check($loc === '/repetidoras?testers=dup#testadores', "Repetido deveria dar dup, veio $loc");
 
-    // 4) teste aberto: instruções completas com o grupo, sem passo manual (em outro processo, com o sendmail falso)
+    // 4) teste aberto: instruções do Play (em outro processo, com o sendmail falso)
     $send = static function (string $product, bool $live) use ($public, $sendmail, $box): array {
         array_map('unlink', glob($box . '/*.eml') ?: array());
         $code = 'require ' . var_export($public . '/testers_lib.php', true) . ';'
             . '$app = PT2VHF_TESTERS_APPS[' . var_export($product, true) . '];'
             . ($live ? '$app["instructions"] = true;' : '')
-            . 'if ($app["package"] === "com.pt2vhf.repetidoras" && ($app["group"] !== "pt2vhf-repetidoras-testers" || empty($app["call_required"]))) exit(2);'
+            . 'if ($app["package"] === "com.pt2vhf.repetidoras" && empty($app["call_required"])) exit(2);'
             . 'exit(pt2vhf_testers_mail($app, "tester@example.com", "PY2ABC", "pt") ? 0 : 1);';
         exec(escapeshellarg(PHP_BINARY) . ' -d sendmail_path=' . escapeshellarg($sendmail) . ' -r ' . escapeshellarg($code), $out, $rc);
         check($rc === 0, "Envio das instruções ($product), código $rc");
@@ -81,14 +81,13 @@ try {
     };
     $m = $send('repetidoras', true);
     check(count($m) === 1, 'Uma mensagem de instruções');
-    foreach (array('https://groups.google.com/g/pt2vhf-repetidoras-testers', 'https://play.google.com/apps/testing/com.pt2vhf.repetidoras?hl=pt-BR',
-                   'https://play.google.com/store/apps/details?id=com.pt2vhf.repetidoras', 'Participar do grupo', 'PY2ABC') as $x) {
+    foreach (array('https://play.google.com/apps/testing/com.pt2vhf.repetidoras?hl=pt-BR',
+                   'https://play.google.com/store/apps/details?id=com.pt2vhf.repetidoras', 'Vamos incluir este e-mail', 'PY2ABC') as $x) {
         check(strpos($m[0], $x) !== false, "Instruções sem: $x");
     }
-    check(strpos($m[0], 'Vamos incluir') === false, 'Sem passo manual de inclusão');
-    // os outros apps continuam com a lista de e-mails (passo manual)
+    // o Sonde Finder continua igual
     $m = $send('sonde', false);
-    check(strpos($m[0] ?? '', 'Vamos incluir este e-mail') !== false, 'Sonde Finder mantém o passo manual');
+    check(strpos($m[0] ?? '', 'PT2VHF Sonde Finder: como testar') !== false, 'Sonde Finder mantém as instruções');
     echo "ok\n";
 } finally {
     proc_terminate($proc);

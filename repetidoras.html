@@ -195,10 +195,10 @@
       <div class="container">
         <div class="section-head">
           <h2 id="play-title">Como participar do teste no Google Play</h2>
-          <p>O PT2VHF Repetidoras para Android será distribuído pelo <strong>Google Play</strong>, com atualização pela loja. Antes de liberar o app para todos, o Google exige um <strong>teste fechado</strong>: só instala quem está na lista de testadores. A inclusão é automática, sem esperar por mim.</p>
+          <p>O PT2VHF Repetidoras para Android será distribuído pelo <strong>Google Play</strong>, com atualização pela loja. Antes de liberar o app para todos, o Google exige um <strong>teste fechado</strong>: só instala quem está na lista de testadores.</p>
         </div>
         <h3 id="testadores" class="speed-step"><span class="speed-step-n">Passo 1</span> Cadastre seu indicativo e o e-mail da sua conta Google</h3>
-        <p>Use o e-mail da conta Google que está no seu celular Android (normalmente um @gmail.com). Na hora você recebe por e-mail o link para entrar na lista de testadores e instalar. Android 8 ou mais novo.</p>
+        <p>Use o e-mail da conta Google que está no seu celular Android (normalmente um @gmail.com). Eu incluo você na lista de testadores e você recebe as instruções por e-mail. Android 8 ou mais novo.</p>
         <form class="testers-form" action="/testers.php" method="post" aria-labelledby="testadores">
           <input type="hidden" name="product" value="repetidoras">
           <input type="hidden" name="lang" value="pt">
@@ -215,11 +215,11 @@
         <p style="color: var(--muted); font-size: .9rem;">Seu indicativo e e-mail são usados só para o teste do app no Google Play.
           Veja a <a href="/privacidade">política de privacidade</a>.</p>
 
-        <h3 class="speed-step"><span class="speed-step-n">Passo 2</span> Siga o e-mail e instale pelo Google Play</h3>
+        <h3 class="speed-step"><span class="speed-step-n">Passo 2</span> Entre no teste e instale pelo Google Play</h3>
         <ol class="speed-steps">
-          <li>Abra o e-mail que chegou (veja também a caixa de spam).</li>
-          <li>Com a <strong>mesma conta Google</strong> que você cadastrou, toque no link do grupo de testadores e em <strong>"Participar do grupo"</strong>.</li>
-          <li>Abra o link do teste e toque em <strong>"Torne-se um testador"</strong> (em inglês, "Become a tester").</li>
+          <li>Espere meu e-mail confirmando que você está na lista (pode levar algumas horas; veja também a caixa de spam).</li>
+          <li>No celular, abra o link do teste que vem no e-mail, com a <strong>mesma conta Google</strong> que você cadastrou.</li>
+          <li>Toque em <strong>"Torne-se um testador"</strong> (em inglês, "Become a tester").</li>
           <li>Toque em <strong>"Baixe no Google Play"</strong> e depois em <strong>"Instalar"</strong>.</li>
           <li>Continue no teste por pelo menos <strong>14 dias</strong>: é o que o Google exige para liberar o app para todos.</li>
         </ol>
@@ -235,7 +235,7 @@
     var st = new URLSearchParams(location.search).get('testers');
     var el = document.getElementById('testers-status');
     var msg = {
-      ok: 'Cadastro recebido! Confira seu e-mail (e a caixa de spam) para os próximos passos.',
+      ok: 'Cadastro recebido! Vou incluir você na lista de testadores e você recebe as instruções por e-mail.',
       dup: 'Este e-mail já estava cadastrado. Confira a mensagem que enviamos antes ou fale comigo pelo contato.',
       erro: 'Não deu para cadastrar. Confira o indicativo e o e-mail e tente de novo; se continuar, fale comigo pelo contato.'
     };

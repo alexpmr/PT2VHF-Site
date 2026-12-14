@@ -9,8 +9,8 @@
  * Colunas do CSV: e-mail, indicativo, data UTC e, opcional, data UTC em que foi atendido
  * (convite ou aviso enviado). Linhas atendidas aparecem riscadas.
  * Sem botões na página. Ações por POST (mesma chave), usadas pelo Claude: remove=<e-mail> apaga a linha; done=<e-mails separados por vírgula>
- * marca como atendidos; undone=<e-mail> desmarca; send=1 (só apps com Google Group e teste aberto, como o Repetidoras)
- * envia as instruções do teste a todos os pendentes e marca como atendidos os que foram enviados.
+ * marca como atendidos; undone=<e-mail> desmarca; send=1 (só apps com teste aberto) envia as
+ * instruções do teste a todos os pendentes, já incluídos na Play Console, e marca como atendidos os que foram enviados.
  * ?format=txt devolve texto simples (e-mail,indicativo,data,atendido) para uso em scripts.
  */
 declare(strict_types=1);
@@ -46,7 +46,7 @@ if (($_SERVER['REQUEST_METHOD'] ?? '') === 'POST' && is_file($path)) {
     $done = pt2vhf_testers_emails((string)($_POST['done'] ?? ''));
     $undone = pt2vhf_testers_emails((string)($_POST['undone'] ?? ''));
     $app = PT2VHF_TESTERS_APPS[$appId];
-    $send = !empty($_POST['send']) && !empty($app['group']) && !empty($app['instructions']);
+    $send = !empty($_POST['send']) && !empty($app['instructions']);
     $now = gmdate('Y-m-d\TH:i:s\Z');
     $fh = @fopen($path, 'c+');
     if ($fh && flock($fh, LOCK_EX)) {

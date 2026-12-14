@@ -87,10 +87,7 @@ try {
 
     fseek($fh, 0, SEEK_END);
     // Formato aceito pela Play Console: e-mail na primeira coluna. Indicativo e data ajudam o mantenedor.
-    // Apps com Google Group e teste aberto: a inscrição já nasce atendida (4ª coluna), pois o inscrito entra sozinho.
-    $now = gmdate('Y-m-d\TH:i:s\Z');
-    $auto = !empty($app['group']) && !empty($app['instructions']);
-    fwrite($fh, $email . ',' . $call . ',' . $now . ($auto ? ',' . $now : '') . "\n");
+    fwrite($fh, $email . ',' . $call . ',' . gmdate('Y-m-d\TH:i:s\Z') . "\n");
     fflush($fh);
 
     $limits['ip'][$ipKey] = ($limits['ip'][$ipKey] ?? 0) + 1;
