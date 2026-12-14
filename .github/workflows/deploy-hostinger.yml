@@ -1,0 +1,107 @@
+name: Deploy Hostinger (rsync via SSH)
+# A integração Git da Hostinger clona o repositório inteiro (~38 GB de histórico por causa dos
+# instaladores) e desiste em ~240 s ("clone: Command timed out"). Este workflow publica a árvore
+# atual da main por rsync via SSH, sem depender desse clone.
+#
+# Segredo necessário (Settings → Secrets and variables → Actions):
+#   HOSTINGER_SSH_KEY   chave privada (ed25519) cuja pública está em hPanel → Avançado → Acesso SSH
+# Opcionais (sobrescrevem os valores de hPanel → Acesso SSH): HOSTINGER_SSH_HOST, _PORT, _USER.
+# Sem a chave o workflow só avisa e termina sem erro.
+#
+# Nada é apagado no servidor (sem --delete): arquivos gerados pelo PHP continuam lá.
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+concurrency:
+  group: deploy-hostinger
+  cancel-in-progress: false
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    env:
+      SSH_KEY: ${{ secrets.HOSTINGER_SSH_KEY }}
+      SSH_HOST: ${{ secrets.HOSTINGER_SSH_HOST || '46.202.145.243' }}
+      SSH_PORT: ${{ secrets.HOSTINGER_SSH_PORT || '65002' }}
+      SSH_USER: ${{ secrets.HOSTINGER_SSH_USER || 'u425340634' }}
+      # Impressão digital ED25519 mostrada em hPanel → Acesso SSH
+      HOST_FP: SHA256:lA3jT54ZUqvR6HXriT8o73Z/bIOsPNIf0vPcWUHuGjE
+      REMOTE_DIR: domains/pt2vhf.com/public_html/
+    steps:
+      - name: Segredos configurados?
+        id: cfg
+        run: |
+          if [ -z "$SSH_KEY" ] || [ -z "$SSH_HOST" ] || [ -z "$SSH_USER" ]; then
+            echo "::warning::Segredo HOSTINGER_SSH_KEY ausente; nada publicado."
+            echo "ok=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "ok=true" >> "$GITHUB_OUTPUT"
+          fi
+      - name: Preparar SSH (chave do servidor conferida pela impressão digital)
+        if: steps.cfg.outputs.ok == 'true'
+        run: |
+          set -euo pipefail
+          install -m 700 -d ~/.ssh
+          # Chave colada do Windows pode vir com CRLF/BOM: o OpenSSH recusa ("error in libcrypto").
+          printf '%s\n' "$SSH_KEY" | tr -d '\r' | sed '1s/^\xEF\xBB\xBF//' > ~/.ssh/id_deploy
+          # Colada numa linha só (quebras viraram espaços): remonta o bloco PEM.
+          if [ "$(wc -l < ~/.ssh/id_deploy)" -le 1 ]; then
+            python3 - <<'PY2'
+          import os, re, textwrap
+          p = os.path.expanduser('~/.ssh/id_deploy')
+          t = open(p).read()
+          m = re.search(r'-----BEGIN ([A-Z ]+)-----(.*?)-----END \1-----', t, re.S)
+          if m:
+              body = re.sub(r'\s+', '', m.group(2))
+              open(p, 'w').write('-----BEGIN %s-----\n%s\n-----END %s-----\n' % (m.group(1), '\n'.join(textwrap.wrap(body, 70)), m.group(1)))
+              print('chave remontada a partir de uma linha')
+          PY2
+          fi
+          chmod 600 ~/.ssh/id_deploy
+          # Diagnóstico sem expor a chave: formato e se ela abre sem senha.
+          echo "linhas: $(wc -l < ~/.ssh/id_deploy); bytes: $(wc -c < ~/.ssh/id_deploy); tem BEGIN: $(grep -c 'BEGIN' ~/.ssh/id_deploy || true); parece chave pública: $(grep -c '^ssh-' ~/.ssh/id_deploy || true)"
+          if ! ssh-keygen -y -P '' -f ~/.ssh/id_deploy > /tmp/pub 2>/tmp/err; then
+            echo "::error::A chave em HOSTINGER_SSH_KEY não abre sem senha: $(cat /tmp/err)"
+            if ssh-keygen -y -P '""' -f ~/.ssh/id_deploy >/dev/null 2>&1; then echo "::error::A senha da chave é literalmente \"\" (PowerShell 7). Gere de novo com -N ''."; fi
+            exit 1
+          fi
+          echo "pública correspondente: $(cut -d' ' -f1,2 /tmp/pub)"
+          PORT="${SSH_PORT:-65002}"
+          ssh-keyscan -p "$PORT" -t ed25519 "$SSH_HOST" > /tmp/hostkey 2>/dev/null
+          FP=$(ssh-keygen -lf /tmp/hostkey | awk '{print $2}')
+          if [ "$FP" != "$HOST_FP" ]; then echo "::error::Chave do servidor inesperada: $FP"; exit 1; fi
+          cat /tmp/hostkey >> ~/.ssh/known_hosts
+          printf 'Host hostinger\n  HostName %s\n  Port %s\n  User %s\n  IdentityFile ~/.ssh/id_deploy\n  IdentitiesOnly yes\n  ServerAliveInterval 30\n' \
+            "$SSH_HOST" "$PORT" "$SSH_USER" > ~/.ssh/config
+          ssh -o BatchMode=yes hostinger 'echo conectado: $(pwd)'
+      - uses: actions/checkout@v4
+        if: steps.cfg.outputs.ok == 'true'
+        with:
+          fetch-depth: 1
+      - name: rsync para public_html
+        if: steps.cfg.outputs.ok == 'true'
+        run: |
+          set -euo pipefail
+          # -c compara por conteúdo (o checkout não preserva datas); só o que mudou é enviado.
+          rsync -rlzc --itemize-changes --exclude '.git/' --exclude '.github/' \
+            ./ "hostinger:$REMOTE_DIR" | tee /tmp/rsync.log | tail -n 200
+          echo "Arquivos enviados: $(grep -c '^<f' /tmp/rsync.log || true)"
+      - name: Conferir no ar
+        if: steps.cfg.outputs.ok == 'true'
+        run: |
+          set -euo pipefail
+          sleep 5
+          curl -fsS "https://www.pt2vhf.com/updates.json?nocache=$GITHUB_RUN_ID" -o /tmp/live.json
+          python3 - <<'PY'
+          import json
+          live = json.load(open('/tmp/live.json')); repo = json.load(open('updates.json'))
+          def vers(d):
+              p = d.get('products', d)
+              return {k: v.get('version') for k, v in p.items() if isinstance(v, dict) and 'version' in v}
+          lv, rv = vers(live), vers(repo)
+          diff = {k: (lv.get(k), v) for k, v in rv.items() if lv.get(k) != v}
+          print('no ar:', lv)
+          if diff:
+              print('::warning::updates.json no ar difere do repositório (cache?):', diff)
+          PY

@@ -4,7 +4,7 @@ Site oficial de [www.pt2vhf.com](https://www.pt2vhf.com): divulgação e downloa
 **PT2VHF Prog Tool**, **PT2VHF Prop Tool**, **PT2VHF Mesh Analyzer**, **PT2VHF APRS Client**, **PT2VHF SAT Tool** e **PT2VHF QSL Analyzer**.
 
 É um site estático (HTML, CSS e JavaScript puro, sem etapa de build). O repositório fica em
-`github.com/alexpmr/PT2VHF-Site` e a integração Git da Hostinger publica cada push na branch `main`
+`github.com/alexpmr/PT2VHF-Site` e o workflow `deploy-hostinger.yml` (rsync via SSH) publica cada push na branch `main`
 (veja [Hospedagem na Hostinger](#hospedagem-na-hostinger-atual)).
 
 ## Estrutura
@@ -22,7 +22,7 @@ api/                     Configuração assinada da tela "Apoie o projeto" dos p
 support.html               Página "Apoie o projeto" (PT2VHF Support no navegador; docs/support/README.md)
 assets/js/support*.js    Módulo de contribuições (assinatura Ed25519, chave Pix) e a tela; QR Code Pix em assets/img/pix-qr.webp
 CNAME                    Domínio personalizado (www.pt2vhf.com)
-(deploy)                 Integração Git da Hostinger: cada push na main é publicado
+(deploy)                 .github/workflows/deploy-hostinger.yml: cada push na main vai por rsync/SSH
 ```
 
 ## updates.json: contrato de versões
@@ -130,8 +130,10 @@ com suporte a Range. Para o Prop Tool: `python3 scripts/segment_prop_packages.py
 8. Faça commit e envie: `git pull --rebase origin main && git push origin main`. Outras sessões
    também publicam neste repositório, por isso sempre faça `pull --rebase` antes do push e nunca
    use `push --force` na `main`.
-9. A Hostinger implanta em cerca de um minuto. Confira em hPanel → Sites → pt2vhf.com → Avançado → GIT
-   e teste `https://www.pt2vhf.com/updates.json` e um download.
+9. O workflow "Deploy Hostinger (rsync via SSH)" publica em cerca de 10 minutos (o checkout de 3,7 GB
+   é a parte lenta). Confira o run no GitHub Actions e teste `https://www.pt2vhf.com/updates.json` e um
+   download. A integração Git do hPanel fica pausada: o clone do repositório (~38 GB de histórico)
+   estoura o limite de 240 s da Hostinger.
 
 ## Configuração inicial (uma única vez)
 
