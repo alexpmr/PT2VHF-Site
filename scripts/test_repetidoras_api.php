@@ -70,7 +70,7 @@ try {
     check($s === 200 && count($r['repetidoras']) > 0 && preg_match('/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}\.\d{3}Z$/', $r['agora']), "lista: $s");
     $rep = null;
     foreach ($r['repetidoras'] as $x) if (!$x['removida']) { $rep = $x; break; }
-    check($rep !== null && isset($rep['id'], $rep['num'], $rep['rx'], $rep['tx'], $rep['lat'], $rep['uf']) && array_key_exists('tom', $rep), 'Formato da repetidora');
+    check($rep !== null && isset($rep['num'], $rep['rx'], $rep['tx'], $rep['lat'], $rep['uf']) && array_key_exists('tom', $rep), 'Formato da repetidora');
     $agora = $r['agora'];
     [$s, $r] = api('GET', 'lista.php?desde=' . rawurlencode($agora));
     check($s === 200 && $r['repetidoras'] === array(), 'Incremental sem mudanças vem vazio');
@@ -130,10 +130,12 @@ try {
     // 5) inclusão nasce oculta; admin aprova sozinho
     $nova = array('indicativo' => $A, 'rx' => '144,9' , 'tx' => '145.5', 'lat' => -15.8, 'lon' => -47.9, 'cidade' => 'Brasília', 'uf' => 'df', 'modo' => 'FM');
     [$s, $r] = api('POST', 'incluir.php', $nova, $tA);
-    check($s === 200 && $r['repetidora']['removida'] === true && $r['repetidora']['id'] === "$A-000" && $r['repetidora']['uf'] === 'DF', 'Inclusão pendente: ' . json_encode($r));
+    check($s === 200 && $r['repetidora']['removida'] === true && !isset($r['repetidora']['id']) && $r['repetidora']['indicativo'] === $A && $r['repetidora']['uf'] === 'DF', 'Inclusão pendente: ' . json_encode($r));
     $hid = $r['historico']['historico_id'];
     [$s, $r] = api('POST', 'incluir.php', $nova, $tB);
     check($s === 409 && $r['erro'] === 'existe', 'Inclusão repetida recusada');
+    [$s, $r2] = api('POST', 'incluir.php', array_merge($nova, array('cidade' => 'Taguatinga')), $tB);
+    check($s === 200, 'Mesmo indicativo e frequências em outra cidade é outra repetidora: ' . json_encode($r2));
     [$s, $r] = api('POST', 'confirmar.php', array('historico_id' => $hid, 'concorda' => true), $tD);
     check($s === 200 && $r['historico']['situacao'] === 'aplicada' && $r['repetidora']['removida'] === false, 'Admin aprova: ' . json_encode($r));
 
@@ -147,7 +149,7 @@ try {
     check($s === 200 && $r['historico']['situacao'] === 'rejeitada' && $r['repetidora']['modo'] !== 'DMR', 'Dois "discorda" rejeitam');
 
     // limpeza dos dados de teste
-    $pdo->exec("DELETE FROM repetidoras WHERE codigo = '$A-000'");
+    $pdo->prepare('DELETE FROM repetidoras WHERE indicativo = ?')->execute(array($A));
     foreach (array($A, $B, $C, $D) as $call) {
         foreach (array('confirmacoes', 'historico', 'verificacoes', 'codigos_email') as $t) $pdo->prepare("DELETE FROM $t WHERE indicativo = ?")->execute(array($call));
     }

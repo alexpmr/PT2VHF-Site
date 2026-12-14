@@ -210,7 +210,7 @@ function rep_formato(array $r): array {
     $f = static function ($v) { return $v === null ? null : (float)$v; };
     $data = static function ($v) { return $v === null ? null : str_replace(' ', 'T', (string)$v) . 'Z'; };
     return array(
-        'id' => $r['codigo'], 'num' => (int)$r['id'], 'indicativo' => $r['indicativo'],
+        'num' => (int)$r['id'], 'indicativo' => $r['indicativo'],
         'rx' => (float)$r['rx_estacao'], 'tx' => (float)$r['tx_estacao'], 'satelite' => (int)$r['satelite'] === 1,
         'potencia' => $f($r['potencia_w']), 'altura' => $f($r['altura_m']), 'altitude' => $f($r['altitude_m']),
         'lat' => (float)$r['lat'], 'lon' => (float)$r['lon'], 'cidade' => $r['cidade'], 'uf' => $r['uf'],

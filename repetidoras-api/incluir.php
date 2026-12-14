@@ -22,18 +22,10 @@ $v['cidade'] = $v['cidade'] ?? '';
 $v['satelite'] = $v['satelite'] ?? '0';
 $db = rep_db();
 $db->beginTransaction();
-$st = $db->prepare('SELECT id FROM repetidoras WHERE indicativo = ? AND tx_estacao = ? AND rx_estacao = ? LIMIT 1');
-$st->execute(array($v['indicativo'], $v['tx'], $v['rx']));
-if ($st->fetchColumn() !== false) { $db->rollBack(); rep_erro(409, 'existe', 'Esta repetidora já está cadastrada (mesmo indicativo e frequências).'); }
-// Código no padrão da carga inicial: INDICATIVO-000, -001...
-$st = $db->prepare('SELECT codigo FROM repetidoras WHERE codigo LIKE ? FOR UPDATE');
-$st->execute(array($v['indicativo'] . '-%'));
-$n = 0;
-foreach ($st->fetchAll(PDO::FETCH_COLUMN) as $c) {
-    if (preg_match('/-(\d+)$/', (string)$c, $m)) $n = max($n, (int)$m[1] + 1);
-}
-$codigo = sprintf('%s-%03d', $v['indicativo'], $n);
-$cols = array('codigo' => $codigo, 'criado_por' => $u['indicativo'], 'removida' => '1');
+$st = $db->prepare('SELECT id FROM repetidoras WHERE indicativo = ? AND tx_estacao = ? AND rx_estacao = ? AND uf = ? AND cidade = ? LIMIT 1');
+$st->execute(array($v['indicativo'], $v['tx'], $v['rx'], $v['uf'], $v['cidade']));
+if ($st->fetchColumn() !== false) { $db->rollBack(); rep_erro(409, 'existe', 'Esta repetidora já está cadastrada (mesmo indicativo, frequências, UF e cidade).'); }
+$cols = array('criado_por' => $u['indicativo'], 'removida' => '1');
 foreach ($v as $campo => $valor) $cols[REP_CAMPOS[$campo][0]] = $valor;
 $db->prepare('INSERT INTO repetidoras (`' . implode('`, `', array_keys($cols)) . '`) VALUES (' . implode(', ', array_fill(0, count($cols), '?')) . ')')
    ->execute(array_values($cols));

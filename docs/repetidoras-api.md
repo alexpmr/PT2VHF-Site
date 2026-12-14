@@ -27,7 +27,7 @@ O e-mail do código usa o mesmo SMTP do site (`smtp.env`).
 Mesmo formato do `repetidoras.json` do app, mais os campos da base colaborativa:
 
 ```json
-{"id": "PT2AAA-000", "num": 123, "indicativo": "PT2AAA", "rx": 146.71, "tx": 147.31, "satelite": false,
+{"num": 123, "indicativo": "PT2AAA", "rx": 146.71, "tx": 147.31, "satelite": false,
  "potencia": 50.0, "altura": 30.0, "altitude": 1100.0, "lat": -15.793889, "lon": -47.882778,
  "cidade": "Brasília", "uf": "DF", "modo": "FM", "tom": 88.5, "tom_rx": null, "dcs": null, "obs": null,
  "situacao": "no_ar", "verificada_em": "2026-12-14T18:00:00Z", "removida": false,
@@ -35,7 +35,7 @@ Mesmo formato do `repetidoras.json` do app, mais os campos da base colaborativa:
 ```
 
 `rx`/`tx` são do ponto de vista da estação (Anatel): o radioamador **escuta em `tx`** e **transmite em `rx`**.
-`num` é o id numérico usado nos pedidos; `id` é o código estável do app. `situacao`: `desconhecida`, `no_ar`,
+`num` é o id numérico da repetidora no banco, estável, usado nos pedidos. `situacao`: `desconhecida`, `no_ar`,
 `fora_do_ar` ou `desativada`. `removida: true` = apagar do app.
 
 ## Leitura (sem login)
@@ -64,7 +64,7 @@ Nos pedidos abaixo, mande `Authorization: Bearer <token>` (`401 token` = entrar 
   `tom_rx`, `modo`, `dcs`, `obs`, `rx`, `tx`, `lat`, `lon`, `cidade`, `uf`, `potencia`, `altura`, `altitude`,
   `satelite`, `indicativo`. Para pedir a remoção: `{num, remover: true, comentario?}`.
 - `POST incluir.php {indicativo, rx, tx, lat, lon, uf, cidade?, satelite?, potencia?, altura?, altitude?, modo?, tom?,
-  tom_rx?, dcs?, obs?, comentario?}` → a repetidora nova nasce com `removida: true` e aparece para todos quando aprovada.
+  tom_rx?, dcs?, obs?, comentario?}` → a repetidora nova nasce com `removida: true` e aparece para todos quando aprovada. Se já existe uma com o mesmo indicativo, frequências, UF e cidade, responde `409 existe`.
 - `POST confirmar.php {historico_id, concorda: true|false}` → `{"historico": {..., "sim", "nao"}, "repetidora": {...}}`.
 
 Moderação: sugestão e inclusão ficam `pendente` até **2 outros indicativos** concordarem (vira `aplicada`) ou 2
