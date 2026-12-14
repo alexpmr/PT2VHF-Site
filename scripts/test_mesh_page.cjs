@@ -95,8 +95,10 @@ console.log("Mesh assinatura OK: aviso SignPath nos 14 idiomas, após os downloa
  const pc={window:{}};vm.runInNewContext(prodSrc,pc,{filename:"products.js",timeout:1000});
  const list=pc.window.PT2VHF_PRODUCTS||[];
  const mesh=list.find(p=>p.id==="mesh");
- assert(mesh&&mesh.video&&mesh.video.id==="Pxrysh7hVQg","Mesh: vídeo de apresentação ausente");
- assert(/^[A-Za-z0-9_-]{11}$/.test(mesh.video.id),"ID de vídeo inválido");
+ assert(Array.isArray(mesh.videos),"Mesh: lista de vídeos ausente");
+ assert.deepEqual(Array.from(mesh.videos,v=>v.id),["Pxrysh7hVQg","CGh45gIpDag"],"Mesh: vídeos ou ordem errados");
+ for(const v of mesh.videos){assert(/^[A-Za-z0-9_-]{11}$/.test(v.id),"ID de vídeo inválido");assert(v.title,"Vídeo sem título");}
+ for(const lang of Object.keys(dict)){const t=dict[lang].videoText;assert(t&&t.play&&t.note&&t.open,lang+": textos do vídeo incompletos");}
  assert(main.includes("videoEmbed(p) +"),"Vídeo não renderizado");
  const v=main.indexOf("videoEmbed(p) +"),feat=main.indexOf('<h3 id="recursos">');
  assert(v>0&&v<feat,"Vídeo deve ficar antes das características");

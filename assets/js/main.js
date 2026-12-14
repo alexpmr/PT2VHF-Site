@@ -417,12 +417,20 @@
   // Vídeo de apresentação: só um botão local; o iframe do YouTube (sem cookies) é criado após o clique.
   var VIDEO_ID = /^[A-Za-z0-9_-]{11}$/;
   function videoEmbed(p) {
-    var v = p.video, tx = p.videoText || {};
-    if (!v || !VIDEO_ID.test(v.id || "")) return "";
-    return '<div class="video-embed">' +
-      '<button type="button" class="video-facade" data-video-id="' + esc(v.id) + '" data-video-start="' + (Math.max(0, parseInt(v.start, 10) || 0)) + '" data-video-title="' + esc(v.title || p.name) + '">' +
-      '<span class="video-play" aria-hidden="true"></span><span class="video-label">' + esc(tx.play || v.title || p.name) + "</span></button>" +
-      '<p class="video-note">' + esc(tx.note || "") + ' <a href="https://www.youtube.com/watch?v=' + esc(v.id) + '" rel="noopener">YouTube</a></p>' +
+    var tx = p.videoText || {};
+    var list = (Array.isArray(p.videos) ? p.videos : []).filter(function (v) { return v && VIDEO_ID.test(v.id || ""); });
+    if (!list.length) return "";
+    return '<div class="video-embed' + (list.length > 1 ? " video-embed-multi" : "") + '">' +
+      list.map(function (v) {
+        var title = v.title || p.name;
+        return '<figure class="video-item">' +
+          '<button type="button" class="video-facade" data-video-id="' + esc(v.id) + '" data-video-start="' + (Math.max(0, parseInt(v.start, 10) || 0)) + '" data-video-title="' + esc(title) + '">' +
+          '<span class="video-play" aria-hidden="true"></span><span class="video-title">' + esc(title) + '</span>' +
+          '<span class="video-label">' + esc(tx.play || "") + "</span></button>" +
+          '<figcaption><a href="https://www.youtube.com/watch?v=' + esc(v.id) + '" rel="noopener">' + esc(tx.open || "YouTube") + "</a></figcaption>" +
+          "</figure>";
+      }).join("") +
+      '<p class="video-note">' + esc(tx.note || "") + "</p>" +
       "</div>";
   }
   document.addEventListener("click", function (event) {

@@ -28,7 +28,7 @@ window.PT2VHF_MESH_SITE = {
       "Relatórios e exportação: geração de PDF e CSV para documentação das análises de rede."
     ],
     "historyTitle": "Changelog — últimas 5 versões",
-    "videoText": {"play":"Assistir ao vídeo de apresentação","note":"O vídeo só é carregado do YouTube quando você clica. Abrir no"},
+    "videoText": {"play":"Assistir ao vídeo","note":"Os vídeos só são carregados do YouTube quando você clica.","open":"Abrir no YouTube"},
     "signing": {"label":"Assinatura de código (Windows):","status":"Em implantação: as versões atuais ainda não são assinadas.","policy":"Política de assinatura de código"},
     "historyIntro": "Novidades e correções documentadas no changelog oficial do projeto.",
     "changelog": [
@@ -114,7 +114,7 @@ window.PT2VHF_MESH_SITE = {
       "Reports and exports: PDF and CSV output for documenting network analysis."
     ],
     "historyTitle": "Changelog — last 5 versions",
-    "videoText": {"play":"Watch the overview video","note":"The video loads from YouTube only when you click. Open on"},
+    "videoText": {"play":"Watch the video","note":"Videos load from YouTube only when you click.","open":"Open on YouTube"},
     "signing": {"label":"Code signing (Windows):","status":"Being set up: current releases are not signed yet.","policy":"Code signing policy"},
     "historyIntro": "Updates and fixes documented in the official project changelog.",
     "changelog": [
@@ -200,7 +200,7 @@ window.PT2VHF_MESH_SITE = {
       "Informes y exportación: salida PDF y CSV para documentar el análisis de la red."
     ],
     "historyTitle": "Changelog — últimas 5 versiones",
-    "videoText": {"play":"Ver el vídeo de presentación","note":"El vídeo solo se carga desde YouTube cuando hace clic. Abrir en"},
+    "videoText": {"play":"Ver el vídeo","note":"Los vídeos solo se cargan desde YouTube cuando hace clic.","open":"Abrir en YouTube"},
     "signing": {"label":"Firma de código (Windows):","status":"En implantación: las versiones actuales todavía no están firmadas.","policy":"Política de firma de código"},
     "historyIntro": "Novedades y correcciones del registro oficial del proyecto.",
     "changelog": [
@@ -286,7 +286,7 @@ window.PT2VHF_MESH_SITE = {
       "Rapports : exports PDF et CSV pour documenter l'analyse du réseau."
     ],
     "historyTitle": "Changelog — 5 dernières versions",
-    "videoText": {"play":"Regarder la vidéo de présentation","note":"La vidéo n’est chargée depuis YouTube que lorsque vous cliquez. Ouvrir sur"},
+    "videoText": {"play":"Regarder la vidéo","note":"Les vidéos ne sont chargées depuis YouTube que lorsque vous cliquez.","open":"Ouvrir sur YouTube"},
     "signing": {"label":"Signature de code (Windows) :","status":"En cours de mise en place : les versions actuelles ne sont pas encore signées.","policy":"Politique de signature de code"},
     "historyIntro": "Améliorations et correctifs consignés dans le changelog officiel.",
     "changelog": [
@@ -371,7 +371,7 @@ window.PT2VHF_MESH_SITE = {
       "Berichte: PDF- und CSV-Export zur Dokumentation der Netzanalyse."
     ],
     "historyTitle": "Changelog — letzte 5 Versionen",
-    "videoText": {"play":"Vorstellungsvideo ansehen","note":"Das Video wird erst beim Klicken von YouTube geladen. Öffnen auf"},
+    "videoText": {"play":"Video ansehen","note":"Videos werden erst beim Klicken von YouTube geladen.","open":"Auf YouTube öffnen"},
     "signing": {"label":"Codesignierung (Windows):","status":"Wird eingerichtet: Die aktuellen Versionen sind noch nicht signiert.","policy":"Richtlinie zur Codesignierung"},
     "historyIntro": "Änderungen und Fehlerbehebungen aus dem offiziellen Changelog.",
     "changelog": [
@@ -456,7 +456,7 @@ window.PT2VHF_MESH_SITE = {
       "Report: esportazione PDF e CSV per documentare l'analisi della rete."
     ],
     "historyTitle": "Changelog — ultime 5 versioni",
-    "videoText": {"play":"Guarda il video di presentazione","note":"Il video viene caricato da YouTube solo quando fai clic. Apri su"},
+    "videoText": {"play":"Guarda il video","note":"I video vengono caricati da YouTube solo quando fai clic.","open":"Apri su YouTube"},
     "signing": {"label":"Firma del codice (Windows):","status":"In fase di attivazione: le versioni attuali non sono ancora firmate.","policy":"Politica di firma del codice"},
     "historyIntro": "Novità e correzioni del changelog ufficiale.",
     "changelog": [
@@ -541,7 +541,7 @@ window.PT2VHF_MESH_SITE = {
       "报表：导出 PDF 与 CSV 以记录网络分析结果。"
     ],
     "historyTitle": "更新日志 — 最近 5 个版本",
-    "videoText": {"play":"观看介绍视频","note":"只有在您点击后才会从 YouTube 加载视频。在此打开："},
+    "videoText": {"play":"观看视频","note":"只有在您点击后才会从 YouTube 加载视频。","open":"在 YouTube 上打开"},
     "signing": {"label":"代码签名（Windows）：","status":"正在配置中：当前版本尚未签名。","policy":"代码签名政策"},
     "historyIntro": "根据项目官方更新日志整理的功能与修复。",
     "changelog": [
@@ -626,7 +626,7 @@ window.PT2VHF_MESH_SITE = {
       "Raporty i eksport: wyniki w PDF i CSV do dokumentowania analizy sieci."
     ],
     "historyTitle": "Historia zmian — ostatnie 5 wersji",
-    "videoText": {"play":"Obejrzyj film prezentacyjny","note":"Film jest ładowany z YouTube dopiero po kliknięciu. Otwórz w serwisie"},
+    "videoText": {"play":"Obejrzyj film","note":"Filmy są ładowane z YouTube dopiero po kliknięciu.","open":"Otwórz w YouTube"},
     "signing": {"label":"Podpisywanie kodu (Windows):","status":"W trakcie wdrażania: obecne wersje nie są jeszcze podpisane.","policy":"Zasady podpisywania kodu"},
     "historyIntro": "Aktualizacje i poprawki opisane w oficjalnej historii zmian projektu.",
     "changelog": [
@@ -712,7 +712,7 @@ window.PT2VHF_MESH_SITE = {
       "Laporan dan eksport: output PDF dan CSV untuk mendokumentasikan analisis rangkaian."
     ],
     "historyTitle": "Log perubahan — 5 versi terakhir",
-    "videoText": {"play":"Tonton video pengenalan","note":"Video hanya dimuatkan dari YouTube apabila anda klik. Buka di"},
+    "videoText": {"play":"Tonton video","note":"Video hanya dimuatkan dari YouTube apabila anda klik.","open":"Buka di YouTube"},
     "signing": {"label":"Tandatangan kod (Windows):","status":"Sedang disediakan: versi semasa belum ditandatangani.","policy":"Dasar tandatangan kod"},
     "historyIntro": "Kemas kini dan pembaikan yang didokumenkan dalam log perubahan rasmi projek.",
     "changelog": [
@@ -798,7 +798,7 @@ window.PT2VHF_MESH_SITE = {
       "Jelentések és exportálás: PDF és CSV kimenet a hálózatelemzés dokumentálásához."
     ],
     "historyTitle": "Változásnapló – az utolsó 5 verzió",
-    "videoText": {"play":"Bemutató videó megtekintése","note":"A videó csak kattintásra töltődik be a YouTube-ról. Megnyitás itt:"},
+    "videoText": {"play":"Videó megtekintése","note":"A videók csak kattintásra töltődnek be a YouTube-ról.","open":"Megnyitás a YouTube-on"},
     "signing": {"label":"Kódaláírás (Windows):","status":"Bevezetés alatt: a jelenlegi verziók még nincsenek aláírva.","policy":"Kódaláírási szabályzat"},
     "historyIntro": "A projekt hivatalos változásnaplójában dokumentált frissítések és javítások.",
     "changelog": [
@@ -884,7 +884,7 @@ window.PT2VHF_MESH_SITE = {
       "Raporlar ve dışa aktarmalar: ağ analizini belgelemek için PDF ve CSV çıktısı."
     ],
     "historyTitle": "Değişiklik günlüğü — son 5 sürüm",
-    "videoText": {"play":"Tanıtım videosunu izleyin","note":"Video yalnızca tıkladığınızda YouTube'dan yüklenir. Şurada açın:"},
+    "videoText": {"play":"Videoyu izleyin","note":"Videolar yalnızca tıkladığınızda YouTube'dan yüklenir.","open":"YouTube'da aç"},
     "signing": {"label":"Kod imzalama (Windows):","status":"Kurulum aşamasında: mevcut sürümler henüz imzalı değil.","policy":"Kod imzalama politikası"},
     "historyIntro": "Resmî proje değişiklik günlüğünde belgelenen güncellemeler ve düzeltmeler.",
     "changelog": [
@@ -970,7 +970,7 @@ window.PT2VHF_MESH_SITE = {
       "Přehledy a exporty: výstup do PDF a CSV pro dokumentaci analýzy sítě."
     ],
     "historyTitle": "Historie změn — posledních 5 verzí",
-    "videoText": {"play":"Přehrát představovací video","note":"Video se z YouTube načte až po kliknutí. Otevřít na"},
+    "videoText": {"play":"Přehrát video","note":"Videa se z YouTube načtou až po kliknutí.","open":"Otevřít na YouTube"},
     "signing": {"label":"Podepisování kódu (Windows):","status":"Probíhá zavádění: aktuální verze zatím nejsou podepsané.","policy":"Zásady podepisování kódu"},
     "historyIntro": "Aktualizace a opravy zdokumentované v oficiální historii změn projektu.",
     "changelog": [
@@ -1056,7 +1056,7 @@ window.PT2VHF_MESH_SITE = {
       "Laporan dan ekspor: keluaran PDF dan CSV untuk mendokumentasikan analisis jaringan."
     ],
     "historyTitle": "Catatan perubahan — 5 versi terakhir",
-    "videoText": {"play":"Tonton video pengenalan","note":"Video baru dimuat dari YouTube saat Anda mengklik. Buka di"},
+    "videoText": {"play":"Tonton video","note":"Video baru dimuat dari YouTube saat Anda mengklik.","open":"Buka di YouTube"},
     "signing": {"label":"Penandatanganan kode (Windows):","status":"Sedang disiapkan: versi saat ini belum ditandatangani.","policy":"Kebijakan penandatanganan kode"},
     "historyIntro": "Pembaruan dan perbaikan yang didokumentasikan dalam catatan perubahan resmi proyek.",
     "changelog": [
@@ -1142,7 +1142,7 @@ window.PT2VHF_MESH_SITE = {
       "รายงานและการส่งออก: ผลลัพธ์ PDF และ CSV สำหรับจัดทำเอกสารการวิเคราะห์เครือข่าย"
     ],
     "historyTitle": "บันทึกการเปลี่ยนแปลง — 5 เวอร์ชันล่าสุด",
-    "videoText": {"play":"ดูวิดีโอแนะนำ","note":"วิดีโอจะโหลดจาก YouTube เมื่อคุณคลิกเท่านั้น เปิดบน"},
+    "videoText": {"play":"ดูวิดีโอ","note":"วิดีโอจะโหลดจาก YouTube เมื่อคุณคลิกเท่านั้น","open":"เปิดบน YouTube"},
     "signing": {"label":"การลงนามโค้ด (Windows):","status":"อยู่ระหว่างการตั้งค่า: เวอร์ชันปัจจุบันยังไม่ได้ลงนาม","policy":"นโยบายการลงนามโค้ด"},
     "historyIntro": "การอัปเดตและการแก้ไขที่บันทึกไว้ในบันทึกการเปลี่ยนแปลงอย่างเป็นทางการของโปรเจกต์",
     "changelog": [
