@@ -40,11 +40,18 @@ jobs:
           install -d -m 700 ~/.ssh
           printf '%s\n' "$SSH_KEY" > ~/.ssh/id_ed25519
           chmod 600 ~/.ssh/id_ed25519
-          ssh-keyscan -p "$SSH_PORT" -t ed25519 "$SSH_HOST" > /tmp/kh 2>/dev/null
+          echo "Lendo a chave do servidor $SSH_HOST:$SSH_PORT"
+          ok=0
+          for i in 1 2 3; do
+            if ssh-keyscan -T 20 -p "$SSH_PORT" -t ed25519 "$SSH_HOST" > /tmp/kh && [ -s /tmp/kh ]; then ok=1; break; fi
+            echo "Tentativa $i sem resposta"; sleep 5
+          done
+          [ "$ok" = 1 ] || { echo "Servidor SSH não respondeu (porta $SSH_PORT)"; exit 1; }
           fp=$(ssh-keygen -lf /tmp/kh | awk '{print $2}')
+          echo "Impressão digital: $fp"
           [ "$fp" = "$HOST_FP" ] || { echo "Impressão digital do servidor não confere: $fp"; exit 1; }
           sed "s/^\[\?$SSH_HOST\]\?:\?[0-9]* /[$SSH_HOST]:$SSH_PORT /" /tmp/kh > ~/.ssh/known_hosts
-          ssh -p "$SSH_PORT" -o StrictHostKeyChecking=yes "$SSH_USER@$SSH_HOST" \
+          ssh -p "$SSH_PORT" -o StrictHostKeyChecking=yes -o BatchMode=yes -o ConnectTimeout=30 "$SSH_USER@$SSH_HOST" \
             "test -f $REMOTE_DIR/updates.json && echo 'public_html encontrado'"
       - name: rsync
         run: |
