@@ -48,7 +48,8 @@ jobs:
         run: |
           set -euo pipefail
           install -m 700 -d ~/.ssh
-          printf '%s\n' "$SSH_KEY" > ~/.ssh/id_deploy
+          # Chave colada do Windows pode vir com CRLF/BOM: o OpenSSH recusa ("error in libcrypto").
+          printf '%s\n' "$SSH_KEY" | tr -d '\r' | sed '1s/^\xEF\xBB\xBF//' > ~/.ssh/id_deploy
           chmod 600 ~/.ssh/id_deploy
           PORT="${SSH_PORT:-65002}"
           ssh-keyscan -p "$PORT" -t ed25519 "$SSH_HOST" > /tmp/hostkey 2>/dev/null
