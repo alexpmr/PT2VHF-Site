@@ -46,9 +46,22 @@ jobs:
           install -m 700 -d ~/.ssh
           # Chave colada do Windows pode vir com CRLF/BOM: o OpenSSH recusa ("error in libcrypto").
           printf '%s\n' "$SSH_KEY" | tr -d '\r' | sed '1s/^\xEF\xBB\xBF//' > ~/.ssh/id_deploy
+          # Colada numa linha só (quebras viraram espaços): remonta o bloco PEM.
+          if [ "$(wc -l < ~/.ssh/id_deploy)" -le 1 ]; then
+            python3 - <<'PY2'
+          import os, re, textwrap
+          p = os.path.expanduser('~/.ssh/id_deploy')
+          t = open(p).read()
+          m = re.search(r'-----BEGIN ([A-Z ]+)-----(.*?)-----END \1-----', t, re.S)
+          if m:
+              body = re.sub(r'\s+', '', m.group(2))
+              open(p, 'w').write('-----BEGIN %s-----\n%s\n-----END %s-----\n' % (m.group(1), '\n'.join(textwrap.wrap(body, 70)), m.group(1)))
+              print('chave remontada a partir de uma linha')
+          PY2
+          fi
           chmod 600 ~/.ssh/id_deploy
           # Diagnóstico sem expor a chave: formato e se ela abre sem senha.
-          echo "linhas: $(wc -l < ~/.ssh/id_deploy); 1ª: $(head -1 ~/.ssh/id_deploy); última: $(tail -1 ~/.ssh/id_deploy)"
+          echo "linhas: $(wc -l < ~/.ssh/id_deploy)"
           if ! ssh-keygen -y -P '' -f ~/.ssh/id_deploy > /tmp/pub 2>/tmp/err; then
             echo "::error::A chave em HOSTINGER_SSH_KEY não abre sem senha: $(cat /tmp/err)"
             if ssh-keygen -y -P '""' -f ~/.ssh/id_deploy >/dev/null 2>&1; then echo "::error::A senha da chave é literalmente \"\" (PowerShell 7). Gere de novo com -N ''."; fi
