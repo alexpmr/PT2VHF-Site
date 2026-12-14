@@ -32,7 +32,7 @@ jobs:
             if (!pt2vhf_sonde_is_about("sonde", "x")) exit(5);
             echo "ok\n";'
   repetidoras-api:
-    # API do Repetidoras (api/repetidoras) contra um MariaDB de teste.
+    # API do Repetidoras (repetidoras-api) contra um MariaDB de teste.
     runs-on: ubuntu-latest
     services:
       mariadb:

@@ -1,6 +1,6 @@
 <?php
 /**
- * API do PT2VHF Repetidoras (api/repetidoras/*.php) contra um MySQL/MariaDB de teste, sem SMTP (o mail() do PHP grava as
+ * API do PT2VHF Repetidoras (repetidoras-api/*.php) contra um MySQL/MariaDB de teste, sem SMTP (o mail() do PHP grava as
  * mensagens num arquivo). O banco precisa ter o esquema de alexpmr/repetidoras (banco/esquema.sql) e pelo menos uma
  * repetidora. Conexão pelas variáveis DB_HOST (host:porta), DB_NAME, DB_USER e DB_PASSWORD.
  * Uso: DB_HOST=127.0.0.1:3306 DB_NAME=rep DB_USER=rep DB_PASSWORD=... php scripts/test_repetidoras_api.php
@@ -16,9 +16,9 @@ $tmp = sys_get_temp_dir() . '/pt2vhf-rep-api-' . getmypid();
 $public = $tmp . '/public_html';
 $private = $tmp . '/pt2vhf-private-data';
 $box = $tmp . '/mails';
-foreach (array($public . '/api/repetidoras', $private, $box) as $d) check(@mkdir($d, 0700, true) || is_dir($d), "Criar $d");
+foreach (array($public . '/repetidoras-api', $private, $box) as $d) check(@mkdir($d, 0700, true) || is_dir($d), "Criar $d");
 copy($root . '/mail_lib.php', $public . '/mail_lib.php');
-foreach (glob($root . '/api/repetidoras/*.php') as $f) copy($f, $public . '/api/repetidoras/' . basename($f));
+foreach (glob($root . '/repetidoras-api/*.php') as $f) copy($f, $public . '/repetidoras-api/' . basename($f));
 // Credenciais pelo arquivo privado (como na Hostinger), não pelo ambiente do servidor de teste.
 file_put_contents($private . '/repetidoras-db.env', "# teste\nDB_HOST=" . getenv('DB_HOST') . "\nDB_NAME=" . getenv('DB_NAME')
     . "\nDB_USER=" . getenv('DB_USER') . "\nDB_PASSWORD='" . getenv('DB_PASSWORD') . "'\n");
@@ -38,7 +38,7 @@ function api(string $metodo, string $caminho, ?array $corpo = null, string $toke
     $h = "Content-Type: application/json\r\n" . ($token !== '' ? "Authorization: Bearer $token\r\n" : '');
     $ctx = stream_context_create(array('http' => array('method' => $metodo, 'ignore_errors' => true, 'header' => $h,
         'content' => $corpo === null ? '' : json_encode($corpo))));
-    $raw = (string)@file_get_contents("http://127.0.0.1:$port/api/repetidoras/$caminho", false, $ctx);
+    $raw = (string)@file_get_contents("http://127.0.0.1:$port/repetidoras-api/$caminho", false, $ctx);
     preg_match('#^HTTP/\S+ (\d+)#', $http_response_header[0] ?? '', $m);
     return array((int)($m[1] ?? 0), json_decode($raw, true));
 }

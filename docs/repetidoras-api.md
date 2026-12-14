@@ -1,6 +1,6 @@
 # API do PT2VHF Repetidoras
 
-Base: `https://www.pt2vhf.com/api/repetidoras/`. Respostas em JSON (UTF-8), datas em UTC no formato
+Base: `https://www.pt2vhf.com/repetidoras-api/`. Respostas em JSON (UTF-8), datas em UTC no formato
 `AAAA-MM-DDTHH:MM:SS.mmmZ`. Erro: HTTP 4xx/5xx com `{"erro": "<código>", "mensagem": "<texto para o usuário>"}`.
 Os pedidos POST aceitam JSON (`Content-Type: application/json`) ou formulário.
 

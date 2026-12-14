@@ -11,7 +11,7 @@
  * Formato das respostas: JSON. Erro = HTTP 4xx/5xx com {"erro": "<código>", "mensagem": "<texto>"}.
  */
 declare(strict_types=1);
-require_once dirname(__DIR__, 2) . '/mail_lib.php';
+require_once dirname(__DIR__) . '/mail_lib.php';
 
 const REP_DB_KEYS = array('DB_HOST', 'DB_NAME', 'DB_USER', 'DB_PASSWORD');
 const REP_CODIGO_VALIDADE_MIN = 15;
