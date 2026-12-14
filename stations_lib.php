@@ -15,7 +15,7 @@
  */
 declare(strict_types=1);
 
-const PT2VHF_STATION_PRODUCTS = array('sat', 'aprs-android', 'aprs');
+const PT2VHF_STATION_PRODUCTS = array('sat', 'aprs-android', 'aprs', 'repetidoras');
 const PT2VHF_STATION_NEW_PER_IP_DAY = 10;   // indicativos novos por IP por dia
 const PT2VHF_STATION_NEW_PER_DAY = 300;     // indicativos novos por dia, total
 const PT2VHF_STATION_MAX = 50000;           // teto de registros por produto

@@ -1,0 +1,78 @@
+# API do PT2VHF Repetidoras
+
+Base: `https://www.pt2vhf.com/api/repetidoras/`. Respostas em JSON (UTF-8), datas em UTC no formato
+`AAAA-MM-DDTHH:MM:SS.mmmZ`. Erro: HTTP 4xx/5xx com `{"erro": "<código>", "mensagem": "<texto para o usuário>"}`.
+Os pedidos POST aceitam JSON (`Content-Type: application/json`) ou formulário.
+
+O banco é o MySQL `u425340634_repetidoras` da Hostinger, com o esquema de `alexpmr/repetidoras` (`banco/esquema.sql`).
+O registro do indicativo de quem usa o app é à parte: `update.php?product=repetidoras&call=INDICATIVO`, como nos
+outros apps (lista em `stations.php?product=repetidoras`).
+
+## Configuração no servidor (uma vez)
+
+No Gerenciador de arquivos do hPanel, crie `pt2vhf-private-data/repetidoras-db.env` na pasta **acima** do
+`public_html` (a mesma do `smtp.env`). A senha nunca vai para o repositório.
+
+```
+DB_HOST=localhost
+DB_NAME=u425340634_repetidoras
+DB_USER=u425340634_repetidoras
+DB_PASSWORD=<senha do usuário do banco>
+```
+
+O e-mail do código usa o mesmo SMTP do site (`smtp.env`).
+
+## Repetidora
+
+Mesmo formato do `repetidoras.json` do app, mais os campos da base colaborativa:
+
+```json
+{"id": "PT2AAA-000", "num": 123, "indicativo": "PT2AAA", "rx": 146.71, "tx": 147.31, "satelite": false,
+ "potencia": 50.0, "altura": 30.0, "altitude": 1100.0, "lat": -15.793889, "lon": -47.882778,
+ "cidade": "Brasília", "uf": "DF", "modo": "FM", "tom": 88.5, "tom_rx": null, "dcs": null, "obs": null,
+ "situacao": "no_ar", "verificada_em": "2026-12-14T18:00:00Z", "removida": false,
+ "atualizado_em": "2026-12-14T18:00:00.123Z"}
+```
+
+`rx`/`tx` são do ponto de vista da estação (Anatel): o radioamador **escuta em `tx`** e **transmite em `rx`**.
+`num` é o id numérico usado nos pedidos; `id` é o código estável do app. `situacao`: `desconhecida`, `no_ar`,
+`fora_do_ar` ou `desativada`. `removida: true` = apagar do app.
+
+## Leitura (sem login)
+
+- `GET lista.php` → `{"agora": "...", "repetidoras": [...]}` com todas.
+- `GET lista.php?desde=<agora da última resposta>` → só as alteradas depois (sincronização incremental). O app guarda
+  o `agora` de cada resposta e manda na próxima.
+- `GET pendentes.php[?num=123]` → `{"pendentes": [{historico_id, num, acao, campo, valor_antigo, valor_novo,
+  indicativo, comentario, criado_em, sim, nao, repetidora}]}`: sugestões aguardando confirmação.
+
+## Login: indicativo + código por e-mail
+
+1. `POST pedir_codigo.php {indicativo, email}` → `{"ok": true, "expira_em_min": 15}`. Envia um código de 6 dígitos.
+   Se o indicativo já tem e-mail confirmado, só aceita o mesmo e-mail (`409 email_diferente`). Limites: 3 códigos por
+   indicativo e 10 por IP por hora (`429 limite`).
+2. `POST confirmar_codigo.php {indicativo, codigo}` → `{"token": "<64 hex>", "indicativo": "...", "papel": "usuario"}`.
+   Até 5 tentativas por código (`codigo_errado`, `codigo_expirado`). Um login novo desconecta o aparelho anterior.
+
+Nos pedidos abaixo, mande `Authorization: Bearer <token>` (`401 token` = entrar de novo).
+
+## Contribuições (com login)
+
+- `POST verificar.php {num, resultado: "no_ar"|"fora_do_ar", tom_usado?, comentario?, lat?, lon?}` →
+  `{"ok": true, "repetidora": {...}}`. Vale na hora. Um relato por repetidora e indicativo a cada 10 minutos.
+- `POST sugerir.php {num, campo, valor, comentario?}` → `{"historico": {...}, "repetidora": {...}}`. Campos: `tom`,
+  `tom_rx`, `modo`, `dcs`, `obs`, `rx`, `tx`, `lat`, `lon`, `cidade`, `uf`, `potencia`, `altura`, `altitude`,
+  `satelite`, `indicativo`. Para pedir a remoção: `{num, remover: true, comentario?}`.
+- `POST incluir.php {indicativo, rx, tx, lat, lon, uf, cidade?, satelite?, potencia?, altura?, altitude?, modo?, tom?,
+  tom_rx?, dcs?, obs?, comentario?}` → a repetidora nova nasce com `removida: true` e aparece para todos quando aprovada.
+- `POST confirmar.php {historico_id, concorda: true|false}` → `{"historico": {..., "sim", "nao"}, "repetidora": {...}}`.
+
+Moderação: sugestão e inclusão ficam `pendente` até **2 outros indicativos** concordarem (vira `aplicada`) ou 2
+discordarem (`rejeitada`). Quem sugeriu não confirma a própria. Usuário com `papel` `moderador` ou `admin` (definido
+no phpMyAdmin, tabela `usuarios`) aplica na hora o que sugere e decide sozinho uma confirmação. Toda mudança aplicada
+atualiza `atualizado_em`, então chega aos apps na próxima sincronização incremental.
+
+## Teste
+
+`scripts/test_repetidoras_api.php` roda todo o fluxo contra um MariaDB de teste (job `repetidoras-api` do workflow
+de PHP).
