@@ -61,7 +61,7 @@ jobs:
           fi
           chmod 600 ~/.ssh/id_deploy
           # Diagnóstico sem expor a chave: formato e se ela abre sem senha.
-          echo "linhas: $(wc -l < ~/.ssh/id_deploy)"
+          echo "linhas: $(wc -l < ~/.ssh/id_deploy); bytes: $(wc -c < ~/.ssh/id_deploy); tem BEGIN: $(grep -c 'BEGIN' ~/.ssh/id_deploy || true); parece chave pública: $(grep -c '^ssh-' ~/.ssh/id_deploy || true)"
           if ! ssh-keygen -y -P '' -f ~/.ssh/id_deploy > /tmp/pub 2>/tmp/err; then
             echo "::error::A chave em HOSTINGER_SSH_KEY não abre sem senha: $(cat /tmp/err)"
             if ssh-keygen -y -P '""' -f ~/.ssh/id_deploy >/dev/null 2>&1; then echo "::error::A senha da chave é literalmente \"\" (PowerShell 7). Gere de novo com -N ''."; fi
