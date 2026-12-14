@@ -39,10 +39,6 @@ jobs:
           else
             echo "ok=true" >> "$GITHUB_OUTPUT"
           fi
-      - uses: actions/checkout@v4
-        if: steps.cfg.outputs.ok == 'true'
-        with:
-          fetch-depth: 1
       - name: Preparar SSH (chave do servidor conferida pela impressão digital)
         if: steps.cfg.outputs.ok == 'true'
         run: |
@@ -51,6 +47,14 @@ jobs:
           # Chave colada do Windows pode vir com CRLF/BOM: o OpenSSH recusa ("error in libcrypto").
           printf '%s\n' "$SSH_KEY" | tr -d '\r' | sed '1s/^\xEF\xBB\xBF//' > ~/.ssh/id_deploy
           chmod 600 ~/.ssh/id_deploy
+          # Diagnóstico sem expor a chave: formato e se ela abre sem senha.
+          echo "linhas: $(wc -l < ~/.ssh/id_deploy); 1ª: $(head -1 ~/.ssh/id_deploy); última: $(tail -1 ~/.ssh/id_deploy)"
+          if ! ssh-keygen -y -P '' -f ~/.ssh/id_deploy > /tmp/pub 2>/tmp/err; then
+            echo "::error::A chave em HOSTINGER_SSH_KEY não abre sem senha: $(cat /tmp/err)"
+            if ssh-keygen -y -P '""' -f ~/.ssh/id_deploy >/dev/null 2>&1; then echo "::error::A senha da chave é literalmente \"\" (PowerShell 7). Gere de novo com -N ''."; fi
+            exit 1
+          fi
+          echo "pública correspondente: $(cut -d' ' -f1,2 /tmp/pub)"
           PORT="${SSH_PORT:-65002}"
           ssh-keyscan -p "$PORT" -t ed25519 "$SSH_HOST" > /tmp/hostkey 2>/dev/null
           FP=$(ssh-keygen -lf /tmp/hostkey | awk '{print $2}')
@@ -58,6 +62,11 @@ jobs:
           cat /tmp/hostkey >> ~/.ssh/known_hosts
           printf 'Host hostinger\n  HostName %s\n  Port %s\n  User %s\n  IdentityFile ~/.ssh/id_deploy\n  IdentitiesOnly yes\n  ServerAliveInterval 30\n' \
             "$SSH_HOST" "$PORT" "$SSH_USER" > ~/.ssh/config
+          ssh -o BatchMode=yes hostinger 'echo conectado: $(pwd)'
+      - uses: actions/checkout@v4
+        if: steps.cfg.outputs.ok == 'true'
+        with:
+          fetch-depth: 1
       - name: rsync para public_html
         if: steps.cfg.outputs.ok == 'true'
         run: |
