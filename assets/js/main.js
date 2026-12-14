@@ -414,6 +414,41 @@
       esc(s.policy) + "</a>.</p>";
   }
 
+  // Vídeo de apresentação: só um botão local; o iframe do YouTube (sem cookies) é criado após o clique.
+  var VIDEO_ID = /^[A-Za-z0-9_-]{11}$/;
+  function videoEmbed(p) {
+    var tx = p.videoText || {};
+    var list = (Array.isArray(p.videos) ? p.videos : []).filter(function (v) { return v && VIDEO_ID.test(v.id || ""); });
+    if (!list.length) return "";
+    return '<div class="video-embed' + (list.length > 1 ? " video-embed-multi" : "") + '">' +
+      list.map(function (v) {
+        var title = v.title || p.name;
+        return '<figure class="video-item">' +
+          '<button type="button" class="video-facade" data-video-id="' + esc(v.id) + '" data-video-start="' + (Math.max(0, parseInt(v.start, 10) || 0)) + '" data-video-title="' + esc(title) + '">' +
+          '<span class="video-play" aria-hidden="true"></span><span class="video-title">' + esc(title) + '</span>' +
+          '<span class="video-label">' + esc(tx.play || "") + "</span></button>" +
+          '<figcaption><a href="https://www.youtube.com/watch?v=' + esc(v.id) + '" rel="noopener">' + esc(tx.open || "YouTube") + "</a></figcaption>" +
+          "</figure>";
+      }).join("") +
+      '<p class="video-note">' + esc(tx.note || "") + "</p>" +
+      "</div>";
+  }
+  document.addEventListener("click", function (event) {
+    var b = event.target.closest ? event.target.closest("button.video-facade") : null;
+    if (!b) return;
+    var id = b.getAttribute("data-video-id") || "";
+    if (!VIDEO_ID.test(id)) return;
+    var start = Math.max(0, parseInt(b.getAttribute("data-video-start"), 10) || 0);
+    var frame = document.createElement("iframe");
+    frame.src = "https://www.youtube-nocookie.com/embed/" + id + "?autoplay=1&rel=0" + (start ? "&start=" + start : "");
+    frame.title = b.getAttribute("data-video-title") || "";
+    frame.allow = "autoplay; encrypted-media; picture-in-picture; fullscreen";
+    frame.allowFullscreen = true;
+    frame.referrerPolicy = "strict-origin-when-cross-origin";
+    b.replaceWith(frame);
+    frame.focus();
+  });
+
   function meshChangelog(p) {
     if (!Array.isArray(p.changelog) || !p.changelog.length) return "";
     var rows=p.changelog.slice(0,5).map(function (entry) {
@@ -693,6 +728,7 @@
           '<div class="program-body' + (aside ? "" : " no-aside") + '">' +
           '<div class="program-main">' +
           '<div class="description">' + paragraphs.map(function (t) { return "<p>" + esc(t) + "</p>"; }).join("") + "</div>" +
+          videoEmbed(p) +
           (p.id === "prop" ? "" :
             '<h3 id="recursos">' + esc(t("featuresTitle")) + '</h3>' +
             '<ul class="features">' +
