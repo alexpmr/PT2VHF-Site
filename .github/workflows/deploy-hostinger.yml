@@ -3,17 +3,16 @@ name: Deploy Hostinger (rsync via SSH)
 # instaladores) e desiste em ~240 s ("clone: Command timed out"). Este workflow publica a árvore
 # atual da main por rsync via SSH, sem depender desse clone.
 #
-# Segredos necessários (Settings → Secrets and variables → Actions):
+# Segredo necessário (Settings → Secrets and variables → Actions):
 #   HOSTINGER_SSH_KEY   chave privada (ed25519) cuja pública está em hPanel → Avançado → Acesso SSH
-#   HOSTINGER_SSH_HOST  IP do SSH (hPanel → Acesso SSH)
-#   HOSTINGER_SSH_PORT  porta (65002)
-#   HOSTINGER_SSH_USER  usuário (u…)
-# Sem eles o workflow só avisa e termina sem erro.
+# Opcionais (sobrescrevem os valores de hPanel → Acesso SSH): HOSTINGER_SSH_HOST, _PORT, _USER.
+# Sem a chave o workflow só avisa e termina sem erro.
 #
 # Nada é apagado no servidor (sem --delete): arquivos gerados pelo PHP continuam lá.
 on:
   push:
-    branches: [main]
+    # O branch do PR fica só até o primeiro teste; sai antes do merge.
+    branches: [main, claude/project-thread-xkpp98]
   workflow_dispatch:
 concurrency:
   group: deploy-hostinger
@@ -24,9 +23,9 @@ jobs:
     timeout-minutes: 60
     env:
       SSH_KEY: ${{ secrets.HOSTINGER_SSH_KEY }}
-      SSH_HOST: ${{ secrets.HOSTINGER_SSH_HOST }}
-      SSH_PORT: ${{ secrets.HOSTINGER_SSH_PORT }}
-      SSH_USER: ${{ secrets.HOSTINGER_SSH_USER }}
+      SSH_HOST: ${{ secrets.HOSTINGER_SSH_HOST || '46.202.145.243' }}
+      SSH_PORT: ${{ secrets.HOSTINGER_SSH_PORT || '65002' }}
+      SSH_USER: ${{ secrets.HOSTINGER_SSH_USER || 'u425340634' }}
       # Impressão digital ED25519 mostrada em hPanel → Acesso SSH
       HOST_FP: SHA256:lA3jT54ZUqvR6HXriT8o73Z/bIOsPNIf0vPcWUHuGjE
       REMOTE_DIR: domains/pt2vhf.com/public_html/
@@ -35,7 +34,7 @@ jobs:
         id: cfg
         run: |
           if [ -z "$SSH_KEY" ] || [ -z "$SSH_HOST" ] || [ -z "$SSH_USER" ]; then
-            echo "::warning::Segredos HOSTINGER_SSH_* ausentes; nada publicado."
+            echo "::warning::Segredo HOSTINGER_SSH_KEY ausente; nada publicado."
             echo "ok=false" >> "$GITHUB_OUTPUT"
           else
             echo "ok=true" >> "$GITHUB_OUTPUT"
