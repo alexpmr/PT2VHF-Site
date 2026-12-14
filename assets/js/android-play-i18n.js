@@ -4,11 +4,12 @@
   var PLAY = "https://play.google.com/intl/en_us/badges/static/images/badges/";
   var T = {
     pt: {
+      videoTitle: "Veja o app em ação", videoIntro: "Um passeio pelo PT2VHF APRS Client para Android: mapa, estações, mensagens, beacon e conexão com o rádio.", videoLink: "Assistir no YouTube", videoFrameTitle: "Vídeo de apresentação do PT2VHF APRS Client para Android",
       badge: "pt-br", badgeAlt: "Disponível no Google Play",
       heroNotice: 'Novidade: daqui para frente o app se chama <strong>PT2VHF APRS Client</strong> e as novas versões para Android serão distribuídas somente pelo <strong>Google Play</strong>. Cadastre-se abaixo para testar antes de todos.',
       playTitle: "Disponível no Google Play (teste fechado)",
       playIntro: "As versões do PT2VHF APRS Client para Android agora são distribuídas somente pelo <strong>Google Play</strong>, com atualização automática pela loja. O app está em teste fechado: se o seu e-mail já está na lista de testadores, toque no selo, entre como testador e instale pela Play Store. Se ainda não está, cadastre-se abaixo. Quem já usa o APK pode instalar a versão da loja por cima, sem perder as configurações.",
-      playNote: "Algum problema para instalar ou entrar no teste? Fale comigo pelo <a href=\"https://wa.me/5561984023634\" target=\"_blank\" rel=\"noopener\">WhatsApp (+55 61 98402 3634)</a> ou pelo e-mail <a href=\"mailto:alexpmr@gmail.com\">alexpmr@gmail.com</a>.",
+      playNote: "Algum problema para instalar ou entrar no teste? Fale comigo pelo <a href=\"/contato\">formulário de contato</a> ou pelo e-mail <a href=\"mailto:alexpmr@gmail.com\">alexpmr@gmail.com</a>.",
       testersTitle: "Quero testar as novas versões",
       testersIntro: "O Google Play exige um teste fechado antes de liberar o app para todos. Deixe seu e-mail (de preferência o da sua conta Google, usada no Play) e eu incluo você na lista de testadores.",
       emailLabel: "E-mail da conta Google", callLabel: "Indicativo (opcional)", submit: "Quero testar",
@@ -26,11 +27,12 @@
       creditsText: "Obrigado a quem testa, sugere melhorias e apoia o PT2VHF APRS Client. Colaboradores: <strong>PU2PYC, PP5AU, PU2MUS, PP5PK e PY6TL</strong>. Apoiador: <strong>PY4XV</strong>."
     },
     en: {
+      videoTitle: "See the app in action", videoIntro: "A tour of PT2VHF APRS Client for Android: map, stations, messages, beacon and radio connection.", videoLink: "Watch on YouTube", videoFrameTitle: "PT2VHF APRS Client for Android overview video",
       badge: "en", badgeAlt: "Get it on Google Play",
       heroNotice: 'New: from now on the app is called <strong>PT2VHF APRS Client</strong> and new Android versions will be distributed only through <strong>Google Play</strong>. Sign up below to test them first.',
       playTitle: "Available on Google Play (closed test)",
       playIntro: "PT2VHF APRS Client for Android is now distributed only through <strong>Google Play</strong>, with automatic updates from the store. The app is in a closed test: if your e-mail is already on the tester list, tap the badge, become a tester and install it from the Play Store. If not, sign up below. If you already use the APK, the store version installs over it and keeps your settings.",
-      playNote: "Any trouble installing or joining the test? Contact me on <a href=\"https://wa.me/5561984023634\" target=\"_blank\" rel=\"noopener\">WhatsApp (+55 61 98402 3634)</a> or by e-mail at <a href=\"mailto:alexpmr@gmail.com\">alexpmr@gmail.com</a>.",
+      playNote: "Any trouble installing or joining the test? Contact me through the <a href=\"/contato\">contact form</a> or by e-mail at <a href=\"mailto:alexpmr@gmail.com\">alexpmr@gmail.com</a>.",
       testersTitle: "I want to test new versions",
       testersIntro: "Google Play requires a closed test before releasing the app to everyone. Leave your e-mail (preferably the one of the Google account you use on Play) and I will add you to the tester list.",
       emailLabel: "Google account e-mail", callLabel: "Callsign (optional)", submit: "I want to test",
@@ -48,11 +50,12 @@
       creditsText: "Thanks to everyone who tests, suggests improvements and supports PT2VHF APRS Client. Contributors: <strong>PU2PYC, PP5AU, PU2MUS, PP5PK and PY6TL</strong>. Supporter: <strong>PY4XV</strong>."
     },
     es: {
+      videoTitle: "Mira la app en acción", videoIntro: "Un recorrido por PT2VHF APRS Client para Android: mapa, estaciones, mensajes, baliza y conexión con la radio.", videoLink: "Ver en YouTube", videoFrameTitle: "Vídeo de presentación de PT2VHF APRS Client para Android",
       badge: "es", badgeAlt: "Disponible en Google Play",
       heroNotice: 'Novedad: a partir de ahora la app se llama <strong>PT2VHF APRS Client</strong> y las nuevas versiones para Android se distribuirán solo a través de <strong>Google Play</strong>. Regístrate abajo para probarlas antes que nadie.',
       playTitle: "Disponible en Google Play (prueba cerrada)",
       playIntro: "PT2VHF APRS Client para Android ahora se distribuye solo a través de <strong>Google Play</strong>, con actualización automática desde la tienda. La app está en prueba cerrada: si tu correo ya está en la lista de testers, toca la insignia, hazte tester e instálala desde Play Store. Si no lo está, regístrate abajo. Si ya usas el APK, la versión de la tienda se instala encima sin perder la configuración.",
-      playNote: "¿Algún problema para instalar o entrar en la prueba? Escríbeme por <a href=\"https://wa.me/5561984023634\" target=\"_blank\" rel=\"noopener\">WhatsApp (+55 61 98402 3634)</a> o al correo <a href=\"mailto:alexpmr@gmail.com\">alexpmr@gmail.com</a>.",
+      playNote: "¿Algún problema para instalar o entrar en la prueba? Escríbeme por el <a href=\"/contato\">formulario de contacto</a> o al correo <a href=\"mailto:alexpmr@gmail.com\">alexpmr@gmail.com</a>.",
       testersTitle: "Quiero probar las nuevas versiones",
       testersIntro: "Google Play exige una prueba cerrada antes de liberar la app para todos. Deja tu correo (preferiblemente el de tu cuenta de Google usada en Play) y te incluiré en la lista de testers.",
       emailLabel: "Correo de la cuenta de Google", callLabel: "Indicativo (opcional)", submit: "Quiero probar",
@@ -70,11 +73,12 @@
       creditsText: "Gracias a quienes prueban, sugieren mejoras y apoyan PT2VHF APRS Client. Colaboradores: <strong>PU2PYC, PP5AU, PU2MUS, PP5PK y PY6TL</strong>. Apoyo: <strong>PY4XV</strong>."
     },
     fr: {
+      videoTitle: "Découvrez l’application en action", videoIntro: "Une visite de PT2VHF APRS Client pour Android : carte, stations, messages, balise et connexion à la radio.", videoLink: "Regarder sur YouTube", videoFrameTitle: "Vidéo de présentation de PT2VHF APRS Client pour Android",
       badge: "fr", badgeAlt: "Disponible sur Google Play",
       heroNotice: 'Nouveau : désormais l\'application s\'appelle <strong>PT2VHF APRS Client</strong> et les nouvelles versions Android seront distribuées uniquement via <strong>Google Play</strong>. Inscrivez-vous ci-dessous pour les tester en avant-première.',
       playTitle: "Disponible sur Google Play (test fermé)",
       playIntro: "PT2VHF APRS Client pour Android est désormais distribué uniquement via <strong>Google Play</strong>, avec mise à jour automatique par la boutique. L'app est en test fermé : si votre e-mail figure déjà sur la liste des testeurs, touchez le badge, devenez testeur et installez-la depuis le Play Store. Sinon, inscrivez-vous ci-dessous. Si vous utilisez déjà l'APK, la version de la boutique s'installe par-dessus en conservant vos réglages.",
-      playNote: "Un problème pour installer ou rejoindre le test ? Contactez-moi sur <a href=\"https://wa.me/5561984023634\" target=\"_blank\" rel=\"noopener\">WhatsApp (+55 61 98402 3634)</a> ou par e-mail à <a href=\"mailto:alexpmr@gmail.com\">alexpmr@gmail.com</a>.",
+      playNote: "Un problème pour installer ou rejoindre le test ? Contactez-moi via le <a href=\"/contato\">formulaire de contact</a> ou par e-mail à <a href=\"mailto:alexpmr@gmail.com\">alexpmr@gmail.com</a>.",
       testersTitle: "Je veux tester les nouvelles versions",
       testersIntro: "Google Play exige un test fermé avant de publier l'app pour tous. Laissez votre e-mail (de préférence celui de votre compte Google utilisé sur Play) et je vous ajouterai à la liste des testeurs.",
       emailLabel: "E-mail du compte Google", callLabel: "Indicatif (facultatif)", submit: "Je veux tester",
@@ -92,11 +96,12 @@
       creditsText: "Merci à tous ceux qui testent, proposent des améliorations et soutiennent PT2VHF APRS Client. Contributeurs : <strong>PU2PYC, PP5AU, PU2MUS, PP5PK et PY6TL</strong>. Soutien : <strong>PY4XV</strong>."
     },
     de: {
+      videoTitle: "Die App in Aktion", videoIntro: "Ein Rundgang durch PT2VHF APRS Client für Android: Karte, Stationen, Nachrichten, Bake und Funkgeräteverbindung.", videoLink: "Auf YouTube ansehen", videoFrameTitle: "Vorstellungsvideo von PT2VHF APRS Client für Android",
       badge: "de", badgeAlt: "Jetzt bei Google Play",
       heroNotice: 'Neu: Ab sofort heißt die App <strong>PT2VHF APRS Client</strong>, und neue Android-Versionen werden nur noch über <strong>Google Play</strong> verteilt. Melden Sie sich unten an, um sie als Erste zu testen.',
       playTitle: "Bei Google Play verfügbar (geschlossener Test)",
       playIntro: "PT2VHF APRS Client für Android wird jetzt nur noch über <strong>Google Play</strong> verteilt, mit automatischen Updates aus dem Store. Die App befindet sich im geschlossenen Test: Wenn Ihre E-Mail bereits auf der Testerliste steht, tippen Sie auf das Badge, werden Sie Tester und installieren Sie die App aus dem Play Store. Andernfalls melden Sie sich unten an. Wer bereits die APK nutzt, kann die Store-Version darüber installieren, die Einstellungen bleiben erhalten.",
-      playNote: "Probleme bei der Installation oder beim Beitritt zum Test? Schreiben Sie mir über <a href=\"https://wa.me/5561984023634\" target=\"_blank\" rel=\"noopener\">WhatsApp (+55 61 98402 3634)</a> oder per E-Mail an <a href=\"mailto:alexpmr@gmail.com\">alexpmr@gmail.com</a>.",
+      playNote: "Probleme bei der Installation oder beim Beitritt zum Test? Schreiben Sie mir über das <a href=\"/contato\">Kontaktformular</a> oder per E-Mail an <a href=\"mailto:alexpmr@gmail.com\">alexpmr@gmail.com</a>.",
       testersTitle: "Ich möchte neue Versionen testen",
       testersIntro: "Google Play verlangt einen geschlossenen Test, bevor die App für alle freigegeben wird. Hinterlassen Sie Ihre E-Mail (am besten die Ihres Google-Kontos für Play), und ich nehme Sie in die Testerliste auf.",
       emailLabel: "E-Mail des Google-Kontos", callLabel: "Rufzeichen (optional)", submit: "Ich möchte testen",
@@ -114,11 +119,12 @@
       creditsText: "Danke an alle, die PT2VHF APRS Client testen, Verbesserungen vorschlagen und unterstützen. Mitwirkende: <strong>PU2PYC, PP5AU, PU2MUS, PP5PK und PY6TL</strong>. Unterstützer: <strong>PY4XV</strong>."
     },
     it: {
+      videoTitle: "Guarda l’app in azione", videoIntro: "Un tour di PT2VHF APRS Client per Android: mappa, stazioni, messaggi, beacon e collegamento alla radio.", videoLink: "Guarda su YouTube", videoFrameTitle: "Video di presentazione di PT2VHF APRS Client per Android",
       badge: "it", badgeAlt: "Disponibile su Google Play",
       heroNotice: 'Novità: d\'ora in poi l\'app si chiama <strong>PT2VHF APRS Client</strong> e le nuove versioni Android saranno distribuite solo tramite <strong>Google Play</strong>. Iscriviti qui sotto per provarle per primo.',
       playTitle: "Disponibile su Google Play (test chiuso)",
       playIntro: "PT2VHF APRS Client per Android ora è distribuito solo tramite <strong>Google Play</strong>, con aggiornamento automatico dallo store. L'app è in test chiuso: se la tua e-mail è già nella lista dei tester, tocca il badge, diventa tester e installala dal Play Store. Altrimenti, iscriviti qui sotto. Se usi già l'APK, la versione dello store si installa sopra mantenendo le impostazioni.",
-      playNote: "Problemi a installare o a entrare nel test? Contattami su <a href=\"https://wa.me/5561984023634\" target=\"_blank\" rel=\"noopener\">WhatsApp (+55 61 98402 3634)</a> o via e-mail a <a href=\"mailto:alexpmr@gmail.com\">alexpmr@gmail.com</a>.",
+      playNote: "Problemi a installare o a entrare nel test? Contattami tramite il <a href=\"/contato\">modulo di contatto</a> o via e-mail a <a href=\"mailto:alexpmr@gmail.com\">alexpmr@gmail.com</a>.",
       testersTitle: "Voglio provare le nuove versioni",
       testersIntro: "Google Play richiede un test chiuso prima di pubblicare l'app per tutti. Lascia la tua e-mail (preferibilmente quella dell'account Google usato su Play) e ti aggiungerò alla lista dei tester.",
       emailLabel: "E-mail dell'account Google", callLabel: "Nominativo (facoltativo)", submit: "Voglio provare",
@@ -136,11 +142,12 @@
       creditsText: "Grazie a chi prova, suggerisce miglioramenti e sostiene PT2VHF APRS Client. Collaboratori: <strong>PU2PYC, PP5AU, PU2MUS, PP5PK e PY6TL</strong>. Sostenitore: <strong>PY4XV</strong>."
     },
     zh: {
+      videoTitle: "观看应用演示", videoIntro: "PT2VHF APRS Client Android 版导览：地图、电台、消息、信标以及与电台的连接。", videoLink: "在 YouTube 上观看", videoFrameTitle: "PT2VHF APRS Client Android 版介绍视频",
       badge: "zh-cn", badgeAlt: "在 Google Play 上获取",
       heroNotice: '新消息：今后应用名称为 <strong>PT2VHF APRS Client</strong>，新的 Android 版本将只通过 <strong>Google Play</strong> 发布。请在下方报名，抢先测试。',
       playTitle: "已在 Google Play 上架（封闭测试）",
       playIntro: "PT2VHF APRS Client Android 版现在只通过 <strong>Google Play</strong> 分发，并由商店自动更新。应用正处于封闭测试：如果你的邮箱已在测试人员名单中，点按徽章，成为测试人员并从 Play 商店安装。如果还不在名单中，请在下方登记。已在使用 APK 的用户可以直接覆盖安装商店版本，设置不会丢失。",
-      playNote: "安装或加入测试遇到问题？请通过 <a href=\"https://wa.me/5561984023634\" target=\"_blank\" rel=\"noopener\">WhatsApp (+55 61 98402 3634)</a> 或电子邮件 <a href=\"mailto:alexpmr@gmail.com\">alexpmr@gmail.com</a> 联系我。",
+      playNote: "安装或加入测试遇到问题？请通过<a href=\"/contato\">联系表单</a>或电子邮件 <a href=\"mailto:alexpmr@gmail.com\">alexpmr@gmail.com</a> 联系我。",
       testersTitle: "我想测试新版本",
       testersIntro: "Google Play 要求在向所有人发布应用之前进行封闭测试。留下你的邮箱（最好是你在 Play 上使用的 Google 账号邮箱），我会把你加入测试人员名单。",
       emailLabel: "Google 账号电子邮件", callLabel: "呼号（可选）", submit: "我想测试",
@@ -158,11 +165,12 @@
       creditsText: "感谢所有测试、提出改进建议和支持 PT2VHF APRS Client 的朋友。贡献者：<strong>PU2PYC、PP5AU、PU2MUS、PP5PK 和 PY6TL</strong>。支持者：<strong>PY4XV</strong>。"
     },
     pl: {
+      videoTitle: "Zobacz aplikację w działaniu", videoIntro: "Przegląd PT2VHF APRS Client na Androida: mapa, stacje, wiadomości, beacon i połączenie z radiem.", videoLink: "Obejrzyj w YouTube", videoFrameTitle: "Film prezentujący PT2VHF APRS Client na Androida",
       badge: "pl", badgeAlt: "Pobierz z Google Play",
       heroNotice: 'Nowość: od teraz aplikacja nazywa się <strong>PT2VHF APRS Client</strong>, a nowe wersje na Androida będą dystrybuowane wyłącznie przez <strong>Google Play</strong>. Zapisz się poniżej, aby testować je jako pierwszy.',
       playTitle: "Dostępna w Google Play (test zamknięty)",
       playIntro: "PT2VHF APRS Client na Androida jest teraz dystrybuowany wyłącznie przez <strong>Google Play</strong>, z automatycznymi aktualizacjami ze sklepu. Aplikacja jest w teście zamkniętym: jeśli Twój e-mail jest już na liście testerów, stuknij plakietkę, zostań testerem i zainstaluj ją ze Sklepu Play. Jeśli nie, zapisz się poniżej. Jeśli już używasz APK, wersja ze sklepu zainstaluje się na nim i zachowa Twoje ustawienia.",
-      playNote: "Problem z instalacją lub dołączeniem do testu? Skontaktuj się ze mną przez <a href=\"https://wa.me/5561984023634\" target=\"_blank\" rel=\"noopener\">WhatsApp (+55 61 98402 3634)</a> lub e-mailem: <a href=\"mailto:alexpmr@gmail.com\">alexpmr@gmail.com</a>.",
+      playNote: "Problem z instalacją lub dołączeniem do testu? Skontaktuj się ze mną przez <a href=\"/contato\">formularz kontaktowy</a> lub e-mailem: <a href=\"mailto:alexpmr@gmail.com\">alexpmr@gmail.com</a>.",
       testersTitle: "Chcę testować nowe wersje",
       testersIntro: "Google Play wymaga testu zamkniętego przed udostępnieniem aplikacji wszystkim. Zostaw swój e-mail (najlepiej ten z konta Google używanego w Play), a dodam Cię do listy testerów.",
       emailLabel: "E-mail konta Google", callLabel: "Znak wywoławczy (opcjonalnie)", submit: "Chcę testować",
@@ -180,11 +188,12 @@
       creditsText: "Dziękuję wszystkim, którzy testują, proponują ulepszenia i wspierają PT2VHF APRS Client. Współtwórcy: <strong>PU2PYC, PP5AU, PU2MUS, PP5PK i PY6TL</strong>. Wspierający: <strong>PY4XV</strong>."
     },
     ms: {
+      videoTitle: "Lihat aplikasi beraksi", videoIntro: "Lawatan PT2VHF APRS Client untuk Android: peta, stesen, mesej, beacon dan sambungan radio.", videoLink: "Tonton di YouTube", videoFrameTitle: "Video pengenalan PT2VHF APRS Client untuk Android",
       badge: "ms", badgeAlt: "Dapatkan di Google Play",
       heroNotice: 'Baharu: mulai sekarang aplikasi ini dinamakan <strong>PT2VHF APRS Client</strong> dan versi Android baharu hanya akan diedarkan melalui <strong>Google Play</strong>. Daftar di bawah untuk mengujinya terlebih dahulu.',
       playTitle: "Tersedia di Google Play (ujian tertutup)",
       playIntro: "PT2VHF APRS Client untuk Android kini hanya diedarkan melalui <strong>Google Play</strong>, dengan kemas kini automatik daripada gedung. Aplikasi ini dalam ujian tertutup: jika e-mel anda sudah ada dalam senarai penguji, ketik lencana, jadi penguji dan pasang dari Play Store. Jika belum, daftar di bawah. Jika anda sudah menggunakan APK, versi gedung dipasang di atasnya dan mengekalkan tetapan anda.",
-      playNote: "Ada masalah memasang atau menyertai ujian? Hubungi saya di <a href=\"https://wa.me/5561984023634\" target=\"_blank\" rel=\"noopener\">WhatsApp (+55 61 98402 3634)</a> atau melalui e-mel di <a href=\"mailto:alexpmr@gmail.com\">alexpmr@gmail.com</a>.",
+      playNote: "Ada masalah memasang atau menyertai ujian? Hubungi saya melalui <a href=\"/contato\">borang hubungan</a> atau melalui e-mel di <a href=\"mailto:alexpmr@gmail.com\">alexpmr@gmail.com</a>.",
       testersTitle: "Saya mahu menguji versi baharu",
       testersIntro: "Google Play memerlukan ujian tertutup sebelum aplikasi dikeluarkan kepada semua. Tinggalkan e-mel anda (sebaik-baiknya e-mel akaun Google yang anda gunakan di Play) dan saya akan menambah anda ke senarai penguji.",
       emailLabel: "E-mel akaun Google", callLabel: "Tanda panggilan (pilihan)", submit: "Saya mahu menguji",
@@ -202,11 +211,12 @@
       creditsText: "Terima kasih kepada semua yang menguji, mencadangkan penambahbaikan dan menyokong PT2VHF APRS Client. Penyumbang: <strong>PU2PYC, PP5AU, PU2MUS, PP5PK dan PY6TL</strong>. Penyokong: <strong>PY4XV</strong>."
     },
     hu: {
+      videoTitle: "Nézd meg az alkalmazást működés közben", videoIntro: "Bemutató a PT2VHF APRS Client Android-alkalmazásról: térkép, állomások, üzenetek, beacon és rádiókapcsolat.", videoLink: "Megtekintés a YouTube-on", videoFrameTitle: "A PT2VHF APRS Client Android bemutatóvideója",
       badge: "hu", badgeAlt: "Szerezd be a Google Playen",
       heroNotice: 'Újdonság: mostantól az alkalmazás neve <strong>PT2VHF APRS Client</strong>, és az új Android-verziók kizárólag a <strong>Google Playen</strong> keresztül lesznek elérhetők. Jelentkezz alább, hogy elsőként tesztelhesd őket.',
       playTitle: "Elérhető a Google Playen (zárt teszt)",
       playIntro: "A PT2VHF APRS Client for Android mostantól kizárólag a <strong>Google Playen</strong> keresztül érhető el, automatikus frissítésekkel az áruházból. Az alkalmazás zárt tesztben van: ha az e-mail-címed már szerepel a tesztelői listán, koppints a jelvényre, légy tesztelő, és telepítsd a Play Áruházból. Ha nem, jelentkezz alább. Ha már az APK-t használod, az áruházi verzió fölé települ, és megtartja a beállításaidat.",
-      playNote: "Problémád van a telepítéssel vagy a teszthez való csatlakozással? Írj nekem <a href=\"https://wa.me/5561984023634\" target=\"_blank\" rel=\"noopener\">WhatsAppon (+55 61 98402 3634)</a> vagy e-mailben: <a href=\"mailto:alexpmr@gmail.com\">alexpmr@gmail.com</a>.",
+      playNote: "Problémád van a telepítéssel vagy a teszthez való csatlakozással? Írj nekem a <a href=\"/contato\">kapcsolatfelvételi űrlapon</a> vagy e-mailben: <a href=\"mailto:alexpmr@gmail.com\">alexpmr@gmail.com</a>.",
       testersTitle: "Tesztelni szeretném az új verziókat",
       testersIntro: "A Google Play zárt tesztet ír elő, mielőtt az alkalmazás mindenki számára megjelenhet. Add meg az e-mail-címedet (lehetőleg annak a Google-fióknak a címét, amelyet a Playen használsz), és felveszlek a tesztelők listájára.",
       emailLabel: "Google-fiók e-mail-címe", callLabel: "Hívójel (nem kötelező)", submit: "Tesztelni szeretnék",
@@ -224,11 +234,12 @@
       creditsText: "Köszönet mindenkinek, aki teszteli, fejlesztési javaslatokkal segíti és támogatja a PT2VHF APRS Clientet. Közreműködők: <strong>PU2PYC, PP5AU, PU2MUS, PP5PK és PY6TL</strong>. Támogató: <strong>PY4XV</strong>."
     },
     tr: {
+      videoTitle: "Uygulamayı iş başında görün", videoIntro: "Android için PT2VHF APRS Client turu: harita, istasyonlar, mesajlar, beacon ve telsiz bağlantısı.", videoLink: "YouTube'da izle", videoFrameTitle: "Android için PT2VHF APRS Client tanıtım videosu",
       badge: "tr", badgeAlt: "Google Play'den edinin",
       heroNotice: 'Yeni: bundan sonra uygulamanın adı <strong>PT2VHF APRS Client</strong> ve yeni Android sürümleri yalnızca <strong>Google Play</strong> üzerinden dağıtılacak. İlk deneyenlerden olmak için aşağıdan kaydolun.',
       playTitle: "Google Play'de mevcut (kapalı test)",
       playIntro: "Android için PT2VHF APRS Client artık yalnızca <strong>Google Play</strong> üzerinden, mağazadan otomatik güncellemelerle dağıtılıyor. Uygulama kapalı testte: e-postanız zaten test kullanıcıları listesindeyse rozete dokunun, test kullanıcısı olun ve Play Store'dan yükleyin. Değilse aşağıdan kaydolun. Zaten APK kullanıyorsanız mağaza sürümü onun üzerine kurulur ve ayarlarınızı korur.",
-      playNote: "Kurulumda veya teste katılımda sorun mu yaşıyorsunuz? Bana <a href=\"https://wa.me/5561984023634\" target=\"_blank\" rel=\"noopener\">WhatsApp (+55 61 98402 3634)</a> üzerinden veya <a href=\"mailto:alexpmr@gmail.com\">alexpmr@gmail.com</a> adresine e-postayla ulaşın.",
+      playNote: "Kurulumda veya teste katılımda sorun mu yaşıyorsunuz? Bana <a href=\"/contato\">iletişim formu</a> üzerinden veya <a href=\"mailto:alexpmr@gmail.com\">alexpmr@gmail.com</a> adresine e-postayla ulaşın.",
       testersTitle: "Yeni sürümleri test etmek istiyorum",
       testersIntro: "Google Play, uygulamayı herkese sunmadan önce kapalı test şartı koyuyor. E-postanızı (tercihen Play'de kullandığınız Google hesabınınkini) bırakın, sizi test kullanıcıları listesine ekleyeyim.",
       emailLabel: "Google hesabı e-postası", callLabel: "Çağrı işareti (isteğe bağlı)", submit: "Test etmek istiyorum",
@@ -246,11 +257,12 @@
       creditsText: "PT2VHF APRS Client'ı test eden, iyileştirme öneren ve destekleyen herkese teşekkürler. Katkıda bulunanlar: <strong>PU2PYC, PP5AU, PU2MUS, PP5PK ve PY6TL</strong>. Destekçi: <strong>PY4XV</strong>."
     },
     cs: {
+      videoTitle: "Podívejte se na aplikaci v akci", videoIntro: "Prohlídka PT2VHF APRS Client pro Android: mapa, stanice, zprávy, maják a připojení k rádiu.", videoLink: "Sledovat na YouTube", videoFrameTitle: "Představení PT2VHF APRS Client pro Android",
       badge: "cs", badgeAlt: "Stáhnout na Google Play",
       heroNotice: 'Novinka: od nynějška se aplikace jmenuje <strong>PT2VHF APRS Client</strong> a nové verze pro Android budou distribuovány pouze přes <strong>Google Play</strong>. Přihlaste se níže a testujte je jako první.',
       playTitle: "K dispozici na Google Play (uzavřený test)",
       playIntro: "PT2VHF APRS Client pro Android je nyní distribuován pouze přes <strong>Google Play</strong>, s automatickými aktualizacemi z obchodu. Aplikace je v uzavřeném testu: pokud je váš e-mail již na seznamu testerů, klepněte na odznak, staňte se testerem a nainstalujte ji z Obchodu Play. Pokud ne, přihlaste se níže. Pokud už používáte APK, verze z obchodu se nainstaluje přes ni a zachová vaše nastavení.",
-      playNote: "Máte potíže s instalací nebo připojením k testu? Kontaktujte mě přes <a href=\"https://wa.me/5561984023634\" target=\"_blank\" rel=\"noopener\">WhatsApp (+55 61 98402 3634)</a> nebo e-mailem na <a href=\"mailto:alexpmr@gmail.com\">alexpmr@gmail.com</a>.",
+      playNote: "Máte potíže s instalací nebo připojením k testu? Kontaktujte mě přes <a href=\"/contato\">kontaktní formulář</a> nebo e-mailem na <a href=\"mailto:alexpmr@gmail.com\">alexpmr@gmail.com</a>.",
       testersTitle: "Chci testovat nové verze",
       testersIntro: "Google Play vyžaduje uzavřený test před zpřístupněním aplikace všem. Zanechte svůj e-mail (nejlépe ten od účtu Google, který používáte na Play) a přidám vás na seznam testerů.",
       emailLabel: "E-mail účtu Google", callLabel: "Volací znak (nepovinné)", submit: "Chci testovat",
@@ -268,11 +280,12 @@
       creditsText: "Díky všem, kdo testují, navrhují vylepšení a podporují PT2VHF APRS Client. Přispěvatelé: <strong>PU2PYC, PP5AU, PU2MUS, PP5PK a PY6TL</strong>. Podporovatel: <strong>PY4XV</strong>."
     },
     id: {
+      videoTitle: "Lihat aplikasi beraksi", videoIntro: "Tur PT2VHF APRS Client untuk Android: peta, stasiun, pesan, beacon, dan koneksi radio.", videoLink: "Tonton di YouTube", videoFrameTitle: "Video pengenalan PT2VHF APRS Client untuk Android",
       badge: "id", badgeAlt: "Dapatkan di Google Play",
       heroNotice: 'Baru: mulai sekarang aplikasi ini bernama <strong>PT2VHF APRS Client</strong> dan versi Android baru hanya akan didistribusikan melalui <strong>Google Play</strong>. Daftar di bawah untuk mengujinya lebih dulu.',
       playTitle: "Tersedia di Google Play (uji tertutup)",
       playIntro: "PT2VHF APRS Client untuk Android kini hanya didistribusikan melalui <strong>Google Play</strong>, dengan pembaruan otomatis dari toko. Aplikasi ini sedang dalam uji tertutup: jika e-mail Anda sudah ada di daftar penguji, ketuk lencana, jadilah penguji, lalu pasang dari Play Store. Jika belum, daftar di bawah. Jika Anda sudah menggunakan APK, versi dari toko akan terpasang di atasnya dan mempertahankan pengaturan Anda.",
-      playNote: "Ada kendala saat memasang atau bergabung dalam uji coba? Hubungi saya di <a href=\"https://wa.me/5561984023634\" target=\"_blank\" rel=\"noopener\">WhatsApp (+55 61 98402 3634)</a> atau melalui e-mail di <a href=\"mailto:alexpmr@gmail.com\">alexpmr@gmail.com</a>.",
+      playNote: "Ada kendala saat memasang atau bergabung dalam uji coba? Hubungi saya melalui <a href=\"/contato\">formulir kontak</a> atau melalui e-mail di <a href=\"mailto:alexpmr@gmail.com\">alexpmr@gmail.com</a>.",
       testersTitle: "Saya ingin menguji versi baru",
       testersIntro: "Google Play mewajibkan uji tertutup sebelum aplikasi dirilis untuk semua orang. Tinggalkan e-mail Anda (sebaiknya e-mail akun Google yang Anda gunakan di Play) dan saya akan menambahkan Anda ke daftar penguji.",
       emailLabel: "E-mail akun Google", callLabel: "Tanda panggil (opsional)", submit: "Saya ingin menguji",
@@ -290,11 +303,12 @@
       creditsText: "Terima kasih kepada semua yang menguji, menyarankan perbaikan, dan mendukung PT2VHF APRS Client. Kontributor: <strong>PU2PYC, PP5AU, PU2MUS, PP5PK, dan PY6TL</strong>. Pendukung: <strong>PY4XV</strong>."
     },
     th: {
+      videoTitle: "ชมแอปขณะใช้งานจริง", videoIntro: "พาชม PT2VHF APRS Client สำหรับ Android: แผนที่ สถานี ข้อความ บีคอน และการเชื่อมต่อกับวิทยุ", videoLink: "ดูบน YouTube", videoFrameTitle: "วิดีโอแนะนำ PT2VHF APRS Client สำหรับ Android",
       badge: "th", badgeAlt: "ดาวน์โหลดจาก Google Play",
       heroNotice: 'ใหม่: นับจากนี้แอปใช้ชื่อ <strong>PT2VHF APRS Client</strong> และ Android เวอร์ชันใหม่จะเผยแพร่ผ่าน <strong>Google Play</strong> เท่านั้น ลงทะเบียนด้านล่างเพื่อทดสอบก่อนใคร',
       playTitle: "มีให้ใช้บน Google Play (ทดสอบแบบปิด)",
       playIntro: "PT2VHF APRS Client สำหรับ Android เผยแพร่ผ่าน <strong>Google Play</strong> เท่านั้นแล้ว พร้อมการอัปเดตอัตโนมัติจากสโตร์ แอปอยู่ในการทดสอบแบบปิด: หากอีเมลของคุณอยู่ในรายชื่อผู้ทดสอบแล้ว ให้แตะตราสัญลักษณ์ สมัครเป็นผู้ทดสอบ แล้วติดตั้งจาก Play Store หากยังไม่อยู่ ให้ลงทะเบียนด้านล่าง หากคุณใช้ APK อยู่แล้ว เวอร์ชันจากสโตร์จะติดตั้งทับและเก็บการตั้งค่าของคุณไว้",
-      playNote: "มีปัญหาในการติดตั้งหรือเข้าร่วมการทดสอบ? ติดต่อผมทาง <a href=\"https://wa.me/5561984023634\" target=\"_blank\" rel=\"noopener\">WhatsApp (+55 61 98402 3634)</a> หรือทางอีเมลที่ <a href=\"mailto:alexpmr@gmail.com\">alexpmr@gmail.com</a>",
+      playNote: "มีปัญหาในการติดตั้งหรือเข้าร่วมการทดสอบ? ติดต่อผมทาง<a href=\"/contato\">แบบฟอร์มติดต่อ</a>หรือทางอีเมลที่ <a href=\"mailto:alexpmr@gmail.com\">alexpmr@gmail.com</a>",
       testersTitle: "ฉันต้องการทดสอบเวอร์ชันใหม่",
       testersIntro: "Google Play กำหนดให้มีการทดสอบแบบปิดก่อนเปิดให้ทุกคนใช้แอป ฝากอีเมลของคุณ (ควรเป็นอีเมลบัญชี Google ที่ใช้บน Play) แล้วผมจะเพิ่มคุณเข้ารายชื่อผู้ทดสอบ",
       emailLabel: "อีเมลบัญชี Google", callLabel: "สัญญาณเรียกขาน (ไม่บังคับ)", submit: "ฉันต้องการทดสอบ",
@@ -334,6 +348,8 @@
     Array.prototype.forEach.call(document.querySelectorAll('a.gp-badge[href*="/apps/testing/"]'), function (a) {
       a.href = a.href.split("?")[0] + "?hl=" + (HL[code] || "pt-BR"); // mantém o pacote de cada app
     });
+    var vf = document.querySelector(".app-video-frame iframe");
+    if (vf && d.videoFrameTitle) vf.title = d.videoFrameTitle;
     var langInput = document.querySelector('.testers-form input[name="lang"]');
     if (langInput) langInput.value = code;
     var st = new URLSearchParams(location.search).get("testers");

@@ -1,0 +1,229 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Política de privacidade — PT2VHF Repetidoras</title>
+  <meta name="description" content="Como o PT2VHF Repetidoras trata seus dados / How PT2VHF Repetidoras handles your data.">
+  <link rel="canonical" href="https://www.pt2vhf.com/privacidade-repetidoras">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="PT2VHF Repetidoras">
+  <meta property="og:description" content="As repetidoras de radioamador do Brasil mais perto de você.">
+  <meta property="og:url" content="https://www.pt2vhf.com/privacidade-repetidoras">
+  <meta property="og:image" content="https://www.pt2vhf.com/assets/img/repetidoras/splash.webp">
+  <meta name="theme-color" content="#0b1220">
+  <link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/assets/css/style.css?v=20261207-nowa">
+  <link rel="stylesheet" href="/assets/css/aprs-language-menu.css?v=20261203-i18n14">
+  <style>
+    /* Repetidoras: hero com a arte do app, recursos em cartões e formulário de testadores (indicativo + e-mail). */
+    .rp-hero{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:36px;align-items:center}
+    .rp-splash{width:100%;height:auto;border-radius:22px;border:1px solid var(--border);box-shadow:0 18px 50px rgba(0,0,0,.35)}
+    .rp-features{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:16px}
+    .rp-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:20px}
+    .rp-card h3{margin:0 0 8px;font-size:1.08rem}.rp-card p{margin:0;color:var(--muted);line-height:1.6}
+    .rp-freq{background:#0e1419;border-color:#26323c;color:#e8edf1;font-family:"JetBrains Mono",monospace}
+    .rp-freq .call{font-size:1.3rem;font-weight:700;color:#f9ce79}.rp-freq .f{font-size:2rem;font-weight:700;margin:6px 0}
+    .rp-freq .f span{font-size:1rem;color:#c5ced6}.rp-freq p{color:#c5ced6;font-size:.92rem}
+    .rp-credit{margin-top:14px;color:var(--muted);font-size:.88rem}
+    .testers-form{max-width:760px;gap:14px;display:flex;flex-wrap:wrap;align-items:flex-end}
+    .testers-form label{display:flex;flex-direction:column;gap:6px}.testers-form label>span{font-weight:600;font-size:1.05rem}
+    .testers-form input[type=email],.testers-form input[type=text]{font-size:1.15rem;padding:14px 16px;min-height:54px;border:2px solid var(--accent);border-radius:10px;background:var(--surface);color:var(--text);width:100%;box-sizing:border-box}
+    .testers-form input[name=call]{text-transform:uppercase}
+    .testers-form input:focus{outline:3px solid var(--accent-soft);outline-offset:1px}
+    .testers-form .btn{font-size:1.1rem;padding:14px 26px;min-height:54px}
+    .speed-step{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:28px 0 8px;font-size:1.3rem}
+    .speed-step-n{background:var(--accent);color:#06111c;border-radius:999px;padding:4px 14px;font-size:.95rem;font-weight:800;white-space:nowrap}
+    .speed-steps{margin:0 0 14px;padding-left:1.4rem;line-height:1.7;max-width:760px}
+    @media(max-width:820px){.rp-hero{grid-template-columns:1fr}.rp-hero figure{max-width:300px;margin:0 auto}}
+    @media(max-width:600px){.rp-features{grid-template-columns:1fr}}
+  </style>
+</head>
+<body class="speed-page repetidoras-page" data-own-title>
+  <a class="skip" href="#conteudo">Pular para o conteúdo</a>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="/" aria-label="PT2VHF, início">
+        <img src="/assets/img/favicon.svg" alt="" width="32" height="32">
+        <span>PT2VHF</span>
+      </a>
+
+      <nav id="site-nav" class="site-nav" aria-label="Principal">
+        <a class="site-nav-home" href="/">Início</a>
+        <details class="site-nav-projects">
+          <summary class="site-nav-projects-label" aria-label="Projetos">Projetos <span class="site-nav-caret" aria-hidden="true">▾</span></summary>
+          <div class="site-nav-dropdown">
+            <a href="/aprs">APRS Client</a>
+            <a href="/aprs-android">APRS Android</a>
+            <a href="/prop">Prop Tool</a>
+            <a href="/mesh">Mesh Analyzer</a>
+            <a href="/sat">SAT Tool</a>
+            <a href="/sdr">SDR Tool</a>
+            <a href="/prog">Prog Tool</a>
+            <a href="/qsl">QSL Manager</a>
+            <a href="/speed">Speed Alert</a>
+            <a href="/sonde">Sonde Finder</a>
+            <a href="/repetidoras">Repetidoras</a>
+            <a href="/cw">CW Decoder</a>
+          </div>
+        </details>
+        <a class="site-nav-about" href="/sobre">Sobre</a>
+        <a class="site-nav-contact" href="/contato">Contato</a>
+        <a class="site-nav-support" href="/support">Apoie o projeto</a>
+      </nav>
+      <div class="header-controls">
+        <div id="languageQuickSwitch" class="language-quick-switch" aria-label="Idioma / Language">
+          <button id="languageQuickCurrent" type="button" class="language-quick-current" aria-haspopup="menu" aria-controls="languageQuickMenu" aria-expanded="false" title="Trocar idioma">
+            <img id="languageQuickCurrentFlag" class="language-quick-img" src="/assets/img/flags/br.svg" alt="Brasil" width="18" height="12">
+            <span id="languageQuickCurrentLabel">Português (Brasil)</span>
+            <span class="language-quick-caret" aria-hidden="true">▾</span>
+          </button>
+          <div id="languageQuickMenu" class="language-quick-menu" role="menu" aria-label="Idioma / Language" hidden>
+            <button type="button" class="language-quick-option" data-language="pt" role="menuitemradio" aria-checked="true">
+              <img class="language-quick-img" src="/assets/img/flags/br.svg" alt="Brasil" width="18" height="12">
+              <span>Português (Brasil)</span>
+            </button>
+            <button type="button" class="language-quick-option" data-language="en" role="menuitemradio" aria-checked="false">
+              <img class="language-quick-img" src="/assets/img/flags/gb.svg" alt="Reino Unido" width="18" height="12">
+              <span>English</span>
+            </button>
+            <button type="button" class="language-quick-option" data-language="es" role="menuitemradio" aria-checked="false">
+              <img class="language-quick-img" src="/assets/img/flags/es.svg" alt="Espanha" width="18" height="12">
+              <span>Español</span>
+            </button>
+            <button type="button" class="language-quick-option" data-language="fr" role="menuitemradio" aria-checked="false">
+              <img class="language-quick-img" src="/assets/img/flags/fr.svg" alt="França" width="18" height="12">
+              <span>Français</span>
+            </button>
+            <button type="button" class="language-quick-option" data-language="de" role="menuitemradio" aria-checked="false">
+              <img class="language-quick-img" src="/assets/img/flags/de.svg" alt="Alemanha" width="18" height="12">
+              <span>Deutsch</span>
+            </button>
+            <button type="button" class="language-quick-option" data-language="it" role="menuitemradio" aria-checked="false">
+              <img class="language-quick-img" src="/assets/img/flags/it.svg" alt="Itália" width="18" height="12">
+              <span>Italiano</span>
+            </button>
+            <button type="button" class="language-quick-option" data-language="zh" role="menuitemradio" aria-checked="false">
+              <img class="language-quick-img" src="/assets/img/flags/cn.svg" alt="China" width="18" height="12">
+              <span>简体中文</span>
+            </button>
+            <button type="button" class="language-quick-option" data-language="pl" role="menuitemradio" aria-checked="false">
+              <img class="language-quick-img" src="/assets/img/flags/pl.svg" alt="Polônia" width="18" height="12">
+              <span>Polski</span>
+            </button>
+            <button type="button" class="language-quick-option" data-language="ms" role="menuitemradio" aria-checked="false">
+              <img class="language-quick-img" src="/assets/img/flags/my.svg" alt="Malásia" width="18" height="12">
+              <span>Bahasa Melayu</span>
+            </button>
+            <button type="button" class="language-quick-option" data-language="hu" role="menuitemradio" aria-checked="false">
+              <img class="language-quick-img" src="/assets/img/flags/hu.svg" alt="Hungria" width="18" height="12">
+              <span>Magyar</span>
+            </button>
+            <button type="button" class="language-quick-option" data-language="tr" role="menuitemradio" aria-checked="false">
+              <img class="language-quick-img" src="/assets/img/flags/tr.svg" alt="Turquia" width="18" height="12">
+              <span>Türkçe</span>
+            </button>
+            <button type="button" class="language-quick-option" data-language="cs" role="menuitemradio" aria-checked="false">
+              <img class="language-quick-img" src="/assets/img/flags/cz.svg" alt="Tchéquia" width="18" height="12">
+              <span>Čeština</span>
+            </button>
+            <button type="button" class="language-quick-option" data-language="id" role="menuitemradio" aria-checked="false">
+              <img class="language-quick-img" src="/assets/img/flags/id.svg" alt="Indonésia" width="18" height="12">
+              <span>Bahasa Indonesia</span>
+            </button>
+            <button type="button" class="language-quick-option" data-language="th" role="menuitemradio" aria-checked="false">
+              <img class="language-quick-img" src="/assets/img/flags/th.svg" alt="Tailândia" width="18" height="12">
+              <span>ไทย</span>
+            </button>
+          </div>
+        </div>
+      <button class="nav-toggle" aria-expanded="false" aria-controls="site-nav" aria-label="Abrir menu">
+        <span></span><span></span><span></span>
+      </button>
+      </div>
+    </div>
+  </header>
+  <main id="conteudo">
+    <section class="section" id="privacidade">
+      <div class="container" style="max-width: 820px;">
+        <p class="eyebrow mono">PT2VHF REPETIDORAS · PRIVACIDADE</p>
+        <h1>Política de privacidade — PT2VHF Repetidoras</h1>
+        <p><em>Última atualização: 14/12/2026 · <a href="#en">English below</a></em></p>
+        <p>O PT2VHF Repetidoras mostra as repetidoras de radioamador do Brasil em lista e no mapa, por proximidade. É desenvolvido por Alex Rodrigues (PT2VHF). O app não tem anúncios, não usa SDKs de análise ou rastreamento e não vende dados.</p>
+        <h2>O que o app envia e para onde</h2>
+        <ul>
+          <li><strong>Site pt2vhf.com (cadastro do indicativo):</strong> no primeiro uso o app pede o seu indicativo de radioamador e o envia ao site, como nos outros apps PT2VHF, para sabermos quem usa o app. Só o indicativo é enviado: nunca a posição, o nome, o e-mail ou identificadores do aparelho. O site guarda o indicativo, o país estimado pelo prefixo e as datas do primeiro e do último uso; o indicativo pode aparecer na lista de estações do site.</li>
+          <li><strong>Mapas (OpenStreetMap):</strong> os mapas são baixados do OpenStreetMap, que recebe o endereço IP e a área vista.</li>
+        </ul>
+        <h2>O que fica só no aparelho</h2>
+        <p>A sua posição (usada para ordenar as repetidoras por distância e mostrar onde você está no mapa), o indicativo, os filtros escolhidos e o cache dos mapas. Desinstalar o app apaga tudo.</p>
+        <h2>Permissões</h2>
+        <ul>
+          <li><strong>Localização:</strong> para mostrar as repetidoras mais perto de você e a sua posição no mapa. Usada só com o app aberto, sem localização em segundo plano, e não sai do aparelho.</li>
+          <li><strong>Internet:</strong> para os mapas e o cadastro do indicativo.</li>
+        </ul>
+        <h2>Cadastro de testadores</h2>
+        <p>Se você se cadastrar para testar pelo Google Play, guardamos seu e-mail e indicativo apenas para incluí-lo na lista de testadores. Eles não são publicados nem compartilhados.</p>
+        <h2>Exclusão dos seus dados</h2>
+        <p>Para remover o seu indicativo do site, ou para sair da lista de testadores, escreva para <a href="mailto:alexpmr@gmail.com">alexpmr@gmail.com</a> informando o indicativo; atendemos em até 30 dias. Os dados do aparelho são apagados ao desinstalar o app ou limpar os dados dele nas configurações do Android.</p>
+        <h2>Contato</h2>
+        <p>E-mail: <a href="mailto:alexpmr@gmail.com">alexpmr@gmail.com</a> · <a href="/repetidoras">página do app</a>.</p>
+
+        <h2 id="en" lang="en" style="margin-top:48px">Privacy policy — PT2VHF Repetidoras (English)</h2>
+        <div lang="en">
+        <p><em>Last updated: December 14, 2026</em></p>
+        <p>PT2VHF Repetidoras lists Brazilian amateur radio repeaters and shows them on a map, sorted by distance. It is developed by Alex Rodrigues (PT2VHF). The app has no ads, uses no analytics or tracking SDKs and does not sell data.</p>
+        <h3>What the app sends and where</h3>
+        <ul>
+          <li><strong>pt2vhf.com (call sign registration):</strong> on first use the app asks for your amateur radio call sign and sends it to the website, as the other PT2VHF apps do, so we know who uses the app. Only the call sign is sent: never your position, name, e-mail or device identifiers. The website stores the call sign, the country derived from its prefix and the dates of first and last use; the call sign may appear in the website's station list.</li>
+          <li><strong>Maps (OpenStreetMap):</strong> map tiles are downloaded from OpenStreetMap, which receives your IP address and the area viewed.</li>
+        </ul>
+        <h3>What stays only on the device</h3>
+        <p>Your position (used to sort repeaters by distance and show you on the map), the call sign, your filters and the map cache. Uninstalling the app deletes everything.</p>
+        <h3>Permissions</h3>
+        <ul>
+          <li><strong>Location:</strong> to show the repeaters nearest to you and your position on the map. Used only while the app is open, never in the background, and it never leaves the device.</li>
+          <li><strong>Internet:</strong> for maps and the call sign registration.</li>
+        </ul>
+        <h3>Tester sign-up</h3>
+        <p>If you sign up to test on Google Play, we keep your e-mail and call sign only to add you to the tester list. They are not published or shared.</p>
+        <h3>Deleting your data</h3>
+        <p>To remove your call sign from the website, or to leave the tester list, write to <a href="mailto:alexpmr@gmail.com">alexpmr@gmail.com</a> with your call sign; requests are handled within 30 days. Data on the device is deleted when you uninstall the app or clear its data in Android settings.</p>
+        <h3>Contact</h3>
+        <p>E-mail: <a href="mailto:alexpmr@gmail.com">alexpmr@gmail.com</a> · <a href="/repetidoras">app page</a>.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>© <span id="year">2026</span> PT2VHF. Todos os direitos reservados.</p>
+      <p class="mono">73 de PT2VHF</p>
+    </div>
+  </footer>
+  <script src="/assets/js/locales/pt.js?v=20261124-win7"></script>
+  <script src="/assets/js/locales/en.js?v=20261127-sdr108"></script>
+  <script src="/assets/js/locales/es.js?v=20261127-sdr108"></script>
+  <script src="/assets/js/locales/fr.js?v=20261127-sdr108"></script>
+  <script src="/assets/js/locales/de.js?v=20261127-sdr108"></script>
+  <script src="/assets/js/locales/it.js?v=20261127-sdr108"></script>
+  <script src="/assets/js/locales/zh.js?v=20261127-sdr108"></script>
+  <script src="/assets/js/locales/pl.js?v=20261203-i18n14"></script>
+  <script src="/assets/js/locales/ms.js?v=20261203-i18n14"></script>
+  <script src="/assets/js/locales/hu.js?v=20261203-i18n14"></script>
+  <script src="/assets/js/locales/tr.js?v=20261203-i18n14"></script>
+  <script src="/assets/js/locales/cs.js?v=20261203-i18n14"></script>
+  <script src="/assets/js/locales/id.js?v=20261203-i18n14"></script>
+  <script src="/assets/js/locales/th.js?v=20261203-i18n14"></script>
+  <script src="/assets/js/products.js?v=20261129-sdr1010"></script>
+  <script src="/assets/js/contact-data.js?v=20261207-nowa"></script>
+  <script src="/assets/js/main.js?v=20261203-i18n14"></script>
+  <script src="/assets/js/page-i18n.js?v=20261203-i18n14"></script>
+  <script src="/assets/js/visit.js?v=20261123-stats" defer></script>
+</body>
+</html>

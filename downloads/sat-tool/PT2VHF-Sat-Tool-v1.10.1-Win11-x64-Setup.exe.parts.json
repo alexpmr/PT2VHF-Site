@@ -1,0 +1,27 @@
+{
+  "name": "PT2VHF-Sat-Tool-v1.10.1-Win11-x64-Setup.exe",
+  "size": 169540476,
+  "sha256": "842fd699254870880b64aa95f0121d6a13e3fbbc6b429f3f9801da5d22ca1cbc",
+  "parts": [
+    {
+      "name": "PT2VHF-Sat-Tool-v1.10.1-Win11-x64-Setup.exe.part00",
+      "size": 50331648,
+      "sha256": "90ae10303a2038831e48ae44bfdd58a2c5cecf60bf409e5f2daf89f5907fea24"
+    },
+    {
+      "name": "PT2VHF-Sat-Tool-v1.10.1-Win11-x64-Setup.exe.part01",
+      "size": 50331648,
+      "sha256": "3e83416086ee340a10d309aecb9d8681c9df9a655d6a9783ec1d4d8f4469f128"
+    },
+    {
+      "name": "PT2VHF-Sat-Tool-v1.10.1-Win11-x64-Setup.exe.part02",
+      "size": 50331648,
+      "sha256": "6da024082433d2e61ca74bc60d8faae19fdbd0e96a0152e89c785265a8cdb0e6"
+    },
+    {
+      "name": "PT2VHF-Sat-Tool-v1.10.1-Win11-x64-Setup.exe.part03",
+      "size": 18545532,
+      "sha256": "6ff6e7dfabd729427da0f584df2090ab7d49aaf06c812d220046b00dbe3f73d0"
+    }
+  ]
+}

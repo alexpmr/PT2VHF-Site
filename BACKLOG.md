@@ -14,6 +14,17 @@
 - **Contadores:** `win7-setup-x64` e `win7-portable-x64` continuam aceitos no `download.php` (histórico preservado).
 - App: PR #207 do PT2VHF-APRS-Client tira o build Win7 dos workflows.
 
+### PUBLICADO (08/12/2026, PR #81) — Tirar o WhatsApp do site
+
+- **Pedido do Alex:** "tire meu whatsapp de todo o site. Deixe só o formulário e o e-mail."
+- **Escopo:** cartão do WhatsApp em /contato (e a descrição da página), frase "Fale comigo pelo WhatsApp…" dos passos
+  do Google Play em /android, /sonde e /speed, e as traduções em todos os idiomas. Os contatos passam a ser o
+  formulário de /contato e o e-mail.
+- **Feito:** cartão e descrição de /contato sem WhatsApp (cartão do e-mail centralizado); "Fale comigo pelo
+  formulário de contato ou pelo e-mail" em /android, /sonde e /speed, nos 14 idiomas; teste que impede WhatsApp nas
+  páginas e nas traduções. Fica de fora: o filtro de robôs de `visits_lib.php` (só reconhece a prévia de links do
+  WhatsApp para não contar como visita; não mostra nada).
+
 ### IMPLEMENTADO, AGUARDANDO PUBLICAÇÃO (03/12/2026) — Site em 14 idiomas: polonês, malaio, húngaro, turco, tcheco, indonésio e tailandês
 
 - **Pedido do Alex:** traduzir o site inteiro para os idiomas dos países que mais visitam o site e ainda não têm
@@ -150,6 +161,7 @@ Critérios de aceite:
   produção (`key_id` `c166fd0e203c8a4c`). Conferido no ar em 02/12/2026: 200 sem redirecionamento, cabeçalhos corretos,
   mesmos SHA-256 dos arquivos assinados e assinatura válida.
 - **Mesh Analyzer v0.7.0 publicado em 02/12/2026** (traz a chave pública).
+- **Mesh Analyzer v0.7.6 publicado em 06/12/2026:** seletor de idioma no cabeçalho, com bandeira e nome, e seis idiomas novos: alemão, francês, italiano, polonês, malaio e turco (issue 1 do Mesh Analyzer). Traduções feitas com IA, sem revisão de falante nativo. Não validado no aplicativo instalado.
 - **Mesh Analyzer v0.7.5 publicado em 04/12/2026:** botão Apresentação (tela cheia) na barra do mapa (issue 256 do Mesh Analyzer); correção do erro "Token de segurança inválido" ao dar um apelido (issue 262); só a gravação de firmware adia a atualização automática (issue 261); botão Apoie o projeto visível no acesso pela rede, abrindo a página de apoio do site (issue 258). Nada disso foi validado no aplicativo instalado.
 - **Mesh Analyzer v0.7.4 publicado em 04/12/2026:** o menu Ver do mapa separa Enlaces RF e Enlaces MQTT e a legenda mostra as duas linhas (issue 260 do Mesh Analyzer); a atualização automática no Windows instala assim que o rádio fica livre e o `update.log` registra cada busca por versão e cada etapa (issue 252 do Mesh Analyzer, que segue aberta: falta confirmar em uma atualização real e explicar a demora para perceber a versão nova).
 - **Mesh Analyzer v0.7.3 publicado em 03/12/2026:** a tela de apoio mostra um cartão Pix com a marca, o QR Code e a chave (issue 254 do Mesh Analyzer). O QR Code é gerado pelo aplicativo a partir da configuração assinada, que não mudou. Falta ler o QR Code no aplicativo de um banco.

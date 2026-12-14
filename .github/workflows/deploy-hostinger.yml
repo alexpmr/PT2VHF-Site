@@ -1,0 +1,74 @@
+name: Publicar na Hostinger (SSH)
+# Publica a main em www.pt2vhf.com por rsync via SSH. Substitui o GIT do hPanel,
+# que desde 11/12/2026 estoura o limite de ~240 s ao clonar este repositório.
+# Em pull_request só simula. Só envia o que mudou (--checksum) e nunca apaga nada no servidor.
+on:
+  push:
+    branches: [main]
+  pull_request:
+    paths: ['.github/workflows/deploy-hostinger.yml']
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: 'Só listar o que seria enviado, sem gravar nada'
+        type: boolean
+        default: true
+concurrency:
+  group: deploy-hostinger
+  cancel-in-progress: false
+env:
+  SSH_HOST: 46.202.145.243
+  SSH_PORT: '65002'
+  SSH_USER: u425340634
+  REMOTE_DIR: domains/pt2vhf.com/public_html/
+  # Impressão digital ED25519 mostrada em hPanel > Acesso SSH.
+  HOST_FP: SHA256:lA3jT54ZUqvR6HXriT8o73Z/bIOsPNIf0vPcWUHuGjE
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+      - name: Chave e host conferido
+        env:
+          SSH_KEY: ${{ secrets.HOSTINGER_SSH_KEY }}
+        run: |
+          set -euo pipefail
+          test -n "$SSH_KEY" || { echo "Falta o secret HOSTINGER_SSH_KEY"; exit 1; }
+          install -d -m 700 ~/.ssh
+          printf '%s\n' "$SSH_KEY" > ~/.ssh/id_ed25519
+          chmod 600 ~/.ssh/id_ed25519
+          echo "Lendo a chave do servidor $SSH_HOST:$SSH_PORT"
+          ok=0
+          for i in 1 2 3; do
+            if ssh-keyscan -T 20 -p "$SSH_PORT" -t ed25519 "$SSH_HOST" > /tmp/kh && [ -s /tmp/kh ]; then ok=1; break; fi
+            echo "Tentativa $i sem resposta"; sleep 5
+          done
+          [ "$ok" = 1 ] || { echo "Servidor SSH não respondeu (porta $SSH_PORT)"; exit 1; }
+          fp=$(ssh-keygen -lf /tmp/kh | awk '{print $2}')
+          echo "Impressão digital: $fp"
+          [ "$fp" = "$HOST_FP" ] || { echo "Impressão digital do servidor não confere: $fp"; exit 1; }
+          sed "s/^\[\?$SSH_HOST\]\?:\?[0-9]* /[$SSH_HOST]:$SSH_PORT /" /tmp/kh > ~/.ssh/known_hosts
+          ssh -p "$SSH_PORT" -o StrictHostKeyChecking=yes -o BatchMode=yes -o ConnectTimeout=30 "$SSH_USER@$SSH_HOST" \
+            "test -f $REMOTE_DIR/updates.json && echo 'public_html encontrado'"
+      - name: rsync
+        run: |
+          set -euo pipefail
+          extra=()
+          if [ "${{ github.event_name }}" = pull_request ] || { [ "${{ github.event_name }}" = workflow_dispatch ] && [ "${{ inputs.dry_run }}" = true ]; }; then
+            extra=(--dry-run); echo "::notice::Simulação: nada será gravado"
+          fi
+          rsync -rlc --chmod=D755,F644 --itemize-changes --stats "${extra[@]}" \
+            --exclude=.git/ --exclude=.github/ \
+            -e "ssh -p $SSH_PORT -o StrictHostKeyChecking=yes" \
+            ./ "$SSH_USER@$SSH_HOST:$REMOTE_DIR"
+      - name: Conferir no ar
+        if: ${{ github.event_name == 'push' || (github.event_name == 'workflow_dispatch' && !inputs.dry_run) }}
+        run: |
+          set -euo pipefail
+          for p in / /updates.json /repetidoras /privacidade-repetidoras; do
+            code=$(curl -s -o /dev/null -w '%{http_code}' "https://www.pt2vhf.com$p")
+            echo "$p -> $code"
+          done

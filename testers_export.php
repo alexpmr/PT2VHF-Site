@@ -1,7 +1,7 @@
 <?php
 /**
  * PT2VHF — lista das inscrições do teste fechado dos apps Android (testers.php), em HTML simples.
- * ?app=aprs-android (padrão), ?app=speed ou ?app=sonde escolhe o app; o mesmo vale para as ações por POST.
+ * ?app=aprs-android (padrão), ?app=speed, ?app=sonde ou ?app=repetidoras escolhe o app; o mesmo vale para as ações por POST.
  * Substitui o aviso por e-mail (o domínio não entrega e-mail): o mantenedor abre esta página,
  * inclui os inscritos na lista de testadores da Play Console e marca como atendidos.
  * Acesso: ?key=<chave>. Só o SHA-256 da chave fica no repositório; a chave fica com o mantenedor.
@@ -9,10 +9,12 @@
  * Colunas do CSV: e-mail, indicativo, data UTC e, opcional, data UTC em que foi atendido
  * (convite ou aviso enviado). Linhas atendidas aparecem riscadas.
  * Sem botões na página. Ações por POST (mesma chave), usadas pelo Claude: remove=<e-mail> apaga a linha; done=<e-mails separados por vírgula>
- * marca como atendidos; undone=<e-mail> desmarca.
+ * marca como atendidos; undone=<e-mail> desmarca; send=1 (só apps com teste aberto) envia as
+ * instruções do teste a todos os pendentes, já incluídos na Play Console, e marca como atendidos os que foram enviados.
  * ?format=txt devolve texto simples (e-mail,indicativo,data,atendido) para uso em scripts.
  */
 declare(strict_types=1);
+require_once __DIR__ . '/testers_lib.php';
 
 const PT2VHF_TESTERS_EXPORT_SHA256 = '8d397d13635e1124fc550bb89001446bcc83e9b4c6412fa31a0ee9e58bea2402';
 
@@ -24,7 +26,8 @@ if ($key === '' || !hash_equals(PT2VHF_TESTERS_EXPORT_SHA256, hash('sha256', $ke
     http_response_code(404);
     exit;
 }
-const PT2VHF_TESTERS_EXPORT_APPS = array('aprs-android' => 'PT2VHF APRS Client', 'speed' => 'PT2VHF Speed Alert', 'sonde' => 'PT2VHF Sonde Finder');
+const PT2VHF_TESTERS_EXPORT_APPS = array('aprs-android' => 'PT2VHF APRS Client', 'speed' => 'PT2VHF Speed Alert', 'sonde' => 'PT2VHF Sonde Finder',
+    'repetidoras' => 'PT2VHF Repetidoras');
 $appId = (string)($_GET['app'] ?? $_POST['app'] ?? 'aprs-android');
 if (!isset(PT2VHF_TESTERS_EXPORT_APPS[$appId])) $appId = 'aprs-android';
 $appName = PT2VHF_TESTERS_EXPORT_APPS[$appId];
@@ -42,6 +45,8 @@ if (($_SERVER['REQUEST_METHOD'] ?? '') === 'POST' && is_file($path)) {
     $remove = pt2vhf_testers_emails((string)($_POST['remove'] ?? ''));
     $done = pt2vhf_testers_emails((string)($_POST['done'] ?? ''));
     $undone = pt2vhf_testers_emails((string)($_POST['undone'] ?? ''));
+    $app = PT2VHF_TESTERS_APPS[$appId];
+    $send = !empty($_POST['send']) && !empty($app['instructions']);
     $now = gmdate('Y-m-d\TH:i:s\Z');
     $fh = @fopen($path, 'c+');
     if ($fh && flock($fh, LOCK_EX)) {
@@ -54,6 +59,7 @@ if (($_SERVER['REQUEST_METHOD'] ?? '') === 'POST' && is_file($path)) {
             $cols = array_pad(array_slice($cols, 0, 4), 4, '');
             if (in_array($email, $done, true) && trim($cols[3]) === '') $cols[3] = $now;
             if (in_array($email, $undone, true)) $cols[3] = '';
+            if ($send && trim($cols[3]) === '' && pt2vhf_testers_mail($app, $email, trim($cols[1]), 'pt')) $cols[3] = $now;
             $keep[] = implode(',', trim($cols[3]) === '' ? array_slice($cols, 0, 3) : $cols);
         }
         ftruncate($fh, 0);

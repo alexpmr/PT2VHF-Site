@@ -403,6 +403,17 @@
   }
 
 
+  // Aviso de assinatura SignPath Foundation (exigência do programa OSS). Só aparece com p.signing.
+  function signingNotice(p) {
+    var s = p.signing;
+    if (!s) return "";
+    return '<p class="signing-notice"><strong>' + esc(s.label) + "</strong> " +
+      'Free code signing provided by <a href="https://signpath.io" rel="noopener">SignPath.io</a>, ' +
+      'certificate by <a href="https://signpath.org" rel="noopener">SignPath Foundation</a>. ' +
+      esc(s.status) + ' <a href="https://github.com/alexpmr/PT2VHF-Mesh-Analyzer/blob/main/CODE_SIGNING_POLICY.md" rel="noopener">' +
+      esc(s.policy) + "</a>.</p>";
+  }
+
   function meshChangelog(p) {
     if (!Array.isArray(p.changelog) || !p.changelog.length) return "";
     var rows=p.changelog.slice(0,5).map(function (entry) {
@@ -445,6 +456,36 @@
       }).join("") + "</div></section>";
   }
 
+
+  // Vídeo de demonstração do produto (YouTube sem cookies, responsivo 16:9).
+  // Só carrega o iframe do YouTube quando a seção chega perto da tela (loading="lazy").
+  var productVideos = { aprs: "v14kYRk6rEs" };
+  var videoLabels = {
+    pt:{title:"Vídeo",intro:"Veja o PT2VHF APRS Client em funcionamento.",open:"Assistir no YouTube"},
+    en:{title:"Video",intro:"See PT2VHF APRS Client in action.",open:"Watch on YouTube"},
+    es:{title:"Vídeo",intro:"Vea PT2VHF APRS Client en funcionamiento.",open:"Ver en YouTube"},
+    fr:{title:"Vidéo",intro:"Découvrez PT2VHF APRS Client en action.",open:"Regarder sur YouTube"},
+    de:{title:"Video",intro:"Sehen Sie PT2VHF APRS Client in Aktion.",open:"Auf YouTube ansehen"},
+    it:{title:"Video",intro:"Guarda PT2VHF APRS Client in azione.",open:"Guarda su YouTube"},
+    zh:{title:"视频",intro:"观看 PT2VHF APRS Client 的实际运行。",open:"在 YouTube 上观看"},
+    pl:{title:"Wideo",intro:"Zobacz PT2VHF APRS Client w działaniu.",open:"Obejrzyj w YouTube"},
+    ms:{title:"Video",intro:"Lihat PT2VHF APRS Client beraksi.",open:"Tonton di YouTube"},
+    hu:{title:"Videó",intro:"Nézze meg működés közben a PT2VHF APRS Clientet.",open:"Megtekintés a YouTube-on"},
+    tr:{title:"Video",intro:"PT2VHF APRS Client'ı çalışırken izleyin.",open:"YouTube'da izle"},
+    cs:{title:"Video",intro:"Podívejte se na PT2VHF APRS Client v akci.",open:"Přehrát na YouTube"},
+    id:{title:"Video",intro:"Lihat PT2VHF APRS Client beraksi.",open:"Tonton di YouTube"},
+    th:{title:"วิดีโอ",intro:"ชม PT2VHF APRS Client ขณะใช้งานจริง",open:"ดูบน YouTube"}
+  };
+  function productVideo(p) {
+    var id = productVideos[p.id];
+    if (!id) return "";
+    var l = videoLabels[selectedLang] || videoLabels.en;
+    return '<section class="product-video" id="video" aria-labelledby="video-title"><h3 id="video-title">' + esc(l.title) + '</h3>' +
+      '<p class="product-video-intro">' + esc(l.intro) + '</p>' +
+      '<div class="video-frame"><iframe src="https://www.youtube-nocookie.com/embed/' + esc(id) + '?rel=0" title="' + esc(p.name + " — " + l.title) +
+      '" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe></div>' +
+      '<p class="product-video-link"><a href="https://www.youtube.com/watch?v=' + esc(id) + '" target="_blank" rel="noopener">' + esc(l.open) + '</a></p></section>';
+  }
 
   // Lightbox acessível: sem nova aba, com imagem ampliada e navegação entre fotos.
   // Campos src (miniatura) e full (original) ficam separados. Até que um
@@ -602,6 +643,27 @@
       '</div>';
   }
 
+  // Política de assinatura de código (SignPath Foundation), exigida na página de download dos programas assinados
+  var SIGNPATH_PRODUCTS = { sat: true };
+  function codeSigningPolicy(p) {
+    if (!SIGNPATH_PRODUCTS[p.id]) return "";
+    function link(href, text) {
+      return '<a href="' + href + '" target="_blank" rel="noopener noreferrer">' + text + "</a>";
+    }
+    var free = esc(t("signFree"))
+      .replace("%1", link("https://about.signpath.io/", "SignPath.io"))
+      .replace("%2", link("https://signpath.org/", "SignPath Foundation"));
+    var roles = esc(t("signRoles"))
+      .replace("%3", link("https://github.com/alexpmr", "Alex Rodrigues (PT2VHF)"));
+    return '<div class="code-signing" id="code-signing-policy">' +
+      '<h4>' + esc(t("signTitle")) + "</h4>" +
+      "<p>" + free + "</p>" +
+      "<p>" + roles + "</p>" +
+      "<p>" + esc(t("signPrivacy")) + ' <a href="/privacidade-sat">' + esc(t("signPrivacyLink")) + "</a>.</p>" +
+      '<p class="code-signing-terms">' + link("https://signpath.org/terms", esc(t("signTerms"))) + "</p>" +
+      "</div>";
+  }
+
   function renderSections(el) {
     el.innerHTML = products
       .filter(function (p) { return p.id === programId; })
@@ -640,9 +702,12 @@
           (aside ? '<aside class="program-aside">' + aside + "</aside>" : "") +
           "</div>" +
           (p.id === "qsl" ? "" : screenshotGallery(p)) +
+          productVideo(p) +
           '<div class="program-downloads" id="' + esc(p.id) + '-downloads">' +
           '<h3 id="downloads">' + esc(t("downloadsTitle")) + '</h3>' +
           downloadTable(p) +
+          signingNotice(p) +
+          codeSigningPolicy(p) +
           "</div>" +
           (p.id === "qsl" ? screenshotGallery(p) : "") +
           meshChangelog(p) +

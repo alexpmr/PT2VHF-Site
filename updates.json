@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "updated": "2026-12-04",
+  "updated": "2026-12-14",
   "products": {
     "prog": {
       "name": "PT2VHF Prog Tool",
@@ -122,7 +122,7 @@
     },
     "mesh": {
       "name": "PT2VHF Mesh Analyzer",
-      "version": "0.7.5",
+      "version": "0.7.6",
       "page": "https://www.pt2vhf.com/mesh",
       "files": [
         {
@@ -130,10 +130,10 @@
           "counterKey": "win-setup-x64",
           "platform": "windows-x64",
           "architecture": "x64",
-          "name": "PT2VHF-Mesh-Analyzer-v0.7.5-Setup-Win10-Win11-x64.exe",
-          "url": "https://www.pt2vhf.com/downloads/mesh-analyzer/PT2VHF-Mesh-Analyzer-v0.7.5-Setup-Win10-Win11-x64.exe",
-          "size": 39474565,
-          "sha256": "66e993ce33b268c33cbd6c2fe77656154f7d285829483a518bd22af13a955fd7",
+          "name": "PT2VHF-Mesh-Analyzer-v0.7.6-Setup-Win10-Win11-x64.exe",
+          "url": "https://www.pt2vhf.com/downloads/mesh-analyzer/PT2VHF-Mesh-Analyzer-v0.7.6-Setup-Win10-Win11-x64.exe",
+          "size": 39603459,
+          "sha256": "02141cd3e1b6dfc5e8a2e9cc419d1b4c7592e979cdcd06c01ba8589d3d2178e0",
           "detail": "PT2VHF Mesh Analyzer x64"
         },
         {
@@ -141,10 +141,10 @@
           "counterKey": "win-portable-x64",
           "platform": "windows-x64",
           "architecture": "x64",
-          "name": "PT2VHF-Mesh-Analyzer-v0.7.5-Portable-Win10-Win11-x64.zip",
-          "url": "https://www.pt2vhf.com/downloads/mesh-analyzer/PT2VHF-Mesh-Analyzer-v0.7.5-Portable-Win10-Win11-x64.zip",
-          "size": 37223380,
-          "sha256": "26bbc81dd21a733e48954967bb8c9d6e9601a43d912f2f9327fa5bfdb24be66c",
+          "name": "PT2VHF-Mesh-Analyzer-v0.7.6-Portable-Win10-Win11-x64.zip",
+          "url": "https://www.pt2vhf.com/downloads/mesh-analyzer/PT2VHF-Mesh-Analyzer-v0.7.6-Portable-Win10-Win11-x64.zip",
+          "size": 37351133,
+          "sha256": "deda330ec595976360178e6a4e1d07fea957196be91ff6616818d29a714240de",
           "detail": "PT2VHF Mesh Analyzer x64"
         },
         {
@@ -152,10 +152,10 @@
           "counterKey": "linux-tar-x64",
           "platform": "linux-x64",
           "architecture": "x64",
-          "name": "PT2VHF-Mesh-Analyzer-v0.7.5-Linux-x64.tar.gz",
-          "url": "https://www.pt2vhf.com/downloads/mesh-analyzer/PT2VHF-Mesh-Analyzer-v0.7.5-Linux-x64.tar.gz",
-          "size": 53290128,
-          "sha256": "28b38ed1a0cffe7c4f9feb959505019ba3f0a064e75689f6a566a937e9f240c7",
+          "name": "PT2VHF-Mesh-Analyzer-v0.7.6-Linux-x64.tar.gz",
+          "url": "https://www.pt2vhf.com/downloads/mesh-analyzer/PT2VHF-Mesh-Analyzer-v0.7.6-Linux-x64.tar.gz",
+          "size": 53418631,
+          "sha256": "b40e9f7b1909bb9f90c9f6e71a65a3754c3292b1dfa8d0fd174e11c0005156c1",
           "detail": "PT2VHF Mesh Analyzer x64"
         },
         {
@@ -163,10 +163,10 @@
           "counterKey": "linux-deb-x64",
           "platform": "linux-x64",
           "architecture": "x64",
-          "name": "PT2VHF-Mesh-Analyzer-v0.7.5-amd64.deb",
-          "url": "https://www.pt2vhf.com/downloads/mesh-analyzer/PT2VHF-Mesh-Analyzer-v0.7.5-amd64.deb",
-          "size": 53075372,
-          "sha256": "061f8ac6e7e97fd99c4269e3fc9e50a47c008cfac1ce1c05af4c95703e3355d5",
+          "name": "PT2VHF-Mesh-Analyzer-v0.7.6-amd64.deb",
+          "url": "https://www.pt2vhf.com/downloads/mesh-analyzer/PT2VHF-Mesh-Analyzer-v0.7.6-amd64.deb",
+          "size": 53203230,
+          "sha256": "498cae7d833869d45e39674b129ea539769e02c48719481e1db99957ffaee003",
           "detail": "PT2VHF Mesh Analyzer x64"
         },
         {
@@ -174,10 +174,10 @@
           "counterKey": "mac-dmg-arm64",
           "platform": "macos-arm64",
           "architecture": "Apple Silicon",
-          "name": "PT2VHF-Mesh-Analyzer-v0.7.5-macOS-arm64.dmg",
-          "url": "https://www.pt2vhf.com/downloads/mesh-analyzer/PT2VHF-Mesh-Analyzer-v0.7.5-macOS-arm64.dmg",
-          "size": 40155396,
-          "sha256": "9ac3815f0ebc8c19a1eb1239110b41989d464371db10e20553ec4b59297c6ed1",
+          "name": "PT2VHF-Mesh-Analyzer-v0.7.6-macOS-arm64.dmg",
+          "url": "https://www.pt2vhf.com/downloads/mesh-analyzer/PT2VHF-Mesh-Analyzer-v0.7.6-macOS-arm64.dmg",
+          "size": 40479995,
+          "sha256": "084a1f8d579710bfecd0ef38dedc893f75e433777d88edf1bd8162a0627c2ecf",
           "detail": "PT2VHF Mesh Analyzer Apple Silicon"
         },
         {
@@ -185,14 +185,14 @@
           "counterKey": "mac-dmg-x64",
           "platform": "macos-x64",
           "architecture": "Intel",
-          "name": "PT2VHF-Mesh-Analyzer-v0.7.5-macOS-x64.dmg",
-          "url": "https://www.pt2vhf.com/downloads/mesh-analyzer/PT2VHF-Mesh-Analyzer-v0.7.5-macOS-x64.dmg",
-          "size": 40212529,
-          "sha256": "7af3b930b8322c66182e53c287e6129f99c39ade9421e2ca2d7da973ed1e01a6",
+          "name": "PT2VHF-Mesh-Analyzer-v0.7.6-macOS-x64.dmg",
+          "url": "https://www.pt2vhf.com/downloads/mesh-analyzer/PT2VHF-Mesh-Analyzer-v0.7.6-macOS-x64.dmg",
+          "size": 40643452,
+          "sha256": "3992db26c40ef56fcd1fd26de41279ee3d34e60e714d0907aabd14c6d84e00f1",
           "detail": "PT2VHF Mesh Analyzer Intel"
         }
       ],
-      "developmentVersion": "0.7.5",
+      "developmentVersion": "0.7.6",
       "releaseStatus": "Seis instaladores oficiais validados.",
       "updateEndpoint": "https://www.pt2vhf.com/update.php?product=mesh",
       "plannedFiles": [
@@ -200,42 +200,42 @@
           "category": "windows-installer",
           "counterKey": "win-setup-x64",
           "architecture": "x64",
-          "name": "PT2VHF-Mesh-Analyzer-v0.7.5-Setup-Win10-Win11-x64.exe"
+          "name": "PT2VHF-Mesh-Analyzer-v0.7.6-Setup-Win10-Win11-x64.exe"
         },
         {
           "category": "windows-portable",
           "counterKey": "win-portable-x64",
           "architecture": "x64",
-          "name": "PT2VHF-Mesh-Analyzer-v0.7.5-Portable-Win10-Win11-x64.zip"
+          "name": "PT2VHF-Mesh-Analyzer-v0.7.6-Portable-Win10-Win11-x64.zip"
         },
         {
           "category": "linux-targz",
           "counterKey": "linux-tar-x64",
           "architecture": "x64",
-          "name": "PT2VHF-Mesh-Analyzer-v0.7.5-Linux-x64.tar.gz"
+          "name": "PT2VHF-Mesh-Analyzer-v0.7.6-Linux-x64.tar.gz"
         },
         {
           "category": "linux-deb",
           "counterKey": "linux-deb-x64",
           "architecture": "x64",
-          "name": "PT2VHF-Mesh-Analyzer-v0.7.5-amd64.deb"
+          "name": "PT2VHF-Mesh-Analyzer-v0.7.6-amd64.deb"
         },
         {
           "category": "macos",
           "counterKey": "mac-dmg-arm64",
           "architecture": "Apple Silicon",
-          "name": "PT2VHF-Mesh-Analyzer-v0.7.5-macOS-arm64.dmg"
+          "name": "PT2VHF-Mesh-Analyzer-v0.7.6-macOS-arm64.dmg"
         },
         {
           "category": "macos",
           "counterKey": "mac-dmg-x64",
           "architecture": "Intel",
-          "name": "PT2VHF-Mesh-Analyzer-v0.7.5-macOS-x64.dmg"
+          "name": "PT2VHF-Mesh-Analyzer-v0.7.6-macOS-x64.dmg"
         }
       ],
       "ciUrl": "https://github.com/alexpmr/PT2VHF-Mesh-Analyzer/actions",
-      "date": "2026-12-04",
-      "notes": "Mapa: novo botão Apresentação (tela cheia), entre Enquadrar e Atualizar, na janela do aplicativo e no acesso pela rede. Corrigido o erro \"Token de segurança inválido\" ao dar um apelido depois de o aplicativo reiniciar. Windows: só a gravação de firmware adia a atualização automática. O botão Apoie o projeto aparece também no acesso pela rede."
+      "date": "2026-12-06",
+      "notes": "Novo botão de idioma no canto superior direito, com bandeira e nome. Seis idiomas novos: alemão, francês, italiano, polonês, malaio e turco, além de português, inglês e espanhol."
     },
     "aprs": {
       "name": "PT2VHF APRS Client",
@@ -433,8 +433,8 @@
     },
     "sat": {
       "name": "PT2VHF Sat Tool",
-      "version": "1.9.8",
-      "developmentVersion": "1.9.8",
+      "version": "1.10.1",
+      "developmentVersion": "1.10.1",
       "page": "https://www.pt2vhf.com/sat",
       "files": [
         {
@@ -444,10 +444,10 @@
           "platform": "windows-x64",
           "architecture": "x64",
           "label": "Windows — Instalador",
-          "name": "PT2VHF-Sat-Tool-v1.9.8-Win11-x64-Setup.exe",
-          "url": "https://www.pt2vhf.com/downloads/sat-tool/PT2VHF-Sat-Tool-v1.9.8-Win11-x64-Setup.exe",
-          "size": 166845079,
-          "sha256": "fa59783c236c0f461fbb31a856a94dbe7290348e0ec1fdc77ca9222e15a165da",
+          "name": "PT2VHF-Sat-Tool-v1.10.1-Win11-x64-Setup.exe",
+          "url": "https://www.pt2vhf.com/downloads/sat-tool/PT2VHF-Sat-Tool-v1.10.1-Win11-x64-Setup.exe",
+          "size": 169540476,
+          "sha256": "842fd699254870880b64aa95f0121d6a13e3fbbc6b429f3f9801da5d22ca1cbc",
           "detail": "Windows 10 1809+ / 11 64 bits (recomendado)"
         },
         {
@@ -457,10 +457,10 @@
           "platform": "windows-x64",
           "architecture": "x64",
           "label": "Windows — Portátil",
-          "name": "PT2VHF-Sat-Tool-v1.9.8-Win11-x64-Portable.exe",
-          "url": "https://www.pt2vhf.com/downloads/sat-tool/PT2VHF-Sat-Tool-v1.9.8-Win11-x64-Portable.exe",
-          "size": 245098378,
-          "sha256": "88f65debd5e7d889b1a140691179b02349fe07ddc47ffe3eceda7326602d49b9",
+          "name": "PT2VHF-Sat-Tool-v1.10.1-Win11-x64-Portable.exe",
+          "url": "https://www.pt2vhf.com/downloads/sat-tool/PT2VHF-Sat-Tool-v1.10.1-Win11-x64-Portable.exe",
+          "size": 248895356,
+          "sha256": "0834b37d01ff3704c3f5310e12b4d2ee7dc5ce9b75f3f00ad51765b609a327f3",
           "detail": "Windows 10 1809+ / 11 64 bits, EXE único sem instalar"
         },
         {
@@ -470,10 +470,10 @@
           "platform": "linux-x64",
           "architecture": "x64",
           "label": "Linux — .tar.gz",
-          "name": "PT2VHF-Sat-Tool-v1.9.8-Linux-x64.tar.gz",
-          "url": "https://www.pt2vhf.com/downloads/sat-tool/PT2VHF-Sat-Tool-v1.9.8-Linux-x64.tar.gz",
-          "size": 263450168,
-          "sha256": "a1f2cb56364733372acf5557ee1a0dd9b1f6b0761d60e7178ead0f2179190317",
+          "name": "PT2VHF-Sat-Tool-v1.10.1-Linux-x64.tar.gz",
+          "url": "https://www.pt2vhf.com/downloads/sat-tool/PT2VHF-Sat-Tool-v1.10.1-Linux-x64.tar.gz",
+          "size": 268282070,
+          "sha256": "9ffdbc7bc9d1d54daa2ca02a77416f07caa53013741fa457e34ef1485fdb9263",
           "detail": "Linux x64 (glibc 2.35+, ex.: Ubuntu 22.04+); extraia e execute o arquivo PT2VHF-Sat-Tool-v<versão> da pasta"
         },
         {
@@ -483,10 +483,10 @@
           "platform": "linux-x64",
           "architecture": "x64",
           "label": "Linux — .deb (Ubuntu/Mint)",
-          "name": "PT2VHF-Sat-Tool-v1.9.8-Linux-x64.deb",
-          "url": "https://www.pt2vhf.com/downloads/sat-tool/PT2VHF-Sat-Tool-v1.9.8-Linux-x64.deb",
-          "size": 188017016,
-          "sha256": "38a5bac4811684e227c0b0774759092189dfe2b652dec26402d9775b01e2b7ad",
+          "name": "PT2VHF-Sat-Tool-v1.10.1-Linux-x64.deb",
+          "url": "https://www.pt2vhf.com/downloads/sat-tool/PT2VHF-Sat-Tool-v1.10.1-Linux-x64.deb",
+          "size": 191555408,
+          "sha256": "13cd27a8fa2fa29e55d6b055555d8ce61c9a695fce77ffd9b47daa9f1fbbc93d",
           "detail": "Ubuntu 22.04+ / Linux Mint 21+ 64 bits; instale com: sudo apt install ./PT2VHF-Sat-Tool-v<versão>-Linux-x64.deb"
         },
         {
@@ -496,33 +496,33 @@
           "platform": "macos-arm64",
           "architecture": "Apple Silicon",
           "label": "macOS — .dmg",
-          "name": "PT2VHF-Sat-Tool-v1.9.8-macOS-arm64.dmg",
-          "url": "https://www.pt2vhf.com/downloads/sat-tool/PT2VHF-Sat-Tool-v1.9.8-macOS-arm64.dmg",
-          "size": 255619173,
-          "sha256": "e62f1588196235acd0a4097856351bf40d2d09cd1a323426b224b91b92cba755",
+          "name": "PT2VHF-Sat-Tool-v1.10.1-macOS-arm64.dmg",
+          "url": "https://www.pt2vhf.com/downloads/sat-tool/PT2VHF-Sat-Tool-v1.10.1-macOS-arm64.dmg",
+          "size": 254212172,
+          "sha256": "149fc244c0484e2023db6198bf6a82eaf08b8b646dec6054a227ae2861e6d3d9",
           "detail": "macOS 14+ Apple Silicon (M1 ou superior); arraste para Aplicativos"
         },
         {
           "category": "checksums",
           "label": "Somas de verificação",
-          "name": "PT2VHF-Sat-Tool-v1.9.8-SHA256.txt",
-          "url": "https://www.pt2vhf.com/downloads/sat-tool/PT2VHF-Sat-Tool-v1.9.8-SHA256.txt",
-          "size": 535,
-          "sha256": "052b82c9142cb08a0894ded4760940769d401a3f33e6ca50f75d506198f99847",
+          "name": "PT2VHF-Sat-Tool-v1.10.1-SHA256.txt",
+          "url": "https://www.pt2vhf.com/downloads/sat-tool/PT2VHF-Sat-Tool-v1.10.1-SHA256.txt",
+          "size": 540,
+          "sha256": "c65793d0bded97e8b97c81dfa6c6b0453c381d3ac804b2e1d1e03c729226e349",
           "detail": "SHA-256 dos arquivos da versão"
         }
       ],
       "releaseStatus": "Pacotes oficiais para Windows 10/11 x64, Linux x64 e macOS Apple Silicon. Confira o SHA-256 antes da instalação.",
-      "date": "2026-11-27",
-      "notes": "v1.9.8: correções de estabilidade encontradas numa análise completa do código: configurações corrompidas não impedem mais o programa de abrir (abre com os padrões e guarda uma cópia); parar a gravação do RTL-SDR não derruba mais a recepção; FT-817/818 e Hamlib rigctld liberam a porta quando a conexão falha e o rigctld não troca mais as respostas depois de uma demora; painel web só no computador recusa endereços de outros sites; telemetria sem internet não fica consultando o SatNOGS a cada quadro. Windows x64, Linux x64 (.tar.gz e .deb) e macOS ARM64.",
+      "date": "2026-12-12",
+      "notes": "v1.10.1: novo cadastro de satélite manual (nome, TLE e frequências à mão) para satélites recém-lançados que ainda não estão na CelesTrak nem no SatNOGS, com conferência do TLE, Doppler pelo CAT e troca automática pelo TLE oficial mais novo. Windows 10/11 x64, Linux x64 (.tar.gz e .deb) e macOS ARM64.",
       "updateEndpoint": "https://www.pt2vhf.com/update.php?product=sat"
     },
     "sdr": {
       "name": "PT2VHF SDR Tool",
-      "version": "1.0.11",
-      "date": "2026-12-01",
+      "version": "1.0.17",
+      "date": "2026-12-14",
       "page": "https://www.pt2vhf.com/sdr",
-      "notes": "v1.0.11: CAT bidirecional com rádio físico (girou o dial do rádio, o SDR acompanha; sintonizou no SDR, o rádio acompanha), por USB/serial direto para Kenwood/Elecraft, Yaesu (FT-991, FT-710, FTDX10, FT-891) e Icom CI-V, ou Hamlib rigctld; somente recepção, sem PTT, porta serial com RTS/DTR desligados. Novas fontes: \"Áudio do computador\" (áudio já demodulado direto para filtros, gravação e APRS/DTMF/CTCSS, ou IQ estéreo) e \"Rádio físico (CAT + áudio)\". Testes Linux/Qt, suíte Windows, autoteste do Setup/Portable, instalação silenciosa e teste OTA aprovados no CI #46723534479; Linux x86_64 (.deb/.tgz) e macOS Apple Silicon (.dmg) autotestados no CI #46726560617; hashes verificados. OBSERVAÇÃO: testado com rádios simulados e com o rádio fictício do Hamlib; homologação com rádio e placa de som reais pendente. O fechamento no Windows real e o OTA ponta a ponta ainda sem homologação; RS41/ADS-B/AIS/ACARS e o HF do V4L ainda sem teste com RF real. macOS sem assinatura da Apple; Mac Intel ainda não disponível.",
+      "notes": "v1.0.17: no macOS (Apple Silicon) e no Linux, o RTL-SDR Blog V4/V4L agora recebe HF (80 m, 40 m, 20 m e demais bandas abaixo de 24 MHz) pelo conversor interno: os pacotes passaram a trazer o driver RTL-SDR Blog, como o Windows já fazia. Mais robustez: arquivo de memórias corrompido não impede a abertura do programa e rtl_tcp/SoapySDR mantêm a sintonia com frequência fora da faixa. Testes Linux/Qt, suíte Windows, autoteste do Setup/Portable, instalação silenciosa e teste OTA aprovados no CI #49298809648; Linux x86_64 (.deb/.tgz) e macOS Apple Silicon (.dmg) autotestados no CI #49301612722, com o driver RTL-SDR Blog carregado; hashes verificados. OBSERVAÇÃO: teste com o V4 real em HF no macOS e no Linux pendente. RS41/ADS-B/AIS/ACARS/ISM ainda sem homologação com RF real. macOS sem assinatura da Apple; Mac Intel ainda não disponível.",
       "files": [
         {
           "category": "windows-installer",
@@ -532,10 +532,10 @@
           "detail": "Windows 10/11 x64; instalação por usuário",
           "architecture": "x64",
           "platform": "windows-x64",
-          "name": "PT2VHF-SDR-Tool-v1.0.11-Win11-x64-Setup.exe",
-          "url": "https://www.pt2vhf.com/downloads/sdr-tool/PT2VHF-SDR-Tool-v1.0.11-Win11-x64-Setup.exe",
-          "size": 155248913,
-          "sha256": "779c12ec1600a385c776e667558401128e7f0f2f84b7e831b9d7c136c1b4811b",
+          "name": "PT2VHF-SDR-Tool-v1.0.17-Win11-x64-Setup.exe",
+          "url": "https://www.pt2vhf.com/downloads/sdr-tool/PT2VHF-SDR-Tool-v1.0.17-Win11-x64-Setup.exe",
+          "size": 161636659,
+          "sha256": "fc2435a6fb79e05dcccc7e331aae3b3f549b4fc2e943d23abefa1300250cc18f",
           "delivery": "github-release"
         },
         {
@@ -546,10 +546,10 @@
           "detail": "Windows 10/11 x64; executável portátil",
           "architecture": "x64",
           "platform": "windows-x64",
-          "name": "PT2VHF-SDR-Tool-v1.0.11-Win11-x64-Portable.exe",
-          "url": "https://www.pt2vhf.com/downloads/sdr-tool/PT2VHF-SDR-Tool-v1.0.11-Win11-x64-Portable.exe",
-          "size": 221401693,
-          "sha256": "3982f15c993762b9a5cf0aa5a24b4dbc1741819827dbf1f5b9f9cc325c6a1515",
+          "name": "PT2VHF-SDR-Tool-v1.0.17-Win11-x64-Portable.exe",
+          "url": "https://www.pt2vhf.com/downloads/sdr-tool/PT2VHF-SDR-Tool-v1.0.17-Win11-x64-Portable.exe",
+          "size": 229482025,
+          "sha256": "83ba4a0cc0188c6312169830c5d22727a6108e92facaeaf6eb0462a32b47b910",
           "delivery": "github-release"
         },
         {
@@ -557,13 +557,13 @@
           "counterKey": "linux-deb-x64",
           "kind": "deb",
           "label": "Linux — .deb (Ubuntu/Mint)",
-          "detail": "Ubuntu 22.04+ / Linux Mint 21+ 64 bits; instale com: sudo apt install ./pt2vhf-sdr-tool_1.0.11_amd64.deb",
+          "detail": "Ubuntu 22.04+ / Linux Mint 21+ 64 bits; instale com: sudo apt install ./pt2vhf-sdr-tool_1.0.17_amd64.deb",
           "architecture": "x64",
           "platform": "linux-x64",
-          "name": "pt2vhf-sdr-tool_1.0.11_amd64.deb",
-          "size": 224944838,
-          "sha256": "7e3f1bae9e95c602d9eb26ba336fbfa548761827632949c1c0a70a78eb7a11c5",
-          "url": "https://www.pt2vhf.com/downloads/sdr-tool/pt2vhf-sdr-tool_1.0.11_amd64.deb",
+          "name": "pt2vhf-sdr-tool_1.0.17_amd64.deb",
+          "size": 228952402,
+          "sha256": "9246c71937ce4505347a47ed532ce8b405bde8a60673415254a0140c19527e3d",
+          "url": "https://www.pt2vhf.com/downloads/sdr-tool/pt2vhf-sdr-tool_1.0.17_amd64.deb",
           "delivery": "github-release"
         },
         {
@@ -574,10 +574,10 @@
           "detail": "Linux x64 (glibc 2.35+, ex.: Ubuntu 22.04+); extraia e execute ./pt2vhf-sdr na pasta PT2VHF-SDR-Tool",
           "architecture": "x64",
           "platform": "linux-x64",
-          "name": "PT2VHF-SDR-Tool-v1.0.11-Linux-x86_64.tgz",
-          "size": 286891298,
-          "sha256": "78e9c2334ef55d4b837dbb69a5ba6fba3188bf9654e7bb7226b0125b73929a38",
-          "url": "https://www.pt2vhf.com/downloads/sdr-tool/PT2VHF-SDR-Tool-v1.0.11-Linux-x86_64.tgz",
+          "name": "PT2VHF-SDR-Tool-v1.0.17-Linux-x86_64.tgz",
+          "size": 290026514,
+          "sha256": "bfa56f5ec50cb048ef1dcb9802ba05d0b3762fe66ebc718d717118413a0fea38",
+          "url": "https://www.pt2vhf.com/downloads/sdr-tool/PT2VHF-SDR-Tool-v1.0.17-Linux-x86_64.tgz",
           "delivery": "github-release"
         },
         {
@@ -588,10 +588,10 @@
           "detail": "macOS 13+ Apple Silicon (M1 ou superior); arraste para Aplicativos. Sem assinatura da Apple: na primeira vez, clique com o botão direito e escolha Abrir",
           "architecture": "Apple Silicon",
           "platform": "macos-arm64",
-          "name": "PT2VHF-SDR-Tool-v1.0.11-macOS-arm64.dmg",
-          "size": 174137596,
-          "sha256": "b8b05f77233572516e9ba448d0e88acd31b00c5ecef9aeee966bde0c7ccef881",
-          "url": "https://www.pt2vhf.com/downloads/sdr-tool/PT2VHF-SDR-Tool-v1.0.11-macOS-arm64.dmg",
+          "name": "PT2VHF-SDR-Tool-v1.0.17-macOS-arm64.dmg",
+          "size": 183375706,
+          "sha256": "61d607739973c60e8adf7c04d37464ee6a152e26af3d7b701fa0cb44bcb57c16",
+          "url": "https://www.pt2vhf.com/downloads/sdr-tool/PT2VHF-SDR-Tool-v1.0.17-macOS-arm64.dmg",
           "delivery": "github-release"
         }
       ],

@@ -137,10 +137,11 @@ try {
 
     // Página: mantém o site completo e o formulário traduzido
     $html = (string)file_get_contents($root . '/contato.html');
-    foreach (array('site-nav-projects', 'languageQuickSwitch', 'wa.me/', 'contact-help-list', 'visit.js', 'action="/enviar-contato.php"',
+    foreach (array('site-nav-projects', 'languageQuickSwitch', 'contact-help-list', 'visit.js', 'action="/enviar-contato.php"',
                    'name="website"', 'name="ts"', 'name="indicativo"', 'name="produto" required', 'value="aprs-mobile"', 'value="outros"', 'id="formulario"', 'name="assunto" maxlength="150" required') as $needle) {
         check(strpos($html, $needle) !== false, "contato.html deveria conter $needle");
     }
+    check(stripos($html, 'wa.me') === false && stripos($html, 'whatsapp') === false, 'contato.html não deve ter WhatsApp');
     $js = (string)file_get_contents($root . '/assets/js/contact-data.js');
     preg_match_all('/data-contact="([A-Za-z0-9]+)"/', $html, $m);
     $keys = array_unique(array_merge($m[1], array('formSent', 'formError', 'formLimit', 'formFailed', 'formSending', 'formCallsign')));
