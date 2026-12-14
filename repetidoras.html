@@ -40,6 +40,10 @@
     .speed-steps{margin:0 0 14px;padding-left:1.4rem;line-height:1.7;max-width:760px}
     @media(max-width:820px){.rp-hero{grid-template-columns:1fr}.rp-hero figure{max-width:300px;margin:0 auto}}
     @media(max-width:600px){.rp-features{grid-template-columns:1fr}}
+    .rp-shots{display:flex;gap:24px;flex-wrap:wrap;justify-content:center}
+    .rp-shots figure{margin:0;flex:0 1 260px;text-align:center}
+    .rp-shots img{width:100%;height:auto;border-radius:18px;border:1px solid var(--border);box-shadow:0 8px 24px rgba(0,0,0,.35)}
+    .rp-shots figcaption{margin-top:10px;color:var(--muted);font-size:.92rem}
   </style>
 </head>
 <body class="speed-page repetidoras-page" data-own-title>
@@ -188,6 +192,16 @@
           <article class="rp-card"><h3>Em breve: está no ar?</h3><p>Os radioamadores poderão indicar se a repetidora está funcionando e sugerir correções, para a base ficar sempre em dia.</p></article>
         </div>
         <p class="rp-credit">Dados das repetidoras: Anatel, com complementos de colegas radioamadores. Mapa: © OpenStreetMap contributors.</p>
+      </div>
+    </section>
+
+    <section class="section" id="telas" aria-labelledby="shots-title">
+      <div class="container">
+        <div class="section-head"><h2 id="shots-title">Telas do app</h2></div>
+        <div class="rp-shots">
+          <figure><img src="/assets/img/repetidoras/lista.webp" width="540" height="1080" loading="lazy" alt="Lista de repetidoras mais perto, com busca, filtros por banda, estado e distância, frequência, shift, tom, distância e rumo"><figcaption>Lista: as mais perto de você, com busca e filtros</figcaption></figure>
+          <figure><img src="/assets/img/repetidoras/mapa.webp" width="540" height="1080" loading="lazy" alt="Mapa do Distrito Federal com os marcadores das repetidoras e os mesmos filtros da lista"><figcaption>Mapa: as repetidoras do filtro atual</figcaption></figure>
+        </div>
       </div>
     </section>
 
