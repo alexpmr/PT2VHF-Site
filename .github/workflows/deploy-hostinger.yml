@@ -11,8 +11,7 @@ name: Deploy Hostinger (rsync via SSH)
 # Nada é apagado no servidor (sem --delete): arquivos gerados pelo PHP continuam lá.
 on:
   push:
-    # O branch do PR fica só até o primeiro teste; sai antes do merge.
-    branches: [main, claude/project-thread-xkpp98]
+    branches: [main]
   workflow_dispatch:
 concurrency:
   group: deploy-hostinger
