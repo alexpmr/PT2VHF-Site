@@ -3,6 +3,8 @@
  * GET lista.php[?desde=AAAA-MM-DDTHH:MM:SS.mmmZ] → {"agora": "...", "repetidoras": [...]}
  * Sem "desde": todas (inclusive as removidas, marcadas com "removida": true). Com "desde": só as alteradas depois.
  * O app guarda "agora" e manda de volta como "desde" na próxima sincronização.
+ * Cada repetidora traz licenca_validade e licenciada_em (Anatel) e "afericoes" (a mais recente de cada indicativo
+ * nos últimos 90 dias, até 20): o app calcula vencida, "nova" e o selo de confiança.
  *
  * Só para quem entrou no app (decisão do Alex, 15/12/2026): exige o User-Agent "PT2VHF-Repetidoras/<versão>"
  * (403 "app") e Authorization: Bearer <token> do confirmar_codigo.php (401 "token"; 403 "bloqueado").
@@ -30,6 +32,11 @@ if ($desde === '') {
     $st = $db->prepare('SELECT * FROM repetidoras WHERE atualizado_em > ? ORDER BY id');
     $st->execute(array($m[1] . ' ' . $m[2]));
 }
+$linhas = $st->fetchAll();
+$afericoes = rep_afericoes($desde === '' ? null : array_map(static function ($r) { return (int)$r['id']; }, $linhas));
 $lista = array();
-while ($r = $st->fetch()) $lista[] = rep_formato($r);
+foreach ($linhas as $r) {
+    $r['_afericoes'] = $afericoes[(int)$r['id']] ?? array();
+    $lista[] = rep_formato($r);
+}
 rep_resposta(200, array('agora' => str_replace(' ', 'T', $agora) . 'Z', 'repetidoras' => $lista));

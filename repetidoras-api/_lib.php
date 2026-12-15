@@ -333,7 +333,42 @@ function rep_formato(array $r): array {
         'modo' => $r['modo'], 'tom' => $f($r['tom_tx']), 'tom_rx' => $f($r['tom_rx']), 'dcs' => $r['dcs'], 'obs' => $r['observacao'],
         'situacao' => $r['situacao'], 'verificada_em' => $data($r['verificada_em']),
         'removida' => (int)$r['removida'] === 1, 'atualizado_em' => $data($r['atualizado_em']),
+        // Licença na Anatel (itens 18 e 19): "AAAA-MM-DD" ou null quando a repetidora não casou com a Anatel
+        'licenca_validade' => $r['licenca_validade'] ?? null, 'licenciada_em' => $r['licenciada_em'] ?? null,
+        // Aferições recentes (item 20), de rep_afericoes(); a lista passa em _afericoes para não consultar uma a uma
+        'afericoes' => array_key_exists('_afericoes', $r) ? $r['_afericoes'] : (rep_afericoes(array((int)$r['id']))[(int)$r['id']] ?? array()),
     );
+}
+
+const REP_AFERICOES_DIAS = 90;   // janela das aferições mandadas ao app (o selo usa os últimos 30 dias)
+const REP_AFERICOES_MAX = 20;    // por repetidora
+
+/**
+ * Aferições recentes por repetidora (item 20 do backlog): só a mais recente de cada indicativo nos últimos
+ * REP_AFERICOES_DIAS dias, no máximo REP_AFERICOES_MAX, da mais nova para a mais antiga.
+ * Devolve [repetidora_id => [{"indicativo","resultado","em"}]]; com $ids, só dessas repetidoras.
+ */
+function rep_afericoes(?array $ids = null): array {
+    $db = rep_db();
+    $filtro = '';
+    $args = array(REP_AFERICOES_DIAS);
+    if ($ids !== null) {
+        if (!$ids) return array();
+        $filtro = ' AND repetidora_id IN (' . implode(',', array_fill(0, count($ids), '?')) . ')';
+        $args = array_merge($args, array_values($ids));
+    }
+    $st = $db->prepare('SELECT v.repetidora_id, v.indicativo, v.resultado, v.criado_em FROM verificacoes v JOIN ('
+        . 'SELECT MAX(id) AS id FROM verificacoes WHERE criado_em > NOW() - INTERVAL ? DAY' . $filtro
+        . ' GROUP BY repetidora_id, indicativo) u ON u.id = v.id ORDER BY v.repetidora_id, v.criado_em DESC, v.id DESC');
+    $st->execute($args);
+    $out = array();
+    while ($v = $st->fetch()) {
+        $rid = (int)$v['repetidora_id'];
+        if (count($out[$rid] ?? array()) >= REP_AFERICOES_MAX) continue;
+        $out[$rid][] = array('indicativo' => $v['indicativo'], 'resultado' => $v['resultado'],
+            'em' => str_replace(' ', 'T', (string)$v['criado_em']) . 'Z');
+    }
+    return $out;
 }
 
 function rep_buscar(int $num, bool $paraAtualizar = false): array {
