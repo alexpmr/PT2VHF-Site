@@ -10,6 +10,10 @@
   `repetidoras-api/estatisticas.php`, PR #108). "Por estado" continua em barras.
 - **Cuidados:** legenda ou rótulo direto com classe, quantidade e %; cores distintas e acessíveis (não só cor:
   rótulo ao lado de cada fatia); dica ao passar o mouse; "Não informada" (1) pode ir junto ou sumir se < 0,1%.
+- **Complemento do Alex (15/12/2026):** outro gráfico cruzando estado e classe, para ver os estados com mais
+  radioamadores de Classe A, de B e de C. Precisa de `por_uf_classe` (contagem por UF e classe) no
+  `estatisticas.php`, só agregado. Sugestão: barras empilhadas por estado (A/B/C, valor e % no tooltip) ou três
+  rankings "Top estados" por classe; com 27 UFs, ordenar pelo total e permitir ver por classe.
 
 ### IMPLEMENTADO, AGUARDANDO MERGE (15/12/2026) — Sat Tool for Android: indicativo e e-mail do usuário
 
