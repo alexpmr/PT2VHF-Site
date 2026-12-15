@@ -38,6 +38,7 @@
     .speed-step{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:28px 0 8px;font-size:1.3rem}
     .speed-step-n{background:var(--accent);color:#06111c;border-radius:999px;padding:4px 14px;font-size:.95rem;font-weight:800;white-space:nowrap}
     .speed-steps{margin:0 0 14px;padding-left:1.4rem;line-height:1.7;max-width:760px}
+    .rp-sub{margin:36px 0 4px;font-size:1.25rem}.rp-nota{color:var(--muted);margin:0 0 16px}
     .rp-num{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px;margin:0 0 24px}
     .rp-num div{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:14px 16px}
     .rp-num b{display:block;font-size:1.8rem;line-height:1.1}.rp-num span{color:var(--muted);font-size:.9rem}
@@ -263,6 +264,12 @@
         </div>
         <div class="rp-num" id="numeros-resumo"></div>
         <div class="rp-graficos" id="numeros-graficos"></div>
+        <div id="radioamadores" hidden>
+          <h3 class="rp-sub">Radioamadores ativos no Brasil</h3>
+          <p class="rp-nota" id="radioamadores-intro">Indicativos com licença ativa na Anatel (dados abertos), contando cada radioamador uma vez.</p>
+          <div class="rp-num" id="radioamadores-resumo"></div>
+          <div class="rp-graficos" id="radioamadores-graficos"></div>
+        </div>
       </div>
     </section>
     <section class="section section-alt" id="colaboradores" aria-labelledby="colaboradores-title" hidden>
@@ -320,11 +327,11 @@
     if (!window.fetch) return;
     var fmt = new Intl.NumberFormat('pt-BR');
     function esc(t) { return String(t).replace(/[&<>"]/g, function (c) { return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); }
-    function barras(titulo, itens, total) {
+    function barras(titulo, itens, total, unidade) {
       var max = itens.reduce(function (m, i) { return Math.max(m, i.n); }, 1);
       return '<div class="rp-grafico"><h3>' + esc(titulo) + '</h3><ul class="rp-barras">' + itens.map(function (i) {
         var pct = total ? Math.round(i.n * 1000 / total) / 10 : 0;
-        var dica = i.rotulo + ': ' + fmt.format(i.n) + ' repetidoras (' + String(pct).replace('.', ',') + '%)';
+        var dica = i.rotulo + ': ' + fmt.format(i.n) + ' ' + (unidade || 'repetidoras') + ' (' + String(pct).replace('.', ',') + '%)';
         return '<li title="' + esc(dica) + '"><span class="rot">' + esc(i.rotulo) + '</span><span class="trilho"><span class="barra" style="width:' +
           (i.n * 100 / max).toFixed(1) + '%"></span></span><span class="val">' + fmt.format(i.n) + '</span></li>';
       }).join('') + '</ul></div>';
@@ -345,6 +352,21 @@
       document.getElementById('numeros-graficos').innerHTML =
         barras('Por banda', d.por_banda || [], d.total) + barras('Por modo', modos, d.total) + barras('Por estado', d.por_uf || [], d.total);
       document.getElementById('numeros').hidden = false;
+      var ra = d.radioamadores;
+      if (ra && ra.total) {
+        var classes = ra.por_classe || [];
+        document.getElementById('radioamadores-resumo').innerHTML = [['Radioamadores', ra.total]].concat(classes.map(function (c) {
+          return [c.rotulo, c.n];
+        })).map(function (c) { return '<div><b>' + fmt.format(c[1] || 0) + '</b><span>' + esc(c[0]) + '</span></div>'; }).join('');
+        document.getElementById('radioamadores-graficos').innerHTML =
+          barras('Por classe', classes, ra.total, 'radioamadores') + barras('Por estado', ra.por_uf || [], ra.total, 'radioamadores');
+        if (ra.atualizado_em) {
+          var p = String(ra.atualizado_em).split('-');
+          if (p.length === 3) document.getElementById('radioamadores-intro').textContent +=
+            ' Atualizado em ' + p[2].slice(0, 2) + '/' + p[1] + '/' + p[0] + '.';
+        }
+        document.getElementById('radioamadores').hidden = false;
+      }
       var col = d.colaboradores || [];
       if (col.length) {
         document.getElementById('colaboradores-corpo').innerHTML = col.map(function (c, i) {
