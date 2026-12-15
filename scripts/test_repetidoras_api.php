@@ -33,9 +33,9 @@ $proc = proc_open(array(PHP_BINARY, '-d', 'sendmail_path=' . $sendmail, '-S', '1
 for ($i = 0; $i < 50 && !@fsockopen('127.0.0.1', $port); $i++) usleep(100000);
 
 /** Chama a API; devolve [status HTTP, JSON]. */
-function api(string $metodo, string $caminho, ?array $corpo = null, string $token = ''): array {
+function api(string $metodo, string $caminho, ?array $corpo = null, string $token = '', string $ua = 'PT2VHF-Repetidoras/0.3.0'): array {
     global $port;
-    $h = "Content-Type: application/json\r\n" . ($token !== '' ? "Authorization: Bearer $token\r\n" : '');
+    $h = "Content-Type: application/json\r\nUser-Agent: $ua\r\n" . ($token !== '' ? "Authorization: Bearer $token\r\n" : '');
     $ctx = stream_context_create(array('http' => array('method' => $metodo, 'ignore_errors' => true, 'header' => $h,
         'content' => $corpo === null ? '' : json_encode($corpo))));
     $raw = (string)@file_get_contents("http://127.0.0.1:$port/repetidoras-api/$caminho", false, $ctx);
@@ -76,6 +76,16 @@ try {
     check($s === 200 && $r['repetidoras'] === array(), 'Incremental sem mudanças vem vazio');
     [$s, $r] = api('GET', 'lista.php?desde=ontem');
     check($s === 400 && $r['erro'] === 'desde', 'desde inválido');
+    // proteção contra cópia em massa: só o app, e poucas listas completas por IP por dia
+    [$s, $r] = api('GET', 'lista.php', null, '', 'Mozilla/5.0');
+    check($s === 403 && $r['erro'] === 'app', "Navegador recusado: $s");
+    [$s, $r] = api('GET', 'lista.php?desde=2020-01-01T00:00:00.000Z');
+    check($s === 200 && count($r['repetidoras']) > 0, "desde antigo conta como completa: $s");
+    for ($i = 3; $i <= 4; $i++) { [$s] = api('GET', 'lista.php'); check($s === 200, "Lista completa $i: $s"); }
+    [$s, $r] = api('GET', 'lista.php');
+    check($s === 429 && $r['erro'] === 'limite', "Quinta lista completa no dia: $s");
+    [$s, $r] = api('GET', 'lista.php?desde=' . rawurlencode($agora));
+    check($s === 200, 'Incremental recente continua depois do limite da completa');
 
     // 2) entrada com código por e-mail
     [$s, $r] = api('POST', 'pedir_codigo.php', array('indicativo' => $A, 'email' => 'a@example.com'));

@@ -135,6 +135,40 @@ function rep_ip_chave(): string {
     return substr(hash_hmac('sha256', (string)($_SERVER['REMOTE_ADDR'] ?? ''), $seed . gmdate('Y-m-d')), 0, 32);
 }
 
+const REP_LISTA_DESDE_DIAS = 45;          // "desde" mais antigo que isso conta como lista completa
+const REP_LISTA_COMPLETAS_IP_DIA = 4;     // listas completas por IP por dia
+const REP_LISTA_COMPLETAS_DIA = 400;      // listas completas por dia, somando todos os IPs
+const REP_LISTA_INCREMENTAIS_IP_DIA = 300;
+
+/** Conta o pedido da lista (arquivo privado, IP só como HMAC do dia) e responde 429 acima do limite. */
+function rep_lista_limite(bool $completa): void {
+    $arq = pt2vhf_mail_private_dir() . '/repetidoras-lista-limites.json';
+    $fh = @fopen($arq, 'c+');
+    if ($fh === false) return; // sem onde contar: não derruba o app
+    try {
+        flock($fh, LOCK_EX);
+        $d = json_decode((string)stream_get_contents($fh), true);
+        $hoje = gmdate('Y-m-d');
+        if (!is_array($d) || ($d['dia'] ?? '') !== $hoje) $d = array('dia' => $hoje, 'completas' => 0, 'ip' => array());
+        $ip = rep_ip_chave();
+        $tipo = $completa ? 'c' : 'i';
+        $n = (int)($d['ip'][$ip][$tipo] ?? 0);
+        $teto = $completa ? REP_LISTA_COMPLETAS_IP_DIA : REP_LISTA_INCREMENTAIS_IP_DIA;
+        if ($n >= $teto || ($completa && (int)$d['completas'] >= REP_LISTA_COMPLETAS_DIA)) {
+            rep_erro(429, 'limite', 'Muitas sincronizações hoje. Tente de novo amanhã.');
+        }
+        $d['ip'][$ip][$tipo] = $n + 1;
+        if ($completa) $d['completas'] = (int)$d['completas'] + 1;
+        ftruncate($fh, 0);
+        rewind($fh);
+        fwrite($fh, json_encode($d));
+        fflush($fh);
+    } finally {
+        flock($fh, LOCK_UN);
+        fclose($fh);
+    }
+}
+
 /** Usuário do token Bearer, ou erro 401. */
 function rep_usuario(): array {
     $h = (string)($_SERVER['HTTP_AUTHORIZATION'] ?? $_SERVER['REDIRECT_HTTP_AUTHORIZATION'] ?? '');

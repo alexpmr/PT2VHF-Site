@@ -43,6 +43,12 @@ Mesmo formato do `repetidoras.json` do app, mais os campos da base colaborativa:
 - `GET lista.php` → `{"agora": "...", "repetidoras": [...]}` com todas.
 - `GET lista.php?desde=<agora da última resposta>` → só as alteradas depois (sincronização incremental). O app guarda
   o `agora` de cada resposta e manda na próxima.
+- **Proteção contra cópia em massa** (15/12/2026): `lista.php` só atende o app, pelo `User-Agent`
+  `PT2VHF-Repetidoras/<versão>`; navegador e scripts recebem 403 `{"erro":"app"}`. A lista completa (sem `desde`,
+  ou com `desde` de mais de 45 dias) vale 4 vezes por IP por dia e 400 por dia no total; o incremental recente,
+  300 por IP por dia. Acima disso: 429 `{"erro":"limite"}` (o app segue com a base que já tem e tenta no dia
+  seguinte). A contagem fica em `../pt2vhf-private-data/repetidoras-lista-limites.json`, com o IP só como HMAC do dia.
+  É uma barreira contra cópia casual: a base também vai dentro do APK, então não impede quem extrair o app.
 - `GET pendentes.php[?num=123]` → `{"pendentes": [{historico_id, num, acao, campo, valor_antigo, valor_novo,
   indicativo, comentario, criado_em, sim, nao, repetidora}]}`: sugestões aguardando confirmação.
 
