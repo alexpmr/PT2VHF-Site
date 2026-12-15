@@ -38,11 +38,19 @@ Mesmo formato do `repetidoras.json` do app, mais os campos da base colaborativa:
 `num` é o id numérico da repetidora no banco, estável, usado nos pedidos. `situacao`: `desconhecida`, `no_ar`,
 `fora_do_ar` ou `desativada`. `removida: true` = apagar do app.
 
-## Leitura (sem login)
+## Leitura
 
 - `GET lista.php` → `{"agora": "...", "repetidoras": [...]}` com todas.
 - `GET lista.php?desde=<agora da última resposta>` → só as alteradas depois (sincronização incremental). O app guarda
   o `agora` de cada resposta e manda na próxima.
+- **Só com login** (decisão do Alex, 15/12/2026): `lista.php` exige o `User-Agent` `PT2VHF-Repetidoras/<versão>`
+  (senão 403 `{"erro":"app"}`) e `Authorization: Bearer <token>` do `confirmar_codigo.php` (401 `token`; 403
+  `bloqueado` para indicativo bloqueado). Limites por conta: 3 downloads completos (sem `desde`, ou `desde` com mais de
+  45 dias) em 24 h e 1 incremental a cada 5 minutos; acima, 429 `{"erro":"limite"}` (o app segue com a cópia local).
+  Cada download completo fica em `../pt2vhf-private-data/repetidoras-downloads.jsonl` (indicativo, data, IP). Para
+  bloquear alguém: `UPDATE usuarios SET bloqueado = 1 WHERE indicativo = '...'` no phpMyAdmin. Um usuário logado ainda
+  consegue copiar a base (o app precisa dela inteira); o limite garante que isso só aconteça com indicativo e e-mail
+  confirmados, e registrado.
 - `GET pendentes.php[?num=123]` → `{"pendentes": [{historico_id, num, acao, campo, valor_antigo, valor_novo,
   indicativo, comentario, criado_em, sim, nao, repetidora}]}`: sugestões aguardando confirmação.
 
@@ -50,7 +58,7 @@ Mesmo formato do `repetidoras.json` do app, mais os campos da base colaborativa:
 
 1. `POST pedir_codigo.php {indicativo, email}` → `{"ok": true, "expira_em_min": 15}`. Envia um código de 6 dígitos.
    Se o indicativo já tem e-mail confirmado, só aceita o mesmo e-mail (`409 email_diferente`). Limites: 3 códigos por
-   indicativo e 10 por IP por hora (`429 limite`).
+   indicativo, 3 por e-mail e 5 por IP por hora (`429 limite`).
 2. `POST confirmar_codigo.php {indicativo, codigo}` → `{"token": "<64 hex>", "indicativo": "...", "papel": "usuario"}`.
    Até 5 tentativas por código (`codigo_errado`, `codigo_expirado`). Um login novo desconecta o aparelho anterior.
 

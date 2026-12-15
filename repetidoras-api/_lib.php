@@ -17,7 +17,8 @@ const REP_DB_KEYS = array('DB_HOST', 'DB_NAME', 'DB_USER', 'DB_PASSWORD');
 const REP_CODIGO_VALIDADE_MIN = 15;
 const REP_CODIGO_TENTATIVAS = 5;
 const REP_CODIGOS_POR_HORA_INDICATIVO = 3;
-const REP_CODIGOS_POR_HORA_IP = 10;
+const REP_CODIGOS_POR_HORA_IP = 5;
+const REP_CODIGOS_POR_HORA_EMAIL = 3;
 const REP_CONFIRMACOES_PARA_APLICAR = 2;
 
 /**
@@ -133,6 +134,57 @@ function rep_indicativo($raw): ?string {
 function rep_ip_chave(): string {
     $seed = hash('sha256', pt2vhf_mail_private_dir() . '|' . (rep_db_env()['DB_PASSWORD'] ?? ''));
     return substr(hash_hmac('sha256', (string)($_SERVER['REMOTE_ADDR'] ?? ''), $seed . gmdate('Y-m-d')), 0, 32);
+}
+
+const REP_LISTA_DESDE_DIAS = 45;            // "desde" mais antigo que isso conta como download completo
+const REP_LISTA_COMPLETAS_CONTA_24H = 3;    // downloads completos por conta em 24 h (1º uso, reinstalação, outro aparelho)
+const REP_LISTA_INCREMENTAL_INTERVALO = 300; // segundos entre sincronizações incrementais da mesma conta
+
+/**
+ * Limite da lista por conta (decisão do Alex, 15/12/2026) e registro de cada download completo
+ * (indicativo, data, IP) em ../pt2vhf-private-data/repetidoras-downloads.jsonl. Acima do limite: 429.
+ */
+function rep_lista_limite(string $indicativo, bool $completa): void {
+    $dir = pt2vhf_mail_private_dir();
+    $fh = @fopen($dir . '/repetidoras-lista-limites.json', 'c+');
+    if ($fh === false) rep_erro(503, 'indisponivel', 'Sincronização indisponível agora. Tente mais tarde.');
+    try {
+        flock($fh, LOCK_EX);
+        $d = json_decode((string)stream_get_contents($fh), true);
+        if (!is_array($d)) $d = array();
+        $agora = time();
+        $c = $d[$indicativo] ?? array('completas' => array(), 'incremental' => 0);
+        $c['completas'] = array_values(array_filter((array)($c['completas'] ?? array()), static function ($t) use ($agora) {
+            return (int)$t > $agora - 86400;
+        }));
+        if ($completa) {
+            if (count($c['completas']) >= REP_LISTA_COMPLETAS_CONTA_24H) {
+                rep_erro(429, 'limite', 'Limite de downloads completos da base atingido. Tente de novo amanhã.');
+            }
+            $c['completas'][] = $agora;
+        } else {
+            if ($agora - (int)($c['incremental'] ?? 0) < REP_LISTA_INCREMENTAL_INTERVALO) {
+                rep_erro(429, 'limite', 'Sincronização feita há pouco. Tente de novo em alguns minutos.');
+            }
+            $c['incremental'] = $agora;
+        }
+        $d[$indicativo] = $c;
+        // contas sem uso há mais de 2 dias saem do arquivo
+        foreach ($d as $k => $v) {
+            if (max(array_merge(array((int)($v['incremental'] ?? 0)), array_map('intval', (array)($v['completas'] ?? array())))) < $agora - 172800) unset($d[$k]);
+        }
+        ftruncate($fh, 0);
+        rewind($fh);
+        fwrite($fh, json_encode($d));
+        fflush($fh);
+    } finally {
+        flock($fh, LOCK_UN);
+        fclose($fh);
+    }
+    if ($completa) {
+        @file_put_contents($dir . '/repetidoras-downloads.jsonl', json_encode(array('quando' => gmdate('Y-m-d\TH:i:s\Z'),
+            'indicativo' => $indicativo, 'ip' => (string)($_SERVER['REMOTE_ADDR'] ?? ''))) . "\n", FILE_APPEND | LOCK_EX);
+    }
 }
 
 /** Usuário do token Bearer, ou erro 401. */
