@@ -56,6 +56,11 @@ Mesmo formato do `repetidoras.json` do app, mais os campos da base colaborativa:
   fora_do_ar, desconhecida}, colaboradores: [{indicativo, afericoes, verificacoes, contribuicoes, total}]}` (20 primeiros).
   Aferições = `verificacoes` com comentario `LABRE-DF`; verificações = as demais; contribuições = `historico` aplicado.
   Guardado por 10 minutos em `../pt2vhf-private-data/repetidoras-estatisticas.json`.
+- `GET historico.php?num=123` (User-Agent do app + Bearer) → `{"historico": [{tipo, criado_em, indicativo, resultado,
+  tom_usado, historico_id, campo, valor_antigo, valor_novo, comentario, estado}]}`: o changelog da repetidora, do mais
+  novo para o mais antigo, até 50 itens. `tipo`: `verificacao` (com `resultado` no_ar/fora_do_ar; aferição da LABRE-DF
+  vem com `comentario` "LABRE-DF" e o indicativo do aferidor), `sugestao` (ajuste), `inclusao`, `remocao`,
+  `restauracao`. `estado`: aplicada, pendente ou rejeitada. A carga inicial do sistema não aparece.
 - `GET pendentes.php[?num=123]` → `{"pendentes": [{historico_id, num, acao, campo, valor_antigo, valor_novo,
   indicativo, comentario, criado_em, sim, nao, repetidora}]}`: sugestões aguardando confirmação.
 
