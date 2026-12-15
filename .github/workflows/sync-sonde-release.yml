@@ -8,6 +8,7 @@ on:
   workflow_dispatch:
 permissions:
   contents: write
+  actions: write # starts deploy-hostinger.yml: a push made with GITHUB_TOKEN does not trigger workflows
 concurrency:
   group: sonde-site-sync
   cancel-in-progress: false
@@ -38,7 +39,7 @@ jobs:
           v="${tag#v}"
           echo "version=$v" >> "$GITHUB_OUTPUT"
           current="$(jq -r '.products.sonde.version // ""' updates.json)"
-          if [ "$current" = "$v" ] && [ -f "downloads/sonde-finder/PT2VHF-Sonde-Finder-v$v.apk" ]; then
+          if [ "$current" = "$v" ]; then
             echo "Site already has $v."; echo "new=false" >> "$GITHUB_OUTPUT"; exit 0
           fi
           echo "new=true" >> "$GITHUB_OUTPUT"
@@ -70,6 +71,7 @@ jobs:
           V: ${{ steps.release.outputs.version }}
           SHA: ${{ steps.verify.outputs.sha }}
           APK: ${{ steps.verify.outputs.apk }}
+          GH_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
           python3 scripts/sync_sonde_release.py "$RUNNER_TEMP/release.json" "$APK" "$SHA"
@@ -77,16 +79,19 @@ jobs:
           php -l sonde_apk_lib.php
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git add updates.json sonde_apk_lib.php "downloads/sonde-finder/PT2VHF-Sonde-Finder-v$V.apk"
+          # The APK is not committed: the deploy fetches it from the release (scripts/fetch_release_assets.cjs).
+          git add updates.json sonde_apk_lib.php
           if git diff --cached --quiet; then echo "Nothing to publish."; exit 0; fi
           git commit -m "release(site): Sonde Finder v$V signed APK, OTA metadata and e-mail link"
           git pull --rebase origin main
           git push origin HEAD:main
+          gh workflow run deploy-hostinger.yml --ref main
       - name: Announce the new version to the subscribers (e-mail, BCC)
         # new version, or a manual run (retries an announcement that could not finish; never sends twice)
         if: steps.release.outputs.new == 'true' || (github.event_name == 'workflow_dispatch' && steps.release.outputs.version != '')
         env:
           V: ${{ steps.release.outputs.version }}
+          GH_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
           # Wait until Hostinger has deployed the new version (usually ~5 min). If a deploy was skipped
@@ -98,7 +103,7 @@ jobs:
           for i in $(seq 1 60); do
             [ "$(live)" = "$V" ] && break
             if [ "$i" = 30 ] && [ "$kicked" = false ]; then
-              git commit --allow-empty -m "Redeploy: publish Sonde Finder v$V"; git pull --rebase origin main; git push origin HEAD:main; kicked=true
+              gh workflow run deploy-hostinger.yml --ref main; kicked=true
             fi
             sleep 20
           done

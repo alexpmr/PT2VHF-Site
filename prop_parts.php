@@ -33,6 +33,11 @@ function pt2vhf_prop_parts(array $entry, string $product = 'prop') {
         preg_match('/^[a-f0-9]{64}$/D', $expectedHash) !== 1) return false;
     $folder = realpath(__DIR__ . '/downloads/' . $products[$product]['folder']);
     if ($folder === false) return false;
+    // Arquivo inteiro baixado do GitHub Release pelo deploy (scripts/fetch_release_assets.cjs, que confere
+    // tamanho e SHA-256 antes de enviar): vale como uma parte única e tem precedência sobre as partes no Git.
+    $whole = realpath($folder . DIRECTORY_SEPARATOR . $name);
+    if ($whole !== false && dirname($whole) === $folder && is_file($whole) && is_readable($whole) &&
+        filesize($whole) === $expectedSize) return array(array('path' => $whole, 'size' => $expectedSize));
     $sidecar = $folder . DIRECTORY_SEPARATOR . $name . '.parts.json';
     if (!is_file($sidecar) || !is_readable($sidecar)) return false;
     $raw = @file_get_contents($sidecar);

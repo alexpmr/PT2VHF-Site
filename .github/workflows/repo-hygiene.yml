@@ -1,0 +1,33 @@
+name: Repositório enxuto
+# Falha se a mudança adicionar instaladores/binários (exe, zip, dmg, apk, AppImage, deb, msi, partes .partNN),
+# arquivos acima de 10 MiB ou mais de 2 versões numa pasta de downloads/.
+# Instaladores ficam nos GitHub Releases de cada app; o deploy (deploy-hostinger.yml) os baixa para a Hostinger.
+# Clone sem blobs e só com scripts/: não baixa os GB do histórico.
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+jobs:
+  hygiene:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          filter: blob:none
+          sparse-checkout: scripts
+      - name: Testes do verificador e do download dos Releases
+        run: |
+          node scripts/test_repo_hygiene.cjs
+          node scripts/test_fetch_release_assets.cjs
+      - name: Nenhum binário novo
+        env:
+          BEFORE: ${{ github.event_name == 'pull_request' && 'HEAD^1' || github.event.before }}
+        run: |
+          set -euo pipefail
+          base="$BEFORE"
+          # Disparo manual ou primeiro push: compara com o commit anterior.
+          if [ -z "$base" ] || [ "$base" = 0000000000000000000000000000000000000000 ]; then base=HEAD^1; fi
+          node scripts/check_repo_hygiene.cjs "$base" HEAD
