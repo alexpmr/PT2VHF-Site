@@ -11,8 +11,8 @@ require_once __DIR__ . '/sonde_apk_lib.php';
 const PT2VHF_TESTERS_PER_IP_DAY = 5;
 const PT2VHF_TESTERS_MAX = 5000;
 const PT2VHF_TESTERS_BCC = 'alexpmr@gmail.com';
-// Repetidoras: o app ainda não existe na Play Console (14/12/2026). true quando o teste fechado estiver aberto.
-const PT2VHF_REPETIDORAS_PLAY_LIVE = false;
+// Repetidoras: teste fechado aberto no Google Play desde 14/12/2026 (o inscrito recebe as instruções ao ser incluído).
+const PT2VHF_REPETIDORAS_PLAY_LIVE = true;
 const PT2VHF_TESTERS_APPS = array(
     'aprs-android' => array('name' => 'PT2VHF APRS Client', 'package' => 'com.pt2vhf.aprs', 'csv' => 'testers-aprs-android.csv',
         'page' => '/aprs-android', 'anchor' => 'google-play', 'apk_over' => true),
