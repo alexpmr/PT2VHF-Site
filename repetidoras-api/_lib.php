@@ -213,7 +213,27 @@ const REP_REVISOR = 'TEST1';
 const REP_REVISOR_EMAIL = 'revisor-play@pt2vhf.com';
 const REP_REVISOR_CODIGO_HASH = '62bf500b5e960881209d757aeaaf5fda64e0b6c0ad32a78556bba23b5c110be7';
 
+/** Chave do visitante ("Não sou radioamador") em usuarios.indicativo: VIS- + 8 hex do SHA-256 do e-mail em minúsculas. */
+function rep_visitante_chave(string $email): string {
+    return 'VIS-' . substr(hash('sha256', strtolower(trim($email))), 0, 8);
+}
+
+/** Indicativo com licença de radioamador nos dados abertos da Anatel (tabela indicativos_anatel). Sem a tabela, aceita. */
+function rep_indicativo_anatel(string $call): bool {
+    try {
+        $st = rep_db()->prepare('SELECT 1 FROM indicativos_anatel WHERE indicativo = ?');
+        $st->execute(array($call));
+        if ($st->fetchColumn()) return true;
+        return (int)rep_db()->query('SELECT COUNT(*) FROM indicativos_anatel')->fetchColumn() === 0;
+    } catch (PDOException $e) {
+        return true;
+    }
+}
+
 function rep_somente_leitura(array $u): void {
+    if ((string)($u['papel'] ?? '') === 'visitante') {
+        rep_erro(403, 'radioamador', 'Só radioamadores podem aferir ou sugerir correções. Entre com o seu indicativo para colaborar.');
+    }
     if ((string)$u['indicativo'] === REP_REVISOR) {
         rep_erro(403, 'demonstracao', 'Conta de demonstração: a verificação ou sugestão não é gravada. Entre com o seu indicativo para colaborar.');
     }

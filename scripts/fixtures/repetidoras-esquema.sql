@@ -12,7 +12,7 @@ CREATE TABLE IF NOT EXISTS usuarios (
   email          VARCHAR(150) NULL,
   email_confirmado_em DATETIME NULL,
   token_hash     CHAR(64)     NULL COMMENT 'SHA-256 do token do app; nunca o token em claro',
-  papel          ENUM('usuario','moderador','admin') NOT NULL DEFAULT 'usuario',
+  papel          ENUM('usuario','moderador','admin','visitante') NOT NULL DEFAULT 'usuario',
   bloqueado      TINYINT(1)   NOT NULL DEFAULT 0,
   criado_em      DATETIME     NOT NULL DEFAULT CURRENT_TIMESTAMP,
   ultimo_acesso  DATETIME     NULL
@@ -115,3 +115,9 @@ CREATE TABLE IF NOT EXISTS confirmacoes (
 
 INSERT INTO repetidoras (indicativo, rx_estacao, tx_estacao, potencia_w, altura_m, altitude_m, lat, lon, cidade, uf) VALUES
   ('PT2AAA', 146.71, 147.31, 50, 30, 1100, -15.793889, -47.882778, 'Brasília', 'DF');
+
+-- Itens 16 e 17 (15/12): indicativos com licença da Anatel (o teste carrega alguns).
+CREATE TABLE IF NOT EXISTS indicativos_anatel (
+  indicativo VARCHAR(12) NOT NULL PRIMARY KEY,
+  atualizado_em DATE NOT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
