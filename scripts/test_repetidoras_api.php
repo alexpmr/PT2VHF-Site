@@ -247,6 +247,23 @@ try {
     check(($col[$A]['verificacoes'] ?? 0) >= 1 && ($col[$F]['afericoes'] ?? 0) === 1 && ($col[$F]['verificacoes'] ?? -1) === 0, 'Ranking separa aferição LABRE e verificação: ' . json_encode($r['colaboradores']));
     check(($col[$B]['contribuicoes'] ?? 0) + ($col[$A]['contribuicoes'] ?? 0) >= 1, 'Ranking conta inclusões/ajustes aplicados');
 
+    // 7b) radioamadores ativos da Anatel: por indicativo (não por estação), sem repetidoras e sem licença vencida
+    $pdo->exec('DELETE FROM anatel_radioamador');
+    @unlink($private . '/repetidoras-estatisticas.json');
+    $ra = $pdo->prepare("INSERT INTO anatel_radioamador (nome_entidade, cpf_cnpj_mascarado, indicativo, uf_entidade, coer, tipo_estacao, status_validade, atualizado_em)
+        VALUES ('Fulano de Teste', '***123456**', ?, ?, ?, ?, ?, CURDATE())");
+    foreach (array(array('PY9QAA', 'SP', 'Classe A', 'Fixa', 'Ativa'), array('PY9QAA', 'SP', 'Classe A', 'Móvel', 'Ativa'),
+                   array('PY9QAB', 'SP', 'Classe B', 'Fixa', 'Ativa'), array('PY9QAC', 'RS', 'Classe C', 'Fixa', 'Vencida'),
+                   array('PY9QRP', 'SP', 'Classe A', 'Repetidora', 'Ativa')) as $l) $ra->execute($l);
+    [$s, $r] = api('GET', 'estatisticas.php', null, '', 'Mozilla/5.0');
+    $rad = $r['radioamadores'] ?? null;
+    $cls = array_column($rad['por_classe'] ?? array(), 'n', 'rotulo');
+    $ufs = array_column($rad['por_uf'] ?? array(), 'n', 'rotulo');
+    check($s === 200 && ($rad['total'] ?? 0) === 2 && ($ufs['SP'] ?? 0) === 2 && !isset($ufs['RS']), 'Radioamadores ativos por indicativo: ' . json_encode($rad));
+    check(($cls['Classe A'] ?? 0) === 1 && ($cls['Classe B'] ?? 0) === 1 && !isset($cls['Classe C']), 'Radioamadores por classe');
+    check(strpos(json_encode($r), 'Fulano') === false && strpos(json_encode($r), '123456') === false, 'Estatísticas sem dados pessoais');
+    $pdo->exec('DELETE FROM anatel_radioamador');
+
     // limpeza dos dados de teste
     $pdo->prepare('DELETE FROM repetidoras WHERE indicativo = ?')->execute(array($A));
     foreach (array($A, $B, $C, $D, $E, $F, 'TEST1', $V) as $call) {
