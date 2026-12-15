@@ -2,6 +2,19 @@
 
 ## Pendentes
 
+### IMPLEMENTADO, AGUARDANDO MERGE (15/12/2026) — Sat Tool for Android: indicativo e e-mail do usuário
+
+- **Pedido do Alex:** o app pede indicativo e e-mail no primeiro uso e manda os dois ao site, "como fizemos nos demais".
+- **Indicativo (público):** `update.php?product=sat-android&call=PY2XYZ`, mesmo contrato do SAT Tool, APRS e
+  Repetidoras: `sat-android` em `PT2VHF_STATION_PRODUCTS` (lista em `stations.php?product=sat-android`) e em
+  `PT2VHF_INSTALLS_PRODUCTS` (instalações ativas). Enquanto o produto não estiver no `updates.json` (distribuição só
+  pelo Play), o `update.php` responde 404 depois de registrar; o app ignora a resposta.
+- **E-mail (privado):** `POST register.php` (`product`, `call`, `email`, `lang`) grava em
+  `pt2vhf-private-data/users.json` uma entrada por indicativo (e-mail, idioma, datas). Nunca é publicado; sem IP
+  (limite por HMAC diário, 10 por IP/dia, 500/dia). Ler no hPanel > Gerenciador de arquivos.
+- Teste em `scripts/test_register_sat_android.php` (no php-lint.yml). Seção de estações na página
+  `/sat-tool-android` fica para depois, se o Alex quiser.
+
 ### IMPLEMENTADO, AGUARDANDO MERGE (04/12/2026) — Windows 7 Legacy descontinuado no APRS Client
 
 - **Pedido do Alex (04/12/2026):** descontinuar o Win7 Legacy. A **2.0.10** é a última versão para Windows 7 SP1 x64.
