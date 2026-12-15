@@ -33,7 +33,7 @@ const PT2VHF_TESTERS_APPS = array(
     // e envie as instruções a eles com testers_export.php (POST send=1, mesma chave).
     'repetidoras' => array('name' => 'PT2VHF Repetidoras', 'package' => 'com.pt2vhf.repetidoras', 'csv' => 'testers-repetidoras.csv',
         'page' => '/repetidoras', 'anchor' => 'testadores', 'apk_over' => false, 'call_required' => true,
-        'instructions' => PT2VHF_REPETIDORAS_PLAY_LIVE, 'instructions_on_signup' => false),
+        'instructions' => PT2VHF_REPETIDORAS_PLAY_LIVE, 'instructions_on_signup' => false, 'received_mail' => false),
     'sat-android' => array('name' => 'PT2VHF Sat Tool for Android', 'package' => 'com.pt2vhf.sattool', 'csv' => 'testers-sat-android.csv',
         'page' => '/sat-tool-android', 'anchor' => 'testadores', 'apk_over' => false,
         'instructions' => PT2VHF_SAT_ANDROID_PLAY_LIVE, 'live_flag' => 'PT2VHF_SAT_ANDROID_PLAY_LIVE'),
@@ -132,7 +132,8 @@ function pt2vhf_testers_notify_admin(string $product, array $app, string $email,
         . (($app['instructions'] ?? true)
             ? "Incluir na Play Console: {$app['package']} → Testes → Teste fechado → Testadores.\n"
               . (($app['instructions_on_signup'] ?? true) ? ''
-                  : "O inscrito recebeu só a confirmação: depois de incluí-lo, envie as instruções (testers_export.php, POST send=1).\n")
+                  : (($app['received_mail'] ?? true) ? 'O inscrito recebeu só a confirmação' : 'O inscrito ainda não recebeu e-mail')
+                    . ": depois de incluí-lo, envie as instruções (testers_export.php, POST send=1).\n")
             : "O app ainda não está no Google Play: o inscrito recebeu só a confirmação. Ao abrir o teste fechado, inclua os pendentes, mude "
               . ($app['live_flag'] ?? 'PT2VHF_REPETIDORAS_PLAY_LIVE') . " para true e envie as instruções (testers_export.php, POST send=1).\n")
         . "Pendentes deste app: www.pt2vhf.com/testers_export.php?app=$product (com a chave).\n";

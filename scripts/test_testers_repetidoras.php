@@ -57,12 +57,12 @@ try {
     check($cols[0] === 'tester@example.com' && $cols[1] === 'PY2ABC' && count($cols) === 3, 'Linha pendente com e-mail e indicativo: ' . $rows[0]);
     usleep(300000);
     $m = mails($box);
-    check(count($m) === 2, 'Aviso ao mantenedor + confirmação ao inscrito, vieram ' . count($m));
+    check(count($m) === 1, 'Só o aviso ao mantenedor (Alex, 15/12: o inscrito recebe só as instruções), vieram ' . count($m));
     $all = implode("\n----\n", $m);
-    // O inscrito recebe só a confirmação: as instruções saem depois da inclusão na Play Console (testers_export.php).
+    // O inscrito não recebe "cadastro recebido": as instruções saem depois da inclusão na Play Console.
     $live = strpos((string)file_get_contents($public . '/testers_lib.php'), 'const PT2VHF_REPETIDORAS_PLAY_LIVE = true;') !== false;
     foreach (array('PT2VHF Repetidoras: cadastro recebido') as $assunto)
-        check(strpos($all, $assunto) !== false || strpos($all, base64_encode($assunto)) !== false, "Mensagem ao inscrito: $assunto");
+        check(strpos($all, $assunto) === false && strpos($all, base64_encode($assunto)) === false, "Sem mensagem ao inscrito: $assunto");
     $instr = 'PT2VHF Repetidoras: como testar no Google Play';
     check(strpos($all, $instr) === false && strpos($all, base64_encode($instr)) === false, 'Instruções não saem na inscrição');
     check(strpos($all, $live ? 'Incluir na Play Console' : 'PT2VHF_REPETIDORAS_PLAY_LIVE') !== false, 'Aviso ao mantenedor diz o próximo passo');

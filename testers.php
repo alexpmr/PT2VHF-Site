@@ -99,5 +99,6 @@ try {
 pt2vhf_testers_notify_admin($product, $app, $email, $call, $lang); // aviso ao mantenedor para incluir na Play Console
 // confirmação ao inscrito; falha de envio não desfaz o cadastro
 if (($app['instructions'] ?? true) && ($app['instructions_on_signup'] ?? true)) pt2vhf_testers_mail($app, $email, $call, $lang);
-else pt2vhf_testers_received_mail($app, $email, $lang);
+elseif ($app['received_mail'] ?? true) pt2vhf_testers_received_mail($app, $email, $lang);
+// 'received_mail' => false: o inscrito só recebe as instruções, depois de incluído na Play Console
 pt2vhf_testers_reply('ok', $app);
