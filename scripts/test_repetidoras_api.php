@@ -63,29 +63,7 @@ try {
     $pdo = new PDO("mysql:host=$host;port=$dbPort;dbname=" . getenv('DB_NAME') . ';charset=utf8mb4', getenv('DB_USER'), getenv('DB_PASSWORD'),
         array(PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION, PDO::ATTR_DEFAULT_FETCH_MODE => PDO::FETCH_ASSOC));
     $sufixo = strtoupper(substr(bin2hex(random_bytes(3)), 0, 4));
-    $A = "PY2A$sufixo"; $B = "PY2B$sufixo"; $C = "PY2C$sufixo"; $D = "PY2D$sufixo";
-
-    // 1) lista completa e incremental vazia
-    [$s, $r] = api('GET', 'lista.php');
-    check($s === 200 && count($r['repetidoras']) > 0 && preg_match('/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}\.\d{3}Z$/', $r['agora']), "lista: $s");
-    $rep = null;
-    foreach ($r['repetidoras'] as $x) if (!$x['removida']) { $rep = $x; break; }
-    check($rep !== null && isset($rep['num'], $rep['rx'], $rep['tx'], $rep['lat'], $rep['uf']) && array_key_exists('tom', $rep), 'Formato da repetidora');
-    $agora = $r['agora'];
-    [$s, $r] = api('GET', 'lista.php?desde=' . rawurlencode($agora));
-    check($s === 200 && $r['repetidoras'] === array(), 'Incremental sem mudanças vem vazio');
-    [$s, $r] = api('GET', 'lista.php?desde=ontem');
-    check($s === 400 && $r['erro'] === 'desde', 'desde inválido');
-    // proteção contra cópia em massa: só o app, e poucas listas completas por IP por dia
-    [$s, $r] = api('GET', 'lista.php', null, '', 'Mozilla/5.0');
-    check($s === 403 && $r['erro'] === 'app', "Navegador recusado: $s");
-    [$s, $r] = api('GET', 'lista.php?desde=2020-01-01T00:00:00.000Z');
-    check($s === 200 && count($r['repetidoras']) > 0, "desde antigo conta como completa: $s");
-    for ($i = 3; $i <= 4; $i++) { [$s] = api('GET', 'lista.php'); check($s === 200, "Lista completa $i: $s"); }
-    [$s, $r] = api('GET', 'lista.php');
-    check($s === 429 && $r['erro'] === 'limite', "Quinta lista completa no dia: $s");
-    [$s, $r] = api('GET', 'lista.php?desde=' . rawurlencode($agora));
-    check($s === 200, 'Incremental recente continua depois do limite da completa');
+    $A = "PY2A$sufixo"; $B = "PY2B$sufixo"; $C = "PY2C$sufixo"; $D = "PY2D$sufixo"; $E = "PY2E$sufixo"; $F = "PY2F$sufixo";
 
     // 2) entrada com código por e-mail
     [$s, $r] = api('POST', 'pedir_codigo.php', array('indicativo' => $A, 'email' => 'a@example.com'));
@@ -106,6 +84,38 @@ try {
     $tB = entrar($B, 'b@example.com'); $tC = entrar($C, 'c@example.com'); $tD = entrar($D, 'd@example.com');
     $pdo->prepare("UPDATE usuarios SET papel = 'admin' WHERE indicativo = ?")->execute(array($D));
 
+    // 1) lista: só o app, só com login, e com limite por conta
+    [$s, $r] = api('GET', 'lista.php', null, $tA, 'Mozilla/5.0');
+    check($s === 403 && $r['erro'] === 'app', "Navegador recusado: $s");
+    [$s, $r] = api('GET', 'lista.php');
+    check($s === 401 && $r['erro'] === 'token', "Sem login: $s");
+    [$s, $r] = api('GET', 'lista.php', null, $tA);
+    check($s === 200 && count($r['repetidoras']) > 0 && preg_match('/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}\.\d{3}Z$/', $r['agora']), "lista: $s");
+    $rep = null;
+    foreach ($r['repetidoras'] as $x) if (!$x['removida']) { $rep = $x; break; }
+    check($rep !== null && isset($rep['num'], $rep['rx'], $rep['tx'], $rep['lat'], $rep['uf']) && array_key_exists('tom', $rep), 'Formato da repetidora');
+    $agora = $r['agora'];
+    [$s, $r] = api('GET', 'lista.php?desde=' . rawurlencode($agora), null, $tA);
+    check($s === 200 && $r['repetidoras'] === array(), 'Incremental sem mudanças vem vazio');
+    [$s, $r] = api('GET', 'lista.php?desde=' . rawurlencode($agora), null, $tA);
+    check($s === 429 && $r['erro'] === 'limite', "Incremental repetido em 5 min: $s");
+    [$s, $r] = api('GET', 'lista.php?desde=ontem', null, $tB);
+    check($s === 400 && $r['erro'] === 'desde', 'desde inválido');
+    [$s, $r] = api('GET', 'lista.php?desde=2020-01-01T00:00:00.000Z', null, $tA);
+    check($s === 200 && count($r['repetidoras']) > 0, "desde antigo conta como completo: $s");
+    [$s] = api('GET', 'lista.php', null, $tA);
+    check($s === 200, "Terceiro download completo: $s");
+    [$s, $r] = api('GET', 'lista.php', null, $tA);
+    check($s === 429 && $r['erro'] === 'limite', "Quarto download completo em 24 h: $s");
+    $log = (string)@file_get_contents($private . '/repetidoras-downloads.jsonl');
+    check(substr_count($log, '"indicativo":"' . $A . '"') === 3 && strpos($log, '"ip":"127.0.0.1"') !== false, 'Registro dos downloads completos');
+    $tE = entrar($E, 'e@example.com');
+    $pdo->prepare('UPDATE usuarios SET bloqueado = 1 WHERE indicativo = ?')->execute(array($E));
+    [$s, $r] = api('GET', 'lista.php', null, $tE);
+    check($s === 403 && $r['erro'] === 'bloqueado', "Indicativo bloqueado: $s");
+    [$s, $r] = api('POST', 'pedir_codigo.php', array('indicativo' => $F, 'email' => 'f@example.com'));
+    check($s === 429 && $r['erro'] === 'limite', "Sexto código do mesmo IP na hora: $s");
+
     // 3) verificação vale na hora e aparece na sincronização incremental
     [$s, $r] = api('POST', 'verificar.php', array('num' => $rep['num'], 'resultado' => 'no_ar'));
     check($s === 401, 'Sem token: 401');
@@ -114,7 +124,7 @@ try {
     [$s, $r] = api('POST', 'verificar.php', array('num' => $rep['num'], 'resultado' => 'fora_do_ar'), $tA);
     check($s === 429, 'Relato repetido em 10 min');
     usleep(5000);
-    [$s, $r] = api('GET', 'lista.php?desde=' . rawurlencode($agora));
+    [$s, $r] = api('GET', 'lista.php?desde=' . rawurlencode($agora), null, $tB);
     check($s === 200 && count($r['repetidoras']) === 1 && $r['repetidoras'][0]['num'] === $rep['num'], 'Incremental traz a verificada');
 
     // 4) ajuste pendente: 2 confirmações de outros indicativos aplicam
