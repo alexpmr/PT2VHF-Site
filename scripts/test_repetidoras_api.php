@@ -168,6 +168,16 @@ try {
     [$s, $r] = api('POST', 'confirmar.php', array('historico_id' => $hid, 'concorda' => false), $tC);
     check($s === 200 && $r['historico']['situacao'] === 'rejeitada' && $r['repetidora']['modo'] !== 'DMR', 'Dois "discorda" rejeitam');
 
+    // 8) segundo aparelho do mesmo indicativo: os dois tokens valem (código inserido direto, sem gastar o limite por IP)
+    $pdo->prepare('INSERT INTO codigos_email (indicativo, email, codigo_hash, expira_em) VALUES (?, ?, ?, NOW() + INTERVAL 15 MINUTE)')
+        ->execute(array($C, 'c@example.com', hash('sha256', $C . ':123456')));
+    [$s, $r] = api('POST', 'confirmar_codigo.php', array('indicativo' => $C, 'codigo' => '123456'));
+    check($s === 200 && strlen($r['token'] ?? '') === 64 && $r['token'] !== $tC, 'Segundo login de C');
+    $tC2 = $r['token'];
+    [$s1, $r1] = api('POST', 'verificar.php', array('num' => 999999, 'resultado' => 'no_ar'), $tC);
+    [$s2, $r2] = api('POST', 'verificar.php', array('num' => 999999, 'resultado' => 'no_ar'), $tC2);
+    check($s1 === 404 && $s2 === 404, "Os dois aparelhos de C seguem conectados: $s1 $s2");
+
     // 7) estatísticas públicas: só agregados, com o ranking de colaboradores
     $pdo->prepare("INSERT INTO usuarios (indicativo) VALUES (?)")->execute(array($F));
     $pdo->prepare("INSERT INTO verificacoes (repetidora_id, indicativo, resultado, comentario) VALUES (?, ?, 'no_ar', 'LABRE-DF')")
@@ -183,7 +193,7 @@ try {
     // limpeza dos dados de teste
     $pdo->prepare('DELETE FROM repetidoras WHERE indicativo = ?')->execute(array($A));
     foreach (array($A, $B, $C, $D, $E, $F) as $call) {
-        foreach (array('confirmacoes', 'historico', 'verificacoes', 'codigos_email') as $t) $pdo->prepare("DELETE FROM $t WHERE indicativo = ?")->execute(array($call));
+        foreach (array('confirmacoes', 'historico', 'verificacoes', 'codigos_email', 'tokens') as $t) $pdo->prepare("DELETE FROM $t WHERE indicativo = ?")->execute(array($call));
     }
     $pdo->prepare('UPDATE repetidoras SET verificada_por = NULL WHERE verificada_por IN (?, ?, ?, ?, ?, ?)')->execute(array($A, $B, $C, $D, $E, $F));
     $pdo->prepare('DELETE FROM usuarios WHERE indicativo IN (?, ?, ?, ?, ?, ?)')->execute(array($A, $B, $C, $D, $E, $F));
