@@ -168,13 +168,25 @@ try {
     [$s, $r] = api('POST', 'confirmar.php', array('historico_id' => $hid, 'concorda' => false), $tC);
     check($s === 200 && $r['historico']['situacao'] === 'rejeitada' && $r['repetidora']['modo'] !== 'DMR', 'Dois "discorda" rejeitam');
 
+    // 7) estatísticas públicas: só agregados, com o ranking de colaboradores
+    $pdo->prepare("INSERT INTO usuarios (indicativo) VALUES (?)")->execute(array($F));
+    $pdo->prepare("INSERT INTO verificacoes (repetidora_id, indicativo, resultado, comentario) VALUES (?, ?, 'no_ar', 'LABRE-DF')")
+        ->execute(array($rep['num'], $F));
+    [$s, $r] = api('GET', 'estatisticas.php', null, '', 'Mozilla/5.0');
+    check($s === 200 && $r['total'] > 0 && !isset($r['repetidoras']) && $r['aferidas'] >= 1
+        && $r['aferidas'] + $r['nunca_aferidas'] === $r['total'], 'Estatísticas: ' . json_encode(array_diff_key((array)$r, array('por_uf' => 1))));
+    check(in_array('2 m', array_column($r['por_banda'], 'rotulo'), true), 'Banda de 2 m nas estatísticas');
+    $col = array_column($r['colaboradores'], null, 'indicativo');
+    check(($col[$A]['verificacoes'] ?? 0) >= 1 && ($col[$F]['afericoes'] ?? 0) === 1 && ($col[$F]['verificacoes'] ?? -1) === 0, 'Ranking separa aferição LABRE e verificação: ' . json_encode($r['colaboradores']));
+    check(($col[$B]['contribuicoes'] ?? 0) + ($col[$A]['contribuicoes'] ?? 0) >= 1, 'Ranking conta inclusões/ajustes aplicados');
+
     // limpeza dos dados de teste
     $pdo->prepare('DELETE FROM repetidoras WHERE indicativo = ?')->execute(array($A));
-    foreach (array($A, $B, $C, $D) as $call) {
+    foreach (array($A, $B, $C, $D, $E, $F) as $call) {
         foreach (array('confirmacoes', 'historico', 'verificacoes', 'codigos_email') as $t) $pdo->prepare("DELETE FROM $t WHERE indicativo = ?")->execute(array($call));
     }
-    $pdo->prepare('UPDATE repetidoras SET verificada_por = NULL WHERE verificada_por IN (?, ?, ?, ?)')->execute(array($A, $B, $C, $D));
-    $pdo->prepare('DELETE FROM usuarios WHERE indicativo IN (?, ?, ?, ?)')->execute(array($A, $B, $C, $D));
+    $pdo->prepare('UPDATE repetidoras SET verificada_por = NULL WHERE verificada_por IN (?, ?, ?, ?, ?, ?)')->execute(array($A, $B, $C, $D, $E, $F));
+    $pdo->prepare('DELETE FROM usuarios WHERE indicativo IN (?, ?, ?, ?, ?, ?)')->execute(array($A, $B, $C, $D, $E, $F));
     echo "ok\n";
 } finally {
     proc_terminate($proc);
