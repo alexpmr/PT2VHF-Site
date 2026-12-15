@@ -6,20 +6,19 @@ Uso: python3 scripts/publish_aprs_release.py <versão> <pasta-com-os-assets> --d
 Com --only windows (ex.: v2.0.2), só os binários Windows são da versão nova; os de Linux/macOS
 continuam no manifesto com a versão anterior (campo `version` de cada arquivo) e não são apagados.
 
-Confere assinatura, tamanho e SHA-256 de cada binário, copia para downloads/aprs-client/,
-atualiza o produto `aprs` do updates.json (mesmos counterKey de sempre) e mantém só a versão
-anterior além da nova na pasta de downloads. O push na main publica na Hostinger.
+Confere assinatura, tamanho e SHA-256 de cada binário baixado da Release e atualiza o produto `aprs`
+do updates.json (mesmos counterKey de sempre). Os binários NÃO vão para o repositório: no push na main
+o deploy (scripts/fetch_release_assets.cjs) baixa cada um da Release v<versão>, confere tamanho e SHA-256
+com o updates.json e envia para downloads/aprs-client/ na Hostinger.
 """
 import argparse
 import hashlib
 import json
 import os
 import re
-import shutil
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-DEST = ROOT / "downloads" / "aprs-client"
 URL = "https://www.pt2vhf.com/downloads/aprs-client/"
 
 
@@ -93,9 +92,7 @@ def main() -> None:
             meta = old_files.get(counter)
             if not meta:
                 raise ValueError(f"Sem arquivo anterior para manter: {counter}")
-            target = DEST / meta["name"]
-            if inspect(target) != (meta["size"], meta["sha256"]):
-                raise ValueError(f"Arquivo anterior divergente: {meta['name']}")
+            # Já está no servidor (publicado e conferido na versão anterior).
             meta.setdefault("version", previous)
             kept.append((None, meta))
             continue
@@ -105,27 +102,6 @@ def main() -> None:
         size, digest = inspect(matches[0])
         found.append((matches[0], dict(category=category, counterKey=counter, architecture=arch, platform=platform,
                                        name=name, url=URL + name, size=size, sha256=digest, detail=detail, version=ver)))
-
-    DEST.mkdir(parents=True, exist_ok=True)
-    for path, meta in found:
-        target = DEST / meta["name"]
-        tmp = target.with_suffix(target.suffix + ".tmp")
-        try:
-            shutil.copyfile(path, tmp)
-            os.replace(tmp, target)
-        finally:
-            tmp.unlink(missing_ok=True)
-        if inspect(target) != (meta["size"], meta["sha256"]):
-            raise ValueError(f"Cópia divergente: {target.name}")
-
-    # Mantém só a versão anterior além da nova (e as versões dos arquivos mantidos).
-    keep = {ver, previous} | {meta.get("version") for _, meta in kept}
-    removed = []
-    for item in DEST.iterdir():
-        m = re.search(r"(?:_v|_)(\d+\.\d+\.\d+)(?:_amd64|_arm64)?\.(?:exe|AppImage|deb|tar\.gz|dmg)$", item.name)
-        if m and m.group(1) not in keep:
-            item.unlink()
-            removed.append(item.name)
 
     order = [counter for _, counter, *_ in files_for(ver)]
     metas = sorted([meta for _, meta in found + kept], key=lambda m: order.index(m["counterKey"]))
@@ -137,9 +113,7 @@ def main() -> None:
     tmp = manifest.with_suffix(".json.tmp")
     tmp.write_text(json.dumps(data, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     os.replace(tmp, manifest)
-    print(f"PUBLICACAO_APRS={ver}; binários={len(found)}; mantidos={len(kept)}; anterior={previous}; removidos={len(removed)}")
-    for name in removed:
-        print("  removido:", name)
+    print(f"PUBLICACAO_APRS={ver}; binários={len(found)}; mantidos={len(kept)}; anterior={previous}")
 
 
 if __name__ == "__main__":

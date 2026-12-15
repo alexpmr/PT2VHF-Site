@@ -87,8 +87,11 @@ Pastas de download: `prog` → `downloads/prog-tool/`, `prop` → `downloads/pro
 
 ## Regra de distribuição e exceção controlada do SDR
 
-Como regra geral, os binários anunciados em `updates.json` ficam em `downloads/<pasta>/`,
-com download no domínio oficial e, quando necessário, partes `.parts.json` remontadas pelo PHP.
+Como regra geral, os binários anunciados em `updates.json` são servidos de `downloads/<pasta>/`
+**na Hostinger**, com download no domínio oficial (HTTP 200, contado pelo `download.php`). Desde
+14/12/2026 eles **não ficam no Git**: o deploy baixa cada instalador da GitHub Release `v<versão>` do app,
+confere tamanho e SHA-256 com o `updates.json` e envia por rsync (veja [docs/downloads-releases.md](docs/downloads-releases.md)).
+O CI (`repo-hygiene.yml`) recusa PR com instalador, parte `.partNN` ou arquivo acima de 10 MiB.
 **Exceção explícita:** para o produto `sdr`, quando o arquivo possui
 `delivery: "github-release"`, o `download.php?product=sdr&file=<nome>` valida o nome, a
 versão, o tamanho e o SHA-256 registrados no manifesto e responde com redirecionamento
@@ -99,10 +102,10 @@ redirecionamentos (site → release oficial → CDN GitHub) e verifica tamanho e
 seus metadados foram publicados: testar os downloads públicos após o deploy.
 Os demais produtos conservam suas próprias regras de distribuição.
 
-Arquivos acima de 100 MB (limite do GitHub) são guardados em partes de 48 MiB com um `.parts.json`
-(tamanho e SHA-256 de cada parte e do arquivo inteiro); o PHP remonta o arquivo na hora do download,
-com suporte a Range. Para o Prop Tool: `python3 scripts/segment_prop_packages.py X.Y.Z` e depois
-`python3 scripts/sync_prop_manifest.py --version X.Y.Z --apply`. O Sat Tool usa o mesmo formato.
+Versões antigas guardadas em partes de 48 MiB com `.parts.json` continuam funcionando (o PHP remonta o
+arquivo, com Range); o arquivo inteiro baixado da Release tem precedência. Não gere partes novas:
+para o Prop Tool, baixe os dois EXEs da Release e rode
+`python3 scripts/sync_prop_manifest.py --version X.Y.Z --source <pasta> --apply`.
 
 > **Cache:** ao alterar qualquer arquivo em `assets/js/` ou `assets/css/`, troque a marca
 > `?v=AAAAMMDD-descricao` em **todas** as páginas `.html` (ex.: `sed -i 's/?v=ANTIGA/?v=NOVA/g' *.html`).
@@ -111,12 +114,14 @@ com suporte a Range. Para o Prop Tool: `python3 scripts/segment_prop_packages.py
 ## Publicar uma nova versão de um programa
 
 1. Atualize o repositório: `git pull --rebase origin main`.
-2. Copie os arquivos da versão para `downloads/<pasta>/` (instalador, portátil, `.deb`, `.tar.gz`,
-   código-fonte e `SHA256SUMS.txt`, os que existirem). Arquivos acima de 100 MB não devem ir para o
-   repositório. Pode apagar os arquivos da versão anterior.
-3. Confira os hashes e anote tamanho e SHA-256 de cada arquivo:
+2. Confira que a GitHub Release `v<versão>` do app tem os instaladores com os **mesmos nomes** que irão
+   para o `updates.json`. **Não copie os instaladores para `downloads/`**: o deploy os baixa da Release
+   (o CI recusa binários no PR). Só arquivos de texto pequenos (ex.: `SHA256SUMS.txt`) podem ir para lá.
+   Prog Tool e CW Decoder ainda não têm Release: até terem, ficam como exceção documentada.
+3. Baixe os arquivos da Release numa pasta fora do repositório, confira os hashes e anote tamanho e
+   SHA-256 de cada arquivo (os scripts `sync_*`/`publish_*` fazem isso e gravam o `updates.json`):
    ```bash
-   cd downloads/prog-tool
+   cd /tmp/release
    sha256sum -c --ignore-missing SHA256SUMS.txt
    for f in *; do echo "$f $(stat -c %s "$f") $(sha256sum "$f" | cut -d' ' -f1)"; done
    ```
@@ -130,8 +135,8 @@ com suporte a Range. Para o Prop Tool: `python3 scripts/segment_prop_packages.py
 8. Faça commit e envie: `git pull --rebase origin main && git push origin main`. Outras sessões
    também publicam neste repositório, por isso sempre faça `pull --rebase` antes do push e nunca
    use `push --force` na `main`.
-9. A Hostinger implanta em cerca de um minuto. Confira em hPanel → Sites → pt2vhf.com → Avançado → GIT
-   e teste `https://www.pt2vhf.com/updates.json` e um download.
+9. O workflow `deploy-hostinger.yml` baixa os instaladores novos da Release e publica por rsync. Confira o
+   log do workflow e teste `https://www.pt2vhf.com/updates.json` e um download.
 
 ## Configuração inicial (uma única vez)
 

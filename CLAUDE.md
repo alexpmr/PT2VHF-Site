@@ -8,8 +8,10 @@
 - **"Gerar versão nova"** de qualquer projeto significa, nesta ordem:
   1. resolver todos os itens pendentes do `BACKLOG.md` do projeto;
   2. gerar a release completa (CI verde, merge, build de produção);
-  3. publicar no site: instaladores em `downloads/<pasta>/` deste repositório e `updates.json`
-     (versão, tamanho, SHA-256); o push na `main` daqui publica na Hostinger;
+  3. publicar no site: `updates.json` (versão, tamanho, SHA-256) com os mesmos nomes dos instaladores
+     da GitHub Release `v<versão>` do app. **Instaladores não entram neste repositório**: o deploy da `main`
+     os baixa da Release, confere tamanho e SHA-256 e envia para `downloads/<pasta>/` na Hostinger
+     (`docs/downloads-releases.md`; o CI recusa binários);
   4. garantir que os clientes instalados percebam a versão nova (consulta a
      `https://www.pt2vhf.com/update.php?product=<produto>` e aviso de atualização).
 - Downloads e atualizações oficiais são **somente** por www.pt2vhf.com. GitLab aposentado: não usar.
@@ -24,8 +26,10 @@ uma release finalizada apenas porque o APK saiu no GitHub Actions.
 
 1. Concluir alterações, testes e geração de **APK release assinado**; conferir tag,
    `versionName` e `versionCode` do Android, assinatura e integridade do binário.
-2. Copiar o APK **real e verificado** para `downloads/aprs-android/`. Não anunciar versão
-   nem criar link com arquivo ausente. Nunca apontar o usuário para URL temporária de CI.
+2. Conferir que o APK **real e verificado** está na GitHub Release `v<versão>` do app, com o nome
+   anunciado no `updates.json`; o deploy o baixa de lá para `downloads/aprs-android/` na Hostinger (não
+   commitar o APK). Não anunciar versão nem criar link com arquivo ausente. Nunca apontar o usuário para
+   URL temporária de CI.
 3. Atualizar `updates.json`, produto **`aprs-android`**: `version`, `date`,
    `notes`, `files` (`name`, `url`, `size`, `sha256`, `platform`,
    `category`, `counterKey`), além do campo global `updated`. Manter

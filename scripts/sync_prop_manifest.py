@@ -1,5 +1,11 @@
 #!/usr/bin/env python3
-"""Promote byte-verified, segmented Prop Tool packages into the official site catalog."""
+"""Promote byte-verified Prop Tool installers into the official site catalog.
+
+Usage: sync_prop_manifest.py --version X.Y.Z --source DIR [--apply]
+DIR holds the two EXEs downloaded from the GitHub Release vX.Y.Z. Only updates.json is written: the
+installers are NOT committed. The deploy (scripts/fetch_release_assets.cjs) downloads them from the same
+release, checks size and SHA-256 against updates.json and uploads them to downloads/prop-tool/ on Hostinger.
+"""
 from __future__ import annotations
 import argparse
 import hashlib
@@ -11,50 +17,31 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 SITE = "https://www.pt2vhf.com"
-DIRECTORY = ROOT / "downloads" / "prop-tool"
 CATALOG = ROOT / "updates.json"
 MIN_SIZE = 50_000_000
 MAX_SIZE = 700_000_000
 
 def validate_package(directory: Path, version: str, suffix: str) -> tuple[str, int, str]:
     name = f"PT2VHF-Prop-Tool-{version}-x64-{suffix}.exe"
-    sidecar = directory / (name + ".parts.json")
-    if sidecar.is_symlink() or sidecar.resolve(strict=True).parent != directory:
-        raise ValueError(f"Unsafe sidecar {name}")
-    meta = json.loads(sidecar.read_text(encoding="utf-8"))
-    size = meta.get("size")
-    pieces = meta.get("parts")
-    if (meta.get("name") != name or type(size) is not int or not MIN_SIZE <= size <= MAX_SIZE
-        or not isinstance(pieces, list) or not 2 <= len(pieces) <= 16):
-        raise ValueError(f"Invalid package metadata {name}")
+    path = directory / name
+    if path.is_symlink() or not path.is_file():
+        raise ValueError(f"Missing installer {name}")
+    size = path.stat().st_size
+    if not MIN_SIZE <= size <= MAX_SIZE:
+        raise ValueError(f"Invalid installer size {name}")
     digest = hashlib.sha256()
-    total = 0
-    for index, item in enumerate(pieces):
-        part_name = f"{name}.part{index:02d}"
-        part = directory / part_name
-        if item.get("name") != part_name or part.is_symlink() or part.resolve(strict=True).parent != directory:
-            raise ValueError(f"Invalid package chunk {part_name}")
-        length = part.stat().st_size
-        if length <= 0 or length >= 100 * 1024 * 1024 or length != item.get("size"):
-            raise ValueError(f"Invalid chunk size {part_name}")
-        chunk_hash = hashlib.sha256()
-        with part.open("rb") as handle:
-            if index == 0 and handle.read(2) != b"MZ":
-                raise ValueError(f"Not a Windows executable: {name}")
-            handle.seek(0)
-            for buffer in iter(lambda: handle.read(1024 * 1024), b""):
-                digest.update(buffer)
-                chunk_hash.update(buffer)
-        if chunk_hash.hexdigest() != item.get("sha256"):
-            raise ValueError(f"Chunk digest mismatch {part_name}")
-        total += length
-    if total != size or digest.hexdigest() != meta.get("sha256"):
-        raise ValueError(f"Reconstructed package digest mismatch {name}")
+    with path.open("rb") as handle:
+        if handle.read(2) != b"MZ":
+            raise ValueError(f"Not a Windows executable: {name}")
+        handle.seek(0)
+        for buffer in iter(lambda: handle.read(1024 * 1024), b""):
+            digest.update(buffer)
     return name, size, digest.hexdigest()
 
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--version", required=True)
+    parser.add_argument("--source", required=True, type=Path)
     parser.add_argument("--apply", action="store_true")
     args = parser.parse_args()
     version = args.version
@@ -67,7 +54,7 @@ def main() -> None:
     previous = prop.get("version")
     if previous and tuple(map(int, previous.split("."))) > tuple(map(int, version.split("."))):
         raise SystemExit(f"Refusing downgrade from {previous} to {version}")
-    directory = DIRECTORY.resolve(strict=True)
+    directory = args.source.resolve(strict=True)
     entries = []
     for category, kind, suffix in (
         ("windows-installer", "installer", "setup"),
@@ -100,7 +87,7 @@ def main() -> None:
         os.replace(temp, CATALOG)
     finally:
         temp.unlink(missing_ok=True)
-    print(f"Promoted Prop Tool v{version}: two byte-verified installers in safe Git chunks.")
+    print(f"Promoted Prop Tool v{version}: two byte-verified installers (deploy fetches them from the release).")
 
 if __name__ == "__main__":
     main()

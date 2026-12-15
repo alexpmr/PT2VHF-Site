@@ -7,3 +7,17 @@ __pycache__/
 smtp.env
 smtp.json
 *.env.local
+
+# Instaladores não vão para o Git: o deploy os baixa das GitHub Releases (docs/downloads-releases.md).
+# Os arquivos antigos ainda rastreados continuam rastreados até a limpeza.
+downloads/**/*.exe
+downloads/**/*.msi
+downloads/**/*.zip
+downloads/**/*.dmg
+downloads/**/*.apk
+downloads/**/*.AppImage
+downloads/**/*.deb
+downloads/**/*.tar.gz
+downloads/**/*.tgz
+downloads/**/*.part[0-9][0-9]
+*.download

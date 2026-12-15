@@ -1,20 +1,19 @@
 #!/usr/bin/env python3
 """Publica uma release do PT2VHF QSL Manager no site oficial.
 
-Lê os pacotes baixados da release do GitHub (origem gerada pelo Actions), confere o SHA256SUMS.txt,
-divide cada pacote em partes < 100 MiB em downloads/qsl-analyzer/ (remontadas pelo download.php)
-e atualiza o produto "qsl" do updates.json com versão, tamanho e SHA-256.
+Lê os pacotes baixados da release do GitHub (origem gerada pelo Actions), confere o SHA256SUMS.txt
+e atualiza o produto "qsl" do updates.json com versão, tamanho e SHA-256. Os pacotes NÃO vão para o
+repositório: o deploy (scripts/fetch_release_assets.cjs) baixa cada um da Release v<versão>, confere com o
+updates.json e envia para downloads/qsl-analyzer/ na Hostinger (o download.php serve o arquivo inteiro).
 
 Uso: python3 scripts/sync_qsl_release.py --version 0.2.0 --source /caminho/dos/pacotes [--platforms windows,linux,macos] [--apply]
 
-Só as plataformas indicadas são publicadas; pacotes antigos de outras plataformas são removidos, porque o
-updates.json tem uma única versão por produto (evita anunciar versão nova com arquivos de versão antiga).
+Só as plataformas indicadas são publicadas: o updates.json tem uma única versão por produto.
 """
 from __future__ import annotations
 import argparse
 import hashlib
 import json
-import math
 import os
 import re
 from datetime import date
@@ -22,9 +21,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 SITE = "https://www.pt2vhf.com"
-DIRECTORY = ROOT / "downloads" / "qsl-analyzer"
 CATALOG = ROOT / "updates.json"
-CHUNK = 48 * 1024 * 1024
 
 def packages(version: str) -> list[dict]:
     v = version
@@ -63,30 +60,14 @@ def read_sums(source: Path) -> dict[str, str]:
             sums[m.group(2)] = m.group(1)
     return sums
 
-def segment(src: Path, name: str, expected: str) -> tuple[int, str]:
-    size = src.stat().st_size
-    parts = max(2, math.ceil(size / CHUNK))
-    if parts > 16:
-        raise SystemExit(f"Pacote grande demais: {name}")
-    chunk = math.ceil(size / parts)
-    digest, pieces = hashlib.sha256(), []
+def digest(src: Path, name: str, expected: str) -> tuple[int, str]:
+    sha = hashlib.sha256()
     with src.open("rb") as handle:
-        for index in range(parts):
-            block = handle.read(chunk)
-            if not block or len(block) >= 100 * 1024 * 1024:
-                raise SystemExit(f"Parte inválida em {name}")
-            part = f"{name}.part{index:02d}"
-            (DIRECTORY / part).write_bytes(block)
-            digest.update(block)
-            pieces.append({"name": part, "size": len(block), "sha256": hashlib.sha256(block).hexdigest()})
-        if handle.read(1):
-            raise SystemExit(f"Sobrou conteúdo ao dividir {name}")
-    sha = digest.hexdigest()
-    if sha != expected:
+        for block in iter(lambda: handle.read(1024 * 1024), b""):
+            sha.update(block)
+    if sha.hexdigest() != expected:
         raise SystemExit(f"SHA-256 divergente de SHA256SUMS.txt: {name}")
-    meta = {"name": name, "size": size, "sha256": sha, "parts": pieces}
-    (DIRECTORY / f"{name}.parts.json").write_text(json.dumps(meta, indent=2) + "\n", encoding="utf-8")
-    return size, sha
+    return src.stat().st_size, expected
 
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
@@ -118,13 +99,9 @@ def main() -> None:
     if not args.apply:
         print("\n".join(f"{i['file']}  {sums[i['file']]}" for i in items))
         return
-    DIRECTORY.mkdir(parents=True, exist_ok=True)
-    for old in DIRECTORY.iterdir():
-        if old.is_file():
-            old.unlink()
     entries = []
     for item in items:
-        size, sha = segment(args.source / item["file"], item["file"], sums[item["file"]])
+        size, sha = digest(args.source / item["file"], item["file"], sums[item["file"]])
         entries.append({
             "category": item["category"], "counterKey": item["counterKey"], "kind": item["kind"],
             "architecture": item["architecture"], "platform": item["platform"], "label": item["label"],
@@ -148,7 +125,7 @@ def main() -> None:
         os.replace(temp, CATALOG)
     finally:
         temp.unlink(missing_ok=True)
-    print(f"QSL Manager v{args.version} publicado: {len(entries)} pacotes em partes verificadas.")
+    print(f"QSL Manager v{args.version} publicado: {len(entries)} pacotes verificados (o deploy os baixa da Release).")
 
 if __name__ == "__main__":
     main()

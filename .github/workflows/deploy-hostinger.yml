@@ -53,6 +53,17 @@ jobs:
           sed "s/^\[\?$SSH_HOST\]\?:\?[0-9]* /[$SSH_HOST]:$SSH_PORT /" /tmp/kh > ~/.ssh/known_hosts
           ssh -p "$SSH_PORT" -o StrictHostKeyChecking=yes -o BatchMode=yes -o ConnectTimeout=30 "$SSH_USER@$SSH_HOST" \
             "test -f $REMOTE_DIR/updates.json && echo 'public_html encontrado'"
+      - name: Instaladores dos GitHub Releases
+        # Os binários não ficam no Git: baixa do Release de cada app o que o updates.json anuncia e o
+        # servidor ainda não tem, conferindo tamanho e SHA-256. Se algo não conferir, o deploy para aqui.
+        run: |
+          set -euo pipefail
+          ssh -p "$SSH_PORT" -o StrictHostKeyChecking=yes -o BatchMode=yes "$SSH_USER@$SSH_HOST" \
+            "cd $REMOTE_DIR && find downloads -type f -printf '%p\t%s\n'" > /tmp/remote-downloads.tsv
+          echo "Arquivos em downloads/ no servidor: $(wc -l < /tmp/remote-downloads.tsv)"
+          extra=()
+          if [ "${{ github.event_name }}" = pull_request ]; then extra=(--dry-run); fi
+          node scripts/fetch_release_assets.cjs --remote-list /tmp/remote-downloads.tsv "${extra[@]}"
       - name: rsync
         run: |
           set -euo pipefail

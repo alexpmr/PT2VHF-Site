@@ -2,6 +2,8 @@
 """Promove release GH validada para os binários oficiais PT2VHF.com.
 
 Utiliza GH só como origem de artefatos de CI; a distribuição/OTA é pelo site.
+Baixa e confere cada asset, mas só grava o updates.json: os binários não vão para o repositório.
+O deploy (scripts/fetch_release_assets.cjs) baixa da mesma Release e envia para a Hostinger.
 """
 import hashlib
 import json
@@ -15,7 +17,6 @@ from urllib.request import Request, urlopen
 
 ROOT=Path(__file__).resolve().parents[1]
 MANIFEST=ROOT/"updates.json"
-FOLDER=ROOT/"downloads/mesh-analyzer"
 API="https://api.github.com/repos/alexpmr/PT2VHF-Mesh-Analyzer"
 SITE="https://www.pt2vhf.com"
 MAX=100_000_000
@@ -35,14 +36,12 @@ def run():
     version=str(item.get("developmentVersion") or "")
     if not re.fullmatch(r"\d+\.\d+\.\d+",version):
         raise ValueError("developmentVersion invalida")
-    # Evita baixar 180 MB novamente quando o catálogo e todos os binários já estão válidos.
+    # Evita baixar 180 MB novamente quando o catálogo já está na versão (o deploy confere os binários).
     current_files=item.get("files") or []
     if item.get("version")==version and len(current_files)==6 and all(
         isinstance(f,dict) and isinstance(f.get("name"),str)
         and re.fullmatch(r"[A-Za-z0-9_.-]+",f["name"])
         and isinstance(f.get("size"),int) and f["size"]>0
-        and (FOLDER/f["name"]).is_file()
-        and (FOLDER/f["name"]).stat().st_size==f["size"]
         for f in current_files
     ):
         print("MESH SYNC: seis pacotes já publicados no site; nenhum download adicional.")
@@ -82,37 +81,27 @@ def run():
     if any(x not in sums for x in names):
         raise ValueError("SHA256SUMS incompleto")
 
-    import tempfile
-    with tempfile.TemporaryDirectory(prefix="mesh-release-", dir=ROOT) as tmp:
-        stage=Path(tmp)
-        published=[]
-        for cat,key,platform,architecture,name in entries:
-            asset=assets[name]
-            url=asset["browser_download_url"]
-            if not url.startswith("https://github.com/alexpmr/PT2VHF-Mesh-Analyzer/releases/download/v"+version+"/"):
-                raise ValueError("Origem de compilacao desconhecida")
-            declared=int(asset.get("size") or 0)
-            if declared<=1024 or declared>=MAX:
-                raise ValueError("Tamanho nao suportado por Git: "+name)
-            content=get(url,MAX)
-            digest=hashlib.sha256(content).hexdigest()
-            if len(content)!=declared or digest!=sums[name]:
-                raise ValueError("Tamanho/checksum incorreto: "+name)
-            signatures={".exe":b"MZ",".zip":b"PK",".deb":b"!<arch>\n",".gz":b"\x1f\x8b"}
-            suffix=Path(name).suffix
-            if suffix in signatures and not content.startswith(signatures[suffix]):
-                raise ValueError("Assinatura de arquivo invalida: "+name)
-            (stage/name).write_bytes(content)
-            published.append({"category":cat,"counterKey":key,"platform":platform,
-                "architecture":architecture,"name":name,
-                "url":SITE+"/downloads/mesh-analyzer/"+name,
-                "size":declared,"sha256":digest,"detail":"PT2VHF Mesh Analyzer "+architecture})
-        FOLDER.mkdir(parents=True,exist_ok=True)
-        for old in FOLDER.iterdir():
-            if old.is_file() and old.name.startswith("PT2VHF-Mesh-Analyzer-v"):
-                old.unlink()
-        for e in published:
-            os.replace(stage/e["name"],FOLDER/e["name"])
+    published=[]
+    for cat,key,platform,architecture,name in entries:
+        asset=assets[name]
+        url=asset["browser_download_url"]
+        if not url.startswith("https://github.com/alexpmr/PT2VHF-Mesh-Analyzer/releases/download/v"+version+"/"):
+            raise ValueError("Origem de compilacao desconhecida")
+        declared=int(asset.get("size") or 0)
+        if declared<=1024 or declared>=MAX:
+            raise ValueError("Tamanho nao suportado por Git: "+name)
+        content=get(url,MAX)
+        digest=hashlib.sha256(content).hexdigest()
+        if len(content)!=declared or digest!=sums[name]:
+            raise ValueError("Tamanho/checksum incorreto: "+name)
+        signatures={".exe":b"MZ",".zip":b"PK",".deb":b"!<arch>\n",".gz":b"\x1f\x8b"}
+        suffix=Path(name).suffix
+        if suffix in signatures and not content.startswith(signatures[suffix]):
+            raise ValueError("Assinatura de arquivo invalida: "+name)
+        published.append({"category":cat,"counterKey":key,"platform":platform,
+            "architecture":architecture,"name":name,
+            "url":SITE+"/downloads/mesh-analyzer/"+name,
+            "size":declared,"sha256":digest,"detail":"PT2VHF Mesh Analyzer "+architecture})
     item["version"]=version
     item["date"]=date.today().isoformat()
     item["notes"]="Atualizacao oficial PT2VHF.com com arquivos verificados."

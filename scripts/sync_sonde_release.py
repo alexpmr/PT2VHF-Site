@@ -5,16 +5,16 @@ Usage: sync_sonde_release.py release.json APK-PATH APK-SHA256
 
 Called by .github/workflows/sync-sonde-release.yml only after the APK was downloaded from the
 release, its SHA-256 matched the release digest and its signing certificate matched the permanent key.
-- copies the APK to downloads/sonde-finder/ (update.php serves only files that exist there);
+- does NOT copy the APK into the repository: the deploy (scripts/fetch_release_assets.cjs) downloads it
+  from this same release to Hostinger, checking size and SHA-256 (update.php serves only files that exist there);
 - writes products.sonde in updates.json (OTA of the site APK);
 - points the temporary-APK link of the e-mails (sonde_apk_lib.php) to the new file.
-Earlier APKs stay in place, so old links keep working.
+Earlier APKs stay on the server (rsync never deletes), so old links keep working.
 """
 import datetime
 import json
 import pathlib
 import re
-import shutil
 import sys
 
 if len(sys.argv) != 4:
@@ -37,9 +37,6 @@ assert len(assets) == 1 and assets[0].get("digest") == "sha256:" + sha, "Release
 size = apk.stat().st_size
 assert 1_000_000 <= size <= 100_000_000, "Invalid APK size"
 
-dest = pathlib.Path("downloads/sonde-finder") / name
-dest.parent.mkdir(parents=True, exist_ok=True)
-shutil.copyfile(apk, dest)
 url = "https://www.pt2vhf.com/downloads/sonde-finder/" + name
 
 # Release notes: first paragraph of the release body, as plain text.
