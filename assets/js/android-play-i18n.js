@@ -19,7 +19,7 @@
       step2List: "<li>Espere a confirmação de que seu e-mail entrou na lista de testadores (pode levar algumas horas).</li><li>No celular, toque no selo abaixo usando a <strong>mesma conta Google</strong> que você cadastrou.</li><li>Toque em <strong>\"Torne-se um testador\"</strong> (em alguns casos aparece em inglês: \"Become a tester\").</li><li>Toque em <strong>\"Baixe no Google Play\"</strong> e depois em <strong>\"Instalar\"</strong>.</li>",
       step2Help: "Se o Google Play disser que o app não está disponível, você ainda não está na lista ou entrou com outra conta Google: volte ao Passo 1.",
       ok: "Cadastro recebido! Vou incluir seu e-mail na lista de testadores; depois é só seguir o Passo 2 e tocar no selo do Google Play abaixo.",
-      dup: "Este e-mail já está cadastrado.", erro: "Não foi possível cadastrar. Confira o e-mail e tente de novo.",
+      dup: "Este e-mail já está cadastrado.", erro: "Não foi possível cadastrar. Confira o e-mail e tente de novo.", gmail: "Use um e-mail @gmail.com: o teste no Google Play só funciona com a conta Google do celular.",
       iosTitle: "iPhone e iPad (iOS)",
       iosP1: 'Versão nativa para iOS 17 ou mais novo, em fase de testes: mapa (padrão, escuro, satélite e híbrido), APRS-IS, estações, mensagens com confirmação, beacon por GPS com rastreador e TNC KISS por <strong>Bluetooth LE</strong>. TNCs Bluetooth clássico (SPP), USB e modem por áudio não funcionam no iPhone.',
       iosP2: 'A Apple não permite instalar aplicativos baixados de sites, como o APK do Android. A versão iOS será distribuída pelo <strong>TestFlight</strong> (beta gratuito da Apple) e o link de instalação aparecerá aqui assim que o teste for liberado.',
@@ -42,7 +42,7 @@
       step2List: "<li>Wait for the confirmation that your e-mail is on the tester list (it may take a few hours).</li><li>On your phone, tap the badge below using the <strong>same Google account</strong> you signed up with.</li><li>Tap <strong>\"Become a tester\"</strong>.</li><li>Tap <strong>\"Download it on Google Play\"</strong> and then <strong>\"Install\"</strong>.</li>",
       step2Help: "If Google Play says the app is not available, you are not on the list yet or you are signed in with another Google account: go back to Step 1.",
       ok: "Sign-up received! I will add your e-mail to the tester list; then just follow Step 2 and tap the Google Play badge below.",
-      dup: "This e-mail is already registered.", erro: "Could not sign you up. Check the e-mail and try again.",
+      dup: "This e-mail is already registered.", erro: "Could not sign you up. Check the e-mail and try again.", gmail: "Please use a @gmail.com address: the Google Play test only works with the Google account on your phone.",
       iosTitle: "iPhone and iPad (iOS)",
       iosP1: 'Native version for iOS 17 or newer, in testing: map (standard, dark, satellite and hybrid), APRS-IS, stations, messages with acknowledgement, GPS beacon with tracker and KISS TNC over <strong>Bluetooth LE</strong>. Classic Bluetooth (SPP), USB and audio-modem TNCs do not work on the iPhone.',
       iosP2: 'Apple does not allow installing apps downloaded from websites, like the Android APK. The iOS version will be distributed through <strong>TestFlight</strong> (Apple\'s free beta program) and the install link will appear here as soon as the test opens.',
@@ -65,7 +65,7 @@
       step2List: "<li>Espera la confirmación de que tu correo está en la lista de testers (puede tardar algunas horas).</li><li>En el celular, toca la insignia de abajo con la <strong>misma cuenta de Google</strong> que registraste.</li><li>Toca <strong>\"Convertirse en tester\"</strong> (a veces aparece en inglés: \"Become a tester\").</li><li>Toca <strong>\"Descargar en Google Play\"</strong> y luego <strong>\"Instalar\"</strong>.</li>",
       step2Help: "Si Google Play dice que la app no está disponible, todavía no estás en la lista o entraste con otra cuenta de Google: vuelve al Paso 1.",
       ok: "¡Registro recibido! Incluiré tu correo en la lista de testers; después solo sigue el Paso 2 y toca la insignia de Google Play de abajo.",
-      dup: "Este correo ya está registrado.", erro: "No se pudo registrar. Revisa el correo e inténtalo de nuevo.",
+      dup: "Este correo ya está registrado.", erro: "No se pudo registrar. Revisa el correo e inténtalo de nuevo.", gmail: "Usa un correo @gmail.com: la prueba en Google Play solo funciona con la cuenta de Google del teléfono.",
       iosTitle: "iPhone y iPad (iOS)",
       iosP1: 'Versión nativa para iOS 17 o posterior, en pruebas: mapa (estándar, oscuro, satélite e híbrido), APRS-IS, estaciones, mensajes con confirmación, baliza por GPS con rastreador y TNC KISS por <strong>Bluetooth LE</strong>. Los TNC Bluetooth clásico (SPP), USB y módem de audio no funcionan en el iPhone.',
       iosP2: 'Apple no permite instalar apps descargadas de sitios web, como el APK de Android. La versión iOS se distribuirá por <strong>TestFlight</strong> (beta gratuita de Apple) y el enlace de instalación aparecerá aquí en cuanto se abra la prueba.',
@@ -88,7 +88,7 @@
       step2List: "<li>Attendez la confirmation que votre e-mail figure sur la liste des testeurs (cela peut prendre quelques heures).</li><li>Sur le téléphone, touchez le badge ci-dessous avec le <strong>même compte Google</strong> que celui inscrit.</li><li>Touchez <strong>\"Devenir testeur\"</strong> (parfois affiché en anglais : \"Become a tester\").</li><li>Touchez <strong>\"Télécharger sur Google Play\"</strong> puis <strong>\"Installer\"</strong>.</li>",
       step2Help: "Si Google Play indique que l'app n'est pas disponible, vous n'êtes pas encore sur la liste ou vous êtes connecté avec un autre compte Google : revenez à l'Étape 1.",
       ok: "Inscription reçue ! J'ajouterai votre e-mail à la liste des testeurs ; il suffira ensuite de suivre l'Étape 2 et de toucher le badge Google Play ci-dessous.",
-      dup: "Cet e-mail est déjà inscrit.", erro: "Inscription impossible. Vérifiez l'e-mail et réessayez.",
+      dup: "Cet e-mail est déjà inscrit.", erro: "Inscription impossible. Vérifiez l'e-mail et réessayez.", gmail: "Utilisez une adresse @gmail.com : le test Google Play ne fonctionne qu'avec le compte Google du téléphone.",
       iosTitle: "iPhone et iPad (iOS)",
       iosP1: 'Version native pour iOS 17 ou plus récent, en test : carte (standard, sombre, satellite et hybride), APRS-IS, stations, messages avec accusé de réception, balise GPS avec suivi et TNC KISS en <strong>Bluetooth LE</strong>. Les TNC Bluetooth classique (SPP), USB et modem audio ne fonctionnent pas sur l\'iPhone.',
       iosP2: 'Apple ne permet pas d\'installer des applications téléchargées depuis des sites, comme l\'APK Android. La version iOS sera distribuée via <strong>TestFlight</strong> (bêta gratuite d\'Apple) et le lien d\'installation apparaîtra ici dès l\'ouverture du test.',
@@ -111,7 +111,7 @@
       step2List: "<li>Warten Sie auf die Bestätigung, dass Ihre E-Mail auf der Testerliste steht (kann einige Stunden dauern).</li><li>Tippen Sie auf dem Handy auf das Badge unten, mit <strong>demselben Google-Konto</strong>, das Sie angemeldet haben.</li><li>Tippen Sie auf <strong>\"Tester werden\"</strong> (manchmal auf Englisch: \"Become a tester\").</li><li>Tippen Sie auf <strong>\"Bei Google Play herunterladen\"</strong> und dann auf <strong>\"Installieren\"</strong>.</li>",
       step2Help: "Wenn Google Play meldet, dass die App nicht verfügbar ist, stehen Sie noch nicht auf der Liste oder sind mit einem anderen Google-Konto angemeldet: zurück zu Schritt 1.",
       ok: "Anmeldung erhalten! Ich nehme Ihre E-Mail in die Testerliste auf; danach einfach Schritt 2 folgen und unten auf das Google-Play-Badge tippen.",
-      dup: "Diese E-Mail ist bereits registriert.", erro: "Anmeldung nicht möglich. Bitte E-Mail prüfen und erneut versuchen.",
+      dup: "Diese E-Mail ist bereits registriert.", erro: "Anmeldung nicht möglich. Bitte E-Mail prüfen und erneut versuchen.", gmail: "Bitte eine @gmail.com-Adresse verwenden: Der Google-Play-Test funktioniert nur mit dem Google-Konto des Handys.",
       iosTitle: "iPhone und iPad (iOS)",
       iosP1: 'Native Version für iOS 17 oder neuer, im Test: Karte (Standard, dunkel, Satellit und Hybrid), APRS-IS, Stationen, Nachrichten mit Bestätigung, GPS-Bake mit Tracker und KISS-TNC über <strong>Bluetooth LE</strong>. TNCs mit klassischem Bluetooth (SPP), USB und Audio-Modem funktionieren auf dem iPhone nicht.',
       iosP2: 'Apple erlaubt keine Installation von Apps, die von Websites geladen werden, wie die Android-APK. Die iOS-Version wird über <strong>TestFlight</strong> (kostenlose Beta von Apple) verteilt; der Installationslink erscheint hier, sobald der Test startet.',
@@ -134,7 +134,7 @@
       step2List: "<li>Attendi la conferma che la tua e-mail è nella lista dei tester (può richiedere alcune ore).</li><li>Sul telefono, tocca il badge qui sotto con lo <strong>stesso account Google</strong> che hai registrato.</li><li>Tocca <strong>\"Diventa un tester\"</strong> (a volte appare in inglese: \"Become a tester\").</li><li>Tocca <strong>\"Scarica su Google Play\"</strong> e poi <strong>\"Installa\"</strong>.</li>",
       step2Help: "Se Google Play dice che l'app non è disponibile, non sei ancora nella lista o hai effettuato l'accesso con un altro account Google: torna al Passo 1.",
       ok: "Iscrizione ricevuta! Aggiungerò la tua e-mail alla lista dei tester; poi basta seguire il Passo 2 e toccare il badge Google Play qui sotto.",
-      dup: "Questa e-mail è già registrata.", erro: "Impossibile registrarsi. Controlla l'e-mail e riprova.",
+      dup: "Questa e-mail è già registrata.", erro: "Impossibile registrarsi. Controlla l'e-mail e riprova.", gmail: "Usa un indirizzo @gmail.com: il test su Google Play funziona solo con l'account Google del telefono.",
       iosTitle: "iPhone e iPad (iOS)",
       iosP1: 'Versione nativa per iOS 17 o successivo, in fase di test: mappa (standard, scura, satellite e ibrida), APRS-IS, stazioni, messaggi con conferma, beacon GPS con tracker e TNC KISS via <strong>Bluetooth LE</strong>. I TNC Bluetooth classico (SPP), USB e modem audio non funzionano su iPhone.',
       iosP2: 'Apple non consente di installare app scaricate da siti web, come l\'APK Android. La versione iOS sarà distribuita tramite <strong>TestFlight</strong> (beta gratuita di Apple) e il link di installazione apparirà qui appena il test sarà aperto.',
@@ -157,7 +157,7 @@
       step2List: "<li>等待确认你的邮箱已加入测试人员名单（可能需要几个小时）。</li><li>在手机上，用你登记的<strong>同一个 Google 账号</strong>点按下方徽章。</li><li>点按<strong>“成为测试人员”</strong>（有时显示为英文：\"Become a tester\"）。</li><li>点按<strong>“在 Google Play 下载”</strong>，然后点按<strong>“安装”</strong>。</li>",
       step2Help: "如果 Google Play 提示应用不可用，说明你还不在名单中，或登录的是另一个 Google 账号：请回到第 1 步。",
       ok: "已收到登记！我会把你的邮箱加入测试人员名单；之后按第 2 步点按下方的 Google Play 徽章即可。",
-      dup: "该电子邮件已报名。", erro: "报名失败。请检查电子邮件后重试。",
+      dup: "该电子邮件已报名。", erro: "报名失败。请检查电子邮件后重试。", gmail: "请使用 @gmail.com 邮箱：Google Play 测试只能使用手机上的 Google 账号。",
       iosTitle: "iPhone 和 iPad（iOS）",
       iosP1: '适用于 iOS 17 或更高版本的原生应用，测试中：地图（标准、深色、卫星和混合）、APRS-IS、电台、带确认的消息、带轨迹的 GPS 信标，以及通过 <strong>Bluetooth LE</strong> 连接的 KISS TNC。经典蓝牙（SPP）、USB 和音频调制解调器 TNC 无法在 iPhone 上使用。',
       iosP2: 'Apple 不允许安装从网站下载的应用（例如 Android APK）。iOS 版本将通过 <strong>TestFlight</strong>（Apple 免费测试计划）发布，测试开放后安装链接将显示在这里。',
@@ -180,7 +180,7 @@
       step2List: "<li>Poczekaj na potwierdzenie, że Twój e-mail jest na liście testerów (może to potrwać kilka godzin).</li><li>Na telefonie stuknij plakietkę poniżej, korzystając z <strong>tego samego konta Google</strong>, którym się zapisałeś.</li><li>Stuknij <strong>„Zostań testerem”</strong>.</li><li>Stuknij <strong>„Pobierz z Google Play”</strong>, a następnie <strong>„Zainstaluj”</strong>.</li>",
       step2Help: "Jeśli Google Play informuje, że aplikacja jest niedostępna, nie ma Cię jeszcze na liście albo jesteś zalogowany na inne konto Google: wróć do Kroku 1.",
       ok: "Zgłoszenie przyjęte! Dodam Twój e-mail do listy testerów; potem wystarczy wykonać Krok 2 i stuknąć plakietkę Google Play poniżej.",
-      dup: "Ten e-mail jest już zarejestrowany.", erro: "Nie udało się Cię zapisać. Sprawdź e-mail i spróbuj ponownie.",
+      dup: "Ten e-mail jest już zarejestrowany.", erro: "Nie udało się Cię zapisać. Sprawdź e-mail i spróbuj ponownie.", gmail: "Użyj adresu @gmail.com: test w Google Play działa tylko z kontem Google z telefonu.",
       iosTitle: "iPhone i iPad (iOS)",
       iosP1: 'Natywna wersja dla iOS 17 lub nowszego, w fazie testów: mapa (standardowa, ciemna, satelitarna i hybrydowa), APRS-IS, stacje, wiadomości z potwierdzeniem, beacon GPS z trackerem i KISS TNC przez <strong>Bluetooth LE</strong>. TNC na klasyczny Bluetooth (SPP), USB i modem audio nie działają na iPhonie.',
       iosP2: 'Apple nie pozwala instalować aplikacji pobranych ze stron internetowych, tak jak APK na Androida. Wersja iOS będzie dystrybuowana przez <strong>TestFlight</strong> (darmowy program beta Apple), a link do instalacji pojawi się tutaj, gdy tylko test się rozpocznie.',
@@ -203,7 +203,7 @@
       step2List: "<li>Tunggu pengesahan bahawa e-mel anda ada dalam senarai penguji (mungkin mengambil masa beberapa jam).</li><li>Pada telefon anda, ketik lencana di bawah menggunakan <strong>akaun Google yang sama</strong> yang anda gunakan semasa mendaftar.</li><li>Ketik <strong>\"Jadi penguji\"</strong>.</li><li>Ketik <strong>\"Muat turun di Google Play\"</strong> dan kemudian <strong>\"Pasang\"</strong>.</li>",
       step2Help: "Jika Google Play menyatakan aplikasi tidak tersedia, anda belum berada dalam senarai atau anda log masuk dengan akaun Google lain: kembali ke Langkah 1.",
       ok: "Pendaftaran diterima! Saya akan menambah e-mel anda ke senarai penguji; kemudian ikuti Langkah 2 dan ketik lencana Google Play di bawah.",
-      dup: "E-mel ini sudah didaftarkan.", erro: "Tidak dapat mendaftarkan anda. Semak e-mel dan cuba lagi.",
+      dup: "E-mel ini sudah didaftarkan.", erro: "Tidak dapat mendaftarkan anda. Semak e-mel dan cuba lagi.", gmail: "Gunakan alamat @gmail.com: ujian Google Play hanya berfungsi dengan akaun Google pada telefon anda.",
       iosTitle: "iPhone dan iPad (iOS)",
       iosP1: 'Versi asli untuk iOS 17 atau lebih baharu, dalam ujian: peta (standard, gelap, satelit dan hibrid), APRS-IS, stesen, mesej dengan pengakuan, beacon GPS dengan penjejak dan TNC KISS melalui <strong>Bluetooth LE</strong>. TNC Bluetooth Klasik (SPP), USB dan modem audio tidak berfungsi pada iPhone.',
       iosP2: 'Apple tidak membenarkan pemasangan aplikasi yang dimuat turun dari laman web, seperti APK Android. Versi iOS akan diedarkan melalui <strong>TestFlight</strong> (program beta percuma Apple) dan pautan pemasangan akan muncul di sini sebaik sahaja ujian dibuka.',
@@ -226,7 +226,7 @@
       step2List: "<li>Várd meg a visszaigazolást, hogy az e-mail-címed felkerült a tesztelői listára (ez néhány órát is igénybe vehet).</li><li>A telefonodon koppints az alábbi jelvényre <strong>ugyanazzal a Google-fiókkal</strong>, amellyel jelentkeztél.</li><li>Koppints a <strong>„Tesztelő leszek”</strong> gombra.</li><li>Koppints a <strong>„Letöltés a Google Playen”</strong>, majd a <strong>„Telepítés”</strong> gombra.</li>",
       step2Help: "Ha a Google Play szerint az alkalmazás nem érhető el, akkor még nem vagy a listán, vagy másik Google-fiókkal vagy bejelentkezve: térj vissza az 1. lépéshez.",
       ok: "Jelentkezés rögzítve! Felveszem az e-mail-címedet a tesztelői listára; utána csak kövesd a 2. lépést, és koppints az alábbi Google Play-jelvényre.",
-      dup: "Ez az e-mail-cím már regisztrálva van.", erro: "Nem sikerült a jelentkezés. Ellenőrizd az e-mail-címet, és próbáld újra.",
+      dup: "Ez az e-mail-cím már regisztrálva van.", erro: "Nem sikerült a jelentkezés. Ellenőrizd az e-mail-címet, és próbáld újra.", gmail: "Használj @gmail.com címet: a Google Play-teszt csak a telefonon lévő Google-fiókkal működik.",
       iosTitle: "iPhone és iPad (iOS)",
       iosP1: 'Natív verzió iOS 17 vagy újabb rendszerre, tesztelés alatt: térkép (normál, sötét, műholdas és hibrid), APRS-IS, állomások, nyugtázott üzenetek, GPS-beacon trackerrel és KISS TNC <strong>Bluetooth LE-n</strong> keresztül. A klasszikus Bluetooth (SPP), az USB és a hangmodemes TNC-k nem működnek iPhone-on.',
       iosP2: 'Az Apple nem engedi weboldalakról letöltött alkalmazások telepítését, mint amilyen az Android APK. Az iOS-verzió a <strong>TestFlighton</strong> (az Apple ingyenes bétaprogramja) keresztül lesz elérhető, és a telepítési link itt jelenik meg, amint a teszt elindul.',
@@ -249,7 +249,7 @@
       step2List: "<li>E-postanızın test kullanıcıları listesinde olduğuna dair onayı bekleyin (birkaç saat sürebilir).</li><li>Telefonunuzda, kaydolduğunuz <strong>aynı Google hesabıyla</strong> aşağıdaki rozete dokunun.</li><li><strong>\"Test kullanıcısı ol\"</strong>a dokunun.</li><li><strong>\"Google Play'den indirin\"</strong>e, ardından <strong>\"Yükle\"</strong>ye dokunun.</li>",
       step2Help: "Google Play uygulamanın kullanılamadığını söylüyorsa henüz listede değilsiniz ya da başka bir Google hesabıyla oturum açmışsınız: Adım 1'e geri dönün.",
       ok: "Kaydınız alındı! E-postanızı test kullanıcıları listesine ekleyeceğim; ardından Adım 2'yi izleyip aşağıdaki Google Play rozetine dokunmanız yeterli.",
-      dup: "Bu e-posta zaten kayıtlı.", erro: "Kayıt yapılamadı. E-postayı kontrol edip tekrar deneyin.",
+      dup: "Bu e-posta zaten kayıtlı.", erro: "Kayıt yapılamadı. E-postayı kontrol edip tekrar deneyin.", gmail: "Lütfen @gmail.com adresi kullanın: Google Play testi yalnızca telefondaki Google hesabıyla çalışır.",
       iosTitle: "iPhone ve iPad (iOS)",
       iosP1: 'iOS 17 veya daha yenisi için test aşamasındaki yerel sürüm: harita (standart, koyu, uydu ve karma), APRS-IS, istasyonlar, onaylı mesajlar, izleyicili GPS beacon ve <strong>Bluetooth LE</strong> üzerinden KISS TNC. Klasik Bluetooth (SPP), USB ve ses modemli TNC\'ler iPhone\'da çalışmaz.',
       iosP2: 'Apple, Android APK\'sı gibi web sitelerinden indirilen uygulamaların kurulmasına izin vermiyor. iOS sürümü <strong>TestFlight</strong> (Apple\'ın ücretsiz beta programı) üzerinden dağıtılacak ve kurulum bağlantısı test açılır açılmaz burada görünecek.',
@@ -272,7 +272,7 @@
       step2List: "<li>Počkejte na potvrzení, že je váš e-mail na seznamu testerů (může to trvat několik hodin).</li><li>V telefonu klepněte na odznak níže a použijte <strong>stejný účet Google</strong>, kterým jste se přihlásili.</li><li>Klepněte na <strong>„Stát se testerem“</strong>.</li><li>Klepněte na <strong>„Stáhnout na Google Play“</strong> a poté na <strong>„Instalovat“</strong>.</li>",
       step2Help: "Pokud Google Play hlásí, že aplikace není dostupná, ještě nejste na seznamu nebo jste přihlášeni jiným účtem Google: vraťte se ke Kroku 1.",
       ok: "Přihláška přijata! Přidám váš e-mail na seznam testerů; pak stačí postupovat podle Kroku 2 a klepnout na odznak Google Play níže.",
-      dup: "Tento e-mail je již zaregistrován.", erro: "Přihlášení se nezdařilo. Zkontrolujte e-mail a zkuste to znovu.",
+      dup: "Tento e-mail je již zaregistrován.", erro: "Přihlášení se nezdařilo. Zkontrolujte e-mail a zkuste to znovu.", gmail: "Použijte adresu @gmail.com: test v Google Play funguje jen s účtem Google v telefonu.",
       iosTitle: "iPhone a iPad (iOS)",
       iosP1: 'Nativní verze pro iOS 17 nebo novější, ve fázi testování: mapa (standardní, tmavá, satelitní a hybridní), APRS-IS, stanice, zprávy s potvrzením, GPS beacon s trackerem a KISS TNC přes <strong>Bluetooth LE</strong>. Klasický Bluetooth (SPP), USB a TNC se zvukovým modemem na iPhonu nefungují.',
       iosP2: 'Apple neumožňuje instalovat aplikace stažené z webových stránek, jako je APK pro Android. Verze pro iOS bude distribuována přes <strong>TestFlight</strong> (bezplatný betaprogram Apple) a odkaz k instalaci se zde objeví, jakmile test začne.',
@@ -295,7 +295,7 @@
       step2List: "<li>Tunggu konfirmasi bahwa e-mail Anda sudah ada di daftar penguji (mungkin perlu beberapa jam).</li><li>Di ponsel Anda, ketuk lencana di bawah menggunakan <strong>akun Google yang sama</strong> dengan yang Anda daftarkan.</li><li>Ketuk <strong>\"Menjadi penguji\"</strong>.</li><li>Ketuk <strong>\"Download di Google Play\"</strong> lalu <strong>\"Instal\"</strong>.</li>",
       step2Help: "Jika Google Play menyatakan aplikasi tidak tersedia, berarti Anda belum ada di daftar atau Anda masuk dengan akun Google lain: kembali ke Langkah 1.",
       ok: "Pendaftaran diterima! Saya akan menambahkan e-mail Anda ke daftar penguji; setelah itu cukup ikuti Langkah 2 dan ketuk lencana Google Play di bawah.",
-      dup: "E-mail ini sudah terdaftar.", erro: "Pendaftaran gagal. Periksa e-mail lalu coba lagi.",
+      dup: "E-mail ini sudah terdaftar.", erro: "Pendaftaran gagal. Periksa e-mail lalu coba lagi.", gmail: "Gunakan alamat @gmail.com: uji Google Play hanya berfungsi dengan akun Google di ponsel Anda.",
       iosTitle: "iPhone dan iPad (iOS)",
       iosP1: 'Versi native untuk iOS 17 atau yang lebih baru, dalam tahap pengujian: peta (standar, gelap, satelit, dan hibrida), APRS-IS, stasiun, pesan dengan konfirmasi, beacon GPS dengan tracker, dan TNC KISS melalui <strong>Bluetooth LE</strong>. TNC Bluetooth Klasik (SPP), USB, dan modem audio tidak berfungsi di iPhone.',
       iosP2: 'Apple tidak mengizinkan pemasangan aplikasi yang diunduh dari situs web, seperti APK Android. Versi iOS akan didistribusikan melalui <strong>TestFlight</strong> (program beta gratis dari Apple) dan tautan instalasi akan muncul di sini segera setelah uji coba dibuka.',
@@ -318,7 +318,7 @@
       step2List: "<li>รอการยืนยันว่าอีเมลของคุณอยู่ในรายชื่อผู้ทดสอบแล้ว (อาจใช้เวลาสองสามชั่วโมง)</li><li>บนโทรศัพท์ ให้แตะตราสัญลักษณ์ด้านล่างโดยใช้<strong>บัญชี Google เดียวกัน</strong>กับที่ลงทะเบียน</li><li>แตะ <strong>\"เป็นผู้ทดสอบ\"</strong></li><li>แตะ <strong>\"ดาวน์โหลดจาก Google Play\"</strong> แล้วแตะ <strong>\"ติดตั้ง\"</strong></li>",
       step2Help: "หาก Google Play แจ้งว่าแอปไม่พร้อมใช้งาน แสดงว่าคุณยังไม่อยู่ในรายชื่อหรือลงชื่อเข้าใช้ด้วยบัญชี Google อื่น: กลับไปที่ขั้นตอนที่ 1",
       ok: "ได้รับการลงทะเบียนแล้ว! ผมจะเพิ่มอีเมลของคุณเข้ารายชื่อผู้ทดสอบ จากนั้นทำตามขั้นตอนที่ 2 และแตะตราสัญลักษณ์ Google Play ด้านล่าง",
-      dup: "อีเมลนี้ลงทะเบียนไว้แล้ว", erro: "ไม่สามารถลงทะเบียนได้ โปรดตรวจสอบอีเมลแล้วลองอีกครั้ง",
+      dup: "อีเมลนี้ลงทะเบียนไว้แล้ว", erro: "ไม่สามารถลงทะเบียนได้ โปรดตรวจสอบอีเมลแล้วลองอีกครั้ง", gmail: "โปรดใช้อีเมล @gmail.com: การทดสอบบน Google Play ใช้ได้เฉพาะกับบัญชี Google ในโทรศัพท์",
       iosTitle: "iPhone และ iPad (iOS)",
       iosP1: 'เวอร์ชันเนทีฟสำหรับ iOS 17 ขึ้นไป อยู่ระหว่างทดสอบ: แผนที่ (มาตรฐาน สีเข้ม ดาวเทียม และไฮบริด) APRS-IS สถานี ข้อความพร้อมการตอบรับ GPS beacon พร้อม tracker และ KISS TNC ผ่าน <strong>Bluetooth LE</strong> TNC แบบ Bluetooth Classic (SPP), USB และโมเด็มเสียงใช้ไม่ได้บน iPhone',
       iosP2: 'Apple ไม่อนุญาตให้ติดตั้งแอปที่ดาวน์โหลดจากเว็บไซต์ เช่น APK ของ Android เวอร์ชัน iOS จะเผยแพร่ผ่าน <strong>TestFlight</strong> (โปรแกรมเบต้าฟรีของ Apple) และลิงก์ติดตั้งจะปรากฏที่นี่ทันทีที่เปิดการทดสอบ',
@@ -354,7 +354,16 @@
     if (langInput) langInput.value = code;
     var st = new URLSearchParams(location.search).get("testers");
     var el = document.getElementById("testers-status");
-    if (st && d[st] && el && (st === "ok" || st === "dup" || st === "erro")) { el.textContent = d[st]; el.hidden = false; }
+    if (st && d[st] && el && (st === "ok" || st === "dup" || st === "erro" || st === "gmail")) { el.textContent = d[st]; el.hidden = false; }
+    // Só @gmail.com: o teste do Google Play precisa da conta Google do celular (testers.php recusa os outros).
+    var em = document.querySelector('.testers-form input[name="email"]');
+    if (em && !em.dataset.gmail) {
+      em.dataset.gmail = "1";
+      em.addEventListener("input", function () {
+        var v = em.value.trim().toLowerCase();
+        em.setCustomValidity(v && v.indexOf("@") > 0 && !/@(gmail|googlemail)\.com$/.test(v) ? T[lang()].gmail : "");
+      });
+    }
   }
   apply();
   if (window.MutationObserver) {

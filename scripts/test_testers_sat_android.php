@@ -50,10 +50,10 @@ try {
     check(!is_file($csv), 'E-mail inválido não grava');
 
     // 2) cadastro válido sem indicativo (opcional): grava e responde na hora
-    $loc = post($port, array('product' => 'sat-android', 'email' => 'Tester@Example.com', 'call' => 'py2abc', 'lang' => 'pt'));
+    $loc = post($port, array('product' => 'sat-android', 'email' => 'Tester@Gmail.com', 'call' => 'py2abc', 'lang' => 'pt'));
     check($loc === '/sat-tool-android?testers=ok#testadores', "Cadastro deveria dar ok, veio $loc");
     $rows = array_values(array_filter(explode("\n", (string)file_get_contents($csv))));
-    check(count($rows) === 1 && strpos($rows[0], 'tester@example.com,PY2ABC,') === 0, 'Linha no CSV: ' . ($rows[0] ?? ''));
+    check(count($rows) === 1 && strpos($rows[0], 'tester@gmail.com,PY2ABC,') === 0, 'Linha no CSV: ' . ($rows[0] ?? ''));
     usleep(300000);
     $m = mails($box);
     check(count($m) === 2, 'Aviso ao mantenedor + resposta ao inscrito, vieram ' . count($m));
@@ -68,9 +68,9 @@ try {
     }
 
     // 3) repetido: dup; inglês funciona
-    $loc = post($port, array('product' => 'sat-android', 'email' => 'tester@example.com', 'lang' => 'pt'));
+    $loc = post($port, array('product' => 'sat-android', 'email' => 'tester@gmail.com', 'lang' => 'pt'));
     check($loc === '/sat-tool-android?testers=dup#testadores', "Repetido deveria dar dup, veio $loc");
-    $loc = post($port, array('product' => 'sat-android', 'email' => 'other@example.com', 'lang' => 'en'));
+    $loc = post($port, array('product' => 'sat-android', 'email' => 'other@gmail.com', 'lang' => 'en'));
     check($loc === '/sat-tool-android?testers=ok#testadores', "Sem indicativo deveria dar ok, veio $loc");
 
     // 4) com o teste aberto: instruções com o pacote do Sat Tool

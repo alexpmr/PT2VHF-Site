@@ -30,6 +30,7 @@
       ok: "Cadastro recebido! Confira o seu e-mail (e a caixa de spam): o link do teste e as instruções de instalação chegam por lá.",
       dup: "Este e-mail já estava cadastrado. Você recebe as instruções assim que entrar na lista de testadores.",
       erro: "Não foi possível concluir o cadastro. Confira o e-mail e tente de novo, ou use o formulário de contato.",
+      gmail: "Use um e-mail @gmail.com: o teste no Google Play só funciona com a conta Google do celular.",
       cap: { "01-abertura": "Abertura", "02-passagens": "Passagens", "03-rastreamento": "Rastreamento e Doppler", "04-modo": "Modo de operação", "05-satelites": "Satélites e filtros", "06-mapa": "Mapa", "07-ajustes": "Ajustes" }
     },
     en: {
@@ -60,6 +61,7 @@
       ok: "Thanks for signing up! Check your e-mail (and spam folder): the test link and install instructions arrive there.",
       dup: "This e-mail was already signed up. You will get the instructions once you are on the testers list.",
       erro: "We could not complete the sign-up. Check the e-mail and try again, or use the contact form.",
+      gmail: "Please use a @gmail.com address: the Google Play test only works with the Google account on your phone.",
       cap: { "01-abertura": "Splash", "02-passagens": "Passes", "03-rastreamento": "Tracking and Doppler", "04-modo": "Operating mode", "05-satelites": "Satellites and filters", "06-mapa": "Map", "07-ajustes": "Settings" }
     }
   };
@@ -78,9 +80,15 @@
     });
     var li = document.querySelector('.testers-form input[name="lang"]'); if (li) li.value = code;
     var st = new URLSearchParams(location.search).get("testers"), el = document.getElementById("testers-status");
-    if (el && (st === "ok" || st === "dup" || st === "erro")) { el.textContent = d[st]; el.hidden = false; el.classList.toggle("err", st === "erro"); }
+    if (el && (st === "ok" || st === "dup" || st === "erro" || st === "gmail")) { el.textContent = d[st]; el.hidden = false; el.classList.toggle("err", st === "erro" || st === "gmail"); }
   }
   apply();
+  // Só @gmail.com: o teste do Google Play precisa da conta Google do celular.
+  var em = document.querySelector('.testers-form input[name="email"]');
+  if (em) em.addEventListener("input", function () {
+    var v = em.value.trim().toLowerCase();
+    em.setCustomValidity(v && v.indexOf("@") > 0 && !/@(gmail|googlemail)\.com$/.test(v) ? T[lang()].gmail : "");
+  });
   if (window.MutationObserver) new MutationObserver(apply).observe(document.documentElement, { attributes: true, attributeFilter: ["lang"] });
   // Ampliar a tela tocada.
   document.addEventListener("click", function (e) {

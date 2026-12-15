@@ -189,7 +189,7 @@
           <input type="hidden" name="product" value="aprs-android">
           <input type="hidden" name="lang" value="pt">
           <label style="flex:2 1 240px;display:flex;flex-direction:column;gap:4px"><span data-gp-i18n="emailLabel">E-mail da conta Google</span>
-            <input type="email" name="email" required maxlength="254" autocomplete="email" placeholder="seuemail@gmail.com"
+            <input type="email" name="email" pattern="[^@\s]+@(gmail|googlemail)\.com" required maxlength="254" autocomplete="email" placeholder="seuemail@gmail.com"
                    style="padding:10px;border-radius:8px;border:1px solid var(--line,#334);background:transparent;color:inherit">
           </label>
           <label style="flex:1 1 140px;display:flex;flex-direction:column;gap:4px"><span data-gp-i18n="callLabel">Indicativo (opcional)</span>
@@ -308,7 +308,7 @@
   <script src="/assets/js/changelog-data.js?v=20261215-sdr1018"></script>
   <script src="/assets/js/compare-data.js?v=20261203-i18n14"></script>
   <script src="/assets/js/main.js?v=20261203-i18n14"></script>
-  <script src="/assets/js/android-play-i18n.js?v=20261211-video"></script>
+  <script src="/assets/js/android-play-i18n.js?v=20261215-gmail"></script>
   <script src="/assets/js/visit.js?v=20261123-stats" defer></script>
 </body>
 </html>

@@ -52,6 +52,9 @@ if (trim((string)($_POST['website'] ?? '')) !== '') { $GLOBALS['pt2vhf_robot'] =
 
 $email = strtolower(trim((string)($_POST['email'] ?? '')));
 if ($email === '' || strlen($email) > 254 || !filter_var($email, FILTER_VALIDATE_EMAIL)) pt2vhf_testers_reply('erro', $app);
+// Só @gmail.com: o teste do Play precisa da conta Google do celular (pedido do Alex, 15/12, todos os apps).
+// Um app que não use o Play pode desligar com 'gmail_only' => false.
+if (($app['gmail_only'] ?? true) && !preg_match('/@(gmail|googlemail)\.com$/D', $email)) pt2vhf_testers_reply('gmail', $app);
 $call = strtoupper(trim((string)($_POST['call'] ?? '')));
 if ($call !== '' && !preg_match('~^[A-Z0-9/]{3,16}(-[0-9]{1,2})?$~D', $call)) $call = '';
 if ($call === '' && !empty($app['call_required'])) pt2vhf_testers_reply('erro', $app);
