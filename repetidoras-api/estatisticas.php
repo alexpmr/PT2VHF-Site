@@ -58,7 +58,7 @@ $colab = array();
 $somar = static function (string $sql, string $campo) use ($db, &$colab): void {
     foreach ($db->query($sql)->fetchAll() as $r) {
         $c = strtoupper((string)$r['indicativo']);
-        if ($c === '') continue;
+        if ($c === '' || preg_match('~^TEST[0-9]*$~D', $c)) continue; // contas de teste (TEST1 = revisor do Google Play)
         if (!isset($colab[$c])) $colab[$c] = array('indicativo' => $c, 'afericoes' => 0, 'verificacoes' => 0, 'contribuicoes' => 0);
         $colab[$c][$campo] += (int)$r['n'];
     }
