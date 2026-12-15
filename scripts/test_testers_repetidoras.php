@@ -48,7 +48,7 @@ try {
     check($loc === '/repetidoras?testers=erro#testadores', "Sem indicativo deveria dar erro, veio $loc");
     check(!is_file($csv) || trim((string)file_get_contents($csv)) === '', 'Sem indicativo não grava');
 
-    // 2) cadastro válido, teste ainda fechado: confirmação, inscrição pendente
+    // 2) cadastro válido: inscrição pendente e mensagem ao inscrito
     $loc = post($port, array('product' => 'repetidoras', 'email' => 'Tester@Example.com', 'call' => 'py2abc', 'lang' => 'pt'));
     check($loc === '/repetidoras?testers=ok#testadores', "Cadastro deveria dar ok, veio $loc");
     $rows = array_values(array_filter(explode("\n", (string)file_get_contents($csv))));
@@ -57,11 +57,16 @@ try {
     check($cols[0] === 'tester@example.com' && $cols[1] === 'PY2ABC' && count($cols) === 3, 'Linha pendente com e-mail e indicativo: ' . $rows[0]);
     usleep(300000);
     $m = mails($box);
-    check(count($m) === 2, 'Aviso ao mantenedor + confirmação ao inscrito, vieram ' . count($m));
+    check(count($m) === 1, 'Só o aviso ao mantenedor (Alex, 15/12: o inscrito recebe só as instruções), vieram ' . count($m));
     $all = implode("\n----\n", $m);
-    check(strpos($all, 'cadastro recebido') !== false || strpos($all, base64_encode('PT2VHF Repetidoras: cadastro recebido')) !== false,
-        'Confirmação de recebimento');
-    check(strpos($all, 'PT2VHF_REPETIDORAS_PLAY_LIVE') !== false, 'Aviso ao mantenedor explica como abrir o teste');
+    // O inscrito não recebe "cadastro recebido": as instruções saem depois da inclusão na Play Console.
+    $live = strpos((string)file_get_contents($public . '/testers_lib.php'), 'const PT2VHF_REPETIDORAS_PLAY_LIVE = true;') !== false;
+    foreach (array('PT2VHF Repetidoras: cadastro recebido') as $assunto)
+        check(strpos($all, $assunto) === false && strpos($all, base64_encode($assunto)) === false, "Sem mensagem ao inscrito: $assunto");
+    $instr = 'PT2VHF Repetidoras: como testar no Google Play';
+    check(strpos($all, $instr) === false && strpos($all, base64_encode($instr)) === false, 'Instruções não saem na inscrição');
+    check(strpos($all, $live ? 'Incluir na Play Console' : 'PT2VHF_REPETIDORAS_PLAY_LIVE') !== false, 'Aviso ao mantenedor diz o próximo passo');
+    check(strpos($all, 'POST send=1') !== false, 'Aviso ao mantenedor lembra de enviar as instruções depois');
 
     // 3) repetido: dup
     $loc = post($port, array('product' => 'repetidoras', 'email' => 'tester@example.com', 'call' => 'PY2ABC', 'lang' => 'pt'));

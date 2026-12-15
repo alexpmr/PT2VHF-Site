@@ -1,0 +1,110 @@
+# API do PT2VHF Repetidoras
+
+Base: `https://www.pt2vhf.com/repetidoras-api/`. Respostas em JSON (UTF-8), datas em UTC no formato
+`AAAA-MM-DDTHH:MM:SS.mmmZ`. Erro: HTTP 4xx/5xx com `{"erro": "<código>", "mensagem": "<texto para o usuário>"}`.
+Os pedidos POST aceitam JSON (`Content-Type: application/json`) ou formulário.
+
+O banco é o MySQL `u425340634_repetidoras` da Hostinger, com o esquema de `alexpmr/repetidoras` (`banco/esquema.sql`).
+O registro do indicativo de quem usa o app é à parte: `update.php?product=repetidoras&call=INDICATIVO`, como nos
+outros apps (lista em `stations.php?product=repetidoras`).
+
+## Configuração no servidor (uma vez)
+
+No Gerenciador de arquivos do hPanel, crie `pt2vhf-private-data/repetidoras-db.env` na pasta **acima** do
+`public_html` (a mesma do `smtp.env`). A senha nunca vai para o repositório.
+
+```
+DB_HOST=localhost
+DB_NAME=u425340634_repetidoras
+DB_USER=u425340634_repetidoras
+DB_PASSWORD=<senha do usuário do banco>
+```
+
+O e-mail do código usa o mesmo SMTP do site (`smtp.env`).
+
+## Repetidora
+
+Mesmo formato do `repetidoras.json` do app, mais os campos da base colaborativa:
+
+```json
+{"num": 123, "indicativo": "PT2AAA", "rx": 146.71, "tx": 147.31, "satelite": false,
+ "potencia": 50.0, "altura": 30.0, "altitude": 1100.0, "lat": -15.793889, "lon": -47.882778,
+ "cidade": "Brasília", "uf": "DF", "modo": "FM", "tom": 88.5, "tom_rx": null, "dcs": null, "obs": null,
+ "situacao": "no_ar", "verificada_em": "2026-12-14T18:00:00Z", "removida": false,
+ "atualizado_em": "2026-12-14T18:00:00.123Z"}
+```
+
+`rx`/`tx` são do ponto de vista da estação (Anatel): o radioamador **escuta em `tx`** e **transmite em `rx`**.
+`num` é o id numérico da repetidora no banco, estável, usado nos pedidos. `situacao`: `desconhecida`, `no_ar`,
+`fora_do_ar` ou `desativada`. `removida: true` = apagar do app.
+
+## Leitura
+
+- `GET lista.php` → `{"agora": "...", "repetidoras": [...]}` com todas.
+- `GET lista.php?desde=<agora da última resposta>` → só as alteradas depois (sincronização incremental). O app guarda
+  o `agora` de cada resposta e manda na próxima.
+- **Só com login** (decisão do Alex, 15/12/2026): `lista.php` exige o `User-Agent` `PT2VHF-Repetidoras/<versão>`
+  (senão 403 `{"erro":"app"}`) e `Authorization: Bearer <token>` do `confirmar_codigo.php` (401 `token`; 403
+  `bloqueado` para indicativo bloqueado). Limites por conta: 3 downloads completos (sem `desde`, ou `desde` com mais de
+  45 dias) em 24 h e 1 incremental a cada 5 minutos; acima, 429 `{"erro":"limite"}` (o app segue com a cópia local).
+  Cada download completo fica em `../pt2vhf-private-data/repetidoras-downloads.jsonl` (indicativo, data, IP). Para
+  bloquear alguém: `UPDATE usuarios SET bloqueado = 1 WHERE indicativo = '...'` no phpMyAdmin. Um usuário logado ainda
+  consegue copiar a base (o app precisa dela inteira); o limite garante que isso só aconteça com indicativo e e-mail
+  confirmados, e registrado.
+- `GET estatisticas.php` → só números agregados, para a página do site (sem login e sem as repetidoras):
+  `{total, aferidas, nunca_aferidas, atualizado_em, por_banda, por_modo, por_uf: [{rotulo, n}], situacao: {no_ar,
+  fora_do_ar, desconhecida}, colaboradores: [{indicativo, afericoes, verificacoes, contribuicoes, total}]}` (20 primeiros).
+  Aferições = `verificacoes` com comentario `LABRE-DF`; verificações = as demais; contribuições = `historico` aplicado.
+  Guardado por 10 minutos em `../pt2vhf-private-data/repetidoras-estatisticas.json`.
+- `GET historico.php?num=123` (User-Agent do app + Bearer) → `{"historico": [{tipo, criado_em, indicativo, resultado,
+  tom_usado, historico_id, campo, valor_antigo, valor_novo, comentario, estado}]}`: o changelog da repetidora, do mais
+  novo para o mais antigo, até 50 itens. `tipo`: `verificacao` (com `resultado` no_ar/fora_do_ar; aferição da LABRE-DF
+  vem com `comentario` "LABRE-DF" e o indicativo do aferidor), `sugestao` (ajuste), `inclusao`, `remocao`,
+  `restauracao`. `estado`: aplicada, pendente ou rejeitada. A carga inicial do sistema não aparece.
+- `GET pendentes.php[?num=123]` → `{"pendentes": [{historico_id, num, acao, campo, valor_antigo, valor_novo,
+  indicativo, comentario, criado_em, sim, nao, repetidora}]}`: sugestões aguardando confirmação.
+
+## Login: indicativo + código por e-mail
+
+1. `POST pedir_codigo.php {indicativo, email}` → `{"ok": true, "expira_em_min": 15}`. Envia um código de 6 dígitos.
+   Se o indicativo já tem e-mail confirmado, só aceita o mesmo e-mail (`409 email_diferente`). Limites: 3 códigos por
+   indicativo, 3 por e-mail e 5 por IP por hora (`429 limite`).
+2. `POST confirmar_codigo.php {indicativo, codigo}` → `{"token": "<64 hex>", "indicativo": "...", "papel": "usuario"}`.
+   Até 5 tentativas por código (`codigo_errado`, `codigo_expirado`). O token não expira. Cada aparelho tem o seu (tabela `tokens`, criada pela API se faltar), até 5 por indicativo: o sexto login desconecta o aparelho mais antigo.
+
+**Conta de demonstração (revisão do Google Play):** indicativo `TEST1`, qualquer e-mail, código fixo informado só
+nas instruções de acesso da Play Console (no código fica só o SHA-256, `REP_REVISOR_CODIGO_HASH`). Não envia e-mail,
+só lê (verificar, sugerir, incluir e confirmar respondem `403 demonstracao`) e não aparece nas listas públicas.
+
+**Indicativo real (item 16):** um indicativo que ainda não tem conta precisa constar na tabela `indicativos_anatel`
+(radioamadores dos dados abertos da Anatel, carregada pelo `banco/indicativos_anatel.sql` do repo do app); senão
+`pedir_codigo` responde `400 {"erro":"indicativo_invalido"}`. Quem já tem conta (TEST1, aferidores da LABRE) passa.
+
+**Visitante, "Não sou radioamador" (item 17):** `pedir_codigo.php {email, visitante: true}` e
+`confirmar_codigo.php {email, codigo, visitante: true}` → `{"token", "papel": "visitante"}`, sem indicativo. A conta
+fica em `usuarios` como `VIS-` + 8 hex do SHA-256 do e-mail em minúsculas, com os mesmos limites de códigos e de
+`lista.php` (contados por essa chave, ou seja, por e-mail). Lê `lista.php` e `historico.php`; verificar, sugerir,
+incluir e confirmar respondem `403 {"erro":"radioamador"}`. Visitantes não entram nas estatísticas.
+
+Nos pedidos abaixo, mande `Authorization: Bearer <token>` (`401 token` = entrar de novo).
+
+## Contribuições (com login)
+
+- `POST verificar.php {num, resultado: "no_ar"|"fora_do_ar", tom_usado?, comentario?, lat?, lon?}` →
+  `{"ok": true, "repetidora": {...}}`. Vale na hora. Um relato por repetidora e indicativo a cada 10 minutos.
+- `POST sugerir.php {num, campo, valor, comentario?}` → `{"historico": {...}, "repetidora": {...}}`. Campos: `tom`,
+  `tom_rx`, `modo`, `dcs`, `obs`, `rx`, `tx`, `lat`, `lon`, `cidade`, `uf`, `potencia`, `altura`, `altitude`,
+  `satelite`, `indicativo`. Para pedir a remoção: `{num, remover: true, comentario?}`.
+- `POST incluir.php {indicativo, rx, tx, lat, lon, uf, cidade?, satelite?, potencia?, altura?, altitude?, modo?, tom?,
+  tom_rx?, dcs?, obs?, comentario?}` → a repetidora nova nasce com `removida: true` e aparece para todos quando aprovada. Se já existe uma com o mesmo indicativo, frequências, UF e cidade, responde `409 existe`.
+- `POST confirmar.php {historico_id, concorda: true|false}` → `{"historico": {..., "sim", "nao"}, "repetidora": {...}}`.
+
+Moderação: sugestão e inclusão ficam `pendente` até **2 outros indicativos** concordarem (vira `aplicada`) ou 2
+discordarem (`rejeitada`). Quem sugeriu não confirma a própria. Usuário com `papel` `moderador` ou `admin` (definido
+no phpMyAdmin, tabela `usuarios`) aplica na hora o que sugere e decide sozinho uma confirmação. Toda mudança aplicada
+atualiza `atualizado_em`, então chega aos apps na próxima sincronização incremental.
+
+## Teste
+
+`scripts/test_repetidoras_api.php` roda todo o fluxo contra um MariaDB de teste (job `repetidoras-api` do workflow
+de PHP).

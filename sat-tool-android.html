@@ -1,0 +1,312 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>PT2VHF Sat Tool for Android — Rastreamento de satélites no celular</title>
+  <meta name="description" content="App Android para rastrear satélites de radioamador: passagens, Doppler ao vivo, mapa, apontamento de antena com câmera, alarmes, SSTV e log ADIF. Cadastre-se para testar.">
+  <link rel="canonical" href="https://www.pt2vhf.com/sat-tool-android">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="PT2VHF Sat Tool for Android">
+  <meta property="og:description" content="Passagens, Doppler, mapa e apontamento de antena para satélites de radioamador, no Android.">
+  <meta property="og:url" content="https://www.pt2vhf.com/sat-tool-android">
+  <meta property="og:image" content="https://www.pt2vhf.com/assets/img/sat-android/splash.jpg">
+  <meta name="theme-color" content="#0b1220">
+  <link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/assets/css/style.css?v=20261212-sat1100">
+  <link rel="stylesheet" href="/assets/css/aprs-language-menu.css?v=20261203-i18n14">
+  <style>
+    .sat-hero-grid{display:grid;grid-template-columns:1.2fr .8fr;gap:40px;align-items:center}
+    .sat-hero-art{border-radius:18px;overflow:hidden;box-shadow:0 20px 60px rgba(0,0,0,.45);border:1px solid rgba(255,255,255,.08)}
+    .sat-hero-art img{display:block;width:100%;height:auto}
+    @media (max-width:860px){.sat-hero-grid{grid-template-columns:1fr}.sat-hero-art{max-width:420px}}
+    .sat-cta{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+    .feat-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:16px;margin-top:8px}
+    .feat{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:18px 20px}
+    .feat h3{margin:0 0 6px;font-size:1.05rem}
+    .feat p{margin:0;color:var(--muted);line-height:1.55}
+    .shots{display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;padding:6px 4px 18px}
+    .shots figure{flex:0 0 auto;width:230px;margin:0;scroll-snap-align:start;text-align:center}
+    .shots img{width:100%;height:auto;border-radius:22px;border:6px solid #1b2436;background:#000;box-shadow:var(--shadow);cursor:zoom-in}
+    .shots figcaption{margin-top:8px;color:var(--muted);font-size:.92rem}
+    .shot-view{position:fixed;inset:0;background:rgba(3,7,14,.92);display:flex;align-items:center;justify-content:center;z-index:100;cursor:zoom-out}
+    .shot-view img{max-height:94vh;max-width:94vw;border-radius:18px}
+    .testers-form{display:flex;flex-wrap:wrap;gap:14px;align-items:flex-end;max-width:760px}
+    .testers-form label{display:flex;flex-direction:column;gap:4px}
+    .testers-form label>span{font-weight:600;font-size:1.05rem}
+    .testers-form input[type=email],.testers-form input[type=text]{font-size:1.15rem;padding:14px 16px;min-height:54px;border:2px solid var(--accent);border-radius:10px;background:var(--surface);color:var(--text)}
+    .testers-form input:focus{outline:3px solid var(--accent-soft);outline-offset:1px}
+    .testers-form .btn{font-size:1.1rem;padding:14px 26px;min-height:54px}
+    .gp-step{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:28px 0 8px;font-size:1.3rem}
+    .gp-step-n{background:var(--accent);color:var(--on-accent);border-radius:999px;padding:4px 14px;font-size:.95rem;font-weight:800;white-space:nowrap}
+    .gp-steps{margin:0 0 14px;padding-left:1.4rem;line-height:1.7;max-width:760px}
+    .testers-status{margin-top:12px;padding:12px 16px;border-radius:10px;background:var(--accent-soft);color:var(--text);font-weight:600;max-width:760px}
+    .testers-status.err{background:#4a1d1d;color:#ffd9d9}
+    .req{line-height:1.8;padding-left:1.3rem}
+  </style>
+</head>
+<body class="program-page" data-program="sat-tool-android">
+  <a class="skip" href="#conteudo">Pular para o conteúdo</a>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="/" aria-label="PT2VHF, início">
+        <img src="/assets/img/favicon.svg" alt="" width="32" height="32">
+        <span>PT2VHF</span>
+      </a>
+
+      <nav id="site-nav" class="site-nav" aria-label="Principal">
+        <a class="site-nav-home" href="/">Início</a>
+        <details class="site-nav-projects">
+          <summary class="site-nav-projects-label" aria-label="Projetos">Projetos <span class="site-nav-caret" aria-hidden="true">▾</span></summary>
+          <div class="site-nav-dropdown">
+            <a href="/aprs">APRS Client</a>
+            <a href="/aprs-android">APRS Android</a>
+            <a href="/prop">Prop Tool</a>
+            <a href="/mesh">Mesh Analyzer</a>
+            <a href="/sat">SAT Tool</a>
+            <a href="/sat-tool-android" aria-current="page">SAT Tool Android</a>
+            <a href="/sdr">SDR Tool</a>
+            <a href="/prog">Prog Tool</a>
+            <a href="/qsl">QSL Manager</a>
+            <a href="/speed">Speed Alert</a>
+            <a href="/sonde">Sonde Finder</a>
+            <a href="/repetidoras">Repetidoras</a>
+            <a href="/cw">CW Decoder</a>
+          </div>
+        </details>
+        <a class="site-nav-about" href="/sobre">Sobre</a>
+        <a class="site-nav-contact" href="/contato">Contato</a>
+        <a class="site-nav-support" href="/support">Apoie o projeto</a>
+      </nav>
+      <div class="header-controls">
+        <div id="languageQuickSwitch" class="language-quick-switch" aria-label="Idioma / Language">
+          <button id="languageQuickCurrent" type="button" class="language-quick-current" aria-haspopup="menu" aria-controls="languageQuickMenu" aria-expanded="false" title="Trocar idioma">
+            <img id="languageQuickCurrentFlag" class="language-quick-img" src="/assets/img/flags/br.svg" alt="Brasil" width="18" height="12">
+            <span id="languageQuickCurrentLabel">Português (Brasil)</span>
+            <span class="language-quick-caret" aria-hidden="true">▾</span>
+          </button>
+          <div id="languageQuickMenu" class="language-quick-menu" role="menu" aria-label="Idioma / Language" hidden>
+            <button type="button" class="language-quick-option" data-language="pt" role="menuitemradio" aria-checked="true">
+              <img class="language-quick-img" src="/assets/img/flags/br.svg" alt="Brasil" width="18" height="12">
+              <span>Português (Brasil)</span>
+            </button>
+            <button type="button" class="language-quick-option" data-language="en" role="menuitemradio" aria-checked="false">
+              <img class="language-quick-img" src="/assets/img/flags/gb.svg" alt="Reino Unido" width="18" height="12">
+              <span>English</span>
+            </button>
+            <button type="button" class="language-quick-option" data-language="es" role="menuitemradio" aria-checked="false">
+              <img class="language-quick-img" src="/assets/img/flags/es.svg" alt="Espanha" width="18" height="12">
+              <span>Español</span>
+            </button>
+            <button type="button" class="language-quick-option" data-language="fr" role="menuitemradio" aria-checked="false">
+              <img class="language-quick-img" src="/assets/img/flags/fr.svg" alt="França" width="18" height="12">
+              <span>Français</span>
+            </button>
+            <button type="button" class="language-quick-option" data-language="de" role="menuitemradio" aria-checked="false">
+              <img class="language-quick-img" src="/assets/img/flags/de.svg" alt="Alemanha" width="18" height="12">
+              <span>Deutsch</span>
+            </button>
+            <button type="button" class="language-quick-option" data-language="it" role="menuitemradio" aria-checked="false">
+              <img class="language-quick-img" src="/assets/img/flags/it.svg" alt="Itália" width="18" height="12">
+              <span>Italiano</span>
+            </button>
+            <button type="button" class="language-quick-option" data-language="zh" role="menuitemradio" aria-checked="false">
+              <img class="language-quick-img" src="/assets/img/flags/cn.svg" alt="China" width="18" height="12">
+              <span>简体中文</span>
+            </button>
+            <button type="button" class="language-quick-option" data-language="pl" role="menuitemradio" aria-checked="false">
+              <img class="language-quick-img" src="/assets/img/flags/pl.svg" alt="Polônia" width="18" height="12">
+              <span>Polski</span>
+            </button>
+            <button type="button" class="language-quick-option" data-language="ms" role="menuitemradio" aria-checked="false">
+              <img class="language-quick-img" src="/assets/img/flags/my.svg" alt="Malásia" width="18" height="12">
+              <span>Bahasa Melayu</span>
+            </button>
+            <button type="button" class="language-quick-option" data-language="hu" role="menuitemradio" aria-checked="false">
+              <img class="language-quick-img" src="/assets/img/flags/hu.svg" alt="Hungria" width="18" height="12">
+              <span>Magyar</span>
+            </button>
+            <button type="button" class="language-quick-option" data-language="tr" role="menuitemradio" aria-checked="false">
+              <img class="language-quick-img" src="/assets/img/flags/tr.svg" alt="Turquia" width="18" height="12">
+              <span>Türkçe</span>
+            </button>
+            <button type="button" class="language-quick-option" data-language="cs" role="menuitemradio" aria-checked="false">
+              <img class="language-quick-img" src="/assets/img/flags/cz.svg" alt="Tchéquia" width="18" height="12">
+              <span>Čeština</span>
+            </button>
+            <button type="button" class="language-quick-option" data-language="id" role="menuitemradio" aria-checked="false">
+              <img class="language-quick-img" src="/assets/img/flags/id.svg" alt="Indonésia" width="18" height="12">
+              <span>Bahasa Indonesia</span>
+            </button>
+            <button type="button" class="language-quick-option" data-language="th" role="menuitemradio" aria-checked="false">
+              <img class="language-quick-img" src="/assets/img/flags/th.svg" alt="Tailândia" width="18" height="12">
+              <span>ไทย</span>
+            </button>
+          </div>
+        </div>
+      <button class="nav-toggle" aria-expanded="false" aria-controls="site-nav" aria-label="Abrir menu">
+        <span></span><span></span><span></span>
+      </button>
+      </div>
+    </div>
+  </header>
+    <main id="conteudo">
+    <section class="hero program-hero" id="topo">
+      <div class="hero-wave" aria-hidden="true"></div>
+      <div class="container hero-inner">
+        <nav class="breadcrumb" aria-label="Você está aqui">
+          <a href="/">Início</a><span aria-hidden="true">/</span><a href="/sat">SAT Tool</a><span aria-hidden="true">/</span><span aria-current="page">Android</span>
+        </nav>
+        <div class="sat-hero-grid">
+          <div>
+            <p class="eyebrow mono">SATÉLITES · DOPPLER · ANDROID</p>
+            <h1>PT2VHF Sat Tool for Android</h1>
+            <p class="lead" data-sat-i18n="lead">O rastreador de satélites de radioamador no bolso: passagens, Doppler ao vivo, mapa e apontamento de antena com a câmera do celular.</p>
+            <p class="mono" role="status" style="margin:.75rem 0 1rem;color:#f9ce79" data-sat-i18n="notice">Em teste fechado no <strong>Google Play</strong>. Cadastre-se abaixo e receba por e-mail as instruções para instalar.</p>
+            <div class="sat-cta">
+              <a class="btn btn-primary btn-lg" href="#testadores" data-sat-i18n="ctaTest">Quero testar</a>
+              <a class="btn btn-ghost btn-lg" href="#telas" data-sat-i18n="ctaShots">Ver as telas</a>
+            </div>
+          </div>
+          <div class="sat-hero-art"><img src="/assets/img/sat-android/splash.jpg" width="1199" height="1312" alt="Tela de abertura do PT2VHF Sat Tool for Android" data-sat-i18n-alt="splashAlt"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="recursos" aria-labelledby="feat-title">
+      <div class="container">
+        <div class="section-head">
+          <h2 id="feat-title" data-sat-i18n="featTitle">Recursos</h2>
+          <p data-sat-i18n="featIntro">Versão para celular do PT2VHF SAT Tool, com motor orbital SGP4/SDP4 próprio e dados do CelesTrak e do SatNOGS.</p>
+        </div>
+        <div class="feat-grid">
+          <div class="feat"><h3 data-sat-i18n="f1t">Passagens</h3><p data-sat-i18n="f1">Próximas passagens dos favoritos em 48 h, com contagem regressiva, elevação máxima, direção AOS → LOS, passagem visível a olho nu e qualidade de 1 a 5 estrelas.</p></div>
+          <div class="feat"><h3 data-sat-i18n="f2t">Doppler ao vivo</h3><p data-sat-i18n="f2">Frequências de subida e descida corrigidas a cada segundo, com os transmissores do SatNOGS DB, inclusive transponders lineares e invertidos.</p></div>
+          <div class="feat"><h3 data-sat-i18n="f3t">Rastreamento</h3><p data-sat-i18n="f3">Azimute, elevação, distância, velocidade radial, altitude, ponto subsatélite, iluminação e gráfico polar da passagem.</p></div>
+          <div class="feat"><h3 data-sat-i18n="f4t">Apontamento com câmera</h3><p data-sat-i18n="f4">Bússola, GPS e sensores mostram quanto girar e subir a antena. Na realidade aumentada, a câmera mostra o satélite, a trilha e o horizonte.</p></div>
+          <div class="feat"><h3 data-sat-i18n="f5t">Mapa</h3><p data-sat-i18n="f5">OpenStreetMap com a posição dos favoritos, o traço no solo e a área de cobertura, sem depender do Google Play Services.</p></div>
+          <div class="feat"><h3 data-sat-i18n="f6t">Modos e filtros</h3><p data-sat-i18n="f6">Escolha o modo de cada satélite (FM, SSB/linear, CW, APRS, digital, SSTV) e filtre satélites e passagens por modo e categoria.</p></div>
+          <div class="feat"><h3 data-sat-i18n="f7t">SSTV da ISS</h3><p data-sat-i18n="f7">Recepção pelo microfone com decodificador próprio (PD50 a PD240, Robot 36, Martin, Scottie) e detecção automática pelo VIS.</p></div>
+          <div class="feat"><h3 data-sat-i18n="f8t">Alarmes e log</h3><p data-sat-i18n="f8">Aviso antes do AOS dos favoritos. Log de QSOs com exportação ADIF para LoTW e envio ao logbook do QRZ.com.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-alt" id="telas" aria-labelledby="shots-title">
+      <div class="container">
+        <div class="section-head">
+          <h2 id="shots-title" data-sat-i18n="shotsTitle">Telas do app</h2>
+          <p data-sat-i18n="shotsIntro">Deslize para ver mais. Toque numa tela para ampliar.</p>
+        </div>
+        <div class="shots" id="shots">
+          <figure data-shot="01-abertura"><img src="/assets/img/sat-android/01-abertura.jpg" width="540" height="1200" loading="lazy" alt="Abertura"><figcaption>Abertura</figcaption></figure>
+          <figure data-shot="02-passagens"><img src="/assets/img/sat-android/02-passagens.jpg" width="540" height="1200" loading="lazy" alt="Passagens"><figcaption>Passagens</figcaption></figure>
+          <figure data-shot="03-rastreamento"><img src="/assets/img/sat-android/03-rastreamento.jpg" width="540" height="1200" loading="lazy" alt="Rastreamento e Doppler"><figcaption>Rastreamento e Doppler</figcaption></figure>
+          <figure data-shot="04-modo"><img src="/assets/img/sat-android/04-modo.jpg" width="540" height="1200" loading="lazy" alt="Modo de operação"><figcaption>Modo de operação</figcaption></figure>
+          <figure data-shot="05-satelites"><img src="/assets/img/sat-android/05-satelites.jpg" width="540" height="1200" loading="lazy" alt="Satélites e filtros"><figcaption>Satélites e filtros</figcaption></figure>
+          <figure data-shot="06-mapa"><img src="/assets/img/sat-android/06-mapa.jpg" width="540" height="1200" loading="lazy" alt="Mapa"><figcaption>Mapa</figcaption></figure>
+          <figure data-shot="07-ajustes"><img src="/assets/img/sat-android/07-ajustes.jpg" width="540" height="1200" loading="lazy" alt="Ajustes"><figcaption>Ajustes</figcaption></figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="section google-play" id="testadores" aria-labelledby="testers-title">
+      <div class="container">
+        <div class="section-head">
+          <h2 id="testers-title" data-sat-i18n="testTitle">Seja testador</h2>
+          <p data-sat-i18n="testIntro">O PT2VHF Sat Tool for Android é distribuído pelo <strong>Google Play</strong>, com atualização automática pela loja. Antes de liberar o app para todos, o Google exige um teste fechado. Deixe o e-mail da sua conta Google: você recebe a confirmação na hora e, assim que eu incluir você na lista de testadores, o link do teste e o passo a passo para instalar.</p>
+        </div>
+        <h3 class="gp-step"><span class="gp-step-n" data-sat-i18n="s1n">Passo 1</span> <span data-sat-i18n="s1t">Cadastre o e-mail da sua conta Google</span></h3>
+        <form class="testers-form" action="/testers.php" method="post">
+          <input type="hidden" name="product" value="sat-android">
+          <input type="hidden" name="lang" value="pt">
+          <label style="flex:2 1 260px"><span data-sat-i18n="emailLabel">E-mail da conta Google</span>
+            <input type="email" name="email" required maxlength="254" autocomplete="email" placeholder="seuemail@gmail.com">
+          </label>
+          <label style="flex:1 1 150px"><span data-sat-i18n="callLabel">Indicativo (opcional)</span>
+            <input type="text" name="call" maxlength="16" autocapitalize="characters" placeholder="PY2XYZ">
+          </label>
+          <label style="position:absolute;left:-9999px" aria-hidden="true">Não preencha<input type="text" name="website" tabindex="-1" autocomplete="off"></label>
+          <button class="btn btn-primary" type="submit" data-sat-i18n="submit">Quero testar</button>
+        </form>
+        <p id="testers-status" role="status" class="testers-status" hidden></p>
+        <p style="color:var(--muted);font-size:.9rem" data-sat-i18n="privacy">Seu e-mail é usado só para a lista de testadores e para enviar as instruções. Veja a <a href="/privacidade">política de privacidade</a>.</p>
+
+        <h3 class="gp-step"><span class="gp-step-n" data-sat-i18n="s2n">Passo 2</span> <span data-sat-i18n="s2t">Entre no teste e instale pelo Google Play</span></h3>
+        <ol class="gp-steps" data-sat-i18n="s2list">
+          <li>Espere o e-mail avisando que você entrou na lista de testadores (pode levar até 1 dia).</li>
+          <li>No celular, abra o link do teste que chegou por e-mail usando a <strong>mesma conta Google</strong> que você cadastrou.</li>
+          <li>Toque em <strong>"Torne-se um testador"</strong> (às vezes aparece em inglês: "Become a tester").</li>
+          <li>Toque em <strong>"Baixe no Google Play"</strong> e depois em <strong>"Instalar"</strong>.</li>
+          <li>Abra o app, informe o seu indicativo e permita a localização e as notificações.</li>
+        </ol>
+        <p data-sat-i18n="s2help">Se o Google Play disser que o app não está disponível, você ainda não está na lista ou entrou com outra conta Google. Algum problema? Fale comigo pelo <a href="/contato">formulário de contato</a>.</p>
+      </div>
+    </section>
+
+    <section class="section section-alt" id="requisitos" aria-labelledby="req-title">
+      <div class="container">
+        <div class="section-head"><h2 id="req-title" data-sat-i18n="reqTitle">Requisitos</h2></div>
+        <ul class="req" data-sat-i18n="reqList">
+          <li>Android 8.0 ou mais novo</li>
+          <li>Internet para baixar os elementos orbitais e as frequências (depois o cálculo das passagens funciona sem internet)</li>
+          <li>GPS ou localização manual (padrão: Brasília)</li>
+          <li>Bússola e acelerômetro para o apontamento; câmera traseira para a realidade aumentada</li>
+          <li>Interface em português e inglês, conforme o idioma do celular</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="section related-projects" aria-labelledby="related-title">
+      <div class="container">
+        <div class="section-head">
+          <h2 id="related-title">Outros projetos PT2VHF</h2>
+          <p>Conheça as demais aplicações desenvolvidas para a comunidade de radioamadores.</p>
+        </div>
+        <nav class="overview-grid" id="overview-list" data-overview-other="true" aria-label="Outros projetos">
+          <noscript><a class="ov-card" href="/">Ver todos os projetos</a></noscript>
+        </nav>
+        <p class="all-projects"><a href="/">Voltar ao catálogo completo</a></p>
+      </div>
+    </section>
+    <section class="section project-contact" aria-labelledby="project-contact-title">
+      <div class="container contact">
+        <h2 id="project-contact-title">Ajuda, dificuldades ou sugestões?</h2>
+        <p>Entre em contato com o desenvolvedor do PT2VHF.</p>
+        <a class="btn btn-primary" href="/contato">Entrar em contato</a>
+      </div>
+    </section>
+  </main>
+<footer class="site-footer">
+    <div class="container footer-inner">
+      <p>© <span id="year">2026</span> PT2VHF. Todos os direitos reservados.</p>
+      <p class="mono">73 de PT2VHF</p>
+    </div>
+  </footer>
+  <script src="/assets/js/locales/pt.js?v=20261124-lora"></script>
+  <script src="/assets/js/locales/en.js?v=20261204-win7end"></script>
+  <script src="/assets/js/locales/es.js?v=20261204-win7end"></script>
+  <script src="/assets/js/locales/fr.js?v=20261204-win7end"></script>
+  <script src="/assets/js/locales/de.js?v=20261204-win7end"></script>
+  <script src="/assets/js/locales/it.js?v=20261204-win7end"></script>
+  <script src="/assets/js/locales/zh.js?v=20261204-win7end"></script>
+  <script src="/assets/js/locales/pl.js?v=20261204-win7end"></script>
+  <script src="/assets/js/locales/ms.js?v=20261204-win7end"></script>
+  <script src="/assets/js/locales/hu.js?v=20261204-win7end"></script>
+  <script src="/assets/js/locales/tr.js?v=20261204-win7end"></script>
+  <script src="/assets/js/locales/cs.js?v=20261204-win7end"></script>
+  <script src="/assets/js/locales/id.js?v=20261204-win7end"></script>
+  <script src="/assets/js/locales/th.js?v=20261204-win7end"></script>
+  <script src="/assets/js/products.js?v=20261129-sdr1010"></script>
+  <script src="/assets/js/gallery.js?v=20261123-aprsshots"></script>
+    <script src="/assets/js/contact-data.js?v=20261207-nowa"></script>
+  <script src="/assets/js/changelog-data.js?v=20261215-sdr1018"></script>
+  <script src="/assets/js/compare-data.js?v=20261203-i18n14"></script>
+  <script src="/assets/js/main.js?v=20261203-i18n14"></script>
+    <script src="/assets/js/sat-android-i18n.js?v=20261215-sat2"></script>
+  <script src="/assets/js/visit.js?v=20261123-stats" defer></script>
+</body>
+</html>

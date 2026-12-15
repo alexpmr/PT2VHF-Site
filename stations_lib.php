@@ -6,6 +6,8 @@
  *   update.php?product=sat&call=PY2XYZ   (SAT Tool)
  *   update.php?product=aprs&call=PY2XYZ  (APRS Client desktop, a partir da v2.0.0)
  *   update.php?product=aprs-android&call=PY2XYZ
+ *   update.php?product=repetidoras&call=PY2XYZ   (cadastro do indicativo no primeiro uso)
+ *   update.php?product=sat-android&call=PY2XYZ   (Sat Tool for Android; o e-mail vai à parte, em register.php)
  * Guardamos indicativo, país (pelo prefixo DXCC) e datas da primeira/última
  * consulta. Nenhum endereço IP é gravado: o limite por IP usa um hash HMAC
  * com chave aleatória que é descartada (junto com os hashes) a cada dia UTC.
@@ -15,7 +17,7 @@
  */
 declare(strict_types=1);
 
-const PT2VHF_STATION_PRODUCTS = array('sat', 'aprs-android', 'aprs');
+const PT2VHF_STATION_PRODUCTS = array('sat', 'aprs-android', 'aprs', 'repetidoras', 'sat-android');
 const PT2VHF_STATION_NEW_PER_IP_DAY = 10;   // indicativos novos por IP por dia
 const PT2VHF_STATION_NEW_PER_DAY = 300;     // indicativos novos por dia, total
 const PT2VHF_STATION_MAX = 50000;           // teto de registros por produto
@@ -34,6 +36,8 @@ function pt2vhf_station_normalize($raw): ?string {
     if (!preg_match('~^(?=.*[0-9])(?=.*[A-Z])[A-Z0-9]{1,8}(?:/[A-Z0-9]{1,8}){0,2}$~D', $call)) return null;
     $base = pt2vhf_station_base($call);
     if (in_array($base, array('NOCALL', 'N0CALL', 'MYCALL', 'CALLSIGN', 'TEST', 'PY0XXX'), true)) return null;
+    // TEST1, TEST2...: contas de teste (TEST1 é o acesso do revisor do Google Play); não são estações (Alex, 15/12/2026).
+    if (preg_match('~^TEST[0-9]*$~D', $base)) return null;
     return $call;
 }
 
@@ -170,7 +174,7 @@ function pt2vhf_station_summary(string $product): ?array {
     $activeSince = gmdate('Y-m-d', time() - 2 * 86400);
     $activeTotal = 0;
     foreach (($data['products'][$product] ?? array()) as $call => $row) {
-        if (!is_array($row)) continue;
+        if (!is_array($row) || pt2vhf_station_normalize((string)$call) === null) continue; // inclui os já gravados antes do filtro
         $cc = (string)($row['cc'] ?? '');
         $key = $cc !== '' ? $cc : (string)($row['entity'] ?? '?');
         if (!isset($countries[$key])) {

@@ -1,0 +1,262 @@
+<?php
+/**
+ * API do PT2VHF Repetidoras (repetidoras-api/*.php) contra um MySQL/MariaDB de teste, sem SMTP (o mail() do PHP grava as
+ * mensagens num arquivo). O banco precisa ter o esquema de alexpmr/repetidoras (banco/esquema.sql) e pelo menos uma
+ * repetidora. Conexão pelas variáveis DB_HOST (host:porta), DB_NAME, DB_USER e DB_PASSWORD.
+ * Uso: DB_HOST=127.0.0.1:3306 DB_NAME=rep DB_USER=rep DB_PASSWORD=... php scripts/test_repetidoras_api.php
+ */
+declare(strict_types=1);
+
+function check(bool $ok, string $message): void {
+    if (!$ok) { fwrite(STDERR, "FALHOU: $message\n"); exit(1); }
+}
+foreach (array('DB_HOST', 'DB_NAME', 'DB_USER', 'DB_PASSWORD') as $k) check(getenv($k) !== false, "Defina $k");
+$root = dirname(__DIR__);
+$tmp = sys_get_temp_dir() . '/pt2vhf-rep-api-' . getmypid();
+$public = $tmp . '/public_html';
+$private = $tmp . '/pt2vhf-private-data';
+$box = $tmp . '/mails';
+foreach (array($public . '/repetidoras-api', $private, $box) as $d) check(@mkdir($d, 0700, true) || is_dir($d), "Criar $d");
+copy($root . '/mail_lib.php', $public . '/mail_lib.php');
+foreach (glob($root . '/repetidoras-api/*.php') as $f) copy($f, $public . '/repetidoras-api/' . basename($f));
+// Credenciais pelo arquivo privado (como na Hostinger), não pelo ambiente do servidor de teste.
+file_put_contents($private . '/repetidoras-db.env', "# teste\nDB_HOST=" . getenv('DB_HOST') . "\nDB_NAME=" . getenv('DB_NAME')
+    . "\nDB_USER=" . getenv('DB_USER') . "\nDB_PASSWORD='" . getenv('DB_PASSWORD') . "'\n");
+$sendmail = $tmp . '/sendmail.sh';
+file_put_contents($sendmail, "#!/bin/sh\ncat > \"$box/\$(date +%s%N).eml\"\n");
+chmod($sendmail, 0700);
+
+$port = random_int(30001, 50000);
+$env = array('PATH' => getenv('PATH'));
+$proc = proc_open(array(PHP_BINARY, '-d', 'sendmail_path=' . $sendmail, '-S', '127.0.0.1:' . $port, '-t', $public),
+    array(0 => array('pipe', 'r'), 1 => array('file', $tmp . '/web.log', 'w'), 2 => array('file', $tmp . '/web.log', 'a')), $pipes, null, $env);
+for ($i = 0; $i < 50 && !@fsockopen('127.0.0.1', $port); $i++) usleep(100000);
+
+/** Chama a API; devolve [status HTTP, JSON]. */
+function api(string $metodo, string $caminho, ?array $corpo = null, string $token = '', string $ua = 'PT2VHF-Repetidoras/0.3.0'): array {
+    global $port;
+    $h = "Content-Type: application/json\r\nUser-Agent: $ua\r\n" . ($token !== '' ? "Authorization: Bearer $token\r\n" : '');
+    $ctx = stream_context_create(array('http' => array('method' => $metodo, 'ignore_errors' => true, 'header' => $h,
+        'content' => $corpo === null ? '' : json_encode($corpo))));
+    $raw = (string)@file_get_contents("http://127.0.0.1:$port/repetidoras-api/$caminho", false, $ctx);
+    preg_match('#^HTTP/\S+ (\d+)#', $http_response_header[0] ?? '', $m);
+    return array((int)($m[1] ?? 0), json_decode($raw, true));
+}
+function ultimo_codigo(string $box): string {
+    $files = glob($box . '/*.eml') ?: array();
+    sort($files);
+    $body = (string)file_get_contents((string)end($files));
+    check(preg_match('/^\s+(\d{6})\s*$/m', $body, $m) === 1, 'Código no e-mail');
+    return $m[1];
+}
+function entrar(string $call, string $email): string {
+    global $box;
+    [$s, $r] = api('POST', 'pedir_codigo.php', array('indicativo' => $call, 'email' => $email));
+    check($s === 200 && ($r['ok'] ?? false) === true, "pedir_codigo $call: $s " . json_encode($r));
+    [$s, $r] = api('POST', 'confirmar_codigo.php', array('indicativo' => $call, 'codigo' => ultimo_codigo($box)));
+    check($s === 200 && strlen($r['token'] ?? '') === 64, "confirmar_codigo $call: $s " . json_encode($r));
+    return $r['token'];
+}
+
+try {
+    [$host, $dbPort] = array_pad(explode(':', (string)getenv('DB_HOST')), 2, '3306');
+    $pdo = new PDO("mysql:host=$host;port=$dbPort;dbname=" . getenv('DB_NAME') . ';charset=utf8mb4', getenv('DB_USER'), getenv('DB_PASSWORD'),
+        array(PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION, PDO::ATTR_DEFAULT_FETCH_MODE => PDO::FETCH_ASSOC));
+    $sufixo = strtoupper(substr(bin2hex(random_bytes(3)), 0, 4));
+    $A = "PY2A$sufixo"; $B = "PY2B$sufixo"; $C = "PY2C$sufixo"; $D = "PY2D$sufixo"; $E = "PY2E$sufixo"; $F = "PY2F$sufixo";
+    $anatel = $pdo->prepare('INSERT IGNORE INTO indicativos_anatel (indicativo, atualizado_em) VALUES (?, CURDATE())');
+    foreach (array($A, $B, $C, $D, $E, $F) as $call) $anatel->execute(array($call)); // licenciados de mentira para o teste
+
+    // 2) entrada com código por e-mail
+    [$s, $r] = api('POST', 'pedir_codigo.php', array('indicativo' => $A, 'email' => 'a@example.com'));
+    check($s === 200, 'pedir código A');
+    $codigo = ultimo_codigo($box);
+    [$s, $r] = api('POST', 'confirmar_codigo.php', array('indicativo' => $A, 'codigo' => $codigo === '000000' ? '111111' : '000000'));
+    check($s === 400 && $r['erro'] === 'codigo_errado', 'Código errado recusado');
+    [$s, $r] = api('POST', 'confirmar_codigo.php', array('indicativo' => strtolower($A), 'codigo' => $codigo));
+    check($s === 200 && $r['indicativo'] === $A && $r['papel'] === 'usuario', 'Código certo: ' . json_encode($r));
+    $tA = $r['token'];
+    [$s, $r] = api('POST', 'confirmar_codigo.php', array('indicativo' => $A, 'codigo' => $codigo));
+    check($s === 400 && $r['erro'] === 'codigo_expirado', 'Código não vale duas vezes');
+    $st = $pdo->prepare('SELECT token_hash FROM usuarios WHERE indicativo = ?');
+    $st->execute(array($A));
+    check($st->fetchColumn() === hash('sha256', $tA), 'Banco guarda só o SHA-256 do token');
+    [$s, $r] = api('POST', 'pedir_codigo.php', array('indicativo' => $A, 'email' => 'outro@example.com'));
+    check($s === 409 && $r['erro'] === 'email_diferente', 'Indicativo confirmado não troca de e-mail');
+    $tB = entrar($B, 'b@example.com'); $tC = entrar($C, 'c@example.com'); $tD = entrar($D, 'd@example.com');
+    $pdo->prepare("UPDATE usuarios SET papel = 'admin' WHERE indicativo = ?")->execute(array($D));
+
+    // 1) lista: só o app, só com login, e com limite por conta
+    [$s, $r] = api('GET', 'lista.php', null, $tA, 'Mozilla/5.0');
+    check($s === 403 && $r['erro'] === 'app', "Navegador recusado: $s");
+    [$s, $r] = api('GET', 'lista.php');
+    check($s === 401 && $r['erro'] === 'token', "Sem login: $s");
+    [$s, $r] = api('GET', 'lista.php', null, $tA);
+    check($s === 200 && count($r['repetidoras']) > 0 && preg_match('/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}\.\d{3}Z$/', $r['agora']), "lista: $s");
+    $rep = null;
+    foreach ($r['repetidoras'] as $x) if (!$x['removida']) { $rep = $x; break; }
+    check($rep !== null && isset($rep['num'], $rep['rx'], $rep['tx'], $rep['lat'], $rep['uf']) && array_key_exists('tom', $rep), 'Formato da repetidora');
+    $agora = $r['agora'];
+    [$s, $r] = api('GET', 'lista.php?desde=' . rawurlencode($agora), null, $tA);
+    check($s === 200 && $r['repetidoras'] === array(), 'Incremental sem mudanças vem vazio');
+    [$s, $r] = api('GET', 'lista.php?desde=' . rawurlencode($agora), null, $tA);
+    check($s === 429 && $r['erro'] === 'limite', "Incremental repetido em 5 min: $s");
+    [$s, $r] = api('GET', 'lista.php?desde=ontem', null, $tB);
+    check($s === 400 && $r['erro'] === 'desde', 'desde inválido');
+    [$s, $r] = api('GET', 'lista.php?desde=2020-01-01T00:00:00.000Z', null, $tA);
+    check($s === 200 && count($r['repetidoras']) > 0, "desde antigo conta como completo: $s");
+    [$s] = api('GET', 'lista.php', null, $tA);
+    check($s === 200, "Terceiro download completo: $s");
+    [$s, $r] = api('GET', 'lista.php', null, $tA);
+    check($s === 429 && $r['erro'] === 'limite', "Quarto download completo em 24 h: $s");
+    $log = (string)@file_get_contents($private . '/repetidoras-downloads.jsonl');
+    check(substr_count($log, '"indicativo":"' . $A . '"') === 3 && strpos($log, '"ip":"127.0.0.1"') !== false, 'Registro dos downloads completos');
+    $tE = entrar($E, 'e@example.com');
+    $pdo->prepare('UPDATE usuarios SET bloqueado = 1 WHERE indicativo = ?')->execute(array($E));
+    [$s, $r] = api('GET', 'lista.php', null, $tE);
+    check($s === 403 && $r['erro'] === 'bloqueado', "Indicativo bloqueado: $s");
+    [$s, $r] = api('POST', 'pedir_codigo.php', array('indicativo' => $F, 'email' => 'f@example.com'));
+    check($s === 429 && $r['erro'] === 'limite', "Sexto código do mesmo IP na hora: $s");
+
+    // 3) verificação vale na hora e aparece na sincronização incremental
+    [$s, $r] = api('POST', 'verificar.php', array('num' => $rep['num'], 'resultado' => 'no_ar'));
+    check($s === 401, 'Sem token: 401');
+    [$s, $r] = api('POST', 'verificar.php', array('num' => $rep['num'], 'resultado' => 'no_ar', 'tom_usado' => '88,5'), $tA);
+    check($s === 200 && $r['repetidora']['situacao'] === 'no_ar' && $r['repetidora']['verificada_em'] !== null, 'Verificação: ' . json_encode($r));
+    [$s, $r] = api('POST', 'verificar.php', array('num' => $rep['num'], 'resultado' => 'fora_do_ar'), $tA);
+    check($s === 429, 'Relato repetido em 10 min');
+    usleep(5000);
+    [$s, $r] = api('GET', 'lista.php?desde=' . rawurlencode($agora), null, $tB);
+    check($s === 200 && count($r['repetidoras']) === 1 && $r['repetidoras'][0]['num'] === $rep['num'], 'Incremental traz a verificada');
+
+    // 4) ajuste pendente: 2 confirmações de outros indicativos aplicam
+    $novoTom = ($rep['tom'] ?? 0) == 123.0 ? '127.3' : '123.0';
+    [$s, $r] = api('POST', 'sugerir.php', array('num' => $rep['num'], 'campo' => 'tom', 'valor' => $novoTom), $tA);
+    check($s === 200 && $r['historico']['situacao'] === 'pendente', 'Sugestão pendente: ' . json_encode($r));
+    $hid = $r['historico']['historico_id'];
+    [$s, $r] = api('POST', 'sugerir.php', array('num' => $rep['num'], 'campo' => 'tom', 'valor' => $novoTom), $tB);
+    check($s === 409 && $r['erro'] === 'pendente', 'Sugestão igual pendente não duplica');
+    [$s, $r] = api('GET', 'pendentes.php?num=' . $rep['num']);
+    check($s === 200 && $r['pendentes'][0]['historico_id'] === $hid, 'Pendentes');
+    [$s, $r] = api('POST', 'confirmar.php', array('historico_id' => $hid, 'concorda' => true), $tA);
+    check($s === 403 && $r['erro'] === 'propria', 'Não confirma a própria');
+    [$s, $r] = api('POST', 'confirmar.php', array('historico_id' => $hid, 'concorda' => true), $tB);
+    check($s === 200 && $r['historico']['situacao'] === 'pendente' && $r['historico']['sim'] === 1, 'Uma confirmação: segue pendente');
+    [$s, $r] = api('POST', 'confirmar.php', array('historico_id' => $hid, 'concorda' => true), $tC);
+    check($s === 200 && $r['historico']['situacao'] === 'aplicada' && (float)$r['repetidora']['tom'] === (float)$novoTom, 'Duas confirmações aplicam: ' . json_encode($r));
+    [$s, $r] = api('POST', 'sugerir.php', array('num' => $rep['num'], 'campo' => 'uf', 'valor' => 'XX'), $tA);
+    check($s === 400 && $r['erro'] === 'valor', 'UF inválida recusada');
+    [$s, $r] = api('POST', 'sugerir.php', array('num' => $rep['num'], 'campo' => 'senha', 'valor' => '1'), $tA);
+    check($s === 400 && $r['erro'] === 'campo', 'Campo desconhecido recusado');
+
+    // 5) inclusão nasce oculta; admin aprova sozinho
+    $nova = array('indicativo' => $A, 'rx' => '144,9' , 'tx' => '145.5', 'lat' => -15.8, 'lon' => -47.9, 'cidade' => 'Brasília', 'uf' => 'df', 'modo' => 'FM');
+    [$s, $r] = api('POST', 'incluir.php', $nova, $tA);
+    check($s === 200 && $r['repetidora']['removida'] === true && !isset($r['repetidora']['id']) && $r['repetidora']['indicativo'] === $A && $r['repetidora']['uf'] === 'DF', 'Inclusão pendente: ' . json_encode($r));
+    $hid = $r['historico']['historico_id'];
+    [$s, $r] = api('POST', 'incluir.php', $nova, $tB);
+    check($s === 409 && $r['erro'] === 'existe', 'Inclusão repetida recusada');
+    [$s, $r2] = api('POST', 'incluir.php', array_merge($nova, array('cidade' => 'Taguatinga')), $tB);
+    check($s === 200, 'Mesmo indicativo e frequências em outra cidade é outra repetidora: ' . json_encode($r2));
+    [$s, $r] = api('POST', 'confirmar.php', array('historico_id' => $hid, 'concorda' => true), $tD);
+    check($s === 200 && $r['historico']['situacao'] === 'aplicada' && $r['repetidora']['removida'] === false, 'Admin aprova: ' . json_encode($r));
+
+    // 6) remoção pedida por admin vale na hora; 2 "discorda" rejeitam uma sugestão
+    [$s, $r] = api('POST', 'sugerir.php', array('num' => $r['repetidora']['num'], 'remover' => true), $tD);
+    check($s === 200 && $r['repetidora']['removida'] === true, 'Remoção por admin');
+    [$s, $r] = api('POST', 'sugerir.php', array('num' => $rep['num'], 'campo' => 'modo', 'valor' => 'DMR'), $tA);
+    $hid = $r['historico']['historico_id'];
+    api('POST', 'confirmar.php', array('historico_id' => $hid, 'concorda' => false), $tB);
+    [$s, $r] = api('POST', 'confirmar.php', array('historico_id' => $hid, 'concorda' => false), $tC);
+    check($s === 200 && $r['historico']['situacao'] === 'rejeitada' && $r['repetidora']['modo'] !== 'DMR', 'Dois "discorda" rejeitam');
+
+    // 9) changelog da repetidora: verificações + histórico, mais novo primeiro, com quem fez
+    [$s, $r] = api('GET', 'historico.php?num=' . $rep['num'], null, '', 'Mozilla/5.0');
+    check($s === 403 && $r['erro'] === 'app', 'Histórico só pelo app');
+    [$s, $r] = api('GET', 'historico.php?num=' . $rep['num']);
+    check($s === 401, 'Histórico só com login');
+    [$s, $r] = api('GET', 'historico.php?num=999999', null, $tB);
+    check($s === 404, 'Histórico de repetidora inexistente');
+    [$s, $r] = api('GET', 'historico.php?num=' . $rep['num'], null, $tB);
+    $tiposA = array();
+    foreach ($r['historico'] ?? array() as $i) if ($i['indicativo'] === $A) $tiposA[$i['tipo'] . ':' . $i['estado']] = true;
+    check($s === 200 && isset($tiposA['verificacao:aplicada'], $tiposA['sugestao:aplicada'], $tiposA['sugestao:rejeitada']), 'Histórico: ' . json_encode($r));
+    $datas = array_column($r['historico'], 'criado_em');
+    $ordenadas = $datas; rsort($ordenadas);
+    check($datas === $ordenadas, 'Histórico do mais novo para o mais antigo');
+    // 8) segundo aparelho do mesmo indicativo: os dois tokens valem (código inserido direto, sem gastar o limite por IP)
+    $pdo->prepare('INSERT INTO codigos_email (indicativo, email, codigo_hash, expira_em) VALUES (?, ?, ?, NOW() + INTERVAL 15 MINUTE)')
+        ->execute(array($C, 'c@example.com', hash('sha256', $C . ':123456')));
+    [$s, $r] = api('POST', 'confirmar_codigo.php', array('indicativo' => $C, 'codigo' => '123456'));
+    check($s === 200 && strlen($r['token'] ?? '') === 64 && $r['token'] !== $tC, 'Segundo login de C');
+    $tC2 = $r['token'];
+    [$s1, $r1] = api('POST', 'verificar.php', array('num' => 999999, 'resultado' => 'no_ar'), $tC);
+    [$s2, $r2] = api('POST', 'verificar.php', array('num' => 999999, 'resultado' => 'no_ar'), $tC2);
+    check($s1 === 404 && $s2 === 404, "Os dois aparelhos de C seguem conectados: $s1 $s2");
+
+    // 10) conta de demonstração do revisor do Google Play: código fixo, sem e-mail, só leitura
+    $antes = count(glob($box . '/*.eml') ?: array());
+    [$s, $r] = api('POST', 'pedir_codigo.php', array('indicativo' => 'test1', 'email' => 'qualquer@example.com'));
+    check($s === 200 && ($r['ok'] ?? false) === true, 'Revisor pede código: ' . json_encode($r));
+    usleep(200000);
+    check(count(glob($box . '/*.eml') ?: array()) === $antes, 'Revisor não recebe e-mail');
+    $st = $pdo->query("SELECT id, codigo_hash FROM codigos_email WHERE indicativo = 'TEST1' ORDER BY id DESC LIMIT 1");
+    $cod = $st->fetch();
+    $lib = (string)file_get_contents($public . '/repetidoras-api/_lib.php');
+    check(preg_match("~REP_REVISOR_CODIGO_HASH = '([0-9a-f]{64})'~", $lib, $mh) === 1 && $cod['codigo_hash'] === $mh[1], 'Código fixo do revisor');
+    $pdo->prepare('UPDATE codigos_email SET codigo_hash = ? WHERE id = ?')->execute(array(hash('sha256', 'TEST1:654321'), $cod['id']));
+    [$s, $r] = api('POST', 'confirmar_codigo.php', array('indicativo' => 'TEST1', 'codigo' => '654321'));
+    check($s === 200 && strlen($r['token'] ?? '') === 64, 'Revisor entra');
+    $tR = $r['token'];
+    [$s, $r] = api('GET', 'lista.php', null, $tR);
+    check($s === 200 && count($r['repetidoras']) > 0, 'Revisor baixa a lista');
+    [$s, $r] = api('POST', 'verificar.php', array('num' => $rep['num'], 'resultado' => 'fora_do_ar'), $tR);
+    check($s === 403 && $r['erro'] === 'demonstracao', 'Revisor não grava verificação');
+    [$s, $r] = api('POST', 'sugerir.php', array('num' => $rep['num'], 'campo' => 'tom', 'valor' => '88.5'), $tR);
+    check($s === 403 && $r['erro'] === 'demonstracao', 'Revisor não grava sugestão');
+
+    // 11) item 16: indicativo fora da lista da Anatel é recusado; item 17: visitante só com e-mail, só leitura
+    $pdo->prepare('DELETE FROM codigos_email WHERE indicativo IN (?, ?, ?, ?, ?, ?)')->execute(array($A, $B, $C, $D, $E, $F)); // libera o limite por IP
+    [$s, $r] = api('POST', 'pedir_codigo.php', array('indicativo' => "PY9Z$sufixo", 'email' => 'z@example.com'));
+    check($s === 400 && ($r['erro'] ?? '') === 'indicativo_invalido', 'Indicativo fora da Anatel: ' . json_encode($r));
+    $vEmail = "visitante-$sufixo@example.com";
+    [$s, $r] = api('POST', 'pedir_codigo.php', array('email' => $vEmail, 'visitante' => true));
+    check($s === 200 && ($r['ok'] ?? false) === true, 'Visitante pede código: ' . json_encode($r));
+    [$s, $r] = api('POST', 'confirmar_codigo.php', array('email' => strtoupper($vEmail), 'codigo' => ultimo_codigo($box), 'visitante' => true));
+    check($s === 200 && strlen($r['token'] ?? '') === 64 && ($r['papel'] ?? '') === 'visitante' && !isset($r['indicativo']), 'Visitante entra: ' . json_encode($r));
+    $tV = $r['token'];
+    [$s, $r] = api('GET', 'lista.php', null, $tV);
+    check($s === 200 && count($r['repetidoras']) > 0, 'Visitante baixa a lista');
+    [$s, $r] = api('GET', 'historico.php?num=' . $rep['num'], null, $tV);
+    check($s === 200, 'Visitante lê o histórico');
+    [$s, $r] = api('POST', 'verificar.php', array('num' => $rep['num'], 'resultado' => 'no_ar'), $tV);
+    check($s === 403 && $r['erro'] === 'radioamador', 'Visitante não afere');
+    [$s, $r] = api('POST', 'sugerir.php', array('num' => $rep['num'], 'campo' => 'tom', 'valor' => '88.5'), $tV);
+    check($s === 403 && $r['erro'] === 'radioamador', 'Visitante não sugere');
+    $V = 'VIS-' . substr(hash('sha256', $vEmail), 0, 8);
+
+    // 7) estatísticas públicas: só agregados, com o ranking de colaboradores
+    $pdo->prepare("INSERT INTO usuarios (indicativo) VALUES (?)")->execute(array($F));
+    $pdo->prepare("INSERT INTO verificacoes (repetidora_id, indicativo, resultado, comentario) VALUES (?, ?, 'no_ar', 'LABRE-DF')")
+        ->execute(array($rep['num'], $F));
+    [$s, $r] = api('GET', 'estatisticas.php', null, '', 'Mozilla/5.0');
+    check($s === 200 && $r['total'] > 0 && !isset($r['repetidoras']) && $r['aferidas'] >= 1
+        && $r['aferidas'] + $r['nunca_aferidas'] === $r['total'], 'Estatísticas: ' . json_encode(array_diff_key((array)$r, array('por_uf' => 1))));
+    check(in_array('2 m', array_column($r['por_banda'], 'rotulo'), true), 'Banda de 2 m nas estatísticas');
+    $col = array_column($r['colaboradores'], null, 'indicativo');
+    check(($col[$A]['verificacoes'] ?? 0) >= 1 && ($col[$F]['afericoes'] ?? 0) === 1 && ($col[$F]['verificacoes'] ?? -1) === 0, 'Ranking separa aferição LABRE e verificação: ' . json_encode($r['colaboradores']));
+    check(($col[$B]['contribuicoes'] ?? 0) + ($col[$A]['contribuicoes'] ?? 0) >= 1, 'Ranking conta inclusões/ajustes aplicados');
+
+    // limpeza dos dados de teste
+    $pdo->prepare('DELETE FROM repetidoras WHERE indicativo = ?')->execute(array($A));
+    foreach (array($A, $B, $C, $D, $E, $F, 'TEST1', $V) as $call) {
+        foreach (array('confirmacoes', 'historico', 'verificacoes', 'codigos_email', 'tokens') as $t) $pdo->prepare("DELETE FROM $t WHERE indicativo = ?")->execute(array($call));
+    }
+    $pdo->prepare('UPDATE repetidoras SET verificada_por = NULL WHERE verificada_por IN (?, ?, ?, ?, ?, ?)')->execute(array($A, $B, $C, $D, $E, $F));
+    $pdo->prepare('DELETE FROM usuarios WHERE indicativo IN (?, ?, ?, ?, ?, ?, ?, ?)')->execute(array($A, $B, $C, $D, $E, $F, 'TEST1', $V));
+    $pdo->prepare('DELETE FROM indicativos_anatel WHERE indicativo IN (?, ?, ?, ?, ?, ?)')->execute(array($A, $B, $C, $D, $E, $F));
+    echo "ok\n";
+} finally {
+    proc_terminate($proc);
+    exec('rm -rf ' . escapeshellarg($tmp));
+}
