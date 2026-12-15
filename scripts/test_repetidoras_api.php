@@ -192,6 +192,27 @@ try {
     [$s2, $r2] = api('POST', 'verificar.php', array('num' => 999999, 'resultado' => 'no_ar'), $tC2);
     check($s1 === 404 && $s2 === 404, "Os dois aparelhos de C seguem conectados: $s1 $s2");
 
+    // 10) conta de demonstração do revisor do Google Play: código fixo, sem e-mail, só leitura
+    $antes = count(glob($box . '/*.eml') ?: array());
+    [$s, $r] = api('POST', 'pedir_codigo.php', array('indicativo' => 'test1', 'email' => 'qualquer@example.com'));
+    check($s === 200 && ($r['ok'] ?? false) === true, 'Revisor pede código: ' . json_encode($r));
+    usleep(200000);
+    check(count(glob($box . '/*.eml') ?: array()) === $antes, 'Revisor não recebe e-mail');
+    $st = $pdo->query("SELECT id, codigo_hash FROM codigos_email WHERE indicativo = 'TEST1' ORDER BY id DESC LIMIT 1");
+    $cod = $st->fetch();
+    $lib = (string)file_get_contents($public . '/repetidoras-api/_lib.php');
+    check(preg_match("~REP_REVISOR_CODIGO_HASH = '([0-9a-f]{64})'~", $lib, $mh) === 1 && $cod['codigo_hash'] === $mh[1], 'Código fixo do revisor');
+    $pdo->prepare('UPDATE codigos_email SET codigo_hash = ? WHERE id = ?')->execute(array(hash('sha256', 'TEST1:654321'), $cod['id']));
+    [$s, $r] = api('POST', 'confirmar_codigo.php', array('indicativo' => 'TEST1', 'codigo' => '654321'));
+    check($s === 200 && strlen($r['token'] ?? '') === 64, 'Revisor entra');
+    $tR = $r['token'];
+    [$s, $r] = api('GET', 'lista.php', null, $tR);
+    check($s === 200 && count($r['repetidoras']) > 0, 'Revisor baixa a lista');
+    [$s, $r] = api('POST', 'verificar.php', array('num' => $rep['num'], 'resultado' => 'fora_do_ar'), $tR);
+    check($s === 403 && $r['erro'] === 'demonstracao', 'Revisor não grava verificação');
+    [$s, $r] = api('POST', 'sugerir.php', array('num' => $rep['num'], 'campo' => 'tom', 'valor' => '88.5'), $tR);
+    check($s === 403 && $r['erro'] === 'demonstracao', 'Revisor não grava sugestão');
+
     // 7) estatísticas públicas: só agregados, com o ranking de colaboradores
     $pdo->prepare("INSERT INTO usuarios (indicativo) VALUES (?)")->execute(array($F));
     $pdo->prepare("INSERT INTO verificacoes (repetidora_id, indicativo, resultado, comentario) VALUES (?, ?, 'no_ar', 'LABRE-DF')")
@@ -206,11 +227,11 @@ try {
 
     // limpeza dos dados de teste
     $pdo->prepare('DELETE FROM repetidoras WHERE indicativo = ?')->execute(array($A));
-    foreach (array($A, $B, $C, $D, $E, $F) as $call) {
+    foreach (array($A, $B, $C, $D, $E, $F, 'TEST1') as $call) {
         foreach (array('confirmacoes', 'historico', 'verificacoes', 'codigos_email', 'tokens') as $t) $pdo->prepare("DELETE FROM $t WHERE indicativo = ?")->execute(array($call));
     }
     $pdo->prepare('UPDATE repetidoras SET verificada_por = NULL WHERE verificada_por IN (?, ?, ?, ?, ?, ?)')->execute(array($A, $B, $C, $D, $E, $F));
-    $pdo->prepare('DELETE FROM usuarios WHERE indicativo IN (?, ?, ?, ?, ?, ?)')->execute(array($A, $B, $C, $D, $E, $F));
+    $pdo->prepare('DELETE FROM usuarios WHERE indicativo IN (?, ?, ?, ?, ?, ?, ?)')->execute(array($A, $B, $C, $D, $E, $F, 'TEST1'));
     echo "ok\n";
 } finally {
     proc_terminate($proc);

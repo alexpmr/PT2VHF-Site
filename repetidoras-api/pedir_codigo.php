@@ -14,6 +14,12 @@ $email = strtolower(trim((string)($in['email'] ?? '')));
 if ($email === '' || strlen($email) > 150 || !filter_var($email, FILTER_VALIDATE_EMAIL)) rep_erro(400, 'email', 'E-mail inválido.');
 $db = rep_db();
 
+if ($call === REP_REVISOR) { // revisão do Google Play: código fixo, sem e-mail (ver REP_REVISOR em _lib.php)
+    $db->prepare('INSERT INTO codigos_email (indicativo, email, codigo_hash, expira_em, ip) VALUES (?, ?, ?, NOW() + INTERVAL ' . REP_CODIGO_VALIDADE_MIN . ' MINUTE, ?)')
+       ->execute(array($call, REP_REVISOR_EMAIL, REP_REVISOR_CODIGO_HASH, rep_ip_chave()));
+    rep_resposta(200, array('ok' => true, 'expira_em_min' => REP_CODIGO_VALIDADE_MIN));
+}
+
 $st = $db->prepare('SELECT email, email_confirmado_em, bloqueado FROM usuarios WHERE indicativo = ?');
 $st->execute(array($call));
 $u = $st->fetch();
