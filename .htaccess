@@ -24,6 +24,8 @@ RewriteRule ^ https://www.pt2vhf.com%{REQUEST_URI} [L,R=301]
 # URL oficial do APRS Android: mantém /android como endereço legado.
 RewriteRule ^aprs-android/?$ android.html [END,NC]
 
+# Página do PT2VHF Sat Tool for Android (teste fechado no Google Play)
+RewriteRule ^sat-tool-android/?$ sat-tool-android.html [END,NC]
 # Página oficial do Speed Alert
 RewriteRule ^speed/?$ speed.html [END,NC]
 # Página oficial do Sonde Finder
