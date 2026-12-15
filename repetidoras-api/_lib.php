@@ -187,13 +187,41 @@ function rep_lista_limite(string $indicativo, bool $completa): void {
     }
 }
 
-/** Usuário do token Bearer, ou erro 401. */
+const REP_TOKENS_POR_CONTA = 5; // aparelhos conectados ao mesmo indicativo; o mais antigo sai
+
+const REP_TOKENS_SQL = "CREATE TABLE IF NOT EXISTS tokens (
+  token_hash  CHAR(64)    NOT NULL PRIMARY KEY COMMENT 'SHA-256 do token do app; nunca o token em claro',
+  indicativo  VARCHAR(12) NOT NULL,
+  criado_em   DATETIME    NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  ultimo_uso  DATETIME    NULL,
+  KEY ix_tok_indicativo (indicativo, criado_em),
+  CONSTRAINT fk_tok_usuario FOREIGN KEY (indicativo) REFERENCES usuarios(indicativo) ON UPDATE CASCADE ON DELETE CASCADE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci";
+
+/** Um token por aparelho (tabela tokens, criada aqui se faltar). Fora de transação: CREATE TABLE faz commit implícito. */
+function rep_tokens_tabela(): void {
+    rep_db()->exec(REP_TOKENS_SQL);
+}
+
+/** Usuário do token Bearer, ou erro 401. Aceita os tokens da tabela tokens e o usuarios.token_hash antigo. */
 function rep_usuario(): array {
     $h = (string)($_SERVER['HTTP_AUTHORIZATION'] ?? $_SERVER['REDIRECT_HTTP_AUTHORIZATION'] ?? '');
     if (!preg_match('/^Bearer\s+([0-9a-f]{64})$/i', trim($h), $m)) rep_erro(401, 'token', 'Entre com seu indicativo para continuar.');
-    $st = rep_db()->prepare('SELECT indicativo, papel, bloqueado FROM usuarios WHERE token_hash = ?');
-    $st->execute(array(hash('sha256', strtolower($m[1]))));
-    $u = $st->fetch();
+    $hash = hash('sha256', strtolower($m[1]));
+    $u = false;
+    try {
+        $st = rep_db()->prepare('SELECT u.indicativo, u.papel, u.bloqueado FROM tokens t JOIN usuarios u ON u.indicativo = t.indicativo WHERE t.token_hash = ?');
+        $st->execute(array($hash));
+        $u = $st->fetch();
+        if ($u) rep_db()->prepare('UPDATE tokens SET ultimo_uso = NOW() WHERE token_hash = ?')->execute(array($hash));
+    } catch (PDOException $e) {
+        $u = false; // tabela tokens ainda não criada
+    }
+    if (!$u) {
+        $st = rep_db()->prepare('SELECT indicativo, papel, bloqueado FROM usuarios WHERE token_hash = ?');
+        $st->execute(array($hash));
+        $u = $st->fetch();
+    }
     if (!$u) rep_erro(401, 'token', 'Sessão expirada. Entre de novo com seu indicativo.');
     if ((int)$u['bloqueado'] === 1) rep_erro(403, 'bloqueado', 'Indicativo bloqueado. Fale com PT2VHF.');
     rep_db()->prepare('UPDATE usuarios SET ultimo_acesso = NOW() WHERE indicativo = ?')->execute(array($u['indicativo']));

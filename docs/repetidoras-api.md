@@ -70,7 +70,7 @@ Mesmo formato do `repetidoras.json` do app, mais os campos da base colaborativa:
    Se o indicativo já tem e-mail confirmado, só aceita o mesmo e-mail (`409 email_diferente`). Limites: 3 códigos por
    indicativo, 3 por e-mail e 5 por IP por hora (`429 limite`).
 2. `POST confirmar_codigo.php {indicativo, codigo}` → `{"token": "<64 hex>", "indicativo": "...", "papel": "usuario"}`.
-   Até 5 tentativas por código (`codigo_errado`, `codigo_expirado`). Um login novo desconecta o aparelho anterior.
+   Até 5 tentativas por código (`codigo_errado`, `codigo_expirado`). O token não expira. Cada aparelho tem o seu (tabela `tokens`, criada pela API se faltar), até 5 por indicativo: o sexto login desconecta o aparelho mais antigo.
 
 Nos pedidos abaixo, mande `Authorization: Bearer <token>` (`401 token` = entrar de novo).
 
