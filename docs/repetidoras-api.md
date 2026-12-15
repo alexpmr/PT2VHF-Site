@@ -51,6 +51,11 @@ Mesmo formato do `repetidoras.json` do app, mais os campos da base colaborativa:
   bloquear alguém: `UPDATE usuarios SET bloqueado = 1 WHERE indicativo = '...'` no phpMyAdmin. Um usuário logado ainda
   consegue copiar a base (o app precisa dela inteira); o limite garante que isso só aconteça com indicativo e e-mail
   confirmados, e registrado.
+- `GET estatisticas.php` → só números agregados, para a página do site (sem login e sem as repetidoras):
+  `{total, aferidas, nunca_aferidas, atualizado_em, por_banda, por_modo, por_uf: [{rotulo, n}], situacao: {no_ar,
+  fora_do_ar, desconhecida}, colaboradores: [{indicativo, afericoes, verificacoes, contribuicoes, total}]}` (20 primeiros).
+  Aferições = `verificacoes` com comentario `LABRE-DF`; verificações = as demais; contribuições = `historico` aplicado.
+  Guardado por 10 minutos em `../pt2vhf-private-data/repetidoras-estatisticas.json`.
 - `GET pendentes.php[?num=123]` → `{"pendentes": [{historico_id, num, acao, campo, valor_antigo, valor_novo,
   indicativo, comentario, criado_em, sim, nao, repetidora}]}`: sugestões aguardando confirmação.
 
