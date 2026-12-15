@@ -103,6 +103,12 @@ console.log("Mesh assinatura OK: aviso SignPath nos 14 idiomas, após os downloa
  const v=main.indexOf("videoEmbed(p) +"),feat=main.indexOf('<h3 id="recursos">');
  assert(v>0&&v<feat,"Vídeo deve ficar antes das características");
  assert(main.includes("youtube-nocookie.com/embed/"),"Usar o domínio sem cookies do YouTube");
+ // .video-embed é do vídeo da página SDR (iframe 16:9 com fundo preto); os vídeos do Mesh usam classes próprias.
+ const vfn=main.slice(main.indexOf("function videoEmbed"),main.indexOf("function meshChangelog"));
+ assert(!/video-embed/.test(vfn),"Mesh não pode reutilizar a classe .video-embed da página SDR");
+ const css=fs.readFileSync(path.join(root,"assets/css/style.css"),"utf8");
+ assert.equal((css.match(/^\.video-embed \{/gm)||[]).length,1,"Só a regra do SDR pode definir .video-embed");
+ assert(css.includes(".video-gallery {"),"Estilo da galeria de vídeos do Mesh ausente");
  assert(!/<iframe[^>]*youtube/.test(main.slice(main.indexOf("function videoEmbed"),main.indexOf("function videoEmbed")+1500)),"O iframe não pode vir no HTML inicial; só após clique");
 }
 console.log("Mesh vídeo OK: antes das características, carregado após clique.");

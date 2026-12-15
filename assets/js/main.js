@@ -420,7 +420,7 @@
     var tx = p.videoText || {};
     var list = (Array.isArray(p.videos) ? p.videos : []).filter(function (v) { return v && VIDEO_ID.test(v.id || ""); });
     if (!list.length) return "";
-    return '<div class="video-embed' + (list.length > 1 ? " video-embed-multi" : "") + '">' +
+    return '<div class="video-gallery' + (list.length > 1 ? " video-gallery-multi" : "") + '">' +
       list.map(function (v) {
         var title = v.title || p.name;
         return '<figure class="video-item">' +
