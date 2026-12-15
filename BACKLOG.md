@@ -2,6 +2,15 @@
 
 ## Pendentes
 
+### PENDENTE (15/12/2026) — /repetidoras: "Por classe" dos radioamadores em pizza
+
+- **Pedido do Alex (15/12/2026, com print da seção):** trocar o gráfico "Por classe" de "Radioamadores ativos no
+  Brasil" (hoje barras) por um gráfico de pizza, mostrando os números absolutos e o percentual de cada classe.
+- **Onde:** `repetidoras.html`, bloco `#radioamadores-graficos` (dados em `radioamadores.por_classe` de
+  `repetidoras-api/estatisticas.php`, PR #108). "Por estado" continua em barras.
+- **Cuidados:** legenda ou rótulo direto com classe, quantidade e %; cores distintas e acessíveis (não só cor:
+  rótulo ao lado de cada fatia); dica ao passar o mouse; "Não informada" (1) pode ir junto ou sumir se < 0,1%.
+
 ### IMPLEMENTADO, AGUARDANDO MERGE (15/12/2026) — Sat Tool for Android: indicativo e e-mail do usuário
 
 - **Pedido do Alex:** o app pede indicativo e e-mail no primeiro uso e manda os dois ao site, "como fizemos nos demais".
