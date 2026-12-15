@@ -64,6 +64,8 @@ try {
         array(PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION, PDO::ATTR_DEFAULT_FETCH_MODE => PDO::FETCH_ASSOC));
     $sufixo = strtoupper(substr(bin2hex(random_bytes(3)), 0, 4));
     $A = "PY2A$sufixo"; $B = "PY2B$sufixo"; $C = "PY2C$sufixo"; $D = "PY2D$sufixo"; $E = "PY2E$sufixo"; $F = "PY2F$sufixo";
+    $anatel = $pdo->prepare('INSERT IGNORE INTO indicativos_anatel (indicativo, atualizado_em) VALUES (?, CURDATE())');
+    foreach (array($A, $B, $C, $D, $E, $F) as $call) $anatel->execute(array($call)); // licenciados de mentira para o teste
 
     // 2) entrada com código por e-mail
     [$s, $r] = api('POST', 'pedir_codigo.php', array('indicativo' => $A, 'email' => 'a@example.com'));
@@ -213,6 +215,26 @@ try {
     [$s, $r] = api('POST', 'sugerir.php', array('num' => $rep['num'], 'campo' => 'tom', 'valor' => '88.5'), $tR);
     check($s === 403 && $r['erro'] === 'demonstracao', 'Revisor não grava sugestão');
 
+    // 11) item 16: indicativo fora da lista da Anatel é recusado; item 17: visitante só com e-mail, só leitura
+    $pdo->prepare('DELETE FROM codigos_email WHERE indicativo IN (?, ?, ?, ?, ?, ?)')->execute(array($A, $B, $C, $D, $E, $F)); // libera o limite por IP
+    [$s, $r] = api('POST', 'pedir_codigo.php', array('indicativo' => "PY9Z$sufixo", 'email' => 'z@example.com'));
+    check($s === 400 && ($r['erro'] ?? '') === 'indicativo_invalido', 'Indicativo fora da Anatel: ' . json_encode($r));
+    $vEmail = "visitante-$sufixo@example.com";
+    [$s, $r] = api('POST', 'pedir_codigo.php', array('email' => $vEmail, 'visitante' => true));
+    check($s === 200 && ($r['ok'] ?? false) === true, 'Visitante pede código: ' . json_encode($r));
+    [$s, $r] = api('POST', 'confirmar_codigo.php', array('email' => strtoupper($vEmail), 'codigo' => ultimo_codigo($box), 'visitante' => true));
+    check($s === 200 && strlen($r['token'] ?? '') === 64 && ($r['papel'] ?? '') === 'visitante' && !isset($r['indicativo']), 'Visitante entra: ' . json_encode($r));
+    $tV = $r['token'];
+    [$s, $r] = api('GET', 'lista.php', null, $tV);
+    check($s === 200 && count($r['repetidoras']) > 0, 'Visitante baixa a lista');
+    [$s, $r] = api('GET', 'historico.php?num=' . $rep['num'], null, $tV);
+    check($s === 200, 'Visitante lê o histórico');
+    [$s, $r] = api('POST', 'verificar.php', array('num' => $rep['num'], 'resultado' => 'no_ar'), $tV);
+    check($s === 403 && $r['erro'] === 'radioamador', 'Visitante não afere');
+    [$s, $r] = api('POST', 'sugerir.php', array('num' => $rep['num'], 'campo' => 'tom', 'valor' => '88.5'), $tV);
+    check($s === 403 && $r['erro'] === 'radioamador', 'Visitante não sugere');
+    $V = 'VIS-' . substr(hash('sha256', $vEmail), 0, 8);
+
     // 7) estatísticas públicas: só agregados, com o ranking de colaboradores
     $pdo->prepare("INSERT INTO usuarios (indicativo) VALUES (?)")->execute(array($F));
     $pdo->prepare("INSERT INTO verificacoes (repetidora_id, indicativo, resultado, comentario) VALUES (?, ?, 'no_ar', 'LABRE-DF')")
@@ -227,11 +249,12 @@ try {
 
     // limpeza dos dados de teste
     $pdo->prepare('DELETE FROM repetidoras WHERE indicativo = ?')->execute(array($A));
-    foreach (array($A, $B, $C, $D, $E, $F, 'TEST1') as $call) {
+    foreach (array($A, $B, $C, $D, $E, $F, 'TEST1', $V) as $call) {
         foreach (array('confirmacoes', 'historico', 'verificacoes', 'codigos_email', 'tokens') as $t) $pdo->prepare("DELETE FROM $t WHERE indicativo = ?")->execute(array($call));
     }
     $pdo->prepare('UPDATE repetidoras SET verificada_por = NULL WHERE verificada_por IN (?, ?, ?, ?, ?, ?)')->execute(array($A, $B, $C, $D, $E, $F));
-    $pdo->prepare('DELETE FROM usuarios WHERE indicativo IN (?, ?, ?, ?, ?, ?, ?)')->execute(array($A, $B, $C, $D, $E, $F, 'TEST1'));
+    $pdo->prepare('DELETE FROM usuarios WHERE indicativo IN (?, ?, ?, ?, ?, ?, ?, ?)')->execute(array($A, $B, $C, $D, $E, $F, 'TEST1', $V));
+    $pdo->prepare('DELETE FROM indicativos_anatel WHERE indicativo IN (?, ?, ?, ?, ?, ?)')->execute(array($A, $B, $C, $D, $E, $F));
     echo "ok\n";
 } finally {
     proc_terminate($proc);

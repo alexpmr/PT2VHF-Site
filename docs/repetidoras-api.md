@@ -76,6 +76,16 @@ Mesmo formato do `repetidoras.json` do app, mais os campos da base colaborativa:
 nas instruções de acesso da Play Console (no código fica só o SHA-256, `REP_REVISOR_CODIGO_HASH`). Não envia e-mail,
 só lê (verificar, sugerir, incluir e confirmar respondem `403 demonstracao`) e não aparece nas listas públicas.
 
+**Indicativo real (item 16):** um indicativo que ainda não tem conta precisa constar na tabela `indicativos_anatel`
+(radioamadores dos dados abertos da Anatel, carregada pelo `banco/indicativos_anatel.sql` do repo do app); senão
+`pedir_codigo` responde `400 {"erro":"indicativo_invalido"}`. Quem já tem conta (TEST1, aferidores da LABRE) passa.
+
+**Visitante, "Não sou radioamador" (item 17):** `pedir_codigo.php {email, visitante: true}` e
+`confirmar_codigo.php {email, codigo, visitante: true}` → `{"token", "papel": "visitante"}`, sem indicativo. A conta
+fica em `usuarios` como `VIS-` + 8 hex do SHA-256 do e-mail em minúsculas, com os mesmos limites de códigos e de
+`lista.php` (contados por essa chave, ou seja, por e-mail). Lê `lista.php` e `historico.php`; verificar, sugerir,
+incluir e confirmar respondem `403 {"erro":"radioamador"}`. Visitantes não entram nas estatísticas.
+
 Nos pedidos abaixo, mande `Authorization: Bearer <token>` (`401 token` = entrar de novo).
 
 ## Contribuições (com login)
