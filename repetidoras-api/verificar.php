@@ -26,10 +26,12 @@ if ((int)$st->fetchColumn() > 0) { $db->rollBack(); rep_erro(429, 'limite', 'Voc
 $db->prepare('INSERT INTO verificacoes (repetidora_id, indicativo, resultado, tom_usado, comentario, lat, lon) VALUES (?, ?, ?, ?, ?, ?, ?)')
    ->execute(array($num, $u['indicativo'], $res, $tom, rep_texto_curto($in['comentario'] ?? null, 300), $lat, $lon));
 if ($res === 'no_ar') {
-    $db->prepare("UPDATE repetidoras SET situacao = 'no_ar', verificada_em = NOW(), verificada_por = ? WHERE id = ?")->execute(array($u['indicativo'], $num));
+    $db->prepare("UPDATE repetidoras SET situacao = 'no_ar', verificada_em = NOW(), verificada_por = ?, atualizado_em = NOW(3) WHERE id = ?")->execute(array($u['indicativo'], $num));
 } else {
     $db->prepare("UPDATE repetidoras SET situacao = 'fora_do_ar' WHERE id = ? AND situacao <> 'desativada'")->execute(array($num));
 }
+// toda aferição muda "afericoes" na lista: o atualizado_em avança para chegar no incremental do app
+$db->prepare('UPDATE repetidoras SET atualizado_em = NOW(3) WHERE id = ?')->execute(array($num));
 $r = rep_buscar($num);
 $db->commit();
 rep_resposta(200, array('ok' => true, 'repetidora' => rep_formato($r)));

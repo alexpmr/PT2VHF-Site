@@ -31,12 +31,23 @@ Mesmo formato do `repetidoras.json` do app, mais os campos da base colaborativa:
  "potencia": 50.0, "altura": 30.0, "altitude": 1100.0, "lat": -15.793889, "lon": -47.882778,
  "cidade": "Brasília", "uf": "DF", "modo": "FM", "tom": 88.5, "tom_rx": null, "dcs": null, "obs": null,
  "situacao": "no_ar", "verificada_em": "2026-12-14T18:00:00Z", "removida": false,
- "atualizado_em": "2026-12-14T18:00:00.123Z"}
+ "atualizado_em": "2026-12-14T18:00:00.123Z", "licenca_validade": "2036-11-22", "licenciada_em": "2016-11-22",
+ "afericoes": [{"indicativo": "PT2VHF", "resultado": "no_ar", "em": "2026-12-14T00:00:00Z"}]}
 ```
 
 `rx`/`tx` são do ponto de vista da estação (Anatel): o radioamador **escuta em `tx`** e **transmite em `rx`**.
 `num` é o id numérico da repetidora no banco, estável, usado nos pedidos. `situacao`: `desconhecida`, `no_ar`,
 `fora_do_ar` ou `desativada`. `removida: true` = apagar do app.
+
+Itens 18 a 20 do backlog (15/12/2026):
+- `licenca_validade` / `licenciada_em`: validade e data do primeiro licenciamento da estação tipo Repetidora de mesmo
+  indicativo e UF nos dados abertos da Anatel (preferindo a que lista a frequência de saída); `null` quando não casou.
+  O app marca vencida se `licenca_validade` < hoje e "nova" se `licenciada_em` tem até 7 dias. Vêm de
+  `banco/anatel_licencas.sql` (repositório `alexpmr/repetidoras`), que roda na carga diária e na semanal da Anatel; quando o
+  valor muda, o `atualizado_em` avança e a mudança chega no incremental.
+- `afericoes`: a mais recente de cada indicativo nos últimos 90 dias, até 20, da mais nova para a mais antiga. O app
+  calcula o selo de confiança (maioria nos últimos 30 dias, empate pela mais recente). Toda aferição em `verificar.php`
+  avança o `atualizado_em`.
 
 ## Leitura
 
@@ -61,6 +72,13 @@ Mesmo formato do `repetidoras.json` do app, mais os campos da base colaborativa:
   novo para o mais antigo, até 50 itens. `tipo`: `verificacao` (com `resultado` no_ar/fora_do_ar; aferição da LABRE-DF
   vem com `comentario` "LABRE-DF" e o indicativo do aferidor), `sugestao` (ajuste), `inclusao`, `remocao`,
   `restauracao`. `estado`: aplicada, pendente ou rejeitada. A carga inicial do sistema não aparece.
+- `GET callbook.php?indicativo=PT2ABC` (User-Agent do app + Bearer; item 21) → `{indicativo, nome, cidade, uf, classe,
+  situacao, validade, estacoes: [{tipo, cidade, uf, situacao, validade}], fonte: "Anatel", atualizado_em}`: consulta de
+  radioamador por indicativo exato nos dados abertos da Anatel (tabela `anatel_radioamador`). Nunca devolve CPF/CNPJ nem
+  Fistel. O app mostra "Fonte: Anatel"; não há pedido de retirada porque os dados já são públicos (decisão do Alex,
+  15/12/2026). Visitante: 403 `radioamador`; indicativo inválido: 400 `indicativo`; não achado: 404 `nao_encontrado`;
+  mais de 100 consultas da conta em 24 h: 429 `limite` (contadas em `consultas_indicativo`, inclusive as não achadas).
+  `cidade`/`uf` e `situacao`/`validade` vêm da estação Fixa quando houver; `situacao` pode ser `null` (a Anatel não informa).
 - `GET pendentes.php[?num=123]` → `{"pendentes": [{historico_id, num, acao, campo, valor_antigo, valor_novo,
   indicativo, comentario, criado_em, sim, nao, repetidora}]}`: sugestões aguardando confirmação.
 
