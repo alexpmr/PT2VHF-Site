@@ -44,17 +44,22 @@ function mails(string $box): array {
 try {
     $csv = $private . '/testers-repetidoras.csv';
     // 1) sem indicativo: erro, nada gravado
-    $loc = post($port, array('product' => 'repetidoras', 'email' => 'tester@example.com', 'call' => '', 'lang' => 'pt'));
+    $loc = post($port, array('product' => 'repetidoras', 'email' => 'tester@gmail.com', 'call' => '', 'lang' => 'pt'));
     check($loc === '/repetidoras?testers=erro#testadores', "Sem indicativo deveria dar erro, veio $loc");
     check(!is_file($csv) || trim((string)file_get_contents($csv)) === '', 'Sem indicativo não grava');
 
+    // 1b) e-mail que não é do Gmail: recusado, nada gravado (o teste do Play precisa de conta Google)
+    $loc = post($port, array('product' => 'repetidoras', 'email' => 'tester@yahoo.com.br', 'call' => 'PY2ABC', 'lang' => 'pt'));
+    check($loc === '/repetidoras?testers=gmail#testadores', "E-mail fora do Gmail deveria dar gmail, veio $loc");
+    check(!is_file($csv) || trim((string)file_get_contents($csv)) === '', 'E-mail fora do Gmail não grava');
+
     // 2) cadastro válido: inscrição pendente e mensagem ao inscrito
-    $loc = post($port, array('product' => 'repetidoras', 'email' => 'Tester@Example.com', 'call' => 'py2abc', 'lang' => 'pt'));
+    $loc = post($port, array('product' => 'repetidoras', 'email' => 'Tester@Gmail.com', 'call' => 'py2abc', 'lang' => 'pt'));
     check($loc === '/repetidoras?testers=ok#testadores', "Cadastro deveria dar ok, veio $loc");
     $rows = array_values(array_filter(explode("\n", (string)file_get_contents($csv))));
     check(count($rows) === 1, 'Uma linha no CSV');
     $cols = explode(',', $rows[0]);
-    check($cols[0] === 'tester@example.com' && $cols[1] === 'PY2ABC' && count($cols) === 3, 'Linha pendente com e-mail e indicativo: ' . $rows[0]);
+    check($cols[0] === 'tester@gmail.com' && $cols[1] === 'PY2ABC' && count($cols) === 3, 'Linha pendente com e-mail e indicativo: ' . $rows[0]);
     usleep(300000);
     $m = mails($box);
     check(count($m) === 1, 'Só o aviso ao mantenedor (Alex, 15/12: o inscrito recebe só as instruções), vieram ' . count($m));
@@ -69,7 +74,7 @@ try {
     check(strpos($all, 'POST send=1') !== false, 'Aviso ao mantenedor lembra de enviar as instruções depois');
 
     // 3) repetido: dup
-    $loc = post($port, array('product' => 'repetidoras', 'email' => 'tester@example.com', 'call' => 'PY2ABC', 'lang' => 'pt'));
+    $loc = post($port, array('product' => 'repetidoras', 'email' => 'tester@gmail.com', 'call' => 'PY2ABC', 'lang' => 'pt'));
     check($loc === '/repetidoras?testers=dup#testadores', "Repetido deveria dar dup, veio $loc");
 
     // 4) teste aberto: instruções do Play (em outro processo, com o sendmail falso)

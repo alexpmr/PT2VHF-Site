@@ -258,7 +258,7 @@
           <input type="hidden" name="product" value="sonde">
           <input type="hidden" name="lang" value="pt">
           <label style="flex:2 1 280px"><span data-gp-i18n="emailLabel">E-mail da conta Google</span>
-            <input type="email" name="email" required maxlength="254" autocomplete="email" placeholder="seuemail@gmail.com">
+            <input type="email" name="email" pattern="[^@\s]+@(gmail|googlemail)\.com" required maxlength="254" autocomplete="email" placeholder="seuemail@gmail.com">
           </label>
           <label style="position:absolute;left:-9999px" aria-hidden="true">Não preencha<input type="text" name="website" tabindex="-1" autocomplete="off"></label>
           <button class="btn btn-primary" type="submit" data-gp-i18n="submit">Quero testar</button>
@@ -349,7 +349,7 @@
   <script src="/assets/js/products.js?v=20261129-sdr1010"></script>
   <script src="/assets/js/contact-data.js?v=20261207-nowa"></script>
   <script src="/assets/js/main.js?v=20261203-i18n14"></script>
-  <script src="/assets/js/android-play-i18n.js?v=20261207-nowa"></script>
+  <script src="/assets/js/android-play-i18n.js?v=20261215-gmail"></script>
   <script src="/assets/js/page-i18n.js?v=20261203-i18n14"></script>
   <script>
   // Contadores agregados do Sonde Finder (sonde_stats.php): total de instalações e ativas em 2 dias.

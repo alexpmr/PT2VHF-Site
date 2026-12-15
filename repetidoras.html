@@ -226,15 +226,16 @@
           <p>O PT2VHF Repetidoras para Android será distribuído pelo <strong>Google Play</strong>, com atualização pela loja. Antes de liberar o app para todos, o Google exige um <strong>teste fechado</strong>: só instala quem está na lista de testadores.</p>
         </div>
         <h3 id="testadores" class="speed-step"><span class="speed-step-n">Passo 1</span> Cadastre seu indicativo e o e-mail da sua conta Google</h3>
-        <p>Use o e-mail da conta Google que está no seu celular Android (normalmente um @gmail.com). Eu incluo você na lista de testadores e você recebe as instruções por e-mail. Android 8 ou mais novo.</p>
+        <p>Use o seu e-mail <strong>@gmail.com</strong>, da conta Google que está no celular Android. Eu incluo você na lista de testadores e você recebe as instruções por e-mail. Android 8 ou mais novo.</p>
         <form class="testers-form" action="/testers.php" method="post" aria-labelledby="testadores">
           <input type="hidden" name="product" value="repetidoras">
           <input type="hidden" name="lang" value="pt">
           <label style="flex:1 1 170px"><span>Indicativo</span>
             <input type="text" name="call" required minlength="3" maxlength="16" pattern="[A-Za-z0-9/]{3,16}(-[0-9]{1,2})?" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="PY2ABC">
           </label>
-          <label style="flex:2 1 280px"><span>E-mail da conta Google</span>
-            <input type="email" name="email" required maxlength="254" autocomplete="email" placeholder="seuemail@gmail.com">
+          <label style="flex:2 1 280px"><span>E-mail do Gmail (conta Google)</span>
+            <input type="email" name="email" required maxlength="254" autocomplete="email" placeholder="seuemail@gmail.com"
+              pattern="[^@\s]+@(gmail|googlemail)\.com" title="Use um endereço @gmail.com: o teste do Google Play precisa de uma conta Google.">
           </label>
           <label style="position:absolute;left:-9999px" aria-hidden="true">Não preencha<input type="text" name="website" tabindex="-1" autocomplete="off"></label>
           <button class="btn btn-primary" type="submit">Quero testar</button>
@@ -295,9 +296,15 @@
     var msg = {
       ok: 'Cadastro recebido! Vou incluir você na lista de testadores e você recebe as instruções por e-mail.',
       dup: 'Este e-mail já estava cadastrado. Confira a mensagem que enviamos antes ou fale comigo pelo contato.',
+      gmail: 'Use um e-mail @gmail.com: o teste no Google Play só funciona com a conta Google do celular.',
       erro: 'Não deu para cadastrar. Confira o indicativo e o e-mail e tente de novo; se continuar, fale comigo pelo contato.'
     };
     if (el && msg[st]) { el.textContent = msg[st]; el.hidden = false; }
+    var f = document.querySelector('.testers-form'), em = f && f.querySelector('input[name=email]');
+    if (em) em.addEventListener('input', function () {
+      var v = em.value.trim().toLowerCase();
+      em.setCustomValidity(v && v.indexOf('@') > 0 && !/@(gmail|googlemail)\.com$/.test(v) ? msg.gmail : '');
+    });
   })();
   </script>
 
