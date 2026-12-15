@@ -6,6 +6,7 @@
  *   update.php?product=sat&call=PY2XYZ   (SAT Tool)
  *   update.php?product=aprs&call=PY2XYZ  (APRS Client desktop, a partir da v2.0.0)
  *   update.php?product=aprs-android&call=PY2XYZ
+ *   update.php?product=repetidoras&call=PY2XYZ   (cadastro do indicativo no primeiro uso)
  * Guardamos indicativo, país (pelo prefixo DXCC) e datas da primeira/última
  * consulta. Nenhum endereço IP é gravado: o limite por IP usa um hash HMAC
  * com chave aleatória que é descartada (junto com os hashes) a cada dia UTC.
@@ -15,7 +16,7 @@
  */
 declare(strict_types=1);
 
-const PT2VHF_STATION_PRODUCTS = array('sat', 'aprs-android', 'aprs');
+const PT2VHF_STATION_PRODUCTS = array('sat', 'aprs-android', 'aprs', 'repetidoras');
 const PT2VHF_STATION_NEW_PER_IP_DAY = 10;   // indicativos novos por IP por dia
 const PT2VHF_STATION_NEW_PER_DAY = 300;     // indicativos novos por dia, total
 const PT2VHF_STATION_MAX = 50000;           // teto de registros por produto

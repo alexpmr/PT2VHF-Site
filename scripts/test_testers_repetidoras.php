@@ -59,11 +59,14 @@ try {
     $m = mails($box);
     check(count($m) === 2, 'Aviso ao mantenedor + confirmação ao inscrito, vieram ' . count($m));
     $all = implode("\n----\n", $m);
-    // Com o teste aberto (PT2VHF_REPETIDORAS_PLAY_LIVE) o inscrito já recebe as instruções; antes, só a confirmação.
+    // O inscrito recebe só a confirmação: as instruções saem depois da inclusão na Play Console (testers_export.php).
     $live = strpos((string)file_get_contents($public . '/testers_lib.php'), 'const PT2VHF_REPETIDORAS_PLAY_LIVE = true;') !== false;
-    $assunto = $live ? 'PT2VHF Repetidoras: como testar no Google Play' : 'PT2VHF Repetidoras: cadastro recebido';
-    check(strpos($all, $assunto) !== false || strpos($all, base64_encode($assunto)) !== false, "Mensagem ao inscrito: $assunto");
+    foreach (array('PT2VHF Repetidoras: cadastro recebido') as $assunto)
+        check(strpos($all, $assunto) !== false || strpos($all, base64_encode($assunto)) !== false, "Mensagem ao inscrito: $assunto");
+    $instr = 'PT2VHF Repetidoras: como testar no Google Play';
+    check(strpos($all, $instr) === false && strpos($all, base64_encode($instr)) === false, 'Instruções não saem na inscrição');
     check(strpos($all, $live ? 'Incluir na Play Console' : 'PT2VHF_REPETIDORAS_PLAY_LIVE') !== false, 'Aviso ao mantenedor diz o próximo passo');
+    check(strpos($all, 'POST send=1') !== false, 'Aviso ao mantenedor lembra de enviar as instruções depois');
 
     // 3) repetido: dup
     $loc = post($port, array('product' => 'repetidoras', 'email' => 'tester@example.com', 'call' => 'PY2ABC', 'lang' => 'pt'));

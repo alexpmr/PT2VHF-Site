@@ -11,7 +11,8 @@ require_once __DIR__ . '/sonde_apk_lib.php';
 const PT2VHF_TESTERS_PER_IP_DAY = 5;
 const PT2VHF_TESTERS_MAX = 5000;
 const PT2VHF_TESTERS_BCC = 'alexpmr@gmail.com';
-// Repetidoras: teste fechado aberto no Google Play desde 14/12/2026 (o inscrito recebe as instruções ao ser incluído).
+// Repetidoras: teste fechado aberto no Google Play desde 14/12/2026. O inscrito recebe só a confirmação; as instruções
+// saem depois que o mantenedor o inclui na Play Console (testers_export.php, POST send=1), pedido do Alex em 15/12/2026.
 const PT2VHF_REPETIDORAS_PLAY_LIVE = true;
 const PT2VHF_TESTERS_APPS = array(
     'aprs-android' => array('name' => 'PT2VHF APRS Client', 'package' => 'com.pt2vhf.aprs', 'csv' => 'testers-aprs-android.csv',
@@ -28,7 +29,7 @@ const PT2VHF_TESTERS_APPS = array(
     // e envie as instruções a eles com testers_export.php (POST send=1, mesma chave).
     'repetidoras' => array('name' => 'PT2VHF Repetidoras', 'package' => 'com.pt2vhf.repetidoras', 'csv' => 'testers-repetidoras.csv',
         'page' => '/repetidoras', 'anchor' => 'testadores', 'apk_over' => false, 'call_required' => true,
-        'instructions' => PT2VHF_REPETIDORAS_PLAY_LIVE),
+        'instructions' => PT2VHF_REPETIDORAS_PLAY_LIVE, 'instructions_on_signup' => false),
 );
 
 /** Confirmação de recebimento, sem links do Play (teste ainda não liberado); com 'apk', inclui o APK provisório. */
@@ -123,6 +124,8 @@ function pt2vhf_testers_notify_admin(string $product, array $app, string $email,
         . "Idioma: $lang\n\n"
         . (($app['instructions'] ?? true)
             ? "Incluir na Play Console: {$app['package']} → Testes → Teste fechado → Testadores.\n"
+              . (($app['instructions_on_signup'] ?? true) ? ''
+                  : "O inscrito recebeu só a confirmação: depois de incluí-lo, envie as instruções (testers_export.php, POST send=1).\n")
             : "O app ainda não está no Google Play: o inscrito recebeu só a confirmação. Ao abrir o teste fechado, inclua os pendentes, mude PT2VHF_REPETIDORAS_PLAY_LIVE para true e envie as instruções (testers_export.php, POST send=1).\n")
         . "Pendentes deste app: www.pt2vhf.com/testers_export.php?app=$product (com a chave).\n";
     return pt2vhf_send_mail(PT2VHF_TESTERS_BCC, $subject, $body, $email);
