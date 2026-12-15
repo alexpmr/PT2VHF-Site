@@ -42,7 +42,7 @@ try {
     check(strpos($first, '127.0.0.1') === false, 'IP não pode ser gravado');
 
     get($base . '/update.php?product=sat&call=' . rawurlencode('CT/PY2ABC/P'));
-    foreach (array('N0CALL', '<script>', 'PY2XYZ/AB/CD/EF', str_repeat('A1', 9), 'ABCDEF') as $bad) {
+    foreach (array('N0CALL', 'TEST1', 'test2', '<script>', 'PY2XYZ/AB/CD/EF', str_repeat('A1', 9), 'ABCDEF') as $bad) {
         [$sb, $bodyBad] = get($base . '/update.php?product=sat&call=' . rawurlencode($bad));
         check($sb === 200 && $bodyBad === $plain, 'Indicativo inválido não pode alterar a resposta: ' . $bad);
     }
@@ -55,7 +55,7 @@ try {
     foreach ($j['countries'] as $c) $byCc[$c['cc']] = $c['calls'];
     check(($byCc['BR'] ?? null) === array('PY2XYZ'), 'PY2XYZ deveria estar no Brasil');
     check(($byCc['PT'] ?? null) === array('CT/PY2ABC/P'), 'CT/PY2ABC/P deveria estar em Portugal');
-    check(strpos($summary, 'MESH') === false && strpos($summary, 'N0CALL') === false, 'Registro indevido no resumo');
+    check(strpos($summary, 'MESH') === false && strpos($summary, 'N0CALL') === false && strpos($summary, 'TEST') === false, 'Registro indevido no resumo');
     [$sx] = get($base . '/stations.php?product=xyz');
     check($sx === 400, 'Produto inválido no resumo deveria dar 400');
 
