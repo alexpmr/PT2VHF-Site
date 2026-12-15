@@ -168,6 +168,20 @@ try {
     [$s, $r] = api('POST', 'confirmar.php', array('historico_id' => $hid, 'concorda' => false), $tC);
     check($s === 200 && $r['historico']['situacao'] === 'rejeitada' && $r['repetidora']['modo'] !== 'DMR', 'Dois "discorda" rejeitam');
 
+    // 9) changelog da repetidora: verificações + histórico, mais novo primeiro, com quem fez
+    [$s, $r] = api('GET', 'historico.php?num=' . $rep['num'], null, '', 'Mozilla/5.0');
+    check($s === 403 && $r['erro'] === 'app', 'Histórico só pelo app');
+    [$s, $r] = api('GET', 'historico.php?num=' . $rep['num']);
+    check($s === 401, 'Histórico só com login');
+    [$s, $r] = api('GET', 'historico.php?num=999999', null, $tB);
+    check($s === 404, 'Histórico de repetidora inexistente');
+    [$s, $r] = api('GET', 'historico.php?num=' . $rep['num'], null, $tB);
+    $tiposA = array();
+    foreach ($r['historico'] ?? array() as $i) if ($i['indicativo'] === $A) $tiposA[$i['tipo'] . ':' . $i['estado']] = true;
+    check($s === 200 && isset($tiposA['verificacao:aplicada'], $tiposA['sugestao:aplicada'], $tiposA['sugestao:rejeitada']), 'Histórico: ' . json_encode($r));
+    $datas = array_column($r['historico'], 'criado_em');
+    $ordenadas = $datas; rsort($ordenadas);
+    check($datas === $ordenadas, 'Histórico do mais novo para o mais antigo');
     // 8) segundo aparelho do mesmo indicativo: os dois tokens valem (código inserido direto, sem gastar o limite por IP)
     $pdo->prepare('INSERT INTO codigos_email (indicativo, email, codigo_hash, expira_em) VALUES (?, ?, ?, NOW() + INTERVAL 15 MINUTE)')
         ->execute(array($C, 'c@example.com', hash('sha256', $C . ':123456')));
