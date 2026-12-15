@@ -72,6 +72,10 @@ Mesmo formato do `repetidoras.json` do app, mais os campos da base colaborativa:
 2. `POST confirmar_codigo.php {indicativo, codigo}` → `{"token": "<64 hex>", "indicativo": "...", "papel": "usuario"}`.
    Até 5 tentativas por código (`codigo_errado`, `codigo_expirado`). O token não expira. Cada aparelho tem o seu (tabela `tokens`, criada pela API se faltar), até 5 por indicativo: o sexto login desconecta o aparelho mais antigo.
 
+**Conta de demonstração (revisão do Google Play):** indicativo `TEST1`, qualquer e-mail, código fixo informado só
+nas instruções de acesso da Play Console (no código fica só o SHA-256, `REP_REVISOR_CODIGO_HASH`). Não envia e-mail,
+só lê (verificar, sugerir, incluir e confirmar respondem `403 demonstracao`) e não aparece nas listas públicas.
+
 Nos pedidos abaixo, mande `Authorization: Bearer <token>` (`401 token` = entrar de novo).
 
 ## Contribuições (com login)

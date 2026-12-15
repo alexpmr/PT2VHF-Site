@@ -203,6 +203,22 @@ function rep_tokens_tabela(): void {
     rep_db()->exec(REP_TOKENS_SQL);
 }
 
+/**
+ * Conta de demonstração para a revisão do Google Play (o login normal pede um código por e-mail, que o revisor não
+ * recebe). O código fixo fica nas instruções de acesso da Play Console; aqui só o SHA-256, no mesmo formato de
+ * codigos_email.codigo_hash. A conta só lê: verificar, sugerir, incluir e confirmar respondem 403 "demonstracao".
+ * Não aparece na lista de estações nem no ranking (TEST*).
+ */
+const REP_REVISOR = 'TEST1';
+const REP_REVISOR_EMAIL = 'revisor-play@pt2vhf.com';
+const REP_REVISOR_CODIGO_HASH = '62bf500b5e960881209d757aeaaf5fda64e0b6c0ad32a78556bba23b5c110be7';
+
+function rep_somente_leitura(array $u): void {
+    if ((string)$u['indicativo'] === REP_REVISOR) {
+        rep_erro(403, 'demonstracao', 'Conta de demonstração: a verificação ou sugestão não é gravada. Entre com o seu indicativo para colaborar.');
+    }
+}
+
 /** Usuário do token Bearer, ou erro 401. Aceita os tokens da tabela tokens e o usuarios.token_hash antigo. */
 function rep_usuario(): array {
     $h = (string)($_SERVER['HTTP_AUTHORIZATION'] ?? $_SERVER['REDIRECT_HTTP_AUTHORIZATION'] ?? '');

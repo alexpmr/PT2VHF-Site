@@ -10,6 +10,7 @@ declare(strict_types=1);
 require_once __DIR__ . '/_lib.php';
 rep_metodo('POST');
 $u = rep_usuario();
+rep_somente_leitura($u);
 $in = rep_entrada();
 $v = array();
 foreach (REP_CAMPOS as $campo => $def) {

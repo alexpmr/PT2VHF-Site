@@ -8,6 +8,7 @@ declare(strict_types=1);
 require_once __DIR__ . '/_lib.php';
 rep_metodo('POST');
 $u = rep_usuario();
+rep_somente_leitura($u);
 $in = rep_entrada();
 $hid = (int)($in['historico_id'] ?? 0);
 if (!array_key_exists('concorda', $in)) rep_erro(400, 'concorda', 'Informe concorda: true ou false.');

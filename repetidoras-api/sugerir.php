@@ -11,6 +11,7 @@ declare(strict_types=1);
 require_once __DIR__ . '/_lib.php';
 rep_metodo('POST');
 $u = rep_usuario();
+rep_somente_leitura($u);
 $in = rep_entrada();
 $num = (int)($in['num'] ?? 0);
 $remover = !empty($in['remover']) && $in['remover'] !== 'false';
