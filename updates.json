@@ -299,7 +299,7 @@
           "url": "https://www.pt2vhf.com/downloads/aprs-client/PT2VHF_APRS_Client_Setup_Win7_Legacy_x64_v2.0.10.exe",
           "size": 20722918,
           "sha256": "ca5a88ed6eb91c0740a71960fc9f9d29765b401882664eb1104aaad4fe41aca3",
-          "detail": "Windows 7 SP1 64 bits (edição Legacy): a interface abre numa janela do Chrome, Chromium ou Brave. Windows XP e Windows 7 32 bits não são suportados.",
+          "detail": "Descontinuado: a 2.0.10 é a última versão para Windows 7. Windows 7 SP1 64 bits (edição Legacy): a interface abre numa janela do Chrome, Chromium ou Brave. Windows XP e Windows 7 32 bits não são suportados.",
           "version": "2.0.10"
         },
         {
@@ -311,7 +311,7 @@
           "url": "https://www.pt2vhf.com/downloads/aprs-client/PT2VHF_APRS_Client_Win7_Legacy_Portable_x64_v2.0.10.exe",
           "size": 18927122,
           "sha256": "2f55d7a06c3f711cc8deffe28a20ce72d13fd510337000d6f7f92fe488a43191",
-          "detail": "Windows 7 SP1 64 bits (edição Legacy): a interface abre numa janela do Chrome, Chromium ou Brave. Windows XP e Windows 7 32 bits não são suportados.",
+          "detail": "Descontinuado: a 2.0.10 é a última versão para Windows 7. Windows 7 SP1 64 bits (edição Legacy): a interface abre numa janela do Chrome, Chromium ou Brave. Windows XP e Windows 7 32 bits não são suportados.",
           "version": "2.0.10"
         },
         {
