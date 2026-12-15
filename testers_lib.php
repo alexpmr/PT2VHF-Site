@@ -33,7 +33,7 @@ const PT2VHF_TESTERS_APPS = array(
     // e envie as instruções a eles com testers_export.php (POST send=1, mesma chave).
     'repetidoras' => array('name' => 'PT2VHF Repetidoras', 'package' => 'com.pt2vhf.repetidoras', 'csv' => 'testers-repetidoras.csv',
         'page' => '/repetidoras', 'anchor' => 'testadores', 'apk_over' => false, 'call_required' => true,
-        'instructions' => PT2VHF_REPETIDORAS_PLAY_LIVE, 'instructions_on_signup' => false),
+        'instructions' => PT2VHF_REPETIDORAS_PLAY_LIVE, 'instructions_on_signup' => false, 'received_mail' => false),
     'sat-android' => array('name' => 'PT2VHF Sat Tool for Android', 'package' => 'com.pt2vhf.sattool', 'csv' => 'testers-sat-android.csv',
         'page' => '/sat-tool-android', 'anchor' => 'testadores', 'apk_over' => false,
         'instructions' => PT2VHF_SAT_ANDROID_PLAY_LIVE, 'live_flag' => 'PT2VHF_SAT_ANDROID_PLAY_LIVE'),
@@ -83,7 +83,7 @@ function pt2vhf_testers_mail(array $app, string $email, string $call, string $la
         $body = "Olá$hi,\n\nObrigado por se cadastrar para testar o $name no Google Play.\n\n"
             . "Como participar:\n"
             . "1. Vamos incluir este e-mail na lista de testadores do Google Play (em até 1 dia).\n"
-            . "2. No celular Android, abra o link abaixo e toque em \"Tornar-se testador\":\n   $optin\n"
+            . "2. No celular Android, abra o link abaixo e toque em \"Become a tester\" (a página do Play aparece em inglês):\n   $optin\n"
             . "3. Instale o app pela página da loja:\n   $store\n\n"
             . "Os links funcionam assim que o seu e-mail estiver na lista de testadores.\n" . $apk
             . "Para o app ser publicado, o Google pede que os testadores fiquem no teste por pelo menos 14 dias.\n"
@@ -97,7 +97,7 @@ function pt2vhf_testers_mail(array $app, string $email, string $call, string $la
         $body = "Hola$hi,\n\nGracias por registrarte para probar $name en Google Play.\n\n"
             . "Cómo participar:\n"
             . "1. Incluiremos este correo en la lista de testers de Google Play (en hasta 1 día).\n"
-            . "2. En el teléfono Android, abre el enlace y toca \"Convertirse en tester\":\n   $optin\n"
+            . "2. En el teléfono Android, abre el enlace y toca \"Become a tester\" (la página de Play aparece en inglés):\n   $optin\n"
             . "3. Instala la app desde la página de la tienda:\n   $store\n\n"
             . "Los enlaces funcionan cuando tu correo esté en la lista de testers.\n" . $apk
             . "Para publicar la app, Google pide que los testers permanezcan en la prueba al menos 14 días.\n"
@@ -132,7 +132,8 @@ function pt2vhf_testers_notify_admin(string $product, array $app, string $email,
         . (($app['instructions'] ?? true)
             ? "Incluir na Play Console: {$app['package']} → Testes → Teste fechado → Testadores.\n"
               . (($app['instructions_on_signup'] ?? true) ? ''
-                  : "O inscrito recebeu só a confirmação: depois de incluí-lo, envie as instruções (testers_export.php, POST send=1).\n")
+                  : (($app['received_mail'] ?? true) ? 'O inscrito recebeu só a confirmação' : 'O inscrito ainda não recebeu e-mail')
+                    . ": depois de incluí-lo, envie as instruções (testers_export.php, POST send=1).\n")
             : "O app ainda não está no Google Play: o inscrito recebeu só a confirmação. Ao abrir o teste fechado, inclua os pendentes, mude "
               . ($app['live_flag'] ?? 'PT2VHF_REPETIDORAS_PLAY_LIVE') . " para true e envie as instruções (testers_export.php, POST send=1).\n")
         . "Pendentes deste app: www.pt2vhf.com/testers_export.php?app=$product (com a chave).\n";
