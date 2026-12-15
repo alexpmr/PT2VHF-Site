@@ -33,3 +33,31 @@ jobs:
             foreach (["onda curta", "Prop Tool", "consonante"] as $x) if (pt2vhf_sonde_is_about("outros", $x)) { echo "false hit: $x\n"; exit(4); }
             if (!pt2vhf_sonde_is_about("sonde", "x")) exit(5);
             echo "ok\n";'
+  repetidoras-api:
+    # API do Repetidoras (repetidoras-api) contra um MariaDB de teste.
+    runs-on: ubuntu-latest
+    services:
+      mariadb:
+        image: mariadb:10.11
+        env:
+          MARIADB_DATABASE: rep
+          MARIADB_USER: rep
+          MARIADB_PASSWORD: senha-teste
+          MARIADB_ROOT_PASSWORD: raiz-teste
+        ports: ['3306:3306']
+        options: --health-cmd="healthcheck.sh --connect --innodb_initialized" --health-interval=5s --health-timeout=5s --health-retries=20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: '7.4'
+          extensions: pdo_mysql, mbstring
+      - name: Esquema
+        run: mysql -h 127.0.0.1 -P 3306 -u rep -psenha-teste rep < scripts/fixtures/repetidoras-esquema.sql
+      - name: API
+        env:
+          DB_HOST: 127.0.0.1:3306
+          DB_NAME: rep
+          DB_USER: rep
+          DB_PASSWORD: senha-teste
+        run: php scripts/test_repetidoras_api.php

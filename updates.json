@@ -720,6 +720,14 @@
         }
       ],
       "updateEndpoint": "https://www.pt2vhf.com/update.php?product=cw"
+    },
+    "repetidoras": {
+      "name": "PT2VHF Repetidoras",
+      "version": null,
+      "page": "https://www.pt2vhf.com/repetidoras",
+      "notes": "Distribuído pelo Google Play (teste fechado). O app consulta update.php?product=repetidoras&call=INDICATIVO só para registrar o indicativo do usuário.",
+      "files": [],
+      "updateEndpoint": "https://www.pt2vhf.com/update.php?product=repetidoras"
     }
   }
 }
