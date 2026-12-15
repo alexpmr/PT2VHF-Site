@@ -14,6 +14,10 @@ const PT2VHF_TESTERS_BCC = 'alexpmr@gmail.com';
 // Repetidoras: teste fechado aberto no Google Play desde 14/12/2026. O inscrito recebe só a confirmação; as instruções
 // saem depois que o mantenedor o inclui na Play Console (testers_export.php, POST send=1), pedido do Alex em 15/12/2026.
 const PT2VHF_REPETIDORAS_PLAY_LIVE = true;
+// Sat Tool for Android: o app ainda não está no Google Play. Enquanto for false, o inscrito recebe só a confirmação;
+// ao abrir o teste fechado (pacote com.pt2vhf.sattool), inclua os pendentes na Play Console, mude para true e envie as
+// instruções a eles com testers_export.php?app=sat-android (POST send=1). Daí em diante as instruções saem no cadastro.
+const PT2VHF_SAT_ANDROID_PLAY_LIVE = false;
 const PT2VHF_TESTERS_APPS = array(
     'aprs-android' => array('name' => 'PT2VHF APRS Client', 'package' => 'com.pt2vhf.aprs', 'csv' => 'testers-aprs-android.csv',
         'page' => '/aprs-android', 'anchor' => 'google-play', 'apk_over' => true),
@@ -30,6 +34,9 @@ const PT2VHF_TESTERS_APPS = array(
     'repetidoras' => array('name' => 'PT2VHF Repetidoras', 'package' => 'com.pt2vhf.repetidoras', 'csv' => 'testers-repetidoras.csv',
         'page' => '/repetidoras', 'anchor' => 'testadores', 'apk_over' => false, 'call_required' => true,
         'instructions' => PT2VHF_REPETIDORAS_PLAY_LIVE, 'instructions_on_signup' => false),
+    'sat-android' => array('name' => 'PT2VHF Sat Tool for Android', 'package' => 'com.pt2vhf.sattool', 'csv' => 'testers-sat-android.csv',
+        'page' => '/sat-tool-android', 'anchor' => 'testadores', 'apk_over' => false,
+        'instructions' => PT2VHF_SAT_ANDROID_PLAY_LIVE, 'live_flag' => 'PT2VHF_SAT_ANDROID_PLAY_LIVE'),
 );
 
 /** Confirmação de recebimento, sem links do Play (teste ainda não liberado); com 'apk', inclui o APK provisório. */
@@ -126,7 +133,8 @@ function pt2vhf_testers_notify_admin(string $product, array $app, string $email,
             ? "Incluir na Play Console: {$app['package']} → Testes → Teste fechado → Testadores.\n"
               . (($app['instructions_on_signup'] ?? true) ? ''
                   : "O inscrito recebeu só a confirmação: depois de incluí-lo, envie as instruções (testers_export.php, POST send=1).\n")
-            : "O app ainda não está no Google Play: o inscrito recebeu só a confirmação. Ao abrir o teste fechado, inclua os pendentes, mude PT2VHF_REPETIDORAS_PLAY_LIVE para true e envie as instruções (testers_export.php, POST send=1).\n")
+            : "O app ainda não está no Google Play: o inscrito recebeu só a confirmação. Ao abrir o teste fechado, inclua os pendentes, mude "
+              . ($app['live_flag'] ?? 'PT2VHF_REPETIDORAS_PLAY_LIVE') . " para true e envie as instruções (testers_export.php, POST send=1).\n")
         . "Pendentes deste app: www.pt2vhf.com/testers_export.php?app=$product (com a chave).\n";
     return pt2vhf_send_mail(PT2VHF_TESTERS_BCC, $subject, $body, $email);
 }
