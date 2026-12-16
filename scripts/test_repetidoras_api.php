@@ -301,6 +301,11 @@ try {
     $uc = array_column($rad['por_uf_classe'] ?? array(), null, 'uf');
     check(($uc['SP']['a'] ?? 0) === 1 && ($uc['SP']['b'] ?? 0) === 1 && ($uc['SP']['c'] ?? -1) === 0 && ($uc['SP']['n'] ?? 0) === 2, 'Radioamadores por estado e classe');
     check(strpos(json_encode($r), 'Fulano') === false && strpos(json_encode($r), '123456') === false, 'Estatísticas sem dados pessoais');
+    $af = $r['afericao_por_uf'] ?? array();
+    $comAferidas = array_values(array_filter($af, static function ($u) { return ($u['no_ar'] + $u['fora_do_ar']) > 0; }));
+    check($comAferidas && count($comAferidas[0]['aferidas']) === $comAferidas[0]['no_ar'] + $comAferidas[0]['fora_do_ar']
+        && $comAferidas[0]['ultima'] !== null && $comAferidas[0]['aferidores'] >= 1 && !empty($comAferidas[0]['bandas'])
+        && array_sum(array_column($comAferidas[0]['bandas'], 'n')) === $comAferidas[0]['n'], 'Aferição por estado com detalhes: ' . json_encode($af));
 
     // 7c) cartão do colaborador: só quem está no ranking; nome, classe, cidade, UF e desde quando, sem CPF/Fistel
     $pdo->prepare("INSERT INTO anatel_radioamador (nome_entidade, cpf_cnpj_mascarado, fistel, indicativo, uf_entidade, coer,
