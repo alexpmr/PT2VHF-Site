@@ -74,14 +74,15 @@
     .rp-pilha .val{text-align:right;font-variant-numeric:tabular-nums;color:var(--muted)}
     .rp-grafico.largo{grid-column:1/-1}
     .rp-log{list-style:none;margin:0;padding:0;border-top:1px solid var(--border)}
-    .rp-log li{display:grid;grid-template-columns:150px 104px minmax(0,1fr);gap:12px;padding:10px 4px;border-bottom:1px solid var(--border);font-size:.93rem;line-height:1.5}
+    .rp-log>li{display:grid;grid-template-columns:150px 136px minmax(0,1fr);gap:12px;padding:10px 4px;border-bottom:1px solid var(--border);font-size:.93rem;line-height:1.5}
     .rp-log time{color:var(--muted);font-variant-numeric:tabular-nums;white-space:nowrap}
     .rp-log .tag{display:inline-block;font-size:.78rem;font-weight:700;padding:2px 8px;border-radius:999px;border:1px solid var(--border);white-space:nowrap;align-self:start;justify-self:start}
     .rp-log .tag.app{border-color:var(--accent);color:var(--accent)}
     .rp-log details{margin-top:4px}.rp-log details summary{cursor:pointer;color:var(--muted)}
-    .rp-log details ul{margin:6px 0 0;padding-left:1.2rem;color:var(--muted)}
+    .rp-log details ul{margin:6px 0 0;padding-left:1.2rem;color:var(--muted);list-style:disc}.rp-log details li{padding:2px 0}
+    .rp-log .tag.triagem{border-color:var(--cl-b);color:var(--cl-b)}
     .rp-log .mono{font-family:"JetBrains Mono",monospace;font-size:.88rem}
-    @media(max-width:700px){.rp-log li{grid-template-columns:1fr}}
+    @media(max-width:700px){.rp-log>li{grid-template-columns:1fr}}
     @media(max-width:820px){.rp-hero{grid-template-columns:1fr}.rp-hero figure{max-width:300px;margin:0 auto}}
     @media(max-width:600px){.rp-features{grid-template-columns:1fr}}
     .rp-shots{display:flex;gap:24px;flex-wrap:wrap;justify-content:center}
@@ -319,7 +320,16 @@
         </table></div>
       </div>
     </section>
-    <section class="section" id="changelog" aria-labelledby="changelog-title" hidden>
+    <section class="section stations" id="estacoes" data-stations-product="repetidoras" aria-labelledby="stations-title" hidden>
+      <div class="container">
+        <div class="section-head">
+          <h2 id="stations-title">Estações usando o PT2VHF Repetidoras</h2>
+          <p id="stations-intro">Indicativos cadastrados pelo próprio aplicativo no primeiro uso.</p>
+        </div>
+        <div id="stations-body"></div>
+      </div>
+    </section>
+    <section class="section section-alt" id="changelog" aria-labelledby="changelog-title" hidden>
       <div class="container">
         <div class="section-head">
           <h2 id="changelog-title">Registro de alterações da base</h2>
@@ -332,15 +342,6 @@
         </div>
         <ol class="rp-log" id="changelog-lista" aria-live="polite"></ol>
         <p><button type="button" class="btn btn-primary" id="changelog-mais" hidden>Carregar mais</button></p>
-      </div>
-    </section>
-    <section class="section stations" id="estacoes" data-stations-product="repetidoras" aria-labelledby="stations-title" hidden>
-      <div class="container">
-        <div class="section-head">
-          <h2 id="stations-title">Estações usando o PT2VHF Repetidoras</h2>
-          <p id="stations-intro">Indicativos cadastrados pelo próprio aplicativo no primeiro uso.</p>
-        </div>
-        <div id="stations-body"></div>
       </div>
     </section>
   </main>
@@ -512,7 +513,10 @@
         if (i.itens && i.itens.length) txt += '<details><summary>' + (i.itens.length < i.n ? 'Ver exemplos (' + i.itens.length + ' de ' + fmt.format(i.n) + ')' : 'Ver todas') + '</summary><ul>' +
           i.itens.map(function (e) { return '<li>' + rep(e.repetidora) + mudou(e) + '</li>'; }).join('') + '</ul></details>';
       }
-      var tag = i.origem === 'app' ? '<span class="tag app">App</span>' : '<span class="tag">' + (/triagem|alex/i.test(i.fonte || '') ? 'Triagem' : 'Importação') + '</span>';
+      // Decisão do Alex na triagem: o comentário da carga cita "triagem", "Alex" ou "PT2VHF" (ex.: "triagem do Alex (PT2VHF): manter as duas").
+      var triagem = i.origem !== 'app' && /triagem|\balex\b|pt2vhf/i.test(i.fonte || '');
+      var tag = i.origem === 'app' ? '<span class="tag app">App</span>'
+        : triagem ? '<span class="tag triagem">Triagem (PT2VHF)</span>' : '<span class="tag">Importação</span>';
       return '<li><time datetime="' + esc(i.quando) + '">' + esc(dataFmt.format(new Date(i.quando))) + '</time>' + tag + '<div>' + txt + '</div></li>';
     }
     function carregar() {
