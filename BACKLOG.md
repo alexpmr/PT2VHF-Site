@@ -2,6 +2,14 @@
 
 ## Pendentes
 
+### PENDENTE (15/12/2026) — /repetidoras: ranking de colaboradores só com "Verificações"
+
+- **Pedido do Alex (15/12/2026):** tirar a coluna "Aferições LABRE" da tabela de colaboradores (#colaboradores),
+  somar esses números na coluna "Verificações" e deixar só ela, com a tabela ordenada por verificações.
+- **Onde:** `repetidoras.html` (tabela e cabeçalho) e `repetidoras-api/estatisticas.php` (`colaboradores`: somar
+  `afericoes` em `verificacoes`, ordenar por `verificacoes`; ver se "Contribuições" e "Total" continuam ou saem com
+  o Alex). Ajustar o passo 7 de `scripts/test_repetidoras_api.php`, que hoje separa aferição LABRE e verificação.
+
 ### PENDENTE (15/12/2026) — /repetidoras: "Por classe" dos radioamadores em pizza
 
 - **Pedido do Alex (15/12/2026, com print da seção):** trocar o gráfico "Por classe" de "Radioamadores ativos no
