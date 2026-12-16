@@ -94,12 +94,13 @@ Itens 18 a 20 do backlog (15/12/2026):
   15/12/2026). Visitante: 403 `radioamador`; indicativo inválido: 400 `indicativo`; não achado: 404 `nao_encontrado`;
   mais de 100 consultas da conta em 24 h: 429 `limite` (contadas em `consultas_indicativo`, inclusive as não achadas).
   `cidade`/`uf` e `situacao`/`validade` vêm da estação Fixa quando houver; `situacao` pode ser `null` (a Anatel não informa).
-- `GET radioamadores_log.php[?pagina=1]` (Bearer de **admin**; serve ao app e à página /repetidoras logada) →
-  `{pagina, paginas, por_pagina: 100, total, itens: [{tipo: "novo"|"baixa", indicativo, classe, nome, cidade, uf, carga}]}`,
-  da carga mais nova para a mais antiga: radioamadores (indicativos pessoais) que entraram ou saíram dos dados abertos
-  da Anatel entre uma carga semanal e a seguinte (tabela `radioamadores_eventos`, gravada pelo
-  `scripts/anatel_navegador.js` do alexpmr/repetidoras). Pedido do Alex (16/12/2026), com nome, **só para ele**: quem
-  não é admin recebe `403 admin`. Fora do changelog público; nunca CPF nem Fistel. `Cache-Control: no-store`.
+- `GET log_admin.php?pagina=1[&tipo=radioamador_novo|radioamador_baixa]` (Bearer de **admin**; serve à página
+  /repetidoras logada e ao app; sem token `401 token`, outra conta `403 admin`) → `{pagina, paginas, por_pagina: 100,
+  total, atualizado_em, itens: [{quando, tipo, indicativo, classe, nome, cidade, uf, detalhe, fonte: "Anatel"}]}`, do
+  mais novo para o mais antigo. Parte reservada do log, **só para o Alex** (16/12/2026): radioamadores (indicativos
+  pessoais) que entraram ou saíram dos dados abertos da Anatel entre uma carga semanal e a seguinte (tabela
+  `radioamadores_eventos`, gravada pelo `scripts/anatel_navegador.js` do alexpmr/repetidoras), com o nome do titular.
+  Fora do changelog público; nunca CPF, Fistel ou e-mail. `no-store`, `noindex`.
 - `GET pendentes.php[?num=123]` → `{"pendentes": [{historico_id, num, acao, campo, valor_antigo, valor_novo,
   indicativo, comentario, criado_em, sim, nao, repetidora}]}`: sugestões aguardando confirmação. Público. Em
   `acao: "inclusao"`, `repetidora` é o registro completo da nova (mesmo formato da lista, com `lat`, `lon`, `rx`, `tx`,
