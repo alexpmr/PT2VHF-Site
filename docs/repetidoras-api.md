@@ -126,3 +126,12 @@ atualiza `atualizado_em`, então chega aos apps na próxima sincronização incr
 
 `scripts/test_repetidoras_api.php` roda todo o fluxo contra um MariaDB de teste (job `repetidoras-api` do workflow
 de PHP).
+
+## Backup do banco
+
+`repetidoras-api/backup.php` grava um backup completo (estrutura e dados de todas as tabelas, numa transação
+consistente) em `../pt2vhf-private-data/backups/repetidoras-AAAA-MM-DD-HHMM.sql.gz`, fora do `public_html`.
+Mantém os 14 mais novos. Só roda pela linha de comando; pela web responde 404 (e o `.htaccess` também bloqueia).
+O workflow `backup-repetidoras.yml` roda todo dia às 03:00 de Brasília por SSH (e pode ser disparado à mão).
+Baixar por FTP ou SFTP em `domains/pt2vhf.com/pt2vhf-private-data/backups/`. O arquivo tem os dados pessoais da
+Anatel: não publicar nem anexar em lugar público. Restaurar: `gunzip` e importar no phpMyAdmin.
