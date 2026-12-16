@@ -2,7 +2,7 @@
 
 ## Pendentes
 
-### PENDENTE (16/12/2026) — repetidoras-api: campo "endereço" pelas coordenadas (OSM)
+### FEITO (16/12/2026) — repetidoras-api: campo "endereço" pelas coordenadas (OSM)
 
 - **Pedido do Alex (16/12/2026):** "incluir um campo endereço na repetidora, baseado nas coordenadas, consultando no
   OSM. Não irá substituir a cidade e estado mas dará uma noção mais precisa de onde ela está."
@@ -15,6 +15,8 @@
   endereço para as repetidoras com posição aproximada no centro da cidade (fonte "posição aproximada"), que dariam
   um endereço falso.
 - Lado do app: a thread do app registra a exibição no BACKLOG.md do alexpmr/repetidoras.
+- **Feito:** `repetidoras-api/enderecos.php` + workflow `enderecos-repetidoras.yml` (diário, 03:30 BRT); campo
+  `endereco` em todo objeto repetidora (docs/repetidoras-api.md).
 
 ### FEITO (16/12/2026) — repetidoras-api: quem incluiu não afere nem confirma (contraprova)
 
