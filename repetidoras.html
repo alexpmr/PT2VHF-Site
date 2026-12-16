@@ -600,6 +600,7 @@
         .then(function (d) {
           if (d._s === 401) { guardar(''); tela('entrar'); msg('Sessão expirada. Entre de novo.'); return; }
           if (d._s === 403) { tela('fechado'); msg('Esta parte é só para o administrador.'); return; }
+          if (d._s === 200 && d.total === 0 && !d.atualizado_em) { tela('area'); lista.innerHTML = ''; mais.hidden = true; msg('Ainda sem dados: a primeira carga semanal da Anatel é na segunda, à 0h.'); return; }
           if (d._s !== 200 || !d.itens) { tela('area'); msg('A parte reservada ainda não está disponível no servidor.'); return; }
           tela('area'); msg('');
           pagina = d.pagina;
@@ -607,7 +608,8 @@
           mais.hidden = pagina >= d.paginas;
         }).catch(function () { msg('Não deu para carregar. Tente de novo.'); });
     }
-    $('admin-tipos').innerHTML = [['', 'Tudo']].concat(Object.keys(TIPOS).map(function (k) { return [k, TIPOS[k]]; })).map(function (t) {
+    // Filtros que o log_admin.php aceita hoje (repetidoras seguem no registro público).
+    $('admin-tipos').innerHTML = [['', 'Tudo'], ['radioamador_novo', TIPOS.radioamador_novo], ['radioamador_baixa', TIPOS.radioamador_baixa]].map(function (t) {
       return '<button type="button" data-tipo="' + t[0] + '" aria-pressed="' + (t[0] === '') + '">' + t[1] + '</button>';
     }).join('');
     $('admin-tipos').addEventListener('click', function (e) {
