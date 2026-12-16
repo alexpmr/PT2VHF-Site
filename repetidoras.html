@@ -52,6 +52,36 @@
     .rp-barras li:hover .barra{background:var(--accent-strong)}.rp-barras .val{text-align:right;font-variant-numeric:tabular-nums;color:var(--muted)}
     .rp-ranking{width:100%;border-collapse:collapse}.rp-ranking th,.rp-ranking td{text-align:left;padding:9px 12px;border-bottom:1px solid var(--border)}
     .rp-ranking td.n,.rp-ranking th.n{text-align:right;font-variant-numeric:tabular-nums}
+    /* Cores das classes (paleta categórica validada: azul, laranja, verde-água; "não informada" em cinza). */
+    .repetidoras-page{--cl-a:#257de0;--cl-b:#f47230;--cl-c:#00b894;--cl-x:#9aa6b6}
+    @media(prefers-color-scheme:dark){.repetidoras-page{--cl-a:#338ced;--cl-b:#e76624;--cl-c:#00a888;--cl-x:#5d6b80}}
+    .rp-pizza{display:flex;gap:18px;align-items:center;flex-wrap:wrap}
+    .rp-pizza svg{flex:0 0 150px;width:150px;height:150px}
+    .rp-pizza path{stroke:var(--surface);stroke-width:2}.rp-pizza path:hover{opacity:.85}
+    .rp-legenda{list-style:none;margin:0;padding:0;display:grid;gap:8px;font-size:.95rem}
+    .rp-legenda li{display:grid;grid-template-columns:12px auto;gap:8px;align-items:baseline}
+    .rp-legenda i,.rp-cores i{display:inline-block;width:12px;height:12px;border-radius:3px}
+    .rp-legenda b{font-variant-numeric:tabular-nums}.rp-legenda small{color:var(--muted);font-variant-numeric:tabular-nums}
+    .rp-cores{display:flex;gap:14px;flex-wrap:wrap;margin:0 0 10px;font-size:.9rem;color:var(--muted)}
+    .rp-cores span{display:inline-flex;gap:6px;align-items:center}
+    .rp-ordem{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 12px}
+    .rp-ordem button{font:inherit;font-size:.85rem;padding:5px 12px;border-radius:999px;border:1px solid var(--border);background:transparent;color:var(--text);cursor:pointer}
+    .rp-ordem button[aria-pressed=true]{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+    .rp-pilha{list-style:none;margin:0;padding:0;display:grid;gap:5px}
+    .rp-pilha li{display:grid;grid-template-columns:34px minmax(0,1fr) 64px;align-items:center;gap:8px;font-size:.9rem}
+    .rp-pilha .trilho{display:flex;height:14px;gap:2px}.rp-pilha .trilho span{display:block;height:14px;min-width:2px}
+    .rp-pilha .trilho span:last-child{border-radius:0 4px 4px 0}
+    .rp-pilha .val{text-align:right;font-variant-numeric:tabular-nums;color:var(--muted)}
+    .rp-grafico.largo{grid-column:1/-1}
+    .rp-log{list-style:none;margin:0;padding:0;border-top:1px solid var(--border)}
+    .rp-log li{display:grid;grid-template-columns:150px 104px minmax(0,1fr);gap:12px;padding:10px 4px;border-bottom:1px solid var(--border);font-size:.93rem;line-height:1.5}
+    .rp-log time{color:var(--muted);font-variant-numeric:tabular-nums;white-space:nowrap}
+    .rp-log .tag{display:inline-block;font-size:.78rem;font-weight:700;padding:2px 8px;border-radius:999px;border:1px solid var(--border);white-space:nowrap;align-self:start;justify-self:start}
+    .rp-log .tag.app{border-color:var(--accent);color:var(--accent)}
+    .rp-log details{margin-top:4px}.rp-log details summary{cursor:pointer;color:var(--muted)}
+    .rp-log details ul{margin:6px 0 0;padding-left:1.2rem;color:var(--muted)}
+    .rp-log .mono{font-family:"JetBrains Mono",monospace;font-size:.88rem}
+    @media(max-width:700px){.rp-log li{grid-template-columns:1fr}}
     @media(max-width:820px){.rp-hero{grid-template-columns:1fr}.rp-hero figure{max-width:300px;margin:0 auto}}
     @media(max-width:600px){.rp-features{grid-template-columns:1fr}}
     .rp-shots{display:flex;gap:24px;flex-wrap:wrap;justify-content:center}
@@ -199,14 +229,19 @@
             <p>Shift +600 kHz · 2 m<br>12,4 km · rumo NE · ilustrativo</p>
           </div>
           <article class="rp-card"><h3>Mais perto de você</h3><p>Lista das repetidoras ordenada pela distância até a sua posição, com o rumo (N, NE, L…) para apontar a antena.</p></article>
-          <article class="rp-card"><h3>Busca e filtros</h3><p>Procure por indicativo, cidade ou frequência (147.3 ou 439,1) e filtre por banda, de 10 m a 23 cm, estado, raio de 10 a 500 km e ligação via satélite. Sem filtro, mostra todas.</p></article>
+          <article class="rp-card"><h3>Busca e filtros</h3><p>Procure por indicativo, cidade ou frequência (147.3 ou 439,1) e filtre por banda, de 10 m a 23 cm, modo (FM, D-STAR, DMR, C4FM), situação, estado, raio de 10 a 500 km e ligação via satélite. Sem filtro, mostra todas.</p></article>
           <article class="rp-card"><h3>Tudo para programar o rádio</h3><p>Frequência de escuta e de transmissão, shift, potência, altura da antena, altitude, coordenadas e locator. Copie a frequência com um toque.</p></article>
           <article class="rp-card"><h3>Mapa</h3><p>As repetidoras do filtro atual e a sua posição no mapa do OpenStreetMap. Abra qualquer uma no seu app de mapas ou compartilhe.</p></article>
-          <article class="rp-card"><h3>Funciona sem internet</h3><p>A base de repetidoras vai dentro do app, então a lista e a busca funcionam na estrada e no meio do mato. Só o mapa precisa de internet.</p></article>
-          <article class="rp-card"><h3>Base do Brasil inteiro</h3><p>Mais de 1.200 repetidoras cadastradas na Anatel, de todos os estados, com coordenadas conferidas e erros da planilha corrigidos.</p></article>
-          <article class="rp-card"><h3>Em breve: está no ar?</h3><p>Os radioamadores poderão indicar se a repetidora está funcionando e sugerir correções, para a base ficar sempre em dia.</p></article>
+          <article class="rp-card"><h3>Base colaborativa do Brasil inteiro</h3><p>Mais de 1.300 repetidoras da Anatel, da LABRE-DF e do dstar.com.br, de todos os estados. O app baixa a base no primeiro uso e sincroniza sozinho: depois, a lista e a busca funcionam sem internet.</p></article>
+          <article class="rp-card"><h3>Está no ar?</h3><p>Marque se a repetidora está no ar ou fora do ar, com uma observação. A aferição chega a todos os apps em minutos, e as fora do ar aparecem esmaecidas.</p></article>
+          <article class="rp-card"><h3>Correções e repetidoras novas</h3><p>Sugira a frequência, o tom ou o modo certos, ou inclua uma repetidora que falta. A mudança entra com a confirmação de outros colegas e fica no histórico, com o indicativo de quem fez.</p></article>
+          <article class="rp-card"><h3>Selo de confiança e licença</h3><p>Cada repetidora mostra um selo com as aferições recentes e avisa quando a licença está vencida na Anatel. As licenciadas na última semana aparecem como "Nova".</p></article>
+          <article class="rp-card"><h3>Consulta de indicativos</h3><p>Procure um indicativo e veja o nome, a cidade, a classe e a validade da licença, com os dados abertos da Anatel.</p></article>
+          <article class="rp-card"><h3>Bússola e rumo</h3><p>Setas na lista e uma bússola no detalhe apontam para a repetidora, pelo GPS em movimento ou pela bússola do celular parado.</p></article>
+          <article class="rp-card"><h3>Para quem não é radioamador</h3><p>Escolha "Não sou radioamador" e use o app só com o e-mail, para consultar a base. Aferir e sugerir ficam com os radioamadores licenciados.</p></article>
+          <article class="rp-card"><h3>Sempre atualizado</h3><p>O app avisa quando sai versão nova no Google Play, com um botão que abre a loja.</p></article>
         </div>
-        <p class="rp-credit">Dados das repetidoras: Anatel, com complementos de colegas radioamadores. Mapa: © OpenStreetMap contributors.</p>
+        <p class="rp-credit">Dados das repetidoras: Anatel (dados abertos), LABRE-DF e dstar.com.br, com complementos e aferições de colegas radioamadores. Veja tudo o que mudou no <a href="#changelog">registro de alterações</a>. Mapa: © OpenStreetMap contributors.</p>
       </div>
     </section>
 
@@ -276,12 +311,27 @@
       <div class="container">
         <div class="section-head">
           <h2 id="colaboradores-title">Colaboradores mais ativos</h2>
-          <p>Quem mais afere e atualiza a base: aferições da LABRE-DF, verificações "no ar" ou "fora do ar" feitas pelo app e inclusões ou ajustes aprovados.</p>
+          <p>Quem mais afere e atualiza a base, em ordem de total: verificações "no ar" ou "fora do ar" (pelo app e as aferições da LABRE-DF) e inclusões ou ajustes aprovados.</p>
         </div>
         <div class="table-wrap"><table class="rp-ranking">
-          <thead><tr><th>#</th><th>Indicativo</th><th class="n">Aferições LABRE</th><th class="n">Verificações</th><th class="n">Inclusões e ajustes</th><th class="n">Total</th></tr></thead>
+          <thead><tr><th>#</th><th>Indicativo</th><th class="n">Verificações</th><th class="n">Inclusões e ajustes</th><th class="n">Total</th></tr></thead>
           <tbody id="colaboradores-corpo"></tbody>
         </table></div>
+      </div>
+    </section>
+    <section class="section" id="changelog" aria-labelledby="changelog-title" hidden>
+      <div class="container">
+        <div class="section-head">
+          <h2 id="changelog-title">Registro de alterações da base</h2>
+          <p>Tudo o que mudou nas repetidoras, do mais novo para o mais antigo: aferições e correções feitas pelo app, importações das fontes (Anatel, LABRE-DF, dstar.com.br) e decisões da triagem. Mostra as últimas 500 alterações.</p>
+        </div>
+        <div class="rp-ordem" role="group" aria-label="Mostrar">
+          <button type="button" data-origem="" aria-pressed="true">Tudo</button>
+          <button type="button" data-origem="app" aria-pressed="false">Pelo app</button>
+          <button type="button" data-origem="importacao" aria-pressed="false">Importações e triagem</button>
+        </div>
+        <ol class="rp-log" id="changelog-lista" aria-live="polite"></ol>
+        <p><button type="button" class="btn btn-primary" id="changelog-mais" hidden>Carregar mais</button></p>
       </div>
     </section>
     <section class="section stations" id="estacoes" data-stations-product="repetidoras" aria-labelledby="stations-title" hidden>
@@ -336,6 +386,52 @@
           (i.n * 100 / max).toFixed(1) + '%"></span></span><span class="val">' + fmt.format(i.n) + '</span></li>';
       }).join('') + '</ul></div>';
     }
+    var CORES = { 'Classe A': 'var(--cl-a)', 'Classe B': 'var(--cl-b)', 'Classe C': 'var(--cl-c)' };
+    function pct(n, total) { return String(total ? Math.round(n * 1000 / total) / 10 : 0).replace('.', ',') + '%'; }
+    // Pizza "Por classe" (backlog 15/12/2026): fatias com 2px de folga, legenda com número absoluto e %.
+    function pizza(titulo, itens, total) {
+      var soma = itens.reduce(function (t, i) { return t + i.n; }, 0) || 1, ang = -Math.PI / 2, svg = '';
+      itens.forEach(function (i) {
+        var a = i.n / soma * Math.PI * 2, x1 = 75 + 72 * Math.cos(ang), y1 = 75 + 72 * Math.sin(ang);
+        ang += a;
+        var x2 = 75 + 72 * Math.cos(ang), y2 = 75 + 72 * Math.sin(ang);
+        var d = a >= Math.PI * 2 - 1e-6 ? 'M75 3a72 72 0 1 1 0 144a72 72 0 1 1 0-144z'
+          : 'M75 75L' + x1.toFixed(2) + ' ' + y1.toFixed(2) + 'A72 72 0 ' + (a > Math.PI ? 1 : 0) + ' 1 ' + x2.toFixed(2) + ' ' + y2.toFixed(2) + 'z';
+        svg += '<path d="' + d + '" style="fill:' + (CORES[i.rotulo] || 'var(--cl-x)') + '"><title>' +
+          esc(i.rotulo + ': ' + fmt.format(i.n) + ' radioamadores (' + pct(i.n, total) + ')') + '</title></path>';
+      });
+      return '<div class="rp-grafico"><h3>' + esc(titulo) + '</h3><div class="rp-pizza"><svg viewBox="0 0 150 150" role="img" aria-label="' +
+        esc(titulo + ': ' + itens.map(function (i) { return i.rotulo + ' ' + fmt.format(i.n) + ' (' + pct(i.n, total) + ')'; }).join(', ')) + '">' + svg +
+        '</svg><ul class="rp-legenda">' + itens.map(function (i) {
+          return '<li><i style="background:' + (CORES[i.rotulo] || 'var(--cl-x)') + '"></i><span>' + esc(i.rotulo) + '<br><b>' + fmt.format(i.n) +
+            '</b> <small>' + pct(i.n, total) + '</small></span></li>';
+        }).join('') + '</ul></div></div>';
+    }
+    // Estado × classe (backlog 15/12/2026): barras empilhadas por UF, ordenáveis pelo total ou por uma classe.
+    function ufClasse(lista, chave) {
+      var el = document.getElementById('uf-classe');
+      if (!el) return;
+      var ord = lista.slice().sort(function (x, y) { return y[chave] - x[chave] || y.n - x.n; });
+      var max = ord.reduce(function (m, u) { return Math.max(m, chave === 'n' ? u.n : u[chave]); }, 1);
+      var rot = { n: 'Total', a: 'Classe A', b: 'Classe B', c: 'Classe C' };
+      var partes = chave === 'n' ? ['a', 'b', 'c'] : [chave];
+      el.innerHTML = '<h3>Por estado e classe</h3><div class="rp-ordem" role="group" aria-label="Ordenar por">' +
+        ['n', 'a', 'b', 'c'].map(function (k) {
+          return '<button type="button" data-k="' + k + '" aria-pressed="' + (k === chave) + '">' + (k === 'n' ? 'Total' : rot[k]) + '</button>';
+        }).join('') + '</div><p class="rp-cores">' + ['a', 'b', 'c'].map(function (k) {
+          return '<span><i style="background:var(--cl-' + k + ')"></i>' + rot[k] + '</span>';
+        }).join('') + '</p><ul class="rp-pilha">' + ord.map(function (u) {
+          var v = chave === 'n' ? u.n : u[chave];
+          var dica = u.uf + ': ' + fmt.format(u.n) + ' radioamadores, A ' + fmt.format(u.a) + ' (' + pct(u.a, u.n) + '), B ' + fmt.format(u.b) +
+            ' (' + pct(u.b, u.n) + '), C ' + fmt.format(u.c) + ' (' + pct(u.c, u.n) + ')';
+          return '<li title="' + esc(dica) + '"><span class="mono">' + esc(u.uf) + '</span><span class="trilho">' + partes.map(function (k) {
+            return u[k] ? '<span style="width:' + (u[k] * 100 / max).toFixed(2) + '%;background:var(--cl-' + k + ')"></span>' : '';
+          }).join('') + '</span><span class="val">' + fmt.format(v) + '</span></li>';
+        }).join('') + '</ul>';
+      el.querySelectorAll('button[data-k]').forEach(function (b) {
+        b.addEventListener('click', function () { ufClasse(lista, b.getAttribute('data-k')); });
+      });
+    }
     fetch('/repetidoras-api/estatisticas.php', { cache: 'no-cache' }).then(function (r) { return r.ok ? r.json() : null; }).then(function (d) {
       if (!d || typeof d.total !== 'number') return;
       var s = d.situacao || {};
@@ -359,7 +455,9 @@
           return [c.rotulo, c.n];
         })).map(function (c) { return '<div><b>' + fmt.format(c[1] || 0) + '</b><span>' + esc(c[0]) + '</span></div>'; }).join('');
         document.getElementById('radioamadores-graficos').innerHTML =
-          barras('Por classe', classes, ra.total, 'radioamadores') + barras('Por estado', ra.por_uf || [], ra.total, 'radioamadores');
+          pizza('Por classe', classes.filter(function (c) { return c.rotulo !== 'Não informada' || c.n * 1000 >= ra.total; }), ra.total) + barras('Por estado', ra.por_uf || [], ra.total, 'radioamadores') +
+          (ra.por_uf_classe && ra.por_uf_classe.length ? '<div class="rp-grafico largo" id="uf-classe"></div>' : '');
+        if (ra.por_uf_classe && ra.por_uf_classe.length) ufClasse(ra.por_uf_classe, 'n');
         if (ra.atualizado_em) {
           var p = String(ra.atualizado_em).split('-');
           if (p.length === 3) document.getElementById('radioamadores-intro').textContent +=
@@ -370,13 +468,71 @@
       var col = d.colaboradores || [];
       if (col.length) {
         document.getElementById('colaboradores-corpo').innerHTML = col.map(function (c, i) {
-          return '<tr><td>' + (i + 1) + '</td><td class="mono">' + esc(c.indicativo) + '</td><td class="n">' + fmt.format(c.afericoes) +
-            '</td><td class="n">' + fmt.format(c.verificacoes) + '</td><td class="n">' + fmt.format(c.contribuicoes) +
+          return '<tr><td>' + (i + 1) + '</td><td class="mono">' + esc(c.indicativo) + '</td><td class="n">' + fmt.format(c.verificacoes) + '</td><td class="n">' + fmt.format(c.contribuicoes) +
             '</td><td class="n"><strong>' + fmt.format(c.total) + '</strong></td></tr>';
         }).join('');
         document.getElementById('colaboradores').hidden = false;
       }
     }).catch(function () {});
+  })();
+  </script>
+  <script>
+  // Registro de alterações (repetidoras-api/changelog.php: últimas 500, 50 por página).
+  (function () {
+    if (!window.fetch) return;
+    var lista = document.getElementById('changelog-lista'), mais = document.getElementById('changelog-mais');
+    var fmt = new Intl.NumberFormat('pt-BR', { maximumFractionDigits: 4 }), origem = '', pagina = 0, paginas = 1;
+    var dataFmt = new Intl.DateTimeFormat('pt-BR', { day: '2-digit', month: '2-digit', year: 'numeric', hour: '2-digit', minute: '2-digit', timeZone: 'America/Sao_Paulo' });
+    var CAMPOS = { tx_estacao: 'escuta', rx_estacao: 'transmissão', tom_tx: 'tom', tom_rx: 'tom da repetidora', dcs: 'DCS', modo: 'modo',
+      lat: 'latitude', lon: 'longitude', cidade: 'cidade', uf: 'UF', indicativo: 'indicativo', observacao: 'observação', situacao: 'situação',
+      potencia_w: 'potência', altura_m: 'altura', altitude_m: 'altitude' };
+    var ACOES = { inclusao: 'incluiu', ajuste: 'ajustou', remocao: 'removeu', restauracao: 'restaurou' };
+    var ESTADO = { pendente: ' (aguardando confirmação)', rejeitada: ' (rejeitada)', aplicada: '' };
+    function esc(t) { return String(t == null ? '' : t).replace(/[&<>"]/g, function (c) { return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); }
+    function rep(r) { return r ? '<span class="mono">' + esc(r.indicativo) + '</span> ' + esc(fmt.format(r.tx)) + ' MHz, ' + esc(r.cidade) + '/' + esc(r.uf) : 'repetidora removida'; }
+    function mudou(i) {
+      var c = CAMPOS[i.campo] || i.campo || '';
+      if (!c) return '';
+      return ' ' + esc(c) + (i.valor_antigo != null && i.valor_antigo !== '' ? ': ' + esc(i.valor_antigo) + ' → ' : ' → ') + esc(i.valor_novo == null ? '' : i.valor_novo);
+    }
+    function linha(i) {
+      var txt;
+      if (i.origem === 'app') {
+        txt = '<span class="mono">' + esc(i.indicativo) + '</span> ' + (i.tipo === 'verificacao'
+          ? 'aferiu ' + rep(i.repetidora) + ': <strong>' + (i.resultado === 'no_ar' ? 'no ar' : 'fora do ar') + '</strong>'
+          : (ACOES[i.tipo] || esc(i.tipo)) + ' ' + rep(i.repetidora) + mudou(i) + (ESTADO[i.estado] || ''));
+        if (i.comentario) txt += '<br><small>“' + esc(i.comentario) + '”</small>';
+      } else if (i.tipo === 'afericao') {
+        txt = 'Aferições da <strong>LABRE-DF</strong>: ' + fmt.format(i.n) + ' em ' + fmt.format(i.repetidoras) + ' repetidoras (' + fmt.format(i.no_ar) + ' no ar)';
+        if (i.aferidores && i.aferidores.length) txt += '<br><small>Aferidores: ' + i.aferidores.map(function (a) { return esc(a.indicativo) + ' (' + a.n + ')'; }).join(', ') + '</small>';
+      } else {
+        var acao = { inclusao: 'inclusões', ajuste: 'ajustes', remocao: 'remoções', restauracao: 'restaurações' }[i.tipo] || esc(i.tipo);
+        txt = '<strong>' + esc(i.fonte.charAt(0).toUpperCase() + i.fonte.slice(1)) + '</strong>: ' + fmt.format(i.n) + ' ' + acao +
+          (i.repetidoras && i.repetidoras !== i.n ? ' em ' + fmt.format(i.repetidoras) + ' repetidoras' : '');
+        if (i.itens && i.itens.length) txt += '<details><summary>' + (i.itens.length < i.n ? 'Ver exemplos (' + i.itens.length + ' de ' + fmt.format(i.n) + ')' : 'Ver todas') + '</summary><ul>' +
+          i.itens.map(function (e) { return '<li>' + rep(e.repetidora) + mudou(e) + '</li>'; }).join('') + '</ul></details>';
+      }
+      var tag = i.origem === 'app' ? '<span class="tag app">App</span>' : '<span class="tag">' + (/triagem|alex/i.test(i.fonte || '') ? 'Triagem' : 'Importação') + '</span>';
+      return '<li><time datetime="' + esc(i.quando) + '">' + esc(dataFmt.format(new Date(i.quando))) + '</time>' + tag + '<div>' + txt + '</div></li>';
+    }
+    function carregar() {
+      fetch('/repetidoras-api/changelog.php?pagina=' + (pagina + 1) + (origem ? '&origem=' + origem : ''), { cache: 'no-cache' })
+        .then(function (r) { return r.ok ? r.json() : null; }).then(function (d) {
+          if (!d || !d.itens) return;
+          pagina = d.pagina; paginas = d.paginas;
+          lista.insertAdjacentHTML('beforeend', d.itens.map(linha).join('') || (pagina === 1 ? '<li><span></span><span></span><div>Nada por aqui ainda.</div></li>' : ''));
+          mais.hidden = pagina >= paginas;
+          document.getElementById('changelog').hidden = false;
+        }).catch(function () {});
+    }
+    mais.addEventListener('click', carregar);
+    document.querySelectorAll('#changelog button[data-origem]').forEach(function (b) {
+      b.addEventListener('click', function () {
+        document.querySelectorAll('#changelog button[data-origem]').forEach(function (o) { o.setAttribute('aria-pressed', String(o === b)); });
+        origem = b.getAttribute('data-origem'); pagina = 0; lista.innerHTML = ''; carregar();
+      });
+    });
+    carregar();
   })();
   </script>
   <script src="/assets/js/locales/pt.js?v=20261124-win7"></script>
