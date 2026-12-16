@@ -89,6 +89,16 @@
     .rp-shots figure{margin:0;flex:0 1 260px;text-align:center}
     .rp-shots img{width:100%;height:auto;border-radius:18px;border:1px solid var(--border);box-shadow:0 8px 24px rgba(0,0,0,.35)}
     .rp-shots figcaption{margin-top:10px;color:var(--muted);font-size:.92rem}
+    .rp-colab{font:inherit;font-family:var(--font-mono,ui-monospace,monospace);background:none;border:0;padding:2px 0;color:var(--accent);cursor:pointer;text-decoration:underline dotted;text-underline-offset:3px}
+    .rp-colab:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:4px}
+    .rp-pop{position:fixed;z-index:60;max-width:300px;min-width:220px;background:var(--surface);color:var(--text);border:1px solid var(--border);border-radius:var(--radius,12px);box-shadow:0 8px 28px rgba(0,0,0,.22);padding:12px 14px;font-size:.92rem;line-height:1.45}
+    .rp-pop[hidden]{display:none!important}
+    .rp-pop .cab{display:flex;align-items:baseline;gap:8px;margin-bottom:4px}
+    .rp-pop .cab strong{font-family:var(--font-mono,ui-monospace,monospace);font-size:1.05rem}
+    .rp-pop .cl{font-size:.78rem;padding:1px 7px;border-radius:999px;border:1px solid var(--border);color:var(--muted)}
+    .rp-pop dl{display:grid;grid-template-columns:auto 1fr;gap:2px 10px;margin:6px 0 0}
+    .rp-pop dt{color:var(--muted)}.rp-pop dd{margin:0}
+    .rp-pop .fonte{margin:8px 0 0;font-size:.8rem;color:var(--muted)}
   </style>
 </head>
 <body class="speed-page repetidoras-page" data-own-title>
@@ -318,6 +328,8 @@
           <thead><tr><th>#</th><th>Indicativo</th><th class="n">Verificações</th><th class="n">Inclusões e ajustes</th><th class="n">Total</th></tr></thead>
           <tbody id="colaboradores-corpo"></tbody>
         </table></div>
+        <p class="rp-nota">Passe o mouse ou toque no indicativo para ver os dados públicos da Anatel.</p>
+        <div class="rp-pop" id="colab-pop" role="dialog" aria-live="polite" hidden></div>
       </div>
     </section>
     <section class="section stations" id="estacoes" data-stations-product="repetidoras" aria-labelledby="stations-title" hidden>
@@ -469,12 +481,73 @@
       var col = d.colaboradores || [];
       if (col.length) {
         document.getElementById('colaboradores-corpo').innerHTML = col.map(function (c, i) {
-          return '<tr><td>' + (i + 1) + '</td><td class="mono">' + esc(c.indicativo) + '</td><td class="n">' + fmt.format(c.verificacoes) + '</td><td class="n">' + fmt.format(c.contribuicoes) +
+          return '<tr><td>' + (i + 1) + '</td><td><button type="button" class="rp-colab" data-call="' + esc(c.indicativo) + '" aria-haspopup="dialog">' + esc(c.indicativo) + '</button></td><td class="n">' + fmt.format(c.verificacoes) + '</td><td class="n">' + fmt.format(c.contribuicoes) +
             '</td><td class="n"><strong>' + fmt.format(c.total) + '</strong></td></tr>';
         }).join('');
         document.getElementById('colaboradores').hidden = false;
       }
     }).catch(function () {});
+  })();
+  </script>
+  <script>
+  // Cartão do colaborador (repetidoras-api/colaborador.php): dados da Anatel buscados só quando o popup abre.
+  (function () {
+    var pop = document.getElementById('colab-pop'), corpo = document.getElementById('colaboradores-corpo');
+    if (!pop || !corpo || !window.fetch) return;
+    var cache = {}, atual = null, fechar = null, fixo = false;
+    function esc(t) { return String(t).replace(/[&<>"]/g, function (c) { return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); }
+    function data(v) { var p = String(v || '').slice(0, 10).split('-'); return p.length === 3 ? p[2] + '/' + p[1] + '/' + p[0] : null; }
+    function linha(rot, v) { return v ? '<dt>' + rot + '</dt><dd>' + esc(v) + '</dd>' : ''; }
+    function montar(call, d) {
+      if (!d) return '<div class="cab"><strong>' + esc(call) + '</strong></div><p class="fonte">Não foi possível carregar agora.</p>';
+      if (d.carregando) return '<div class="cab"><strong>' + esc(call) + '</strong></div><p class="fonte">Carregando…</p>';
+      var h = '<div class="cab"><strong>' + esc(d.indicativo) + '</strong>' + (d.classe ? '<span class="cl">Classe ' + esc(d.classe) + '</span>' : '') + '</div>';
+      if (!d.nome && !d.desde && !d.cidade) return h + '<p class="fonte">Não encontrado nos dados abertos da Anatel.</p>';
+      var lugar = [d.cidade, d.uf].filter(Boolean).join(' / ');
+      h += '<dl>' + linha('Nome', d.nome) + linha('Cidade', lugar) + linha('Na Anatel desde', data(d.desde)) +
+        linha('Último licenciamento', data(d.ultimo_licenciamento)) + linha('Licença', d.situacao) + '</dl>';
+      return h + '<p class="fonte">Fonte: Anatel (dados abertos' + (d.atualizado_em ? ', ' + data(d.atualizado_em) : '') + ')</p>';
+    }
+    function posicionar(btn) {
+      var r = btn.getBoundingClientRect(), w = pop.offsetWidth, h = pop.offsetHeight;
+      var x = Math.min(Math.max(8, r.left), window.innerWidth - w - 8);
+      var y = r.bottom + 6 + h > window.innerHeight - 8 ? r.top - h - 6 : r.bottom + 6;
+      pop.style.left = x + 'px'; pop.style.top = Math.max(8, y) + 'px';
+    }
+    function mostrar(btn) {
+      clearTimeout(fechar);
+      var call = btn.getAttribute('data-call');
+      atual = btn;
+      pop.innerHTML = montar(call, cache[call] || { carregando: true });
+      pop.hidden = false; posicionar(btn);
+      btn.setAttribute('aria-expanded', 'true');
+      if (cache[call]) return;
+      cache[call] = { carregando: true };
+      fetch('/repetidoras-api/colaborador.php?indicativo=' + encodeURIComponent(call)).then(function (r) { return r.ok ? r.json() : null; })
+        .catch(function () { return null; }).then(function (d) {
+          if (d) cache[call] = d; else delete cache[call];
+          if (atual === btn && !pop.hidden) { pop.innerHTML = montar(call, d); posicionar(btn); }
+        });
+    }
+    function esconder() {
+      if (atual) atual.setAttribute('aria-expanded', 'false');
+      pop.hidden = true; atual = null; fixo = false;
+    }
+    function depois() { if (!fixo) fechar = setTimeout(esconder, 200); }
+    corpo.addEventListener('mouseover', function (e) { var b = e.target.closest('.rp-colab'); if (b && b !== atual) { fixo = false; mostrar(b); } });
+    corpo.addEventListener('mouseout', function (e) { if (e.target.closest('.rp-colab')) depois(); });
+    corpo.addEventListener('focusin', function (e) { var b = e.target.closest('.rp-colab'); if (b) mostrar(b); });
+    corpo.addEventListener('focusout', function (e) { if (e.target.closest('.rp-colab')) depois(); });
+    corpo.addEventListener('click', function (e) {
+      var b = e.target.closest('.rp-colab'); if (!b) return;
+      if (atual === b && fixo) { esconder(); return; }
+      mostrar(b); fixo = true; // no toque (celular) o cartão fica aberto até tocar fora
+    });
+    pop.addEventListener('mouseover', function () { clearTimeout(fechar); });
+    pop.addEventListener('mouseout', depois);
+    document.addEventListener('click', function (e) { if (!pop.hidden && !e.target.closest('.rp-colab') && !pop.contains(e.target)) esconder(); });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !pop.hidden) { var b = atual; esconder(); if (b) b.focus(); } });
+    window.addEventListener('scroll', function () { if (!pop.hidden && atual) posicionar(atual); }, { passive: true });
   })();
   </script>
   <script>

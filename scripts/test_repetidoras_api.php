@@ -301,6 +301,24 @@ try {
     $uc = array_column($rad['por_uf_classe'] ?? array(), null, 'uf');
     check(($uc['SP']['a'] ?? 0) === 1 && ($uc['SP']['b'] ?? 0) === 1 && ($uc['SP']['c'] ?? -1) === 0 && ($uc['SP']['n'] ?? 0) === 2, 'Radioamadores por estado e classe');
     check(strpos(json_encode($r), 'Fulano') === false && strpos(json_encode($r), '123456') === false, 'Estatísticas sem dados pessoais');
+
+    // 7c) cartão do colaborador: só quem está no ranking; nome, classe, cidade, UF e desde quando, sem CPF/Fistel
+    $pdo->prepare("INSERT INTO anatel_radioamador (nome_entidade, cpf_cnpj_mascarado, fistel, indicativo, uf_entidade, coer,
+        tipo_estacao, municipio_estacao, uf_estacao, primeiro_licenciamento, ultimo_licenciamento, validade, status_validade, atualizado_em)
+        VALUES ('Beltrano Colaborador', '***654321**', '99887766554', ?, 'DF', ?, ?, 'Brasília', 'DF', ?, ?, '2030-01-01', 'Ativa', CURDATE())")
+        ->execute(array($A, 'Classe B', 'Fixa', '2001-05-10', '2021-05-10'));
+    $pdo->prepare("INSERT INTO anatel_radioamador (nome_entidade, indicativo, coer, tipo_estacao, primeiro_licenciamento, status_validade, atualizado_em)
+        VALUES ('Beltrano Colaborador', ?, 'Classe A', 'Móvel', '1998-03-02', 'Ativa', CURDATE())")->execute(array($A));
+    [$s, $r] = api('GET', 'colaborador.php?indicativo=' . strtolower($A), null, '', 'Mozilla/5.0');
+    check($s === 200 && $r['nome'] === 'Beltrano Colaborador' && $r['classe'] === 'A' && $r['cidade'] === 'Brasília' && $r['uf'] === 'DF'
+        && $r['desde'] === '1998-03-02' && $r['fonte'] === 'Anatel', 'Cartão do colaborador: ' . $s . ' ' . json_encode($r));
+    check(strpos(json_encode($r), '654321') === false && strpos(json_encode($r), '99887766554') === false, 'Cartão sem CPF e Fistel');
+    [$s, $r] = api('GET', 'colaborador.php?indicativo=PY9QAB', null, '', 'Mozilla/5.0');
+    check($s === 404 && $r['erro'] === 'fora_do_ranking', 'Cartão só para quem está no ranking');
+    [$s, $r] = api('GET', 'colaborador.php?indicativo=x', null, '', 'Mozilla/5.0');
+    check($s === 400, 'Cartão recusa indicativo inválido');
+    check((int)$pdo->query("SELECT COUNT(*) FROM consultas_indicativo WHERE conta LIKE '~%'")->fetchColumn() >= 1, 'Cartão conta as consultas por IP');
+    $pdo->exec("DELETE FROM consultas_indicativo WHERE conta LIKE '~%'");
     $pdo->exec('DELETE FROM anatel_radioamador');
 
     // limpeza dos dados de teste
