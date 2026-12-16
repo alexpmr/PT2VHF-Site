@@ -71,6 +71,9 @@ Itens 18 a 20 do backlog (15/12/2026):
   Verificações = todas as `verificacoes`, inclusive as aferições da LABRE-DF (comentario `LABRE-DF`; somadas a pedido
   do Alex, 15/12/2026); contribuições = `historico` aplicado. Radioamadores: contagens de `anatel_radioamador` por
   indicativo pessoal com licença ativa (nunca nome, CPF ou Fistel).
+  `afericao_por_uf: [{uf, n, no_ar, fora_do_ar, sem, bandas: [{banda, n, no_ar, fora_do_ar}], ultima, aferidores,
+  aferidas: [{indicativo, tx, cidade, situacao, quando}]}]`: situação de cada repetidora ativa por estado, com os
+  detalhes da dica do gráfico (bandas, última aferição, quantos aferidores e as repetidoras aferidas).
   Guardado por 10 minutos em `../pt2vhf-private-data/repetidoras-estatisticas.json`.
 - `GET changelog.php?pagina=1[&origem=app|importacao]` → o registro público de alterações da base, para a seção
   `#changelog` da página: `{pagina, paginas, por_pagina, total, itens: [...]}`, do mais novo para o mais antigo, só os
