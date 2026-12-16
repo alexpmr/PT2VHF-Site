@@ -2,6 +2,25 @@
 
 ## Pendentes
 
+### PENDENTE (16/12/2026) — /repetidoras: changelog geral da base, em formato de log
+
+- **Pedido do Alex (16/12/2026):** "implemente uma parte no site para o changelog de tudo que foi feito, tanto de
+  triagem quanto de alterações pelo app, quanto de importações.. como um log..".
+- **O que mostrar:** uma lista cronológica (mais novo primeiro) de tudo o que mudou na base de repetidoras, de
+  todas as origens: decisões da triagem (inclusões, remoções, correções aprovadas pelo Alex ou por confirmações),
+  alterações vindas do app (aferições "no ar/fora do ar", sugestões de correção, inclusões, confirmações) e
+  importações das fontes (planilha/Anatel, dstar.com.br, LABRE-DF, CHIRP etc.). Cada linha: data/hora (BRT),
+  origem, repetidora (indicativo + frequência + cidade/UF), o que mudou (antes → depois quando houver) e quem fez
+  (indicativo; importação = nome da fonte).
+- **Onde:** nova seção ou página em `/repetidoras` (ex. `#changelog` ou `/repetidoras-changelog`), com paginação
+  ou "carregar mais" e filtros simples (origem, UF). Fonte dos dados: um endpoint novo em `repetidoras-api/`
+  (ex. `changelog.php`) que junta `historico` e `verificacoes` (o `historico.php?num=` do PR #102 já faz isso por
+  repetidora) e um registro das importações/triagem, que hoje não fica no banco: gravar cada carga e cada decisão
+  da triagem numa tabela própria (ex. `changelog_importacoes`) a partir dos scripts de carga.
+- **Cuidados:** nunca expor nome, CPF, Fistel ou outro dado pessoal da Anatel; e-mail e IP também não. Não pode
+  virar um jeito de fazer dump da base (paginação com limite, cache como no `estatisticas.php`). Contas TEST* e
+  visitantes fora do log.
+
 ### PENDENTE (15/12/2026) — /repetidoras: ranking de colaboradores só com "Verificações"
 
 - **Pedido do Alex (15/12/2026):** tirar a coluna "Aferições LABRE" da tabela de colaboradores (#colaboradores),
