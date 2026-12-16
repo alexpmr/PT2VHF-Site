@@ -15,7 +15,6 @@ require_once __DIR__ . '/_lib.php';
 rep_metodo('GET');
 
 const REP_ESTAT_CACHE_S = 600;
-const REP_ESTAT_COLABORADORES = 20;
 
 $cache = pt2vhf_mail_private_dir() . '/repetidoras-estatisticas.json';
 $guardado = @json_decode((string)@file_get_contents($cache), true);
@@ -57,25 +56,7 @@ foreach ($db->query("SELECT situacao, COUNT(*) AS n FROM repetidoras WHERE $ativ
 }
 
 // Colaboradores: soma das três fontes por indicativo.
-$colab = array();
-$somar = static function (string $sql, string $campo) use ($db, &$colab): void {
-    foreach ($db->query($sql)->fetchAll() as $r) {
-        $c = strtoupper((string)$r['indicativo']);
-        if ($c === '' || preg_match('~^(TEST[0-9]*|VIS-.*)$~D', $c)) continue; // contas de teste (TEST1 = revisor do Google Play)
-        if (!isset($colab[$c])) $colab[$c] = array('indicativo' => $c, 'verificacoes' => 0, 'contribuicoes' => 0);
-        $colab[$c][$campo] += (int)$r['n'];
-    }
-};
-// Aferições da LABRE-DF (verificacoes com comentario 'LABRE-DF') contam como verificações (Alex, 15/12/2026).
-$somar("SELECT indicativo, COUNT(*) AS n FROM verificacoes GROUP BY indicativo", 'verificacoes');
-$somar("SELECT indicativo, COUNT(*) AS n FROM historico
-    WHERE indicativo IS NOT NULL AND situacao = 'aplicada' GROUP BY indicativo", 'contribuicoes');
-foreach ($colab as &$c) $c['total'] = $c['verificacoes'] + $c['contribuicoes'];
-unset($c);
-$colab = array_values($colab);
-usort($colab, static function (array $a, array $b): int {
-    return $b['total'] <=> $a['total'] ?: strcmp($a['indicativo'], $b['indicativo']);
-});
+$colab = rep_colaboradores($db);
 
 // Radioamadores ativos (pedido do Alex, 15/12/2026): por indicativo, não por estação; sem repetidoras e sem clubes
 // (indicativo de pessoa: prefixo brasileiro + algarismo + 1 a 3 letras). Classe = a melhor (A < B < C) do indicativo.

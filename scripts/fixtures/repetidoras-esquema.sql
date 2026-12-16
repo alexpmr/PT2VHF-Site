@@ -146,3 +146,12 @@ CREATE TABLE IF NOT EXISTS anatel_radioamador (
   atualizado_em          DATE         NOT NULL COMMENT 'data da carga',
   KEY ix_anatel_indicativo (indicativo)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+-- Consultas de indicativo (callbook.php por conta; colaborador.php por IP, conta = '~' + chave do IP)
+CREATE TABLE IF NOT EXISTS consultas_indicativo (
+  id          INT UNSIGNED NOT NULL AUTO_INCREMENT PRIMARY KEY,
+  conta       VARCHAR(12)  NOT NULL,
+  consultado  VARCHAR(12)  NOT NULL,
+  criado_em   DATETIME     NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  KEY ix_cons_conta (conta, criado_em)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;

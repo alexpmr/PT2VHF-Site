@@ -99,6 +99,15 @@ Itens 18 a 20 do backlog (15/12/2026):
   `acao: "inclusao"`, `repetidora` é o registro completo da nova (mesmo formato da lista, com `lat`, `lon`, `rx`, `tx`,
   `removida: true` até ser aprovada) e `indicativo` é quem incluiu.
 
+- `GET colaborador.php?indicativo=PT2ABC` (público, sem login): cartão do colaborador que a página mostra ao passar
+  o mouse (ou tocar) no indicativo do ranking. Só responde para os indicativos que estão no ranking público
+  (`colaboradores` do `estatisticas.php`); qualquer outro é 404 `fora_do_ranking`. Devolve `{indicativo, nome, classe,
+  cidade, uf, desde, ultimo_licenciamento, situacao, validade, fonte: "Anatel", atualizado_em}` dos dados abertos da
+  Anatel (`desde` = primeiro licenciamento mais antigo das estações pessoais; campos `null` quando o indicativo não está
+  na Anatel). Nunca CPF nem Fistel. 60 consultas por IP por hora (429 `limite`, contadas em `consultas_indicativo` com
+  conta `~` + chave do IP). O nome não vai no HTML nem no `estatisticas.php` (decisão do Alex, 16/12/2026: nome visível
+  a quem passar o mouse, sem login).
+
 ## Login: indicativo + código por e-mail
 
 1. `POST pedir_codigo.php {indicativo, email}` → `{"ok": true, "expira_em_min": 15}`. Envia um código de 6 dígitos.
