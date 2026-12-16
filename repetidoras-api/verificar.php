@@ -3,6 +3,7 @@
  * POST verificar.php {num, resultado: "no_ar"|"fora_do_ar", tom_usado?, comentario?, lat?, lon?} (Authorization: Bearer)
  * → {"ok": true, "repetidora": {...}}. Vale na hora: grava em verificacoes e atualiza a situação da repetidora
  * ("no_ar" também atualiza verificada_em/verificada_por). Um relato por repetidora e indicativo a cada 10 minutos.
+ * Quem incluiu a repetidora pelo app (criado_por) não a afere: 403 "autor" (contraprova, regra do Alex de 16/12/2026).
  */
 declare(strict_types=1);
 require_once __DIR__ . '/_lib.php';
@@ -20,6 +21,7 @@ $db = rep_db();
 $db->beginTransaction();
 $r = rep_buscar($num, true);
 if ((int)$r['removida'] === 1) { $db->rollBack(); rep_erro(404, 'repetidora', 'Repetidora removida.'); }
+if (rep_autor($r, $u)) { $db->rollBack(); rep_erro(403, 'autor', REP_MSG_AUTOR); }
 $st = $db->prepare('SELECT COUNT(*) FROM verificacoes WHERE repetidora_id = ? AND indicativo = ? AND criado_em > NOW() - INTERVAL 10 MINUTE');
 $st->execute(array($num, $u['indicativo']));
 if ((int)$st->fetchColumn() > 0) { $db->rollBack(); rep_erro(429, 'limite', 'Você já relatou esta repetidora há pouco.'); }

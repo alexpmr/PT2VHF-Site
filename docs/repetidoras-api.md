@@ -32,7 +32,7 @@ Mesmo formato do `repetidoras.json` do app, mais os campos da base colaborativa:
  "cidade": "Brasília", "uf": "DF", "modo": "FM", "tom": 88.5, "tom_rx": null, "dcs": null, "obs": null,
  "situacao": "no_ar", "verificada_em": "2026-12-14T18:00:00Z", "removida": false,
  "atualizado_em": "2026-12-14T18:00:00.123Z", "licenca_validade": "2036-11-22", "licenciada_em": "2016-11-22",
- "afericoes": [{"indicativo": "PT2VHF", "resultado": "no_ar", "em": "2026-12-14T00:00:00Z"}]}
+ "afericoes": [{"indicativo": "PT2VHF", "resultado": "no_ar", "em": "2026-12-14T00:00:00Z"}], "incluida_por": null}
 ```
 
 `rx`/`tx` são do ponto de vista da estação (Anatel): o radioamador **escuta em `tx`** e **transmite em `rx`**.
@@ -48,6 +48,8 @@ Itens 18 a 20 do backlog (15/12/2026):
 - `afericoes`: a mais recente de cada indicativo nos últimos 90 dias, até 20, da mais nova para a mais antiga. O app
   calcula o selo de confiança (maioria nos últimos 30 dias, empate pela mais recente). Toda aferição em `verificar.php`
   avança o `atualizado_em`.
+- `incluida_por` (item 25 do app, 16/12/2026): indicativo de quem incluiu a repetidora pelo app (`incluir.php`), ou
+  `null` nas que vieram das fontes (Anatel, LABRE-DF, dstar). O app esconde aferir/confirmar para o autor.
 
 ## Leitura
 
@@ -80,7 +82,9 @@ Itens 18 a 20 do backlog (15/12/2026):
   mais de 100 consultas da conta em 24 h: 429 `limite` (contadas em `consultas_indicativo`, inclusive as não achadas).
   `cidade`/`uf` e `situacao`/`validade` vêm da estação Fixa quando houver; `situacao` pode ser `null` (a Anatel não informa).
 - `GET pendentes.php[?num=123]` → `{"pendentes": [{historico_id, num, acao, campo, valor_antigo, valor_novo,
-  indicativo, comentario, criado_em, sim, nao, repetidora}]}`: sugestões aguardando confirmação.
+  indicativo, comentario, criado_em, sim, nao, repetidora}]}`: sugestões aguardando confirmação. Público. Em
+  `acao: "inclusao"`, `repetidora` é o registro completo da nova (mesmo formato da lista, com `lat`, `lon`, `rx`, `tx`,
+  `removida: true` até ser aprovada) e `indicativo` é quem incluiu.
 
 ## Login: indicativo + código por e-mail
 
@@ -110,6 +114,10 @@ Nos pedidos abaixo, mande `Authorization: Bearer <token>` (`401 token` = entrar 
 
 - `POST verificar.php {num, resultado: "no_ar"|"fora_do_ar", tom_usado?, comentario?, lat?, lon?}` →
   `{"ok": true, "repetidora": {...}}`. Vale na hora. Um relato por repetidora e indicativo a cada 10 minutos.
+- **Contraprova (regra do Alex, 16/12/2026): quem inseriu não afere.** Quem incluiu a repetidora pelo app
+  (`incluida_por` na lista) recebe `403 {"erro":"autor","mensagem":"..."}` em `verificar.php` e em `confirmar.php`
+  (a inclusão e qualquer outra sugestão pendente daquela repetidora). As que vieram das fontes (`incluida_por: null`)
+  seguem aferíveis por todos.
 - `POST sugerir.php {num, campo, valor, comentario?}` → `{"historico": {...}, "repetidora": {...}}`. Campos: `tom`,
   `tom_rx`, `modo`, `dcs`, `obs`, `rx`, `tx`, `lat`, `lon`, `cidade`, `uf`, `potencia`, `altura`, `altitude`,
   `satelite`, `indicativo`. Para pedir a remoção: `{num, remover: true, comentario?}`.
