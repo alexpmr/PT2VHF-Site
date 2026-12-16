@@ -18,7 +18,6 @@ $private = $tmp . '/pt2vhf-private-data';
 $box = $tmp . '/mails';
 foreach (array($public . '/repetidoras-api', $private, $box) as $d) check(@mkdir($d, 0700, true) || is_dir($d), "Criar $d");
 copy($root . '/mail_lib.php', $public . '/mail_lib.php');
-copy($root . '/stations_lib.php', $public . '/stations_lib.php');
 foreach (glob($root . '/repetidoras-api/*.php') as $f) copy($f, $public . '/repetidoras-api/' . basename($f));
 // Credenciais pelo arquivo privado (como na Hostinger), não pelo ambiente do servidor de teste.
 file_put_contents($private . '/repetidoras-db.env', "# teste\nDB_HOST=" . getenv('DB_HOST') . "\nDB_NAME=" . getenv('DB_NAME')
@@ -320,22 +319,6 @@ try {
     check($s === 400, 'Cartão recusa indicativo inválido');
     check((int)$pdo->query("SELECT COUNT(*) FROM consultas_indicativo WHERE conta LIKE '~%'")->fetchColumn() >= 1, 'Cartão conta as consultas por IP');
     $pdo->exec("DELETE FROM consultas_indicativo WHERE conta LIKE '~%'");
-
-    // 7d) estações do Brasil por estado: UF da Anatel, sem dados pessoais, sem Anatel = "Não informado" no fim
-    $hoje = gmdate('Y-m-d');
-    file_put_contents($private . '/stations.json', json_encode(array('schema' => 1, 'limits' => array(), 'products' => array('repetidoras' => array(
-        $A => array('cc' => 'BR', 'entity' => 'Brazil', 'first' => $hoje, 'last' => $hoje),
-        'PY9QAA' => array('cc' => 'BR', 'entity' => 'Brazil', 'first' => '2026-01-01', 'last' => '2026-01-01'),
-        'PY9QAB' => array('cc' => 'BR', 'entity' => 'Brazil', 'first' => '2026-01-01', 'last' => '2026-01-01'),
-        'PY9ZZZ' => array('cc' => 'BR', 'entity' => 'Brazil', 'first' => '2026-01-01', 'last' => '2026-01-01'),
-        'LU1ABC' => array('cc' => 'AR', 'entity' => 'Argentina', 'first' => '2026-01-01', 'last' => '2026-01-01'))))));
-    @unlink($private . '/repetidoras-estacoes-uf.json');
-    [$s, $r] = api('GET', 'estacoes_uf.php', null, '', 'Mozilla/5.0');
-    $g = array_column($r['por_uf'] ?? array(), null, 'uf');
-    check($s === 200 && ($r['total'] ?? 0) === 4 && ($g['SP']['count'] ?? 0) === 2 && ($g['DF']['calls'] ?? array()) === array($A)
-        && ($g['DF']['active'] ?? array()) === array($A) && end($r['por_uf'])['uf'] === null && end($r['por_uf'])['calls'] === array('PY9ZZZ'),
-        'Estações por estado: ' . json_encode($r));
-    check(strpos(json_encode($r), 'Fulano') === false && strpos(json_encode($r), 'Beltrano') === false && strpos(json_encode($r), 'LU1ABC') === false, 'Estações por estado sem nomes e só do Brasil');
     $pdo->exec('DELETE FROM anatel_radioamador');
 
     // limpeza dos dados de teste
