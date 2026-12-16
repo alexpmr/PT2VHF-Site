@@ -333,6 +333,8 @@ function rep_formato(array $r): array {
         'modo' => $r['modo'], 'tom' => $f($r['tom_tx']), 'tom_rx' => $f($r['tom_rx']), 'dcs' => $r['dcs'], 'obs' => $r['observacao'],
         'situacao' => $r['situacao'], 'verificada_em' => $data($r['verificada_em']),
         'removida' => (int)$r['removida'] === 1, 'atualizado_em' => $data($r['atualizado_em']),
+        // indicativo de quem incluiu pelo app (incluir.php); null nas que vieram das fontes (carga)
+        'incluida_por' => $r['criado_por'] ?? null,
         // Licença na Anatel (itens 18 e 19): "AAAA-MM-DD" ou null quando a repetidora não casou com a Anatel
         'licenca_validade' => $r['licenca_validade'] ?? null, 'licenciada_em' => $r['licenciada_em'] ?? null,
         // Aferições recentes (item 20), de rep_afericoes(); a lista passa em _afericoes para não consultar uma a uma
@@ -369,6 +371,13 @@ function rep_afericoes(?array $ids = null): array {
             'em' => str_replace(' ', 'T', (string)$v['criado_em']) . 'Z');
     }
     return $out;
+}
+
+const REP_MSG_AUTOR = 'Quem incluiu a repetidora não pode aferi-la nem confirmá-la; peça a outro colega.';
+
+/** Quem incluiu a repetidora pelo app (criado_por) não afere nem confirma: contraprova (regra do Alex, 16/12/2026). */
+function rep_autor(array $r, array $u): bool {
+    return ($r['criado_por'] ?? null) !== null && $r['criado_por'] === $u['indicativo'];
 }
 
 function rep_buscar(int $num, bool $paraAtualizar = false): array {

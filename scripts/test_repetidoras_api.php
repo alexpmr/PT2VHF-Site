@@ -160,6 +160,22 @@ try {
     check($s === 200, 'Mesmo indicativo e frequências em outra cidade é outra repetidora: ' . json_encode($r2));
     [$s, $r] = api('POST', 'confirmar.php', array('historico_id' => $hid, 'concorda' => true), $tD);
     check($s === 200 && $r['historico']['situacao'] === 'aplicada' && $r['repetidora']['removida'] === false, 'Admin aprova: ' . json_encode($r));
+    // contraprova: quem incluiu não afere nem confirma; pendentes traz a repetidora completa; lista traz incluida_por
+    $numNova = $r['repetidora']['num'];
+    check($r['repetidora']['incluida_por'] === $A && $rep['incluida_por'] === null, 'incluida_por: ' . json_encode($r['repetidora']));
+    [$s, $rv] = api('POST', 'verificar.php', array('num' => $numNova, 'resultado' => 'no_ar'), $tA);
+    check($s === 403 && $rv['erro'] === 'autor', 'Autor não afere a própria inclusão: ' . json_encode($rv));
+    [$s, $rv] = api('POST', 'verificar.php', array('num' => $numNova, 'resultado' => 'no_ar'), $tB);
+    check($s === 200, 'Outro indicativo afere a inclusão');
+    [$s, $rv] = api('GET', 'pendentes.php');
+    $pend = null;
+    foreach ($rv['pendentes'] as $p) if ($p['acao'] === 'inclusao' && $p['num'] === $r2['repetidora']['num']) $pend = $p;
+    check($pend !== null && $pend['repetidora']['lat'] !== null && $pend['repetidora']['tx'] > 0 && $pend['repetidora']['incluida_por'] === $B, 'Pendentes traz a inclusão completa: ' . json_encode($pend));
+    [$s, $rv] = api('POST', 'confirmar.php', array('historico_id' => $pend['historico_id'], 'concorda' => true), $tB);
+    check($s === 403 && $rv['erro'] === 'autor', 'Autor não confirma a própria inclusão');
+    [$s, $rv] = api('POST', 'sugerir.php', array('num' => $numNova, 'campo' => 'tom', 'valor' => '67'), $tC);
+    [$s, $rv] = api('POST', 'confirmar.php', array('historico_id' => $rv['historico']['historico_id'], 'concorda' => true), $tA);
+    check($s === 403 && $rv['erro'] === 'autor', 'Autor não confirma mudança na repetidora que incluiu');
 
     // 6) remoção pedida por admin vale na hora; 2 "discorda" rejeitam uma sugestão
     [$s, $r] = api('POST', 'sugerir.php', array('num' => $r['repetidora']['num'], 'remover' => true), $tD);
