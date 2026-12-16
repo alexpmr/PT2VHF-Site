@@ -244,7 +244,28 @@ try {
         && $r['aferidas'] + $r['nunca_aferidas'] === $r['total'], 'Estatísticas: ' . json_encode(array_diff_key((array)$r, array('por_uf' => 1))));
     check(in_array('2 m', array_column($r['por_banda'], 'rotulo'), true), 'Banda de 2 m nas estatísticas');
     $col = array_column($r['colaboradores'], null, 'indicativo');
-    check(($col[$A]['verificacoes'] ?? 0) >= 1 && ($col[$F]['afericoes'] ?? 0) === 1 && ($col[$F]['verificacoes'] ?? -1) === 0, 'Ranking separa aferição LABRE e verificação: ' . json_encode($r['colaboradores']));
+    check(($col[$A]['verificacoes'] ?? 0) >= 1 && ($col[$F]['verificacoes'] ?? 0) === 1 && !isset($col[$F]['afericoes']), 'Ranking soma aferição LABRE em verificações: ' . json_encode($r['colaboradores']));
+    $tot = array_column($r['colaboradores'], 'total');
+    $ord = $tot; rsort($ord);
+    check($tot === $ord, 'Ranking em ordem de total');
+
+    // 7a) changelog público: app e importações, sem dados pessoais nem contas de teste
+    $pdo->prepare("INSERT INTO historico (repetidora_id, acao, campo, valor_antigo, valor_novo, comentario) VALUES (?, 'ajuste', 'tom_tx', NULL, '88.5', 'correção de teste')")
+        ->execute(array($rep['num']));
+    [$s, $r] = api('GET', 'changelog.php', null, '', 'Mozilla/5.0');
+    $tipos = array_count_values(array_map(static function ($i) { return $i['origem'] . ':' . $i['tipo']; }, $r['itens'] ?? array()));
+    check($s === 200 && $r['pagina'] === 1 && ($tipos['app:verificacao'] ?? 0) >= 1 && ($tipos['importacao:afericao'] ?? 0) >= 1
+        && ($tipos['importacao:ajuste'] ?? 0) >= 1, 'Changelog: ' . json_encode($tipos));
+    $js = json_encode($r);
+    check(strpos($js, '"TEST1"') === false && strpos($js, 'VIS-') === false && strpos($js, '@') === false && strpos($js, '"lat"') === false, 'Changelog sem e-mail, posição nem contas de teste');
+    $grupo = null;
+    foreach ($r['itens'] as $i) if ($i['fonte'] === 'correção de teste') $grupo = $i;
+    check($grupo && $grupo['n'] === 1 && ($grupo['itens'][0]['repetidora']['num'] ?? 0) === $rep['num'] && $grupo['itens'][0]['valor_novo'] === '88.5', 'Changelog agrupa a importação com exemplos');
+    [$s, $r] = api('GET', 'changelog.php?origem=app&pagina=99', null, '', 'Mozilla/5.0');
+    check($s === 200 && $r['pagina'] === 10 && count(array_filter($r['itens'], static function ($i) { return $i['origem'] !== 'app'; })) === 0, 'Changelog: filtro de origem e página máxima');
+    [$s, $r] = api('GET', 'changelog.php?origem=x', null, '', 'Mozilla/5.0');
+    check($s === 400, 'Changelog recusa origem inválida');
+    $pdo->prepare("DELETE FROM historico WHERE comentario = 'correção de teste'")->execute();
     check(($col[$B]['contribuicoes'] ?? 0) + ($col[$A]['contribuicoes'] ?? 0) >= 1, 'Ranking conta inclusões/ajustes aplicados');
 
     // 7b) radioamadores ativos da Anatel: por indicativo (não por estação), sem repetidoras e sem licença vencida
@@ -261,6 +282,8 @@ try {
     $ufs = array_column($rad['por_uf'] ?? array(), 'n', 'rotulo');
     check($s === 200 && ($rad['total'] ?? 0) === 2 && ($ufs['SP'] ?? 0) === 2 && !isset($ufs['RS']), 'Radioamadores ativos por indicativo: ' . json_encode($rad));
     check(($cls['Classe A'] ?? 0) === 1 && ($cls['Classe B'] ?? 0) === 1 && !isset($cls['Classe C']), 'Radioamadores por classe');
+    $uc = array_column($rad['por_uf_classe'] ?? array(), null, 'uf');
+    check(($uc['SP']['a'] ?? 0) === 1 && ($uc['SP']['b'] ?? 0) === 1 && ($uc['SP']['c'] ?? -1) === 0 && ($uc['SP']['n'] ?? 0) === 2, 'Radioamadores por estado e classe');
     check(strpos(json_encode($r), 'Fulano') === false && strpos(json_encode($r), '123456') === false, 'Estatísticas sem dados pessoais');
     $pdo->exec('DELETE FROM anatel_radioamador');
 

@@ -64,9 +64,22 @@ Itens 18 a 20 do backlog (15/12/2026):
   confirmados, e registrado.
 - `GET estatisticas.php` → só números agregados, para a página do site (sem login e sem as repetidoras):
   `{total, aferidas, nunca_aferidas, atualizado_em, por_banda, por_modo, por_uf: [{rotulo, n}], situacao: {no_ar,
-  fora_do_ar, desconhecida}, colaboradores: [{indicativo, afericoes, verificacoes, contribuicoes, total}]}` (20 primeiros).
-  Aferições = `verificacoes` com comentario `LABRE-DF`; verificações = as demais; contribuições = `historico` aplicado.
+  fora_do_ar, desconhecida}, colaboradores: [{indicativo, verificacoes, contribuicoes, total}], radioamadores: {total,
+  atualizado_em, por_uf, por_classe, por_uf_classe: [{uf, a, b, c, n}]} | null}` (20 colaboradores, em ordem de total).
+  Verificações = todas as `verificacoes`, inclusive as aferições da LABRE-DF (comentario `LABRE-DF`; somadas a pedido
+  do Alex, 15/12/2026); contribuições = `historico` aplicado. Radioamadores: contagens de `anatel_radioamador` por
+  indicativo pessoal com licença ativa (nunca nome, CPF ou Fistel).
   Guardado por 10 minutos em `../pt2vhf-private-data/repetidoras-estatisticas.json`.
+- `GET changelog.php?pagina=1[&origem=app|importacao]` → o registro público de alterações da base, para a seção
+  `#changelog` da página: `{pagina, paginas, por_pagina, total, itens: [...]}`, do mais novo para o mais antigo, só os
+  500 eventos mais recentes, 50 por página (página acima da última vira a última), 10 minutos de cache em
+  `../pt2vhf-private-data/repetidoras-changelog-*.json`. Item: `{quando, origem, tipo, indicativo, repetidora: {num,
+  indicativo, tx, cidade, uf}, resultado, campo, valor_antigo, valor_novo, comentario, estado, fonte, n, itens}`.
+  `origem` `app`: cada verificação (`tipo` verificacao) e cada inclusão/ajuste/remoção/restauração com indicativo.
+  `origem` `importacao`: o `historico` sem indicativo (cargas, correções pela Anatel, decisões da triagem) agrupado por
+  comentário (`fonte`), ação e dia, com até 30 exemplos em `itens`; e as aferições da LABRE-DF por dia (`tipo` afericao,
+  com `aferidores`). Para a triagem aparecer como tal, grave o `historico` da carga com um comentário que cite a triagem
+  (ex.: "triagem do Alex: ..."). Sem e-mail, IP, posição de quem aferiu nem dados da Anatel; TEST* e VIS-* ficam fora.
 - `GET historico.php?num=123` (User-Agent do app + Bearer) → `{"historico": [{tipo, criado_em, indicativo, resultado,
   tom_usado, historico_id, campo, valor_antigo, valor_novo, comentario, estado}]}`: o changelog da repetidora, do mais
   novo para o mais antigo, até 50 itens. `tipo`: `verificacao` (com `resultado` no_ar/fora_do_ar; aferição da LABRE-DF

@@ -13,7 +13,7 @@
   em `docs/repetidoras-api.md` e em `scripts/test_repetidoras_api.php`. Repetidoras de carga (`criado_por` NULL)
   seguem aferíveis por todos. Lado do app: item 25 do BACKLOG.md do alexpmr/repetidoras.
 
-### PENDENTE (16/12/2026) — /repetidoras: changelog geral da base, em formato de log
+### IMPLEMENTADO, AGUARDANDO MERGE (16/12/2026) — /repetidoras: changelog geral da base, em formato de log
 
 - **Pedido do Alex (16/12/2026):** "implemente uma parte no site para o changelog de tudo que foi feito, tanto de
   triagem quanto de alterações pelo app, quanto de importações.. como um log..".
@@ -32,14 +32,14 @@
   virar um jeito de fazer dump da base (paginação com limite, cache como no `estatisticas.php`). Contas TEST* e
   visitantes fora do log.
 
-### PENDENTE (15/12/2026) — /repetidoras: ranking de colaboradores só com "Verificações"
+### IMPLEMENTADO, AGUARDANDO MERGE (15/12/2026) — /repetidoras: ranking de colaboradores só com "Verificações"
 
 - **Pedido do Alex (15/12/2026):** tirar a coluna "Aferições LABRE" da tabela de colaboradores (#colaboradores),
   somar esses números na coluna "Verificações" e deixar só ela. Correção do Alex logo depois: ordenar pelo **total**.
 - **Onde:** `repetidoras.html` (tabela e cabeçalho) e `repetidoras-api/estatisticas.php` (`colaboradores`: somar
   `afericoes` em `verificacoes`; manter "Contribuições" e "Total" e seguir ordenando por `total`, como hoje). Ajustar o passo 7 de `scripts/test_repetidoras_api.php`, que hoje separa aferição LABRE e verificação.
 
-### PENDENTE (15/12/2026) — /repetidoras: "Por classe" dos radioamadores em pizza
+### IMPLEMENTADO, AGUARDANDO MERGE (15/12/2026) — /repetidoras: "Por classe" dos radioamadores em pizza
 
 - **Pedido do Alex (15/12/2026, com print da seção):** trocar o gráfico "Por classe" de "Radioamadores ativos no
   Brasil" (hoje barras) por um gráfico de pizza, mostrando os números absolutos e o percentual de cada classe.

@@ -132,11 +132,22 @@ if ($ready && is_array($entry['files'] ?? null) && $root !== false) {
     }
 }
 $status = $ready && count($assets) > 0 ? 'available' : 'unpublished';
-reply(200, array(
+// Apps do Google Play: "play" = versão já aprovada na loja ({version, code, url}); o app compara code com o seu
+// versionCode e oferece "Abrir na Play Store". Só muda quando o Google aprova (item 22 do Repetidoras, 16/12/2026).
+$play = null;
+$p = $entry['play'] ?? null;
+if (is_array($p) && preg_match('/^\d+\.\d+\.\d+$/D', (string)($p['version'] ?? '')) === 1
+    && is_int($p['code'] ?? null) && $p['code'] > 0
+    && preg_match('~^https://play\.google\.com/store/apps/details\?id=[A-Za-z0-9._]+$~D', (string)($p['url'] ?? '')) === 1) {
+    $play = array('version'=>(string)$p['version'], 'code'=>$p['code'], 'url'=>(string)$p['url']);
+}
+$out = array(
     'schema'=>1, 'source'=>'https://www.pt2vhf.com', 'product'=>$product,
     'status'=>$status, 'version'=>$status === 'available' ? $version : null,
     'date'=>$status === 'available' ? ($entry['date'] ?? null) : null,
     'notes'=>$status === 'available' ? ($entry['notes'] ?? '') : '',
     'page'=>(string)($entry['page'] ?? ('https://www.pt2vhf.com/' . $product)),
     'files'=>$assets
-));
+);
+if ($play !== null) $out['play'] = $play;
+reply(200, $out);

@@ -3,12 +3,12 @@
  * GET estatisticas.php → números agregados da base para a página www.pt2vhf.com/repetidoras (sem as repetidoras em si,
  * para não servir de cópia da base):
  * {"total", "atualizado_em", "por_banda": [{rotulo, n}], "por_modo": [...], "por_uf": [...], "situacao": {...},
- *  "colaboradores": [{indicativo, afericoes, verificacoes, contribuicoes, total}],
- *  "radioamadores": {total, atualizado_em, por_uf: [...], por_classe: [...]} | null}
+ *  "colaboradores": [{indicativo, verificacoes, contribuicoes, total}],
+ *  "radioamadores": {total, atualizado_em, por_uf: [...], por_classe: [...], por_uf_classe: [{uf, a, b, c, n}]} | null}
  * Radioamadores: indicativos pessoais distintos com licença ativa na tabela anatel_radioamador (dados abertos da
  * Anatel); uma pessoa com várias estações conta uma vez. Só contagens: nome, CPF e Fistel nunca saem do banco.
- * Colaboradores: aferições da LABRE-DF (verificacoes com comentario 'LABRE-DF'), verificações pelo app e
- * inclusões/ajustes aplicados. "aferidas": repetidoras com pelo menos uma verificação; "nunca_aferidas": as demais. Resposta guardada por 10 minutos em ../pt2vhf-private-data/.
+ * Colaboradores: verificações (pelo app e aferições da LABRE-DF, somadas: pedido do Alex, 15/12/2026) e
+ * inclusões/ajustes aplicados, em ordem de total. "aferidas": repetidoras com pelo menos uma verificação; "nunca_aferidas": as demais. Resposta guardada por 10 minutos em ../pt2vhf-private-data/.
  */
 declare(strict_types=1);
 require_once __DIR__ . '/_lib.php';
@@ -62,16 +62,15 @@ $somar = static function (string $sql, string $campo) use ($db, &$colab): void {
     foreach ($db->query($sql)->fetchAll() as $r) {
         $c = strtoupper((string)$r['indicativo']);
         if ($c === '' || preg_match('~^(TEST[0-9]*|VIS-.*)$~D', $c)) continue; // contas de teste (TEST1 = revisor do Google Play)
-        if (!isset($colab[$c])) $colab[$c] = array('indicativo' => $c, 'afericoes' => 0, 'verificacoes' => 0, 'contribuicoes' => 0);
+        if (!isset($colab[$c])) $colab[$c] = array('indicativo' => $c, 'verificacoes' => 0, 'contribuicoes' => 0);
         $colab[$c][$campo] += (int)$r['n'];
     }
 };
-// Aferições da LABRE-DF entram em verificacoes com comentario 'LABRE-DF' (thread do banco, 15/12/2026).
-$somar("SELECT indicativo, COUNT(*) AS n FROM verificacoes WHERE comentario = 'LABRE-DF' GROUP BY indicativo", 'afericoes');
-$somar("SELECT indicativo, COUNT(*) AS n FROM verificacoes WHERE comentario IS NULL OR comentario <> 'LABRE-DF' GROUP BY indicativo", 'verificacoes');
+// Aferições da LABRE-DF (verificacoes com comentario 'LABRE-DF') contam como verificações (Alex, 15/12/2026).
+$somar("SELECT indicativo, COUNT(*) AS n FROM verificacoes GROUP BY indicativo", 'verificacoes');
 $somar("SELECT indicativo, COUNT(*) AS n FROM historico
     WHERE indicativo IS NOT NULL AND situacao = 'aplicada' GROUP BY indicativo", 'contribuicoes');
-foreach ($colab as &$c) $c['total'] = $c['afericoes'] + $c['verificacoes'] + $c['contribuicoes'];
+foreach ($colab as &$c) $c['total'] = $c['verificacoes'] + $c['contribuicoes'];
 unset($c);
 $colab = array_values($colab);
 usort($colab, static function (array $a, array $b): int {
@@ -96,9 +95,15 @@ try {
             GROUP BY uf ORDER BY n DESC, uf");
         $raClasse = $lista("SELECT CASE WHEN classe IS NULL THEN 'Não informada' ELSE CONCAT('Classe ', classe) END AS rotulo,
             COUNT(*) AS n FROM ($base) t GROUP BY rotulo ORDER BY rotulo");
+        // Estado × classe (backlog 15/12/2026): quantos de cada classe por UF, UFs em ordem de total.
+        $raUfClasse = array();
+        foreach ($db->query("SELECT uf, SUM(classe = 'A') AS a, SUM(classe = 'B') AS b, SUM(classe = 'C') AS c, COUNT(*) AS n
+            FROM ($base) t WHERE uf IS NOT NULL AND uf REGEXP '^[A-Z]{2}$' GROUP BY uf ORDER BY n DESC, uf")->fetchAll() as $r) {
+            $raUfClasse[] = array('uf' => (string)$r['uf'], 'a' => (int)$r['a'], 'b' => (int)$r['b'], 'c' => (int)$r['c'], 'n' => (int)$r['n']);
+        }
         $raData = $db->query("SELECT MAX(atualizado_em) FROM anatel_radioamador")->fetchColumn();
         $radioamadores = array('total' => $raTotal, 'atualizado_em' => $raData ? (string)$raData : null,
-            'por_uf' => $raUf, 'por_classe' => $raClasse);
+            'por_uf' => $raUf, 'por_classe' => $raClasse, 'por_uf_classe' => $raUfClasse);
     }
 } catch (Throwable $e) {
     $radioamadores = null; // tabela ainda não carregada neste servidor

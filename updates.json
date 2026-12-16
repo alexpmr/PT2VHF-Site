@@ -725,9 +725,14 @@
       "name": "PT2VHF Repetidoras",
       "version": null,
       "page": "https://www.pt2vhf.com/repetidoras",
-      "notes": "Distribuído pelo Google Play (teste fechado). O app consulta update.php?product=repetidoras&call=INDICATIVO só para registrar o indicativo do usuário.",
+      "notes": "Distribuído pelo Google Play (teste fechado). O app consulta update.php?product=repetidoras&call=INDICATIVO para registrar o indicativo e ler \"play\" (versão já aprovada no Play) para avisar de versão nova.",
       "files": [],
-      "updateEndpoint": "https://www.pt2vhf.com/update.php?product=repetidoras"
+      "updateEndpoint": "https://www.pt2vhf.com/update.php?product=repetidoras",
+      "play": {
+        "version": "0.8.0",
+        "code": 10,
+        "url": "https://play.google.com/store/apps/details?id=com.pt2vhf.repetidoras"
+      }
     }
   }
 }
