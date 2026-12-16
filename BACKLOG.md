@@ -2,6 +2,17 @@
 
 ## Pendentes
 
+### PENDENTE (16/12/2026) — repetidoras-api: quem incluiu não afere nem confirma (contraprova)
+
+- **Regra de negócio do Alex (16/12/2026):** "Quem inseriu não afere, para ter uma contra-prova."
+- **Hoje:** `confirmar.php` já recusa (403 `propria`) quem tenta confirmar a própria sugestão ou inclusão
+  (`historico.indicativo`). `verificar.php` **não** impede quem incluiu (`repetidoras.criado_por`) de aferir
+  "no ar/fora do ar" a própria repetidora.
+- **A fazer:** `verificar.php` responde 403 (ex. `erro: "propria"`, "Quem incluiu a repetidora não pode aferi-la;
+  peça a outro colega.") quando `criado_por` = indicativo do token; manter o bloqueio em `confirmar.php`; incluir
+  em `docs/repetidoras-api.md` e em `scripts/test_repetidoras_api.php`. Repetidoras de carga (`criado_por` NULL)
+  seguem aferíveis por todos. Lado do app: item 25 do BACKLOG.md do alexpmr/repetidoras.
+
 ### IMPLEMENTADO, AGUARDANDO MERGE (16/12/2026) — /repetidoras: changelog geral da base, em formato de log
 
 - **Pedido do Alex (16/12/2026):** "implemente uma parte no site para o changelog de tudo que foi feito, tanto de
