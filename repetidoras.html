@@ -99,6 +99,13 @@
     .rp-pop dl{display:grid;grid-template-columns:auto 1fr;gap:2px 10px;margin:6px 0 0}
     .rp-pop dt{color:var(--muted)}.rp-pop dd{margin:0}
     .rp-pop .fonte{margin:8px 0 0;font-size:.8rem;color:var(--muted)}
+    .rp-uf-est{margin-top:18px;padding-top:14px;border-top:1px dashed var(--border)}
+    .rp-uf-est h4{margin:0 0 8px;font-size:1rem}
+    .rp-uf-est .rp-uf-idx{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 12px;padding:0;list-style:none}
+    .rp-uf-est .rp-uf-idx a{display:inline-flex;gap:6px;align-items:center;font-size:.85rem;padding:3px 10px;border-radius:999px;border:1px solid var(--border);color:var(--text);text-decoration:none}
+    .rp-uf-est .rp-uf-idx a:hover{border-color:var(--accent)}
+    .rp-uf-est .rp-uf-idx b{color:var(--muted);font-weight:600}
+    .rp-uf-est h5{margin:14px 0 6px;font-size:.95rem;display:flex;gap:8px;align-items:center;scroll-margin-top:90px}
   </style>
 </head>
 <body class="speed-page repetidoras-page" data-own-title>
@@ -487,6 +494,37 @@
         document.getElementById('colaboradores').hidden = false;
       }
     }).catch(function () {});
+  })();
+  </script>
+  <script>
+  // Estações do Brasil por estado (repetidoras-api/estacoes_uf.php), dentro do bloco do Brasil de "Estações usando".
+  (function () {
+    var corpo = document.getElementById('stations-body');
+    if (!corpo || !window.fetch || !window.MutationObserver) return;
+    var dados = null;
+    function esc(t) { return String(t).replace(/[&<>"]/g, function (c) { return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); }
+    function montar() {
+      var br = document.getElementById('estacoes-BR');
+      if (!br || !dados || !dados.por_uf || !dados.por_uf.length || br.querySelector('.rp-uf-est')) return;
+      var fmt = new Intl.NumberFormat('pt-BR');
+      var nome = function (g) { return g.uf || 'Não informado'; };
+      var id = function (g) { return 'estacoes-BR-' + (g.uf || 'NI'); };
+      var div = document.createElement('div');
+      div.className = 'rp-uf-est';
+      div.innerHTML = '<h4>Por estado</h4><ul class="rp-uf-idx">' + dados.por_uf.map(function (g) {
+          return '<li><a href="#' + id(g) + '">' + esc(nome(g)) + ' <b>' + fmt.format(g.count) + '</b></a></li>';
+        }).join('') + '</ul>' + dados.por_uf.map(function (g) {
+          var ativos = g.active || [];
+          return '<h5 id="' + id(g) + '">' + esc(nome(g)) + ' <span class="badge">' + fmt.format(g.count) + '</span></h5><ul class="stations-calls">' +
+            g.calls.map(function (c) {
+              return ativos.indexOf(c) !== -1 ? '<li class="mono is-active">' + esc(c) + '</li>' : '<li class="mono">' + esc(c) + '</li>';
+            }).join('') + '</ul>';
+        }).join('') + '<p class="rp-nota">Estado pelo cadastro do indicativo nos dados abertos da Anatel.</p>';
+      br.appendChild(div);
+    }
+    new MutationObserver(montar).observe(corpo, { childList: true });
+    fetch('/repetidoras-api/estacoes_uf.php', { cache: 'no-cache' }).then(function (r) { return r.ok ? r.json() : null; })
+      .then(function (d) { dados = d; montar(); }).catch(function () {});
   })();
   </script>
   <script>
