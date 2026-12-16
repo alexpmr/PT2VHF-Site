@@ -4,7 +4,10 @@
  * para não servir de cópia da base):
  * {"total", "atualizado_em", "por_banda": [{rotulo, n}], "por_modo": [...], "por_uf": [...], "situacao": {...},
  *  "colaboradores": [{indicativo, verificacoes, contribuicoes, total}],
- *  "radioamadores": {total, atualizado_em, por_uf: [...], por_classe: [...], por_uf_classe: [{uf, a, b, c, n}]} | null}
+ *  "radioamadores": {total, atualizado_em, por_uf: [...], por_classe: [...], por_uf_classe: [{uf, a, b, c, n}]} | null,
+ *  "afericao_por_uf": [{uf, n, no_ar, fora_do_ar, sem}]}
+ * Aferição por estado (pedido do Alex, 16/12/2026, "para termos uma ideia da evolução do trabalho"): situação mais
+ * recente de cada repetidora ativa; "sem" = nunca aferida no ar nem fora do ar (situação desconhecida).
  * Radioamadores: indicativos pessoais distintos com licença ativa na tabela anatel_radioamador (dados abertos da
  * Anatel); uma pessoa com várias estações conta uma vez. Só contagens: nome, CPF e Fistel nunca saem do banco.
  * Colaboradores: verificações (pelo app e aferições da LABRE-DF, somadas: pedido do Alex, 15/12/2026) e
@@ -55,6 +58,13 @@ foreach ($db->query("SELECT situacao, COUNT(*) AS n FROM repetidoras WHERE $ativ
     $situacao[(string)$r['situacao']] = (int)$r['n'];
 }
 
+$afericaoUf = array();
+foreach ($db->query("SELECT uf, COUNT(*) AS n, SUM(situacao = 'no_ar') AS no_ar, SUM(situacao = 'fora_do_ar') AS fora,
+        SUM(situacao = 'desconhecida') AS sem FROM repetidoras WHERE $ativas AND uf <> '' GROUP BY uf ORDER BY n DESC, uf")->fetchAll() as $r) {
+    $afericaoUf[] = array('uf' => (string)$r['uf'], 'n' => (int)$r['n'], 'no_ar' => (int)$r['no_ar'],
+        'fora_do_ar' => (int)$r['fora'], 'sem' => (int)$r['sem']);
+}
+
 // Colaboradores: soma das três fontes por indicativo.
 $colab = rep_colaboradores($db);
 
@@ -96,6 +106,7 @@ $saida = array(
     'por_banda' => $porBanda, 'por_modo' => $porModo, 'por_uf' => $porUf, 'situacao' => $situacao,
     'colaboradores' => array_slice($colab, 0, REP_ESTAT_COLABORADORES),
     'radioamadores' => $radioamadores,
+    'afericao_por_uf' => $afericaoUf,
 );
 @file_put_contents($cache, json_encode($saida + array('_t' => time())), LOCK_EX);
 rep_resposta(200, $saida);
