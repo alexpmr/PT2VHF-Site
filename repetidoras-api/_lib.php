@@ -411,3 +411,32 @@ function rep_historico_formato(array $h): array {
         'criado_em' => str_replace(' ', 'T', (string)$h['criado_em']) . 'Z',
     );
 }
+
+/**
+ * Ranking de colaboradores (estatisticas.php e colaborador.php): verificações (pelo app e aferições da LABRE-DF,
+ * somadas: pedido do Alex, 15/12/2026) e inclusões/ajustes aplicados, em ordem de total. Sem contas de teste
+ * (TEST1 = revisor do Google Play) nem visitantes.
+ */
+const REP_ESTAT_COLABORADORES = 20; // quantos aparecem na página (e podem ter o cartão do colaborador)
+
+function rep_colaboradores(PDO $db): array {
+    $colab = array();
+    $somar = static function (string $sql, string $campo) use ($db, &$colab): void {
+        foreach ($db->query($sql)->fetchAll() as $r) {
+            $c = strtoupper((string)$r['indicativo']);
+            if ($c === '' || preg_match('~^(TEST[0-9]*|VIS-.*)$~D', $c)) continue;
+            if (!isset($colab[$c])) $colab[$c] = array('indicativo' => $c, 'verificacoes' => 0, 'contribuicoes' => 0);
+            $colab[$c][$campo] += (int)$r['n'];
+        }
+    };
+    $somar("SELECT indicativo, COUNT(*) AS n FROM verificacoes GROUP BY indicativo", 'verificacoes');
+    $somar("SELECT indicativo, COUNT(*) AS n FROM historico
+        WHERE indicativo IS NOT NULL AND situacao = 'aplicada' GROUP BY indicativo", 'contribuicoes');
+    foreach ($colab as &$c) $c['total'] = $c['verificacoes'] + $c['contribuicoes'];
+    unset($c);
+    $colab = array_values($colab);
+    usort($colab, static function (array $a, array $b): int {
+        return $b['total'] <=> $a['total'] ?: strcmp($a['indicativo'], $b['indicativo']);
+    });
+    return $colab;
+}
