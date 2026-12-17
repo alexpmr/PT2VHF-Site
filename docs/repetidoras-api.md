@@ -191,6 +191,21 @@ decide sozinho as sugestões (`confirmar.php`) e as próprias sugestões dele va
   usuário se não existir (precisa estar em `indicativos_anatel`, 400 `indicativo_invalido`). Não muda admin (409
   `admin`) nem visitante (400 `visitante`).
 
+**Frequência fora do padrão** (pedido do Alex, 17/12/2026), para os gestores triarem (corrigir ou apagar). Toda
+repetidora traz `fora_padrao`: `{categoria, motivo}` ou `null`. O critério é o do Ato Anatel 926/2024, Tabelas XIII a XIX:
+a saída (`tx`) tem de cair numa subfaixa "Saídas de Repetidoras" e a entrada (`rx`) na "Entradas de Repetidoras"
+correspondente (`rep_fora_padrao()` no `_lib.php`). As categorias são:
+- `fora`: alguma das duas está fora dessas subfaixas;
+- `simplex`: a mesma frequência na entrada e na saída (não se aplica a `tipo` hotspot);
+- `invertida`: trocando entrada e saída, fica certa;
+- `deslocamento`: as duas caem nas subfaixas, mas o par foge do padrão da subfaixa (por exemplo 70 cm sem −5 MHz)
+  ou está em outra banda (crossband).
+
+A marca fica nas colunas `fora_padrao` e `fora_padrao_motivo`. `fora_padrao` vale `NULL` (ainda não verificada),
+`ok`, `descartada` (o gestor disse que está certa) ou a categoria. `rep_marcar_fora_padrao()` verifica as `NULL`:
+roda em `rep_aplicar` e em `admin_lista.php`, e assim pega também as que entram pela sincronização. Quando `tx`, `rx`
+ou `tipo` mudam, a marca volta para `NULL` e é refeita.
+
 ## Teste
 
 `scripts/test_repetidoras_api.php` roda todo o fluxo contra um MariaDB de teste (job `repetidoras-api` do workflow

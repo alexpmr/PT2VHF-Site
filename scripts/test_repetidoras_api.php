@@ -251,6 +251,23 @@ try {
     $txt = json_encode($rv, JSON_UNESCAPED_UNICODE);
     check($s === 200 && strpos($txt, '"contato":') !== false && strpos($txt, '"tipo":"repetidora"') !== false, 'Lista traz tipo e contato');
 
+    // 5c) frequência fora do padrão (Alex, 17/12): marcada na inclusão, refeita quando a frequência é corrigida
+    [$s, $rv] = api('POST', 'incluir.php', array_merge($nova, array('cidade' => 'Planaltina', 'rx' => '145.0', 'tx' => '145.0')), $tD);
+    $fp = $rv['repetidora']['fora_padrao'] ?? null;
+    check($s === 200 && ($fp['categoria'] ?? '') === 'simplex', 'Simplex marcada: ' . json_encode($rv));
+    $numFp = $rv['repetidora']['num'];
+    [$s, $rv] = api('POST', 'incluir.php', array_merge($nova, array('cidade' => 'Sobradinho', 'rx' => '145.0', 'tx' => '145.0', 'tipo' => 'hotspot')), $tD);
+    check($s === 200 && $rv['repetidora']['fora_padrao'] === null, 'Hotspot simplex não é marcado: ' . json_encode($rv));
+    [$s, $rv] = api('POST', 'incluir.php', array_merge($nova, array('cidade' => 'Gama', 'rx' => '439.2', 'tx' => '434.2')), $tD);
+    check($s === 200 && ($rv['repetidora']['fora_padrao']['categoria'] ?? '') === 'invertida', 'Invertida marcada: ' . json_encode($rv));
+    [$s, $rv] = api('POST', 'incluir.php', array_merge($nova, array('cidade' => 'Guará', 'rx' => '434.3', 'tx' => '439.5')), $tD);
+    check($s === 200 && ($rv['repetidora']['fora_padrao']['categoria'] ?? '') === 'deslocamento', 'Deslocamento marcado: ' . json_encode($rv));
+    [$s, $rv] = api('POST', 'sugerir.php', array('num' => $numFp, 'campo' => 'tx', 'valor' => '145.6'), $tD);
+    check($s === 200 && ($rv['repetidora']['fora_padrao']['categoria'] ?? '') === 'fora', 'Frequência corrigida é verificada de novo: ' . json_encode($rv));
+    [$s, $rv] = api('POST', 'sugerir.php', array('num' => $numFp, 'campo' => 'tx', 'valor' => '145.4'), $tD);
+    [$s, $rv] = api('POST', 'sugerir.php', array('num' => $numFp, 'campo' => 'rx', 'valor' => '144.8'), $tD);
+    check($s === 200 && $rv['repetidora']['fora_padrao'] === null, 'Corrigida para o padrão sai da marca: ' . json_encode($rv));
+
     // 6) remoção pedida por admin vale na hora; 2 "discorda" rejeitam uma sugestão
     [$s, $r] = api('POST', 'sugerir.php', array('num' => $r['repetidora']['num'], 'remover' => true), $tD);
     check($s === 200 && $r['repetidora']['removida'] === true, 'Remoção por admin');
