@@ -2,7 +2,7 @@
 /**
  * GET admin_lista.php (Authorization: Bearer de gestor: papel moderador ou admin) — aba Administração da página
  * /repetidoras (pedido do Alex, 17/12/2026): a base inteira com filtros, para os gestores atuarem direto.
- *   ?indicativo=PT2 (começo do indicativo) &uf=DF &cidade=bras (trecho) &modo=FM|D-STAR
+ *   ?indicativo=PT2 (começo do indicativo) &uf=DF &cidade=bras (trecho) &modo=FM|D-STAR|DMR|C4FM|APRS
  *   &situacao=no_ar|fora_do_ar|desconhecida|desativada &pendentes=1 (só com sugestão aguardando) &removidas=1 (inclui
  *   as removidas) &pagina=1
  * → {"total", "pagina", "paginas", "por_pagina", "itens": [rep_formato + "pendentes": [historico pendente]]}.
@@ -36,8 +36,8 @@ if ($cidade !== '') {
 $modo = trim((string)($_GET['modo'] ?? ''));
 if ($modo !== '') {
     if ($modo === 'FM') $onde[] = "(r.modo IS NULL OR r.modo = '' OR r.modo = 'FM')";
-    elseif ($modo === 'D-STAR') $onde[] = "r.modo = 'D-STAR'";
-    else rep_erro(400, 'modo', 'Use modo=FM ou modo=D-STAR.');
+    elseif (in_array($modo, REP_MODOS, true)) { $onde[] = 'r.modo = ?'; $args[] = $modo; }
+    else rep_erro(400, 'modo', 'Use modo=' . implode(', ', REP_MODOS) . '.');
 }
 $sit = (string)($_GET['situacao'] ?? '');
 if ($sit !== '') {

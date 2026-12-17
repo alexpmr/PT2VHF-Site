@@ -227,8 +227,14 @@ try {
         && $rv['por_pagina'] === 50 && array_key_exists('contato', $rv['itens'][0]), 'Gestor vê a base filtrada: ' . json_encode(array_diff_key($rv, array('itens' => 1))));
     [$s, $rv] = api('GET', 'admin_lista.php?pendentes=1', null, $tC);
     check($s === 200 && count(array_filter($rv['itens'], static function ($i) { return !$i['pendentes']; })) === 0, 'Filtro só com pendentes');
-    [$s, $rv] = api('GET', 'admin_lista.php?modo=DMR', null, $tC);
+    [$s, $rv] = api('GET', 'admin_lista.php?modo=P25', null, $tC);
     check($s === 400 && $rv['erro'] === 'modo', 'Modo inválido');
+    // modo APRS (Alex, 17/12): grafia única e filtro na Administração
+    [$s, $rv] = api('POST', 'sugerir.php', array('num' => $rep['num'], 'campo' => 'modo', 'valor' => 'aprs'), $tD);
+    check($s === 200 && $rv['repetidora']['modo'] === 'APRS', 'Modo APRS normalizado: ' . json_encode($rv));
+    [$s, $rv] = api('GET', 'admin_lista.php?modo=APRS', null, $tC);
+    check($s === 200 && count($rv['itens']) >= 1 && $rv['itens'][0]['modo'] === 'APRS', 'Filtro modo APRS: ' . json_encode($rv));
+    api('POST', 'sugerir.php', array('num' => $rep['num'], 'campo' => 'modo', 'valor' => 'FM'), $tD);
     [$s, $rv] = api('GET', 'admin_lista.php?uf=XX', null, $tC);
     check($s === 400 && $rv['erro'] === 'uf', 'UF inválida');
     [$s, $rv] = api('POST', 'gestores.php', array('indicativo' => $C, 'gestor' => false), $tD);

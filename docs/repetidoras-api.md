@@ -55,6 +55,9 @@ Itens 18 a 20 do backlog (15/12/2026):
   (Nominatim), sem cidade, UF, CEP e país (ex.: "Serra da Piedade, Estrada da Serra, Zona Rural"); `null` enquanto
   não houver, sem resultado no OSM ou quando a posição é aproximada (centro da cidade ou grid). Não substitui
   `cidade`/`uf`. Onde aparecer, mostrar a atribuição "© OpenStreetMap". Veja "Endereços" abaixo.
+- `modo`: `FM` (também quando vazio), `D-STAR`, `DMR`, `C4FM` ou `APRS`. O APRS entrou em 17/12/2026, a pedido do
+  Alex, para os digipeaters, que serão carregados depois. A API grava esses nomes sempre com a mesma grafia ("aprs"
+  vira `APRS`, "dstar" vira `D-STAR`). As estatísticas por modo contam cada um.
 - Itens 35 a 37 (17/12/2026): `tipo` (`"repetidora"`, padrão, ou `"hotspot"` = pequeno alcance, de qualquer modo);
   `rpt1` e `rpt2` do D-STAR (8 caracteres: indicativo completado com espaços e o módulo no 8º, ex. `"PT2AAA B"`,
   `"PT2AAA G"`; `null` quando não informados); `contato` (e-mail ou telefone do responsável, até 120) e `contato_obs`
@@ -193,7 +196,7 @@ Aba Administração da página /repetidoras (pedido do Alex, 17/12/2026). "Gesto
 decide sozinho as sugestões (`confirmar.php`) e as próprias sugestões dele valem na hora (`sugerir.php`).
 
 - `GET admin_lista.php` (Bearer de moderador ou admin; 403 `gestor`): a base com filtros `indicativo` (começo),
-  `uf`, `cidade` (trecho), `modo` (`FM` ou `D-STAR`), `situacao` (`no_ar`, `fora_do_ar`, `desconhecida`,
+  `uf`, `cidade` (trecho), `modo` (`FM`, `D-STAR`, `DMR`, `C4FM` ou `APRS`), `situacao` (`no_ar`, `fora_do_ar`, `desconhecida`,
   `desativada`), `pendentes=1`, `removidas=1` e `pagina`. 50 por página, sem opção de "tudo" (não serve de dump).
   Resposta `{total, pagina, paginas, por_pagina, papel, itens}`; cada item é a repetidora completa (com contato) e
   `pendentes` (sugestões aguardando, com `sim` e `nao`). Não exige o User-Agent do app.
