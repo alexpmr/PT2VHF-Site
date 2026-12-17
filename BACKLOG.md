@@ -2,6 +2,16 @@
 
 ## Pendentes
 
+### BACKLOG (17/12/2026) — /repetidoras: aba "Registros"
+
+- **Pedido do Alex (17/12/2026):** "Aba Registros, movendo a parte de registros de ações que aconteceram na base,
+  para dentro dela."
+- **Onde:** `repetidoras.html`. As abas (Estatísticas, Gerenciamento, Relatórios e exportação para rádios) ficam em
+  `#painel` (`.rp-abas`, `role=tablist`). Criar a aba "Registros" (`#aba-registros`/`#painel-registros`, link
+  `/repetidoras#registros`) e mover para dentro dela a seção `#changelog` ("Registro de alterações da base"),
+  incluindo a parte reservada do administrador (`#admin-log`).
+- Não implementar até o pedido de versão nova.
+
 ### FEITO (16/12/2026) — repetidoras-api: campo "endereço" pelas coordenadas (OSM)
 
 - **Pedido do Alex (16/12/2026):** "incluir um campo endereço na repetidora, baseado nas coordenadas, consultando no
