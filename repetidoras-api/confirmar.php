@@ -1,8 +1,10 @@
 <?php
 /**
  * POST confirmar.php {historico_id, concorda: true|false} (Authorization: Bearer)
- * → {"historico": {...}, "repetidora": {...}}. Quem sugeriu não confirma a própria sugestão. Com 2 "concorda" de outros
- * indicativos a mudança é aplicada; com 2 "discorda", rejeitada. Moderador/admin decide sozinho.
+ * → {"historico": {...}, "repetidora": {...}}. Quem sugeriu não confirma a própria sugestão. Só moderador/admin decide:
+ * "concorda" aplica, "discorda" rejeita. O voto dos demais radioamadores fica registrado (sim/nao) e ajuda o
+ * administrador, mas não aplica nem rejeita (regra do Alex, 17/12/2026: "todo o resto precisa passar pelo crivo
+ * dos administradores").
  * Quem incluiu a repetidora pelo app (criado_por) não confirma nada dela: 403 "autor" (contraprova).
  */
 declare(strict_types=1);
@@ -28,9 +30,9 @@ $db->prepare('INSERT INTO confirmacoes (historico_id, indicativo, concorda) VALU
 $st = $db->prepare('SELECT SUM(concorda = 1) AS sim, SUM(concorda = 0) AS nao FROM confirmacoes WHERE historico_id = ?');
 $st->execute(array($hid));
 $c = $st->fetch();
-if (rep_moderador($u) ? $concorda : (int)$c['sim'] >= REP_CONFIRMACOES_PARA_APLICAR) {
+if (rep_moderador($u) && $concorda) {
     rep_aplicar($h); $h['situacao'] = 'aplicada';
-} elseif (rep_moderador($u) || (int)$c['nao'] >= REP_CONFIRMACOES_PARA_APLICAR) {
+} elseif (rep_moderador($u)) {
     $db->prepare("UPDATE historico SET situacao = 'rejeitada' WHERE id = ?")->execute(array($hid));
     $h['situacao'] = 'rejeitada';
     // inclusão rejeitada continua oculta (removida = 1), nada a desfazer

@@ -129,12 +129,14 @@ try {
     [$s, $r] = api('GET', 'lista.php?desde=' . rawurlencode($agora), null, $tB);
     check($s === 200 && count($r['repetidoras']) === 1 && $r['repetidoras'][0]['num'] === $rep['num'], 'Incremental traz a verificada');
 
-    // 4) ajuste pendente: 2 confirmações de outros indicativos aplicam
+    // 4) subtom vale na hora (regra do Alex, 17/12/2026); o resto fica pendente até um administrador decidir
     $novoTom = ($rep['tom'] ?? 0) == 123.0 ? '127.3' : '123.0';
     [$s, $r] = api('POST', 'sugerir.php', array('num' => $rep['num'], 'campo' => 'tom', 'valor' => $novoTom), $tA);
+    check($s === 200 && $r['historico']['situacao'] === 'aplicada' && (float)$r['repetidora']['tom'] === (float)$novoTom, 'Subtom vale na hora: ' . json_encode($r));
+    [$s, $r] = api('POST', 'sugerir.php', array('num' => $rep['num'], 'campo' => 'dcs', 'valor' => '023'), $tA);
     check($s === 200 && $r['historico']['situacao'] === 'pendente', 'Sugestão pendente: ' . json_encode($r));
     $hid = $r['historico']['historico_id'];
-    [$s, $r] = api('POST', 'sugerir.php', array('num' => $rep['num'], 'campo' => 'tom', 'valor' => $novoTom), $tB);
+    [$s, $r] = api('POST', 'sugerir.php', array('num' => $rep['num'], 'campo' => 'dcs', 'valor' => '023'), $tB);
     check($s === 409 && $r['erro'] === 'pendente', 'Sugestão igual pendente não duplica');
     [$s, $r] = api('GET', 'pendentes.php?num=' . $rep['num']);
     check($s === 200 && $r['pendentes'][0]['historico_id'] === $hid, 'Pendentes');
@@ -143,7 +145,9 @@ try {
     [$s, $r] = api('POST', 'confirmar.php', array('historico_id' => $hid, 'concorda' => true), $tB);
     check($s === 200 && $r['historico']['situacao'] === 'pendente' && $r['historico']['sim'] === 1, 'Uma confirmação: segue pendente');
     [$s, $r] = api('POST', 'confirmar.php', array('historico_id' => $hid, 'concorda' => true), $tC);
-    check($s === 200 && $r['historico']['situacao'] === 'aplicada' && (float)$r['repetidora']['tom'] === (float)$novoTom, 'Duas confirmações aplicam: ' . json_encode($r));
+    check($s === 200 && $r['historico']['situacao'] === 'pendente' && $r['historico']['sim'] === 2, 'Duas confirmações da comunidade não aplicam: ' . json_encode($r));
+    [$s, $r] = api('POST', 'confirmar.php', array('historico_id' => $hid, 'concorda' => true), $tD);
+    check($s === 200 && $r['historico']['situacao'] === 'aplicada' && $r['repetidora']['dcs'] === '023', 'Administrador aplica: ' . json_encode($r));
     [$s, $r] = api('POST', 'sugerir.php', array('num' => $rep['num'], 'campo' => 'uf', 'valor' => 'XX'), $tA);
     check($s === 400 && $r['erro'] === 'valor', 'UF inválida recusada');
     [$s, $r] = api('POST', 'sugerir.php', array('num' => $rep['num'], 'campo' => 'senha', 'valor' => '1'), $tA);
@@ -173,7 +177,7 @@ try {
     check($pend !== null && $pend['repetidora']['lat'] !== null && $pend['repetidora']['tx'] > 0 && $pend['repetidora']['incluida_por'] === $B, 'Pendentes traz a inclusão completa: ' . json_encode($pend));
     [$s, $rv] = api('POST', 'confirmar.php', array('historico_id' => $pend['historico_id'], 'concorda' => true), $tB);
     check($s === 403 && $rv['erro'] === 'autor', 'Autor não confirma a própria inclusão');
-    [$s, $rv] = api('POST', 'sugerir.php', array('num' => $numNova, 'campo' => 'tom', 'valor' => '67'), $tC);
+    [$s, $rv] = api('POST', 'sugerir.php', array('num' => $numNova, 'campo' => 'dcs', 'valor' => '025'), $tC);
     [$s, $rv] = api('POST', 'confirmar.php', array('historico_id' => $rv['historico']['historico_id'], 'concorda' => true), $tA);
     check($s === 403 && $rv['erro'] === 'autor', 'Autor não confirma mudança na repetidora que incluiu');
 
@@ -225,7 +229,9 @@ try {
     $hid = $r['historico']['historico_id'];
     api('POST', 'confirmar.php', array('historico_id' => $hid, 'concorda' => false), $tB);
     [$s, $r] = api('POST', 'confirmar.php', array('historico_id' => $hid, 'concorda' => false), $tC);
-    check($s === 200 && $r['historico']['situacao'] === 'rejeitada' && $r['repetidora']['modo'] !== 'DMR', 'Dois "discorda" rejeitam');
+    check($s === 200 && $r['historico']['situacao'] === 'pendente' && $r['historico']['nao'] === 2, 'Dois "discorda" da comunidade não rejeitam');
+    [$s, $r] = api('POST', 'confirmar.php', array('historico_id' => $hid, 'concorda' => false), $tD);
+    check($s === 200 && $r['historico']['situacao'] === 'rejeitada' && $r['repetidora']['modo'] !== 'DMR', 'Administrador rejeita');
 
     // 9) changelog da repetidora: verificações + histórico, mais novo primeiro, com quem fez
     [$s, $r] = api('GET', 'historico.php?num=' . $rep['num'], null, '', 'Mozilla/5.0');

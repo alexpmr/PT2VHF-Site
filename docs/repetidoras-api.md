@@ -168,9 +168,12 @@ Nos pedidos abaixo, mande `Authorization: Bearer <token>` (`401 token` = entrar 
   tom_rx?, dcs?, obs?, tipo?, rpt1?, rpt2?, contato?, contato_obs?, comentario?}` → a repetidora nova nasce com `removida: true` e aparece para todos quando aprovada. Se já existe uma com o mesmo indicativo, frequências, UF e cidade, responde `409 existe`.
 - `POST confirmar.php {historico_id, concorda: true|false}` → `{"historico": {..., "sim", "nao"}, "repetidora": {...}}`.
 
-Moderação: sugestão e inclusão ficam `pendente` até **2 outros indicativos** concordarem (vira `aplicada`) ou 2
-discordarem (`rejeitada`). Quem sugeriu não confirma a própria. Usuário com `papel` `moderador` ou `admin` (definido
-no phpMyAdmin, tabela `usuarios`) aplica na hora o que sugere e decide sozinho uma confirmação. Toda mudança aplicada
+Moderação (regra do Alex, 17/12/2026): vale **na hora** a aferição no ar/desligada (`verificar.php`) e a sugestão de
+subtom (`tom`, `tom_rx`) de qualquer radioamador. **Todo o resto** (outros campos, inclusão, remoção) fica `pendente`
+até um administrador (`papel` `moderador` ou `admin` na tabela `usuarios`) aceitar (`aplicada`) ou rejeitar
+(`rejeitada`) em `confirmar.php`. O "concorda/discorda" dos demais radioamadores fica registrado (`sim`, `nao`) como
+apoio à decisão, mas não aplica nem rejeita. Quem sugeriu não confirma a própria. O que um administrador sugere vale
+na hora. Toda mudança aplicada
 atualiza `atualizado_em`, então chega aos apps na próxima sincronização incremental.
 
 ## Teste

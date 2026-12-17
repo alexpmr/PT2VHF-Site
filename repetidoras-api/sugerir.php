@@ -4,8 +4,9 @@
  *   {num, campo, valor, comentario?}  ajuste de um campo (campos em REP_CAMPOS: tom, tom_rx, modo, dcs, obs, rx, tx, lat,
  *                                     lon, cidade, uf, potencia, altura, altitude, satelite, indicativo)
  *   {num, remover: true, comentario?} pedido de remoção (repetidora que não existe mais)
- * → {"historico": {...}, "repetidora": {...}}. Fica "pendente" até 2 outros indicativos confirmarem (confirmar.php) ou
- * um moderador/admin aprovar; sugestão de moderador/admin já vale na hora.
+ * → {"historico": {...}, "repetidora": {...}}. Subtom (tom, tom_rx) vale na hora para qualquer radioamador; o resto fica
+ * "pendente" até um moderador/admin aceitar ou rejeitar (confirmar.php). Sugestão de moderador/admin já vale na hora.
+ * Regra do Alex, 17/12/2026.
  */
 declare(strict_types=1);
 require_once __DIR__ . '/_lib.php';
@@ -41,7 +42,7 @@ $hid = (int)$db->lastInsertId();
 $st = $db->prepare('SELECT * FROM historico WHERE id = ?');
 $st->execute(array($hid));
 $h = $st->fetch();
-if (rep_moderador($u)) { rep_aplicar($h); $h['situacao'] = 'aplicada'; }
+if (rep_moderador($u) || ($acao === 'ajuste' && in_array($campo, REP_CAMPOS_NA_HORA, true))) { rep_aplicar($h); $h['situacao'] = 'aplicada'; }
 $r = rep_buscar($num);
 $db->commit();
 rep_resposta(200, array('historico' => rep_historico_formato($h), 'repetidora' => rep_formato($r)));
