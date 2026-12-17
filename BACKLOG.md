@@ -2,6 +2,24 @@
 
 ## Pendentes
 
+### BACKLOG (17/12/2026) — /repetidoras: aba "Administração" (gestores da base)
+
+- **Pedido do Alex (17/12/2026):** "aba gerenciamento, troque para Administração. Nela, crie uma forma de login para
+  eu cadastrar algumas pessoas que terão mais poderes de gestão na base. Uma vez logado, irá mostrar toda a base de
+  repetidoras, com filtros por indicativo, estado, cidade, modo, status e poderão atuar diretamente. Quando alguém
+  sugere uma alteração de conteúdo pelo app, os registros ficam com um flag para que possa ser aceita ou rejeitada
+  ação pelos administradores. O que reflete em tempo real pelo app, quando alguém informa alteração de subtone, está
+  ativa ou desligada. Todo o resto precisa passar pelo crivo dos administradores."
+- **Onde:** `repetidoras.html` (aba `#painel-gerenciamento` vira "Administração", link `#administracao`) e
+  `repetidoras-api/` (papel de gestor em `usuarios`, cadastrado só pelo admin PT2VHF; login indicativo + código como
+  o log reservado; lista completa com filtros indicativo/UF/cidade/modo/situação e edição direta; fila de sugestões
+  com aceitar/rejeitar).
+- **Regra de aprovação:** valem na hora, sem crivo, só subtom e situação (no ar/desligada). Toda outra alteração ou
+  inclusão vinda do app fica marcada como pendente até um administrador aceitar ou rejeitar (hoje há 2 confirmações
+  ou aprovação do Alex: mudar em `confirmar.php`/`sugerir.php`, combinar com a thread do banco).
+- **Cuidados:** a lista completa só com login de gestor; nunca abrir um jeito de dump da base para o público.
+- Não implementar até o pedido de versão nova. O nome da aba já foi trocado no PR #127 (ainda não publicado).
+
 ### BACKLOG (17/12/2026) — /repetidoras: aba "Registros"
 
 - **Pedido do Alex (17/12/2026):** "Aba Registros, movendo a parte de registros de ações que aconteceram na base,
