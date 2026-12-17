@@ -61,6 +61,7 @@ CREATE TABLE IF NOT EXISTS repetidoras (
   tipo             ENUM('repetidora','hotspot') NOT NULL DEFAULT 'repetidora',
   rpt1             CHAR(8)      NULL,
   rpt2             CHAR(8)      NULL,
+  responsavel      VARCHAR(12) NULL,
   contato          VARCHAR(120) NULL,
   contato_obs      VARCHAR(500) NULL,
   fora_padrao      VARCHAR(20) NULL,

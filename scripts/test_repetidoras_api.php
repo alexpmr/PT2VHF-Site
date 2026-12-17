@@ -273,6 +273,11 @@ try {
     check($s === 400 && $rv['erro'] === 'valor', 'Tipo inválido recusado');
     [$s, $rv] = api('POST', 'sugerir.php', array('num' => $numNova, 'campo' => 'contato', 'valor' => '(61) 99999-0000'), $tC);
     check($s === 200 && $rv['historico']['situacao'] === 'pendente', 'Sugestão de contato fica pendente');
+    // responsável (indicativo, opcional; pedido do Alex, 17/12/2026): gestor ajusta na hora, grafia normalizada
+    [$s, $rv] = api('POST', 'sugerir.php', array('num' => $numNova, 'campo' => 'responsavel', 'valor' => 'pt2zz'), $tD);
+    check($s === 200 && ($rv['repetidora']['responsavel'] ?? '') === 'PT2ZZ', 'Responsável gravado: ' . json_encode($rv));
+    [$s, $rv] = api('POST', 'sugerir.php', array('num' => $numNova, 'campo' => 'responsavel', 'valor' => 'fulano'), $tD);
+    check($s === 400 && $rv['erro'] === 'valor', 'Responsável precisa ser indicativo');
     [$s, $rv] = api('GET', 'pendentes.php');
     $txt = json_encode($rv, JSON_UNESCAPED_UNICODE);
     check($s === 200 && strpos($txt, 'fulano@example.com') === false && strpos($txt, '99999-0000') === false && strpos($txt, 'Ligar à noite') === false
