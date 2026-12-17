@@ -358,6 +358,8 @@ function rep_formato(array $r, bool $contato = true): array {
         'removida' => (int)$r['removida'] === 1, 'atualizado_em' => $data($r['atualizado_em']),
         // indicativo de quem incluiu pelo app (incluir.php); null nas que vieram das fontes (carga)
         'incluida_por' => $r['criado_por'] ?? null,
+        // Endereço pelas coordenadas (OpenStreetMap, enderecos.php), sem cidade/UF; null enquanto não houver
+        'endereco' => (isset($r['endereco']) && $r['endereco'] !== '') ? $r['endereco'] : null,
         // Licença na Anatel (itens 18 e 19): "AAAA-MM-DD" ou null quando a repetidora não casou com a Anatel
         'licenca_validade' => $r['licenca_validade'] ?? null, 'licenciada_em' => $r['licenciada_em'] ?? null,
         // Aferições recentes (item 20), de rep_afericoes(); a lista passa em _afericoes para não consultar uma a uma
@@ -444,6 +446,11 @@ function rep_aplicar(array $h): void {
         $col = REP_CAMPOS[$h['campo']][0] ?? null;
         if ($col === null) return;
         $db->prepare("UPDATE repetidoras SET `$col` = ? WHERE id = ?")->execute(array($h['valor_novo'], $h['repetidora_id']));
+        if ($col === 'lat' || $col === 'lon') {
+            // posição corrigida por um usuário deixa de ser aproximada: sai a nota, e enderecos.php refaz o endereço
+            $db->prepare("UPDATE repetidoras SET observacao = NULLIF(REPLACE(REPLACE(observacao, '; Posição aproximada', ''),
+                'Posição aproximada', ''), '') WHERE id = ?")->execute(array($h['repetidora_id']));
+        }
     }
     $db->prepare("UPDATE historico SET situacao = 'aplicada' WHERE id = ?")->execute(array($h['id']));
 }

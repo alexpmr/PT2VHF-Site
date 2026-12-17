@@ -32,7 +32,8 @@ Mesmo formato do `repetidoras.json` do app, mais os campos da base colaborativa:
  "cidade": "Brasília", "uf": "DF", "modo": "FM", "tom": 88.5, "tom_rx": null, "dcs": null, "obs": null,
  "situacao": "no_ar", "verificada_em": "2026-12-14T18:00:00Z", "removida": false,
  "atualizado_em": "2026-12-14T18:00:00.123Z", "licenca_validade": "2036-11-22", "licenciada_em": "2016-11-22",
- "afericoes": [{"indicativo": "PT2VHF", "resultado": "no_ar", "em": "2026-12-14T00:00:00Z"}], "incluida_por": null}
+ "afericoes": [{"indicativo": "PT2VHF", "resultado": "no_ar", "em": "2026-12-14T00:00:00Z"}], "incluida_por": null,
+ "endereco": "Estrada da Serra, Zona Rural"}
 ```
 
 `rx`/`tx` são do ponto de vista da estação (Anatel): o radioamador **escuta em `tx`** e **transmite em `rx`**.
@@ -50,6 +51,10 @@ Itens 18 a 20 do backlog (15/12/2026):
   avança o `atualizado_em`.
 - `incluida_por` (item 25 do app, 16/12/2026): indicativo de quem incluiu a repetidora pelo app (`incluir.php`), ou
   `null` nas que vieram das fontes (Anatel, LABRE-DF, dstar). O app esconde aferir/confirmar para o autor.
+- `endereco` (item 26 do app, 16/12/2026): endereço pelas coordenadas, da geocodificação reversa do OpenStreetMap
+  (Nominatim), sem cidade, UF, CEP e país (ex.: "Serra da Piedade, Estrada da Serra, Zona Rural"); `null` enquanto
+  não houver, sem resultado no OSM ou quando a posição é aproximada (centro da cidade ou grid). Não substitui
+  `cidade`/`uf`. Onde aparecer, mostrar a atribuição "© OpenStreetMap". Veja "Endereços" abaixo.
 - Itens 35 a 37 (17/12/2026): `tipo` (`"repetidora"`, padrão, ou `"hotspot"` = pequeno alcance, de qualquer modo);
   `rpt1` e `rpt2` do D-STAR (8 caracteres: indicativo completado com espaços e o módulo no 8º, ex. `"PT2AAA B"`,
   `"PT2AAA G"`; `null` quando não informados); `contato` (e-mail ou telefone do responsável, até 120) e `contato_obs`
@@ -165,6 +170,16 @@ atualiza `atualizado_em`, então chega aos apps na próxima sincronização incr
 
 `scripts/test_repetidoras_api.php` roda todo o fluxo contra um MariaDB de teste (job `repetidoras-api` do workflow
 de PHP).
+
+## Endereços (OpenStreetMap)
+
+`repetidoras-api/enderecos.php` (só linha de comando; pela web 404) cria, se faltarem, as colunas `endereco` e
+`endereco_pos` em `repetidoras` e consulta o Nominatim (`nominatim.openstreetmap.org/reverse`, User-Agent do PT2VHF,
+no máximo 1 consulta por segundo) para as repetidoras ativas sem endereço ou cuja posição mudou desde a consulta.
+Pula as de posição aproximada (observação "Posição aproximada", gravada pela carga). O resultado fica no banco: o
+app nunca consulta o OSM. Endereço novo ou mudado avança o `atualizado_em`. O workflow `enderecos-repetidoras.yml`
+roda todo dia às 03:30 de Brasília por SSH (e pode ser disparado à mão). Posição corrigida por um usuário
+(`sugerir.php` aplicado) tira a nota de posição aproximada, e o endereço é refeito na rodada seguinte.
 
 ## Backup do banco
 
