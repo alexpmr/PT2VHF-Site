@@ -426,7 +426,7 @@
                 <label><span>Indicativo</span><input type="text" name="indicativo" maxlength="12" autocapitalize="characters" spellcheck="false" placeholder="PY2"></label>
                 <label><span>Estado</span><select name="uf"><option value="">Todos</option></select></label>
                 <label><span>Cidade</span><input type="text" name="cidade" maxlength="80"></label>
-                <label><span>Modo</span><select name="modo"><option value="">Todos</option><option>FM</option><option>D-STAR</option></select></label>
+                <label><span>Modo</span><select name="modo"><option value="">Todos</option><option>FM</option><option>D-STAR</option><option>DMR</option><option>C4FM</option><option>APRS</option></select></label>
                 <label><span>Status</span><select name="situacao"><option value="">Todas</option><option value="no_ar">Confirmada no ar</option><option value="fora_do_ar">Confirmada desligada</option><option value="desconhecida">Não verificada</option><option value="desativada">Desativada</option><option value="apagadas">Apagadas</option></select></label>
                 <label class="rp-adm-check"><input type="checkbox" name="pendentes" value="1"> Só com sugestão pendente</label>
                 <label class="rp-adm-check"><input type="checkbox" name="fora_padrao" value="1"> Frequência fora do padrão</label>
@@ -947,6 +947,7 @@
     function shiftLegal(f) { for (var i = 0; i < SAIDAS.length; i++) if (f >= SAIDAS[i][0] && f <= SAIDAS[i][1]) return SAIDAS[i][2]; return null; }
     function shiftTxt(v) { return v === 0 ? 'Simplex (0)' : (v > 0 ? '+' : '−') + (Math.abs(v) >= 1 ? String(Math.abs(v)).replace('.', ',') + ' MHz' : Math.round(Math.abs(v) * 1000) + ' kHz'); }
     function num(t) { return parseFloat(String(t).replace(',', '.')); }
+    var MODOS = ['FM', 'D-STAR', 'DMR', 'C4FM', 'APRS']; // REP_MODOS da API (APRS = digipeater, pedido do Alex)
     var NOME = {}; CAMPOS.forEach(function (c) { NOME[c[0]] = c[1]; });
     var TONS = '67.0 69.3 71.9 74.4 77.0 79.7 82.5 85.4 88.5 91.5 94.8 97.4 100.0 103.5 107.2 110.9 114.8 118.8 123.0 127.3 131.8 136.5 141.3 146.2 151.4 156.7 159.8 162.2 165.5 167.9 171.3 173.8 177.3 179.9 183.5 186.2 189.9 192.8 196.6 199.5 203.5 206.5 210.7 218.1 225.7 229.1 233.6 241.8 250.3 254.1'.split(' ');
     var UFS = 'AC AL AM AP BA CE DF ES GO MA MG MS MT PA PB PE PI PR RJ RN RO RR RS SC SE SP TO'.split(' ');
@@ -1043,7 +1044,7 @@
     function abrirEdicao(tr, r) {
       var cel = function (c) {
         var v = r[c[0]] == null ? '' : r[c[0]];
-        if (c[0] === 'modo') return '<label>' + c[1] + '<select name="modo">' + ['FM', 'D-STAR'].map(function (m) { return '<option' + ((r.modo || 'FM') === m ? ' selected' : '') + '>' + m + '</option>'; }).join('') + '</select></label>';
+        if (c[0] === 'modo') return '<label>' + c[1] + '<select name="modo">' + MODOS.map(function (m) { return '<option' + ((r.modo || 'FM') === m ? ' selected' : '') + '>' + m + '</option>'; }).join('') + '</select></label>';
         if (c[0] === 'rx') {
           var sh = Math.round((num(r.rx) - num(r.tx)) * 1000) / 1000, conhecido = SHIFTS.indexOf(sh) >= 0;
           return '<label>' + c[1] + '<input type="text" name="rx" value="' + esc(v) + '"></label>' +
