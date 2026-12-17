@@ -729,8 +729,8 @@
       "files": [],
       "updateEndpoint": "https://www.pt2vhf.com/update.php?product=repetidoras",
       "play": {
-        "version": "0.11.1",
-        "code": 14,
+        "version": "0.13.0",
+        "code": 16,
         "url": "https://play.google.com/store/apps/details?id=com.pt2vhf.repetidoras"
       }
     }
