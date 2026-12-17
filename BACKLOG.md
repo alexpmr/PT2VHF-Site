@@ -2,7 +2,7 @@
 
 ## Pendentes
 
-### BACKLOG (17/12/2026) — repetidoras-api: e-mail a quem sugeriu com o resultado do crivo
+### IMPLEMENTADO, AGUARDANDO MERGE (17/12/2026) — repetidoras-api: e-mail a quem sugeriu com o resultado do crivo
 - Pedido do Alex: "quando a admin acatar alguma correção, envie um e-mail com o que foi feito pelo radioamador que
   indicou, com o resultado do crivo."
 - Plano: quando um gestor (moderador ou admin) decide uma sugestão (`confirmar.php`, e as decisões da aba
