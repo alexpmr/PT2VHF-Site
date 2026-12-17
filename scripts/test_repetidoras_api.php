@@ -138,8 +138,17 @@ try {
     $hid = $r['historico']['historico_id'];
     [$s, $r] = api('POST', 'sugerir.php', array('num' => $rep['num'], 'campo' => 'dcs', 'valor' => '023'), $tB);
     check($s === 409 && $r['erro'] === 'pendente', 'Sugestão igual pendente não duplica');
+    // pendente só aparece para os gestores e para quem sugeriu (Alex, 17/12)
     [$s, $r] = api('GET', 'pendentes.php?num=' . $rep['num']);
-    check($s === 200 && $r['pendentes'][0]['historico_id'] === $hid, 'Pendentes');
+    check($s === 200 && $r['pendentes'] === array(), 'Pendentes sem login: nenhuma');
+    [$s, $r] = api('GET', 'pendentes.php?num=' . $rep['num'], null, $tB);
+    check($s === 200 && $r['pendentes'] === array(), 'Pendentes de outro usuário não aparecem');
+    [$s, $r] = api('GET', 'pendentes.php?num=' . $rep['num'], null, $tA);
+    check($s === 200 && $r['pendentes'][0]['historico_id'] === $hid, 'Autor vê a própria pendente');
+    [$s, $r] = api('GET', 'pendentes.php?num=' . $rep['num'], null, $tD);
+    check($s === 200 && $r['pendentes'][0]['historico_id'] === $hid, 'Gestor vê as pendentes');
+    [$s, $r] = api('GET', 'historico.php?num=' . $rep['num'], null, $tB);
+    check($s === 200 && strpos(json_encode($r), '"estado":"pendente"') === false, 'Histórico de outro usuário sem pendente: ' . json_encode($r));
     [$s, $r] = api('POST', 'confirmar.php', array('historico_id' => $hid, 'concorda' => true), $tA);
     check($s === 403 && $r['erro'] === 'propria', 'Não confirma a própria');
     [$s, $r] = api('POST', 'confirmar.php', array('historico_id' => $hid, 'concorda' => true), $tB);
@@ -171,7 +180,7 @@ try {
     check($s === 403 && $rv['erro'] === 'autor', 'Autor não afere a própria inclusão: ' . json_encode($rv));
     [$s, $rv] = api('POST', 'verificar.php', array('num' => $numNova, 'resultado' => 'no_ar'), $tB);
     check($s === 200, 'Outro indicativo afere a inclusão');
-    [$s, $rv] = api('GET', 'pendentes.php');
+    [$s, $rv] = api('GET', 'pendentes.php', null, $tD);
     $pend = null;
     foreach ($rv['pendentes'] as $p) if ($p['acao'] === 'inclusao' && $p['num'] === $r2['repetidora']['num']) $pend = $p;
     check($pend !== null && $pend['repetidora']['lat'] !== null && $pend['repetidora']['tx'] > 0 && $pend['repetidora']['incluida_por'] === $B, 'Pendentes traz a inclusão completa: ' . json_encode($pend));
@@ -220,22 +229,29 @@ try {
     check($s === 200 && count(array_filter($rv['itens'], static function ($i) { return !$i['pendentes']; })) === 0, 'Filtro só com pendentes');
     [$s, $rv] = api('GET', 'admin_lista.php?removidas=so', null, $tC);
     check($s === 200 && count(array_filter($rv['itens'], static function ($i) { return !$i['removida']; })) === 0, 'Filtro só apagadas');
-    [$s, $rv] = api('GET', 'admin_lista.php?modo=DMR', null, $tC);
+    [$s, $rv] = api('GET', 'admin_lista.php?modo=P25', null, $tC);
     check($s === 400 && $rv['erro'] === 'modo', 'Modo inválido');
+    // modo APRS (Alex, 17/12): grafia única e filtro na Administração
+    [$s, $rv] = api('POST', 'sugerir.php', array('num' => $rep['num'], 'campo' => 'modo', 'valor' => 'aprs'), $tD);
+    check($s === 200 && $rv['repetidora']['modo'] === 'APRS', 'Modo APRS normalizado: ' . json_encode($rv));
+    [$s, $rv] = api('GET', 'admin_lista.php?modo=APRS', null, $tC);
+    check($s === 200 && count($rv['itens']) >= 1 && $rv['itens'][0]['modo'] === 'APRS', 'Filtro modo APRS: ' . json_encode($rv));
+    api('POST', 'sugerir.php', array('num' => $rep['num'], 'campo' => 'modo', 'valor' => 'FM'), $tD);
     [$s, $rv] = api('GET', 'admin_lista.php?uf=XX', null, $tC);
     check($s === 400 && $rv['erro'] === 'uf', 'UF inválida');
     // frequência fora do padrão (pedido do Alex, 17/12/2026): filtro e "está certa assim"
-    $pdo->exec("ALTER TABLE repetidoras ADD COLUMN IF NOT EXISTS fora_padrao VARCHAR(20) NULL, ADD COLUMN IF NOT EXISTS fora_padrao_motivo VARCHAR(200) NULL");
     $pdo->prepare("UPDATE repetidoras SET fora_padrao = 'invertida', fora_padrao_motivo = 'saída na entrada' WHERE indicativo = ?")->execute(array($A));
     [$s, $rv] = api('GET', 'admin_lista.php?fora_padrao=1&removidas=1', null, $tC);
-    check($s === 200 && $rv['total'] >= 1 && count(array_filter($rv['itens'], static function ($i) use ($A) { return $i['indicativo'] !== $A; })) === 0, 'Filtro de frequência fora do padrão: ' . json_encode(array_diff_key($rv, array('itens' => 1))));
-    $numFp = $rv['itens'][0]['num'];
+    check($s === 200 && $rv['total'] >= 1 && in_array($A, array_column($rv['itens'], 'indicativo'), true)
+        && count(array_filter($rv['itens'], static function ($i) { return empty($i['fora_padrao']['categoria']); })) === 0, 'Filtro de frequência fora do padrão: ' . json_encode(array_diff_key($rv, array('itens' => 1))));
+    $numFp = array_values(array_filter($rv['itens'], static function ($i) use ($A) { return $i['indicativo'] === $A; }))[0]['num'];
+    $pdo->prepare("UPDATE repetidoras SET fora_padrao = 'invertida', fora_padrao_motivo = 'saída na entrada' WHERE id = ?")->execute(array($numFp));
     [$s, $rv] = api('POST', 'fora_padrao.php', array('num' => $numFp), $tA);
     check($s === 403 && $rv['erro'] === 'gestor', 'Só gestor descarta a marca');
     [$s, $rv] = api('POST', 'fora_padrao.php', array('num' => $numFp, 'comentario' => 'conferido'), $tC);
     check($s === 200, 'Gestor marca como certa: ' . json_encode($rv));
     $st = $pdo->prepare('SELECT fora_padrao, fora_padrao_motivo FROM repetidoras WHERE id = ?'); $st->execute(array($numFp)); $fp = $st->fetch();
-    check($fp['fora_padrao'] === 'descartada' && $fp['fora_padrao_motivo'] === 'saída na entrada', 'Descartada mantém o motivo');
+    check($fp['fora_padrao'] === 'descartada' && $fp['fora_padrao_motivo'] === 'saída na entrada', 'Descartada mantém o motivo: ' . json_encode($fp));
     check((int)$pdo->query("SELECT COUNT(*) FROM historico WHERE campo = 'fora_padrao' AND repetidora_id = $numFp")->fetchColumn() === 1, 'Descarte vai para o histórico');
     [$s, $rv] = api('POST', 'fora_padrao.php', array('num' => $numFp), $tC);
     check($s === 409 && $rv['erro'] === 'sem_marca', 'Sem marca para descartar');
@@ -261,12 +277,31 @@ try {
     $txt = json_encode($rv, JSON_UNESCAPED_UNICODE);
     check($s === 200 && strpos($txt, 'fulano@example.com') === false && strpos($txt, '99999-0000') === false && strpos($txt, 'Ligar à noite') === false
         && strpos($txt, '"contato":') === false, 'Pendentes público sem contato: ' . $txt);
-    [$s, $rv] = api('GET', 'pendentes.php', null, $tA);
+    [$s, $rv] = api('GET', 'pendentes.php', null, $tD);
     $txt = json_encode($rv, JSON_UNESCAPED_UNICODE);
     check($s === 200 && strpos($txt, 'fulano@example.com') !== false && strpos($txt, '99999-0000') !== false, 'Pendentes com login traz o contato');
     [$s, $rv] = api('GET', 'lista.php', null, $tC); // $tA já gastou os downloads completos do dia
     $txt = json_encode($rv, JSON_UNESCAPED_UNICODE);
     check($s === 200 && strpos($txt, '"contato":') !== false && strpos($txt, '"tipo":"repetidora"') !== false, 'Lista traz tipo e contato');
+
+    // 5c) frequência fora do padrão (Alex, 17/12): marcada na inclusão, refeita quando a frequência é corrigida
+    [$s, $rv] = api('POST', 'incluir.php', array_merge($nova, array('cidade' => 'Planaltina', 'rx' => '145.0', 'tx' => '145.0')), $tD);
+    $fp = $rv['repetidora']['fora_padrao'] ?? null;
+    check($s === 200 && ($fp['categoria'] ?? '') === 'simplex', 'Simplex marcada: ' . json_encode($rv));
+    $numFp = $rv['repetidora']['num'];
+    [$s, $rv] = api('POST', 'incluir.php', array_merge($nova, array('cidade' => 'Sobradinho', 'rx' => '145.0', 'tx' => '145.0', 'tipo' => 'hotspot')), $tD);
+    check($s === 200 && $rv['repetidora']['fora_padrao'] === null, 'Hotspot simplex não é marcado: ' . json_encode($rv));
+    [$s, $rv] = api('POST', 'incluir.php', array_merge($nova, array('cidade' => 'Paranoá', 'rx' => '145.57', 'tx' => '145.57', 'modo' => 'APRS')), $tD);
+    check($s === 200 && $rv['repetidora']['fora_padrao'] === null, 'Digipeater APRS não é marcado: ' . json_encode($rv));
+    [$s, $rv] = api('POST', 'incluir.php', array_merge($nova, array('cidade' => 'Gama', 'rx' => '439.2', 'tx' => '434.2')), $tD);
+    check($s === 200 && ($rv['repetidora']['fora_padrao']['categoria'] ?? '') === 'invertida', 'Invertida marcada: ' . json_encode($rv));
+    [$s, $rv] = api('POST', 'incluir.php', array_merge($nova, array('cidade' => 'Guará', 'rx' => '434.3', 'tx' => '439.5')), $tD);
+    check($s === 200 && ($rv['repetidora']['fora_padrao']['categoria'] ?? '') === 'deslocamento', 'Deslocamento marcado: ' . json_encode($rv));
+    [$s, $rv] = api('POST', 'sugerir.php', array('num' => $numFp, 'campo' => 'tx', 'valor' => '145.6'), $tD);
+    check($s === 200 && ($rv['repetidora']['fora_padrao']['categoria'] ?? '') === 'fora', 'Frequência corrigida é verificada de novo: ' . json_encode($rv));
+    [$s, $rv] = api('POST', 'sugerir.php', array('num' => $numFp, 'campo' => 'tx', 'valor' => '145.4'), $tD);
+    [$s, $rv] = api('POST', 'sugerir.php', array('num' => $numFp, 'campo' => 'rx', 'valor' => '144.8'), $tD);
+    check($s === 200 && $rv['repetidora']['fora_padrao'] === null, 'Corrigida para o padrão sai da marca: ' . json_encode($rv));
 
     // 6) remoção pedida por admin vale na hora; 2 "discorda" rejeitam uma sugestão
     [$s, $r] = api('POST', 'sugerir.php', array('num' => $r['repetidora']['num'], 'remover' => true), $tD);
@@ -364,6 +399,8 @@ try {
     [$s, $r] = api('GET', 'changelog.php', null, '', 'Mozilla/5.0');
     check(strpos(json_encode($r, JSON_UNESCAPED_UNICODE), 'fulano@example.com') === false
         && strpos(json_encode($r, JSON_UNESCAPED_UNICODE), '99999-0000') === false, 'Changelog público sem contato');
+    $npend = (int)$pdo->query("SELECT COUNT(*) FROM historico WHERE situacao = 'pendente' AND indicativo IS NOT NULL")->fetchColumn();
+    check($npend > 0 && strpos(json_encode($r), '"estado":"pendente"') === false, 'Changelog público sem pendente (há ' . $npend . ')');
     $tipos = array_count_values(array_map(static function ($i) { return $i['origem'] . ':' . $i['tipo']; }, $r['itens'] ?? array()));
     check($s === 200 && $r['pagina'] === 1 && ($tipos['app:verificacao'] ?? 0) >= 1 && ($tipos['importacao:afericao'] ?? 0) >= 1
         && ($tipos['importacao:ajuste'] ?? 0) >= 1, 'Changelog: ' . json_encode($tipos));

@@ -2,6 +2,15 @@
 
 ## Pendentes
 
+### IMPLEMENTADO, AGUARDANDO MERGE (17/12/2026) — repetidoras-api: e-mail a quem sugeriu com o resultado do crivo
+- Pedido do Alex: "quando a admin acatar alguma correção, envie um e-mail com o que foi feito pelo radioamador que
+  indicou, com o resultado do crivo."
+- Plano: quando um gestor (moderador ou admin) decide uma sugestão (`confirmar.php`, e as decisões da aba
+  Administração) de ajuste, inclusão ou remoção feita por outro radioamador, enviar e-mail ao autor
+  (`usuarios.email`) com a repetidora, o que ele pediu (campo, valor antigo e novo) e o resultado (aceita ou
+  rejeitada, e quem decidiu). Usar `mail_lib.php`; nada a visitante, conta TEST* ou quando o próprio gestor é o autor;
+  falha de envio não desfaz a decisão.
+
 ### BACKLOG (17/12/2026) — /repetidoras: aba "Recursos" (aba padrão)
 
 - **Pedido do Alex (17/12/2026):** "Crie uma aba Recursos e mova para lá tudo que for relacionado aos recursos do app.
