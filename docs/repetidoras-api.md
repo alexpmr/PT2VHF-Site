@@ -183,7 +183,7 @@ decide sozinho as sugestões (`confirmar.php`) e as próprias sugestões dele va
 
 - `GET admin_lista.php` (Bearer de moderador ou admin; 403 `gestor`): a base com filtros `indicativo` (começo),
   `uf`, `cidade` (trecho), `modo` (`FM` ou `D-STAR`), `situacao` (`no_ar`, `fora_do_ar`, `desconhecida`,
-  `desativada`), `pendentes=1`, `removidas=1` e `pagina`. 50 por página, sem opção de "tudo" (não serve de dump).
+  `desativada`), `pendentes=1`, `removidas=1` (inclui as apagadas) ou `removidas=so` (só as apagadas) e `pagina`. 50 por página, sem opção de "tudo" (não serve de dump).
   Resposta `{total, pagina, paginas, por_pagina, papel, itens}`; cada item é a repetidora completa (com contato) e
   `pendentes` (sugestões aguardando, com `sim` e `nao`). Não exige o User-Agent do app.
 - `GET gestores.php` (Bearer de admin; 403 `admin`): `{gestores: [{indicativo, papel, ultimo_acesso}]}`.

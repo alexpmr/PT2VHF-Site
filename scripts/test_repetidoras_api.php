@@ -218,6 +218,8 @@ try {
         && $rv['por_pagina'] === 50 && array_key_exists('contato', $rv['itens'][0]), 'Gestor vê a base filtrada: ' . json_encode(array_diff_key($rv, array('itens' => 1))));
     [$s, $rv] = api('GET', 'admin_lista.php?pendentes=1', null, $tC);
     check($s === 200 && count(array_filter($rv['itens'], static function ($i) { return !$i['pendentes']; })) === 0, 'Filtro só com pendentes');
+    [$s, $rv] = api('GET', 'admin_lista.php?removidas=so', null, $tC);
+    check($s === 200 && count(array_filter($rv['itens'], static function ($i) { return !$i['removida']; })) === 0, 'Filtro só apagadas');
     [$s, $rv] = api('GET', 'admin_lista.php?modo=DMR', null, $tC);
     check($s === 400 && $rv['erro'] === 'modo', 'Modo inválido');
     [$s, $rv] = api('GET', 'admin_lista.php?uf=XX', null, $tC);

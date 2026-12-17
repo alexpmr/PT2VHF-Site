@@ -424,9 +424,9 @@
                 <label><span>Estado</span><select name="uf"><option value="">Todos</option></select></label>
                 <label><span>Cidade</span><input type="text" name="cidade" maxlength="80"></label>
                 <label><span>Modo</span><select name="modo"><option value="">Todos</option><option>FM</option><option>D-STAR</option></select></label>
-                <label><span>Status</span><select name="situacao"><option value="">Todos</option><option value="no_ar">No ar</option><option value="fora_do_ar">Fora do ar</option><option value="desconhecida">Sem aferição</option><option value="desativada">Desativada</option></select></label>
+                <label><span>Status</span><select name="situacao"><option value="">Todos</option><option value="no_ar">No ar</option><option value="fora_do_ar">Fora do ar</option><option value="desconhecida">Sem aferição</option><option value="desativada">Desativada</option><option value="apagadas">Apagadas</option></select></label>
                 <label class="rp-adm-check"><input type="checkbox" name="pendentes" value="1"> Só com sugestão pendente</label>
-                <label class="rp-adm-check"><input type="checkbox" name="removidas" value="1"> Incluir removidas</label>
+                <label class="rp-adm-check"><input type="checkbox" name="removidas" value="1"> Incluir apagadas</label>
                 <button class="btn btn-primary rp-btn-p" type="submit">Filtrar</button>
               </form>
               <p class="rp-nota" id="adm-total" aria-live="polite"></p>
@@ -997,13 +997,15 @@
       return '<tr data-num="' + r.num + '"' + (r.removida ? ' class="removida"' : '') + '><td class="mono">' + esc(r.indicativo) + (r.tipo === 'hotspot' ? ' <small>hotspot</small>' : '') +
         (np ? '<span class="rp-adm-pend" title="Sugestões pendentes">' + np + '</span>' : '') + '</td><td class="n">' + mhz(r.tx) + '</td><td class="n">' + mhz(r.rx) + '</td><td class="n">' +
         esc(r.tom == null ? '' : String(r.tom).replace('.', ',')) + '</td><td>' + esc(r.modo || 'FM') + '</td><td>' + esc([r.cidade, r.uf].filter(Boolean).join('/')) + '</td><td>' +
-        esc(r.removida ? 'Removida' : (SIT[r.situacao] || r.situacao)) + '</td><td><button type="button" class="btn btn-ghost-dark rp-btn-p" data-editar="' + r.num + '" aria-expanded="false">Editar</button></td></tr>';
+        esc(r.removida ? 'Apagada' : (SIT[r.situacao] || r.situacao)) + '</td><td><button type="button" class="btn btn-ghost-dark rp-btn-p" data-editar="' + r.num + '" aria-expanded="false">Editar</button></td></tr>';
     }
     function consulta() {
       var q = [];
-      ['indicativo', 'uf', 'cidade', 'modo', 'situacao'].forEach(function (n) { var v = filtros[n].value.trim(); if (v) q.push(n + '=' + encodeURIComponent(v)); });
+      ['indicativo', 'uf', 'cidade', 'modo'].forEach(function (n) { var v = filtros[n].value.trim(); if (v) q.push(n + '=' + encodeURIComponent(v)); });
+      // "Apagadas" no Status = só as removidas da base (pedido do Alex, 17/12/2026)
+      if (filtros.situacao.value === 'apagadas') q.push('removidas=so');
+      else { if (filtros.situacao.value) q.push('situacao=' + filtros.situacao.value); if (filtros.removidas.checked) q.push('removidas=1'); }
       if (filtros.pendentes.checked) q.push('pendentes=1');
-      if (filtros.removidas.checked) q.push('removidas=1');
       q.push('pagina=' + pagina);
       return q.join('&');
     }

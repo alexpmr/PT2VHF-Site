@@ -4,7 +4,7 @@
  * /repetidoras (pedido do Alex, 17/12/2026): a base inteira com filtros, para os gestores atuarem direto.
  *   ?indicativo=PT2 (começo do indicativo) &uf=DF &cidade=bras (trecho) &modo=FM|D-STAR
  *   &situacao=no_ar|fora_do_ar|desconhecida|desativada &pendentes=1 (só com sugestão aguardando) &removidas=1 (inclui
- *   as removidas) &pagina=1
+ *   as removidas) ou removidas=so (só as apagadas) &pagina=1
  * → {"total", "pagina", "paginas", "por_pagina", "itens": [rep_formato + "pendentes": [historico pendente]]}.
  * 50 por página, sem opção de "tudo": não serve de dump (regra do Alex, 15/12/2026). Sem User-Agent do app (navegador).
  * Quem não é gestor: 403 "gestor".
@@ -44,7 +44,9 @@ if ($sit !== '') {
     if (!in_array($sit, array('no_ar', 'fora_do_ar', 'desconhecida', 'desativada'), true)) rep_erro(400, 'situacao', 'Situação inválida.');
     $onde[] = 'r.situacao = ?'; $args[] = $sit;
 }
-if (($_GET['removidas'] ?? '') !== '1') $onde[] = 'r.removida = 0';
+$rem = (string)($_GET['removidas'] ?? '');
+if ($rem === 'so') $onde[] = 'r.removida = 1';          // só as apagadas (pedido do Alex, 17/12/2026)
+elseif ($rem !== '1') $onde[] = 'r.removida = 0';
 if (($_GET['pendentes'] ?? '') === '1') $onde[] = "EXISTS (SELECT 1 FROM historico h WHERE h.repetidora_id = r.id AND h.situacao = 'pendente')";
 $where = $onde ? ' WHERE ' . implode(' AND ', $onde) : '';
 
