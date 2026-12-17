@@ -371,6 +371,9 @@ function rep_formato(array $r, bool $contato = true): array {
         'afericoes' => array_key_exists('_afericoes', $r) ? $r['_afericoes'] : (rep_afericoes(array((int)$r['id']))[(int)$r['id']] ?? array()),
         // Itens 35 a 37: RPT1/RPT2 do D-STAR, tipo (repetidora ou hotspot) e contato do responsável (só com login)
         'rpt1' => $r['rpt1'] ?? null, 'rpt2' => $r['rpt2'] ?? null, 'tipo' => ($r['tipo'] ?? null) ?: 'repetidora',
+        // Frequência fora do padrão (Alex, 17/12/2026), para os gestores triarem: {categoria, motivo} ou null
+        'fora_padrao' => in_array($r['fora_padrao'] ?? null, REP_FORA_PADRAO, true)
+            ? array('categoria' => $r['fora_padrao'], 'motivo' => $r['fora_padrao_motivo'] ?? null) : null,
     ) + ($contato ? array('contato' => $r['contato'] ?? null, 'contato_obs' => $r['contato_obs'] ?? null) : array());
 }
 
@@ -451,6 +454,11 @@ function rep_aplicar(array $h): void {
         $col = REP_CAMPOS[$h['campo']][0] ?? null;
         if ($col === null) return;
         $db->prepare("UPDATE repetidoras SET `$col` = ? WHERE id = ?")->execute(array($h['valor_novo'], $h['repetidora_id']));
+        if (in_array($col, array('tx_estacao', 'rx_estacao', 'tipo', 'modo'), true)) {
+            // frequência ou tipo mudou: a marca de "fora do padrão" é refeita (rep_marcar_fora_padrao), menos a descartada
+            $db->prepare("UPDATE repetidoras SET fora_padrao = NULL, fora_padrao_motivo = NULL WHERE id = ?")
+                ->execute(array($h['repetidora_id']));
+        }
         if ($col === 'lat' || $col === 'lon') {
             // posição corrigida por um usuário deixa de ser aproximada: sai a nota, e enderecos.php refaz o endereço
             $db->prepare("UPDATE repetidoras SET observacao = NULLIF(REPLACE(REPLACE(observacao, '; Posição aproximada', ''),
@@ -458,6 +466,130 @@ function rep_aplicar(array $h): void {
         }
     }
     $db->prepare("UPDATE historico SET situacao = 'aplicada' WHERE id = ?")->execute(array($h['id']));
+    rep_marcar_fora_padrao($db); // inclusão, restauração ou frequência corrigida: verifica o padrão já
+}
+
+/**
+ * Frequência fora do padrão (pedido do Alex, 17/12/2026): saída da repetidora (tx_estacao, onde o radioamador escuta)
+ * numa subfaixa "Saídas de Repetidoras" e entrada (rx_estacao) na "Entradas de Repetidoras" do Ato Anatel 926/2024,
+ * Tabelas XIII a XIX. Categorias: fora, simplex (mesma frequência; hotspot simplex não conta), invertida (trocando
+ * entrada e saída fica certa) e deslocamento (as duas nas subfaixas, mas o par não é o da subfaixa).
+ * Coluna fora_padrao: NULL = ainda não verificada; 'ok'; 'descartada' (o gestor disse que está certa); ou a categoria.
+ */
+const REP_FORA_PADRAO = array('fora', 'simplex', 'invertida', 'deslocamento');
+// [início, fim, 'in'|'out', nome, deslocamento padrão da saída (MHz) ou null]
+const REP_SUBFAIXAS = array(
+    array(29.520, 29.590, 'in', '10 m entradas', null), array(29.620, 29.700, 'out', '10 m saídas', -0.1),
+    array(51.110, 51.500, 'in', '6 m entradas', null), array(51.610, 52.000, 'out', '6 m saídas', -0.5),
+    array(144.600, 144.900, 'in', '2 m entradas 144,6', null), array(145.200, 145.500, 'out', '2 m saídas 145,2', -0.6),
+    array(146.000, 146.390, 'in', '2 m entradas 146,0', null), array(146.600, 146.990, 'out', '2 m saídas 146,6', -0.6),
+    array(146.990, 147.400, 'out', '2 m saídas 147,0', 0.6), array(147.590, 148.000, 'in', '2 m entradas 147,6', null),
+    array(222.250, 223.400, 'in', '1,25 m entradas', null), array(223.850, 225.000, 'out', '1,25 m saídas', null),
+    array(434.000, 435.000, 'in', '70 cm entradas', null), array(439.000, 440.000, 'out', '70 cm saídas', -5.0),
+    array(902.125, 903.000, 'in', '33 cm entradas', null), array(927.125, 928.000, 'out', '33 cm saídas', null),
+    array(1270.0, 1276.0, 'in', '23 cm entradas', null), array(1282.0, 1288.0, 'out', '23 cm saídas', null),
+);
+
+function rep_subfaixa(float $f): ?array {
+    foreach (REP_SUBFAIXAS as $s) if ($f >= $s[0] - 1e-6 && $f <= $s[1] + 1e-6) return $s;
+    return null;
+}
+
+/** [categoria, motivo] ou null quando está dentro do padrão. */
+function rep_fora_padrao(float $tx, float $rx, ?string $tipo = null, ?string $modo = null): ?array {
+    // digipeater APRS é simplex e fica fora das subfaixas de repetidora por natureza (Alex, 17/12/2026)
+    if ($modo !== null && strtoupper(trim($modo)) === 'APRS') return null;
+    $mhz = static function (float $f): string { return number_format($f, 3, ',', ''); };
+    if (abs($tx - $rx) < 0.0005) {
+        if ($tipo === 'hotspot') return null;
+        return array('simplex', 'Mesma frequência na entrada e na saída (' . $mhz($tx) . ' MHz): simplex ou hotspot?');
+    }
+    $saida = rep_subfaixa($tx); $entrada = rep_subfaixa($rx);
+    if ($saida !== null && $saida[2] === 'out' && $entrada !== null && $entrada[2] === 'in') {
+        if (abs($rx - $tx) > 50) {
+            return array('deslocamento', 'Entrada ' . $mhz($rx) . ' em outra banda que a saída ' . $mhz($tx) . ' (crossband).');
+        }
+        $d = $saida[4];
+        if ($d !== null && abs(($rx - $tx) - $d) > 0.001) {
+            return array('deslocamento', 'Deslocamento ' . number_format($rx - $tx, 3, ',', '') . ' MHz; o padrão de '
+                . $saida[3] . ' é ' . ($d > 0 ? '+' : '') . number_format($d, 3, ',', '') . ' MHz.');
+        }
+        return null;
+    }
+    $sInv = rep_subfaixa($rx); $eInv = rep_subfaixa($tx);
+    if ($sInv !== null && $sInv[2] === 'out' && $eInv !== null && $eInv[2] === 'in') {
+        return array('invertida', 'Entrada e saída trocadas: a saída ' . $mhz($tx) . ' está em ' . $eInv[3] . ' e a entrada '
+            . $mhz($rx) . ' em ' . $sInv[3] . '.');
+    }
+    $m = array();
+    if ($saida === null || $saida[2] !== 'out') {
+        $m[] = 'saída ' . $mhz($tx) . ($saida !== null ? ' em subfaixa de entrada (' . $saida[3] . ')' : ' fora das subfaixas de repetidora');
+    }
+    if ($entrada === null || $entrada[2] !== 'in') {
+        $m[] = 'entrada ' . $mhz($rx) . ($entrada !== null ? ' em subfaixa de saída (' . $entrada[3] . ')' : ' fora das subfaixas de repetidora');
+    }
+    return array('fora', ucfirst(implode('; ', $m)) . ' (Ato Anatel 926/2024).');
+}
+
+/** Verifica as repetidoras ainda não verificadas (fora_padrao NULL): novas da sincronização, inclusões, correções. */
+function rep_marcar_fora_padrao(PDO $db): int {
+    $st = $db->query('SELECT id, tx_estacao, rx_estacao, tipo, modo FROM repetidoras WHERE fora_padrao IS NULL AND removida = 0');
+    $up = $db->prepare('UPDATE repetidoras SET fora_padrao = ?, fora_padrao_motivo = ? WHERE id = ? AND fora_padrao IS NULL');
+    $n = 0;
+    foreach ($st->fetchAll() as $r) {
+        $fp = rep_fora_padrao((float)$r['tx_estacao'], (float)$r['rx_estacao'], $r['tipo'] ?? null, $r['modo'] ?? null);
+        $up->execute(array($fp[0] ?? 'ok', $fp[1] ?? null, (int)$r['id']));
+        $n++;
+    }
+    return $n;
+}
+
+/**
+ * Aviso por e-mail aos gestores (moderador e admin) de cada sugestão ou inclusão que ficou pendente (pedido do Alex,
+ * 17/12/2026): o que há para decidir na aba Administração. Chamar depois do commit; falha de envio só vai ao log.
+ */
+function rep_avisar_gestores(array $h, array $r): void {
+    $db = rep_db();
+    $st = $db->prepare("SELECT indicativo, email FROM usuarios WHERE papel IN ('moderador', 'admin') AND bloqueado = 0
+        AND email IS NOT NULL AND email <> '' AND indicativo <> ?");
+    $st->execute(array((string)$h['indicativo']));
+    $gestores = $st->fetchAll();
+    if (!$gestores) return;
+    $mhz = static function ($v): string { return number_format((float)$v, 3, ',', ''); };
+    $rep = $r['indicativo'] . ' ' . $mhz($r['tx_estacao']) . ' MHz (' . $r['cidade'] . '/' . $r['uf'] . ')';
+    if ($h['acao'] === 'inclusao') {
+        $o = 'Inclusão de repetidora nova: ' . $r['indicativo'] . ', escuta ' . $mhz($r['tx_estacao']) . ' / transmite '
+            . $mhz($r['rx_estacao']) . ' MHz, ' . $r['cidade'] . '/' . $r['uf']
+            . ($r['modo'] ? ', ' . $r['modo'] : '') . ($r['tom_tx'] !== null ? ', subtom ' . $r['tom_tx'] : '') . '.';
+        $assunto = "inclusão de $rep";
+    } elseif ($h['acao'] === 'remocao') {
+        $o = "Pedido de remoção (repetidora que não existe mais): $rep.";
+        $assunto = "remoção de $rep";
+    } elseif (in_array($h['campo'], REP_CAMPOS_CONTATO, true)) {
+        $o = "Correção em $rep: contato do responsável (veja na aba Administração).";
+        $assunto = "correção em $rep";
+    } else {
+        $o = "Correção em $rep: " . $h['campo'] . ' de "' . ($h['valor_antigo'] ?? '(vazio)') . '" para "'
+            . ($h['valor_novo'] ?? '(vazio)') . '".';
+        $assunto = "correção em $rep";
+    }
+    $corpo = "Olá,\n\n" . $h['indicativo'] . " enviou pelo app PT2VHF Repetidoras uma sugestão que espera a decisão de um gestor:\n\n"
+        . $o . "\n" . (($h['comentario'] ?? '') !== '' ? "\nComentário: " . $h['comentario'] . "\n" : '')
+        . "\nAceite ou rejeite na aba Administração: https://www.pt2vhf.com/repetidoras#administracao\n"
+        . "Enquanto não for decidida, a sugestão não aparece para os outros usuários.\n\n73,\nPT2VHF\n";
+    foreach ($gestores as $g) {
+        $err = null;
+        if (!pt2vhf_send_mail((string)$g['email'], 'PT2VHF Repetidoras: ' . $assunto . ' para decidir', $corpo, '', '', $err)) {
+            error_log('repetidoras api: aviso aos gestores: ' . (string)$err);
+        }
+    }
+}
+
+/** Sugestão pendente só aparece para os gestores e para quem a fez (pedido do Alex, 17/12/2026). */
+function rep_pendente_visivel(array $h, ?array $u): bool {
+    if (($h['situacao'] ?? '') !== 'pendente') return true;
+    if ($u === null) return false;
+    return rep_moderador($u) || strcasecmp((string)$h['indicativo'], (string)$u['indicativo']) === 0;
 }
 
 function rep_historico_formato(array $h): array {

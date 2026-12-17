@@ -6,7 +6,7 @@
  * Cada item: {quando (ISO Z), origem ("app" | "importacao"), tipo, indicativo, repetidora {num, indicativo, tx, cidade, uf} | null,
  *   resultado, campo, valor_antigo, valor_novo, comentario, estado, fonte, n, itens}
  * - origem "app": verificações "no ar"/"fora do ar" (tipo "verificacao") e inclusões, ajustes, remoções e restaurações
- *   (tipo "inclusao", "ajuste", "remocao", "restauracao", com estado aplicada/pendente/rejeitada) feitos pelo app.
+ *   (tipo "inclusao", "ajuste", "remocao", "restauracao", com estado aplicada/rejeitada; as pendentes só entram depois da decisão) feitos pelo app.
  * - origem "importacao": cargas e correções do sistema (histórico sem indicativo: carga inicial, correção pela Anatel,
  *   decisões da triagem, fontes dstar.com.br e LABRE-DF...) e as aferições importadas da LABRE-DF, agrupadas por
  *   fonte e dia: "fonte" é o comentário gravado na carga, "n" quantos registros, "itens" até 30 exemplos.
@@ -52,7 +52,7 @@ if ($todos === null) {
                 UNION ALL
                 SELECT h.acao, h.criado_em, h.indicativo, NULL, h.campo, h.valor_antigo, h.valor_novo, h.comentario,
                        h.situacao, h.repetidora_id, h.id
-                FROM historico h WHERE h.indicativo IS NOT NULL
+                FROM historico h WHERE h.indicativo IS NOT NULL AND h.situacao <> 'pendente'
             ) t WHERE indicativo NOT LIKE 'TEST%' AND indicativo NOT LIKE 'VIS-%'
             ORDER BY quando DESC, id DESC LIMIT $max";
         foreach ($db->query($sql)->fetchAll() as $r) {

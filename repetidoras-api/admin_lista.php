@@ -44,7 +44,8 @@ if ($sit !== '') {
     if (!in_array($sit, array('no_ar', 'fora_do_ar', 'desconhecida', 'desativada'), true)) rep_erro(400, 'situacao', 'Situação inválida.');
     $onde[] = 'r.situacao = ?'; $args[] = $sit;
 }
-if (($_GET['removidas'] ?? '') !== '1') $onde[] = 'r.removida = 0';
+// inclusão pendente fica removida até a decisão: com pendentes=1 ela aparece
+if (($_GET['removidas'] ?? '') !== '1' && ($_GET['pendentes'] ?? '') !== '1') $onde[] = 'r.removida = 0';
 if (($_GET['pendentes'] ?? '') === '1') $onde[] = "EXISTS (SELECT 1 FROM historico h WHERE h.repetidora_id = r.id AND h.situacao = 'pendente')";
 $where = $onde ? ' WHERE ' . implode(' AND ', $onde) : '';
 

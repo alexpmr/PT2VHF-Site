@@ -40,4 +40,5 @@ $h = $st->fetch();
 if (rep_moderador($u)) { rep_aplicar($h); $h['situacao'] = 'aplicada'; }
 $r = rep_buscar($num);
 $db->commit();
+if ($h['situacao'] === 'pendente') rep_avisar_gestores($h, $r);
 rep_resposta(200, array('historico' => rep_historico_formato($h), 'repetidora' => rep_formato($r)));
