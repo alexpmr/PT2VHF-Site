@@ -63,6 +63,8 @@ CREATE TABLE IF NOT EXISTS repetidoras (
   rpt2             CHAR(8)      NULL,
   contato          VARCHAR(120) NULL,
   contato_obs      VARCHAR(500) NULL,
+  fora_padrao      VARCHAR(20) NULL,
+  fora_padrao_motivo VARCHAR(200) NULL,
   -- Um indicativo pode ter várias estações (outras bandas, ou a mesma frequência em outra cidade).
   UNIQUE KEY uk_estacao (indicativo, tx_estacao, rx_estacao, uf, cidade),
   KEY ix_atualizado (atualizado_em),
