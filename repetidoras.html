@@ -373,7 +373,7 @@
             </div>
             <div id="afericao" hidden>
               <h3 class="rp-sub">Aferição das repetidoras por estado</h3>
-              <p class="rp-nota">Situação mais recente de cada repetidora ativa: aferida no ar, desligada (fora do ar) ou ainda sem aferição. Mostra como o trabalho de aferição avança em cada estado.</p>
+              <p class="rp-nota">Situação mais recente de cada repetidora ativa: confirmada no ar, confirmada desligada ou não verificada. Mostra como o trabalho de aferição avança em cada estado.</p>
               <div class="rp-num" id="afericao-resumo"></div>
               <div class="rp-graficos"><div class="rp-grafico largo" id="afericao-uf"></div></div>
             </div>
@@ -402,7 +402,7 @@
           <div class="rp-bloco" id="administracao-base" aria-labelledby="adm-title">
             <div class="section-head">
               <h2 id="adm-title">Administração da base</h2>
-              <p>Para os gestores da base cadastrados pelo PT2VHF. Aqui aparece a base inteira, com filtros, para corrigir direto e decidir as sugestões que chegam pelo app. Subtom e "no ar ou desligada" valem na hora no app; o resto passa pelos administradores.</p>
+              <p>Para os gestores da base cadastrados pelo PT2VHF. Aqui aparece a base inteira, com filtros, para corrigir direto e decidir as sugestões que chegam pelo app. Subtom e "confirmada no ar ou desligada" valem na hora no app; o resto passa pelos administradores.</p>
             </div>
             <form id="adm-entrar" class="testers-form">
               <label style="flex:1 1 150px"><span>Indicativo</span><input type="text" name="indicativo" required maxlength="12" autocomplete="username" autocapitalize="characters" spellcheck="false" placeholder="PT2VHF"></label>
@@ -427,7 +427,7 @@
                 <label><span>Estado</span><select name="uf"><option value="">Todos</option></select></label>
                 <label><span>Cidade</span><input type="text" name="cidade" maxlength="80"></label>
                 <label><span>Modo</span><select name="modo"><option value="">Todos</option><option>FM</option><option>D-STAR</option></select></label>
-                <label><span>Status</span><select name="situacao"><option value="">Todos</option><option value="no_ar">No ar</option><option value="fora_do_ar">Fora do ar</option><option value="desconhecida">Sem aferição</option><option value="desativada">Desativada</option><option value="apagadas">Apagadas</option></select></label>
+                <label><span>Status</span><select name="situacao"><option value="">Todas</option><option value="no_ar">Confirmada no ar</option><option value="fora_do_ar">Confirmada desligada</option><option value="desconhecida">Não verificada</option><option value="desativada">Desativada</option><option value="apagadas">Apagadas</option></select></label>
                 <label class="rp-adm-check"><input type="checkbox" name="pendentes" value="1"> Só com sugestão pendente</label>
                 <label class="rp-adm-check"><input type="checkbox" name="fora_padrao" value="1"> Frequência fora do padrão</label>
                 <label class="rp-adm-check"><input type="checkbox" name="removidas" value="1"> Incluir apagadas</label>
@@ -587,15 +587,15 @@
     function afericao(lista, modo) {
       var el = document.getElementById('afericao-uf');
       var max = lista.reduce(function (m, u) { return Math.max(m, u.n); }, 1);
-      var partes = [['no_ar', 'var(--st-ok)', 'no ar'], ['fora_do_ar', 'var(--st-fora)', 'desligadas'], ['sem', 'var(--cl-x)', 'sem aferição']];
+      var partes = [['no_ar', 'var(--st-ok)', 'confirmadas no ar'], ['fora_do_ar', 'var(--st-fora)', 'confirmadas desligadas'], ['sem', 'var(--cl-x)', 'não verificadas']];
       el.innerHTML = '<div class="rp-ordem" role="group" aria-label="Mostrar">' + [['abs', 'Quantidade'], ['pct', 'Proporção (%)']].map(function (m) {
           return '<button type="button" data-m="' + m[0] + '" aria-pressed="' + (m[0] === modo) + '">' + m[1] + '</button>';
         }).join('') + '</div><p class="rp-cores">' + partes.map(function (p) {
-          return '<span><i style="background:' + p[1] + '"></i>' + (p[0] === 'no_ar' ? 'Aferida no ar' : p[0] === 'sem' ? 'Sem aferição' : 'Desligada') + '</span>';
+          return '<span><i style="background:' + p[1] + '"></i>' + (p[0] === 'no_ar' ? 'Confirmada no ar' : p[0] === 'sem' ? 'Não verificada' : 'Confirmada desligada') + '</span>';
         }).join('') + '</p><ul class="rp-pilha rp-afer">' + lista.map(function (u) {
           var base = modo === 'pct' ? u.n : max, aferidas = u.no_ar + u.fora_do_ar;
-          var dica = u.uf + ': ' + fmt.format(u.n) + ' repetidoras; no ar ' + fmt.format(u.no_ar) + ' (' + pct(u.no_ar, u.n) + '), desligadas ' +
-            fmt.format(u.fora_do_ar) + ' (' + pct(u.fora_do_ar, u.n) + '), sem aferição ' + fmt.format(u.sem) + ' (' + pct(u.sem, u.n) + ')';
+          var dica = u.uf + ': ' + fmt.format(u.n) + ' repetidoras; confirmadas no ar ' + fmt.format(u.no_ar) + ' (' + pct(u.no_ar, u.n) + '), confirmadas desligadas ' +
+            fmt.format(u.fora_do_ar) + ' (' + pct(u.fora_do_ar, u.n) + '), não verificadas ' + fmt.format(u.sem) + ' (' + pct(u.sem, u.n) + ')';
           return '<li tabindex="0" aria-label="' + esc(dica) + '" aria-expanded="false" data-uf="' + esc(u.uf) + '"><span class="mono">' + esc(u.uf) + '</span><span class="trilho">' + partes.map(function (p) {
             return u[p[0]] ? '<span style="width:' + (u[p[0]] * 100 / base).toFixed(2) + '%;background:' + p[1] + '"></span>' : '';
           }).join('') + '</span><span class="val"><b>' + fmt.format(u.n) + '</b> · aferidas ' + fmt.format(aferidas) + ' (' + pct(aferidas, u.n) + ')</span></li>';
@@ -630,12 +630,12 @@
       if (dicaLi && dicaLi !== li) dicaLi.setAttribute('aria-expanded', 'false');
       dicaLi = li; li.setAttribute('aria-expanded', 'true');
       var aferidas = u.no_ar + u.fora_do_ar;
-      var linhas = [['var(--st-ok)', 'Aferidas no ar', u.no_ar], ['var(--st-fora)', 'Desligadas', u.fora_do_ar], ['var(--cl-x)', 'Sem aferição', u.sem]];
+      var linhas = [['var(--st-ok)', 'Confirmadas no ar', u.no_ar], ['var(--st-fora)', 'Confirmadas desligadas', u.fora_do_ar], ['var(--cl-x)', 'Não verificadas', u.sem]];
       var h = '<h4>' + esc(u.uf) + ' <small>· ' + fmt.format(u.n) + ' repetidoras</small></h4><table>' + linhas.map(function (l) {
         return '<tr><td><i style="background:' + l[0] + '"></i>' + l[1] + '</td><td class="n"><b>' + fmt.format(l[2]) + '</b></td><td class="n">' + pct(l[2], u.n) + '</td></tr>';
       }).join('') + '</table>';
       if (u.bandas && u.bandas.length) {
-        h += '<table><tr><th>Banda</th><th class="n">Total</th><th class="n">No ar</th><th class="n">Desl.</th><th class="n">Aferidas</th></tr>' + u.bandas.map(function (b) {
+        h += '<table><tr><th>Banda</th><th class="n">Total</th><th class="n">Conf. no ar</th><th class="n">Conf. desl.</th><th class="n">Aferidas</th></tr>' + u.bandas.map(function (b) {
           return '<tr><td>' + esc(b.banda) + '</td><td class="n">' + fmt.format(b.n) + '</td><td class="n">' + fmt.format(b.no_ar) + '</td><td class="n">' +
             fmt.format(b.fora_do_ar) + '</td><td class="n">' + pct(b.no_ar + b.fora_do_ar, b.n) + '</td></tr>';
         }).join('') + '</table>';
@@ -673,7 +673,7 @@
       if (!d || typeof d.total !== 'number') return;
       var s = d.situacao || {};
       var cards = [['Repetidoras', d.total], ['Aferidas', d.aferidas], ['Nunca aferidas', d.nunca_aferidas],
-        ['No ar', s.no_ar], ['Fora do ar', s.fora_do_ar], ['Sem informação', s.desconhecida]];
+        ['Confirmadas no ar', s.no_ar], ['Confirmadas desligadas', s.fora_do_ar], ['Não verificadas', s.desconhecida]];
       document.getElementById('numeros-resumo').innerHTML = cards.map(function (c) {
         return '<div><b>' + fmt.format(c[1] || 0) + '</b><span>' + esc(c[0]) + '</span></div>';
       }).join('');
@@ -705,7 +705,7 @@
       var af = d.afericao_por_uf || [];
       if (af.length) {
         var at = af.reduce(function (t, u) { return { n: t.n + u.n, ok: t.ok + u.no_ar, fora: t.fora + u.fora_do_ar, sem: t.sem + u.sem }; }, { n: 0, ok: 0, fora: 0, sem: 0 });
-        document.getElementById('afericao-resumo').innerHTML = [['Aferidas no ar', at.ok], ['Desligadas', at.fora], ['Sem aferição', at.sem]].map(function (c) {
+        document.getElementById('afericao-resumo').innerHTML = [['Confirmadas no ar', at.ok], ['Confirmadas desligadas', at.fora], ['Não verificadas', at.sem]].map(function (c) {
           return '<div><b>' + fmt.format(c[1]) + '</b><span>' + esc(c[0]) + ' · ' + pct(c[1], at.n) + '</span></div>';
         }).join('');
         afericao(af, 'abs');
@@ -806,7 +806,7 @@
       var txt;
       if (i.origem === 'app') {
         txt = '<span class="mono">' + esc(i.indicativo) + '</span> ' + (i.tipo === 'verificacao'
-          ? 'aferiu ' + rep(i.repetidora) + ': <strong>' + (i.resultado === 'no_ar' ? 'no ar' : 'fora do ar') + '</strong>'
+          ? 'aferiu ' + rep(i.repetidora) + ': <strong>' + (i.resultado === 'no_ar' ? 'confirmada no ar' : 'confirmada desligada') + '</strong>'
           : (ACOES[i.tipo] || esc(i.tipo)) + ' ' + rep(i.repetidora) + mudou(i) + (ESTADO[i.estado] || ''));
         if (i.comentario) txt += '<br><small>“' + esc(i.comentario) + '”</small>';
       } else if (i.tipo === 'afericao') {
@@ -933,7 +933,7 @@
     var entrar = $('adm-entrar'), codigo = $('adm-codigo'), status = $('adm-status'), area = $('adm-area');
     var filtros = $('adm-filtros'), corpo = $('adm-corpo'), fila = $('adm-fila');
     var call = '', papel = '', pagina = 1, paginas = 1, itens = {};
-    var SIT = { no_ar: 'No ar', fora_do_ar: 'Fora do ar', desconhecida: 'Sem aferição', desativada: 'Desativada' };
+    var SIT = { no_ar: 'Confirmada no ar', fora_do_ar: 'Confirmada desligada', desconhecida: 'Não verificada', desativada: 'Desativada' };
     var ACAO = { ajuste: 'Correção', inclusao: 'Inclusão', remocao: 'Remoção', restauracao: 'Restauração' };
     var CAMPOS = [['indicativo', 'Indicativo'], ['tx', 'Escuta (MHz)'], ['rx', 'Transmite (MHz)'], ['tom', 'Tom (Hz)'], ['tom_rx', 'Tom de escuta (Hz)'],
       ['modo', 'Modo'], ['tipo', 'Tipo'], ['cidade', 'Cidade'], ['uf', 'UF'], ['lat', 'Latitude'], ['lon', 'Longitude'], ['rpt1', 'RPT1'], ['rpt2', 'RPT2'],
@@ -1067,8 +1067,8 @@
         (r.fora_padrao ? '<div class="largo rp-adm-aviso"><strong>Frequência fora do padrão:</strong> ' + esc(FORA[r.fora_padrao.categoria] || r.fora_padrao.categoria) +
           (r.fora_padrao.motivo ? ' (' + esc(r.fora_padrao.motivo) + ')' : '') + '. Corrija, apague ou marque como certa.</div>' : '') +
         '<div class="rp-adm-acoes"><button class="btn btn-primary rp-btn-p" type="submit">Salvar alterações</button>' +
-        '<button type="button" class="btn btn-ghost-dark rp-btn-p" data-verif="no_ar">Marcar no ar</button>' +
-        '<button type="button" class="btn btn-ghost-dark rp-btn-p" data-verif="fora_do_ar">Marcar fora do ar</button>' +
+        '<button type="button" class="btn btn-ghost-dark rp-btn-p" data-verif="no_ar">Confirmada no ar</button>' +
+        '<button type="button" class="btn btn-ghost-dark rp-btn-p" data-verif="fora_do_ar">Confirmada desligada</button>' +
         (r.fora_padrao && r.fora_padrao.categoria === 'invertida' ? '<button type="button" class="btn btn-ghost-dark rp-btn-p" data-inverter="1">Inverter escuta/transmissão</button>' : '') +
         (r.fora_padrao ? '<button type="button" class="btn btn-ghost-dark rp-btn-p" data-certa="1">Está certa assim</button>' : '') +
         (r.removida ? '' : '<button type="button" class="btn btn-ghost-dark rp-btn-p" data-remover="1">Apagar da base</button>') +
