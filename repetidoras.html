@@ -133,6 +133,8 @@
     .rp-adm-tabela td{vertical-align:top}
     .rp-adm-tabela tr.removida td{opacity:.55}
     .rp-adm-pend{display:inline-block;font-size:.75rem;padding:1px 8px;border-radius:999px;background:var(--accent);color:var(--on-accent);margin-left:6px}
+    .rp-adm-fora{display:inline-block;white-space:nowrap;font-family:var(--font, inherit);font-size:.72rem;padding:1px 8px;border-radius:999px;border:1px solid #f9ce79;color:#f9ce79;margin-top:4px;font-family:inherit}
+    .rp-adm-aviso{border-left:3px solid #f9ce79;padding:6px 10px;font-weight:400}
     .rp-adm-edit{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;padding:12px 0}
     .rp-adm-edit label{display:flex;flex-direction:column;gap:4px;font-size:.8rem;font-weight:600}
     .rp-adm-edit .largo{grid-column:1/-1}
@@ -426,6 +428,7 @@
                 <label><span>Modo</span><select name="modo"><option value="">Todos</option><option>FM</option><option>D-STAR</option></select></label>
                 <label><span>Status</span><select name="situacao"><option value="">Todos</option><option value="no_ar">No ar</option><option value="fora_do_ar">Fora do ar</option><option value="desconhecida">Sem aferição</option><option value="desativada">Desativada</option><option value="apagadas">Apagadas</option></select></label>
                 <label class="rp-adm-check"><input type="checkbox" name="pendentes" value="1"> Só com sugestão pendente</label>
+                <label class="rp-adm-check"><input type="checkbox" name="fora_padrao" value="1"> Frequência fora do padrão</label>
                 <label class="rp-adm-check"><input type="checkbox" name="removidas" value="1"> Incluir apagadas</label>
                 <button class="btn btn-primary rp-btn-p" type="submit">Filtrar</button>
               </form>
@@ -934,6 +937,7 @@
     var CAMPOS = [['indicativo', 'Indicativo'], ['tx', 'Escuta (MHz)'], ['rx', 'Transmite (MHz)'], ['tom', 'Tom (Hz)'], ['tom_rx', 'Tom de escuta (Hz)'],
       ['modo', 'Modo'], ['tipo', 'Tipo'], ['cidade', 'Cidade'], ['uf', 'UF'], ['lat', 'Latitude'], ['lon', 'Longitude'], ['rpt1', 'RPT1'], ['rpt2', 'RPT2'],
       ['potencia', 'Potência (W)'], ['altura', 'Altura (m)'], ['contato', 'Contato'], ['obs', 'Observação']];
+    var FORA = { fora: 'Fora da faixa de repetidoras', simplex: 'Simplex', invertida: 'Escuta e transmissão invertidas', deslocamento: 'Shift fora do padrão' };
     var NOME = {}; CAMPOS.forEach(function (c) { NOME[c[0]] = c[1]; });
     var TONS = '67.0 69.3 71.9 74.4 77.0 79.7 82.5 85.4 88.5 91.5 94.8 97.4 100.0 103.5 107.2 110.9 114.8 118.8 123.0 127.3 131.8 136.5 141.3 146.2 151.4 156.7 159.8 162.2 165.5 167.9 171.3 173.8 177.3 179.9 183.5 186.2 189.9 192.8 196.6 199.5 203.5 206.5 210.7 218.1 225.7 229.1 233.6 241.8 250.3 254.1'.split(' ');
     var UFS = 'AC AL AM AP BA CE DF ES GO MA MG MS MT PA PB PE PI PR RJ RN RO RR RS SC SE SP TO'.split(' ');
@@ -995,7 +999,8 @@
       itens[r.num] = r;
       var np = (r.pendentes || []).length;
       return '<tr data-num="' + r.num + '"' + (r.removida ? ' class="removida"' : '') + '><td class="mono">' + esc(r.indicativo) + (r.tipo === 'hotspot' ? ' <small>hotspot</small>' : '') +
-        (np ? '<span class="rp-adm-pend" title="Sugestões pendentes">' + np + '</span>' : '') + '</td><td class="n">' + mhz(r.tx) + '</td><td class="n">' + mhz(r.rx) + '</td><td class="n">' +
+        (np ? '<span class="rp-adm-pend" title="Sugestões pendentes">' + np + '</span>' : '') +
+        (r.fora_padrao ? '<br><span class="rp-adm-fora" title="' + esc(r.fora_padrao.motivo) + '">' + esc(FORA[r.fora_padrao.categoria] || 'Frequência fora do padrão') + '</span>' : '') + '</td><td class="n">' + mhz(r.tx) + '</td><td class="n">' + mhz(r.rx) + '</td><td class="n">' +
         esc(r.tom == null ? '' : String(r.tom).replace('.', ',')) + '</td><td>' + esc(r.modo || 'FM') + '</td><td>' + esc([r.cidade, r.uf].filter(Boolean).join('/')) + '</td><td>' +
         esc(r.removida ? 'Apagada' : (SIT[r.situacao] || r.situacao)) + '</td><td><button type="button" class="btn btn-ghost-dark rp-btn-p" data-editar="' + r.num + '" aria-expanded="false">Editar</button></td></tr>';
     }
@@ -1006,6 +1011,7 @@
       if (filtros.situacao.value === 'apagadas') q.push('removidas=so');
       else { if (filtros.situacao.value) q.push('situacao=' + filtros.situacao.value); if (filtros.removidas.checked) q.push('removidas=1'); }
       if (filtros.pendentes.checked) q.push('pendentes=1');
+      if (filtros.fora_padrao.checked) q.push('fora_padrao=1');
       q.push('pagina=' + pagina);
       return q.join('&');
     }
@@ -1042,10 +1048,14 @@
       tr.insertAdjacentHTML('afterend', '<tr class="rp-adm-editor"><td colspan="8"><form class="rp-adm-edit" data-num="' + r.num + '">' + CAMPOS.map(cel).join('') +
         '<label class="largo">Comentário (vai para o registro)<input type="text" name="_comentario" maxlength="300" placeholder="Ex.: conferido com o responsável"></label>' +
         (pend ? '<div class="largo"><strong>Sugestões pendentes:</strong><ul>' + pend + '</ul></div>' : '') +
+        (r.fora_padrao ? '<div class="largo rp-adm-aviso"><strong>Frequência fora do padrão:</strong> ' + esc(FORA[r.fora_padrao.categoria] || r.fora_padrao.categoria) +
+          (r.fora_padrao.motivo ? ' (' + esc(r.fora_padrao.motivo) + ')' : '') + '. Corrija, apague ou marque como certa.</div>' : '') +
         '<div class="rp-adm-acoes"><button class="btn btn-primary rp-btn-p" type="submit">Salvar alterações</button>' +
         '<button type="button" class="btn btn-ghost-dark rp-btn-p" data-verif="no_ar">Marcar no ar</button>' +
         '<button type="button" class="btn btn-ghost-dark rp-btn-p" data-verif="fora_do_ar">Marcar fora do ar</button>' +
-        (r.removida ? '' : '<button type="button" class="btn btn-ghost-dark rp-btn-p" data-remover="1">Remover da base</button>') +
+        (r.fora_padrao && r.fora_padrao.categoria === 'invertida' ? '<button type="button" class="btn btn-ghost-dark rp-btn-p" data-inverter="1">Inverter escuta/transmissão</button>' : '') +
+        (r.fora_padrao ? '<button type="button" class="btn btn-ghost-dark rp-btn-p" data-certa="1">Está certa assim</button>' : '') +
+        (r.removida ? '' : '<button type="button" class="btn btn-ghost-dark rp-btn-p" data-remover="1">Apagar da base</button>') +
         '<button type="button" class="btn btn-ghost-dark rp-btn-p" data-fechar="1">Fechar</button></div></form></td></tr>');
     }
     corpo.addEventListener('click', function (e) {
@@ -1067,11 +1077,25 @@
         });
         return;
       }
+      if (b.hasAttribute('data-inverter')) {
+        var ri = itens[num];
+        enviar([{ num: num, campo: 'tx', valor: String(ri.rx), comentario: com || 'escuta e transmissão invertidas' },
+                { num: num, campo: 'rx', valor: String(ri.tx), comentario: com || 'escuta e transmissão invertidas' }]);
+        return;
+      }
+      if (b.hasAttribute('data-certa')) {
+        pedir('POST', 'fora_padrao.php', { num: num, comentario: com }).then(function (d) {
+          if (recusa(d)) return;
+          msg(d._s === 200 ? 'Marcada como certa: sai da lista de frequências fora do padrão.' : (d.mensagem || 'Não deu para gravar.'));
+          if (d._s === 200) carregar();
+        });
+        return;
+      }
       if (b.hasAttribute('data-remover')) {
-        if (!confirm('Remover esta repetidora da base? Ela some do app e pode ser restaurada depois.')) return;
+        if (!confirm('Apagar esta repetidora da base? Ela some do app e pode ser restaurada depois.')) return;
         pedir('POST', 'sugerir.php', { num: num, remover: true, comentario: com }).then(function (d) {
           if (recusa(d)) return;
-          msg(d._s === 200 ? (d.historico.situacao === 'aplicada' ? 'Repetidora removida.' : 'Remoção registrada, aguardando decisão.') : (d.mensagem || 'Não deu para remover.'));
+          msg(d._s === 200 ? (d.historico.situacao === 'aplicada' ? 'Repetidora apagada.' : 'Remoção registrada, aguardando decisão.') : (d.mensagem || 'Não deu para remover.'));
           if (d._s === 200) { carregar(); carregarFila(); }
         });
       }
@@ -1089,6 +1113,10 @@
         mud.push({ num: num, campo: c[0], valor: novo, comentario: com });
       });
       if (!mud.length) { msg('Nada mudou.'); return; }
+      enviar(mud);
+    });
+    // grava os campos um a um pelo sugerir.php (de gestor vale na hora)
+    function enviar(mud) {
       var feitos = 0, erros = [];
       (function prox() {
         if (!mud.length) {
@@ -1102,7 +1130,7 @@
           prox();
         });
       })();
-    });
+    }
     filtros.addEventListener('submit', function (e) { e.preventDefault(); pagina = 1; carregar(); });
     $('adm-ant').addEventListener('click', function () { pagina--; carregar(); });
     $('adm-prox').addEventListener('click', function () { pagina++; carregar(); });

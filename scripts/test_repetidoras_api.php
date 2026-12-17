@@ -224,6 +224,21 @@ try {
     check($s === 400 && $rv['erro'] === 'modo', 'Modo inválido');
     [$s, $rv] = api('GET', 'admin_lista.php?uf=XX', null, $tC);
     check($s === 400 && $rv['erro'] === 'uf', 'UF inválida');
+    // frequência fora do padrão (pedido do Alex, 17/12/2026): filtro e "está certa assim"
+    $pdo->exec("ALTER TABLE repetidoras ADD COLUMN IF NOT EXISTS fora_padrao VARCHAR(20) NULL, ADD COLUMN IF NOT EXISTS fora_padrao_motivo VARCHAR(200) NULL");
+    $pdo->prepare("UPDATE repetidoras SET fora_padrao = 'invertida', fora_padrao_motivo = 'saída na entrada' WHERE indicativo = ?")->execute(array($A));
+    [$s, $rv] = api('GET', 'admin_lista.php?fora_padrao=1&removidas=1', null, $tC);
+    check($s === 200 && $rv['total'] >= 1 && count(array_filter($rv['itens'], static function ($i) use ($A) { return $i['indicativo'] !== $A; })) === 0, 'Filtro de frequência fora do padrão: ' . json_encode(array_diff_key($rv, array('itens' => 1))));
+    $numFp = $rv['itens'][0]['num'];
+    [$s, $rv] = api('POST', 'fora_padrao.php', array('num' => $numFp), $tA);
+    check($s === 403 && $rv['erro'] === 'gestor', 'Só gestor descarta a marca');
+    [$s, $rv] = api('POST', 'fora_padrao.php', array('num' => $numFp, 'comentario' => 'conferido'), $tC);
+    check($s === 200, 'Gestor marca como certa: ' . json_encode($rv));
+    $st = $pdo->prepare('SELECT fora_padrao, fora_padrao_motivo FROM repetidoras WHERE id = ?'); $st->execute(array($numFp)); $fp = $st->fetch();
+    check($fp['fora_padrao'] === 'descartada' && $fp['fora_padrao_motivo'] === 'saída na entrada', 'Descartada mantém o motivo');
+    check((int)$pdo->query("SELECT COUNT(*) FROM historico WHERE campo = 'fora_padrao' AND repetidora_id = $numFp")->fetchColumn() === 1, 'Descarte vai para o histórico');
+    [$s, $rv] = api('POST', 'fora_padrao.php', array('num' => $numFp), $tC);
+    check($s === 409 && $rv['erro'] === 'sem_marca', 'Sem marca para descartar');
     [$s, $rv] = api('POST', 'gestores.php', array('indicativo' => $C, 'gestor' => false), $tD);
     check($s === 200 && $rv['papel'] === 'usuario', 'Admin tira o papel de gestor');
     [$s, $rv] = api('GET', 'admin_lista.php', null, $tC);
