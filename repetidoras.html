@@ -935,6 +935,7 @@
       ['modo', 'Modo'], ['tipo', 'Tipo'], ['cidade', 'Cidade'], ['uf', 'UF'], ['lat', 'Latitude'], ['lon', 'Longitude'], ['rpt1', 'RPT1'], ['rpt2', 'RPT2'],
       ['potencia', 'Potência (W)'], ['altura', 'Altura (m)'], ['contato', 'Contato'], ['obs', 'Observação']];
     var NOME = {}; CAMPOS.forEach(function (c) { NOME[c[0]] = c[1]; });
+    var TONS = '67.0 69.3 71.9 74.4 77.0 79.7 82.5 85.4 88.5 91.5 94.8 97.4 100.0 103.5 107.2 110.9 114.8 118.8 123.0 127.3 131.8 136.5 141.3 146.2 151.4 156.7 159.8 162.2 165.5 167.9 171.3 173.8 177.3 179.9 183.5 186.2 189.9 192.8 196.6 199.5 203.5 206.5 210.7 218.1 225.7 229.1 233.6 241.8 250.3 254.1'.split(' ');
     var UFS = 'AC AL AM AP BA CE DF ES GO MA MG MS MT PA PB PE PI PR RJ RN RO RR RS SC SE SP TO'.split(' ');
     var dataFmt = new Intl.DateTimeFormat('pt-BR', { day: '2-digit', month: '2-digit', year: 'numeric', hour: '2-digit', minute: '2-digit', timeZone: 'America/Sao_Paulo' });
     function esc(t) { return String(t == null ? '' : t).replace(/[&<>"]/g, function (c) { return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); }
@@ -1026,6 +1027,12 @@
       var cel = function (c) {
         var v = r[c[0]] == null ? '' : r[c[0]];
         if (c[0] === 'modo') return '<label>' + c[1] + '<select name="modo">' + ['FM', 'D-STAR'].map(function (m) { return '<option' + ((r.modo || 'FM') === m ? ' selected' : '') + '>' + m + '</option>'; }).join('') + '</select></label>';
+        if (c[0] === 'tom' || c[0] === 'tom_rx') {
+          // lista dos tons CTCSS padrão em vez de campo livre (pedido do Alex, 17/12/2026); valor fora da lista continua visível
+          var atual = v === '' ? '' : Number(v).toFixed(1), lista = TONS.indexOf(atual) < 0 && atual ? TONS.concat([atual]) : TONS;
+          return '<label>' + c[1] + '<select name="' + c[0] + '"><option value="">Sem subtom</option>' + lista.map(function (t) {
+            return '<option value="' + t + '"' + (t === atual ? ' selected' : '') + '>' + t.replace('.', ',') + '</option>'; }).join('') + '</select></label>';
+        }
         if (c[0] === 'tipo') return '<label>' + c[1] + '<select name="tipo">' + ['repetidora', 'hotspot'].map(function (m) { return '<option' + ((r.tipo || 'repetidora') === m ? ' selected' : '') + '>' + m + '</option>'; }).join('') + '</select></label>';
         return '<label' + (c[0] === 'obs' || c[0] === 'contato' ? ' class="largo"' : '') + '>' + c[1] + '<input type="text" name="' + c[0] + '" value="' + esc(v) + '"></label>';
       };
