@@ -19,7 +19,12 @@ const REP_CODIGO_TENTATIVAS = 5;
 const REP_CODIGOS_POR_HORA_INDICATIVO = 3;
 const REP_CODIGOS_POR_HORA_IP = 5;
 const REP_CODIGOS_POR_HORA_EMAIL = 3;
-const REP_CONFIRMACOES_PARA_APLICAR = 2;
+const REP_CONFIRMACOES_PARA_APLICAR = 2; // antigo: as confirmações da comunidade não decidem mais (Alex, 17/12/2026)
+/**
+ * Regra do Alex (17/12/2026): reflete na hora pelo app só o subtom (tom, tom_rx) e a aferição no ar/desligada
+ * (verificar.php); todo o resto fica pendente até um administrador (moderador/admin) aceitar ou rejeitar.
+ */
+const REP_CAMPOS_NA_HORA = array('tom', 'tom_rx');
 
 /**
  * Campos que um usuário pode sugerir: nome na API => [coluna no banco, tipo].
