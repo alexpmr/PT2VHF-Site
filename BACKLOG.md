@@ -19,6 +19,8 @@
   `responsavel` (migração + `scripts/fixtures/repetidoras-esquema.sql`, combinado com a thread do banco), aceito em
   `sugerir.php`/`incluir.php` (formato de indicativo, vazio permitido), devolvido em `rep_formato` e editável na
   Administração (e no app quando houver versão nova).
+- **Pedido do Alex (17/12/2026):** "backlog: Adicione um campo Responsável, antes do contato (e-mail ou telefone)."
+  O campo do indicativo do responsável se chama "Responsável" e fica logo antes de "Contato" no editor.
 
 ### IMPLEMENTADO, AGUARDANDO MERGE (17/12/2026) — repetidoras-api: e-mail a quem sugeriu com o resultado do crivo
 - Pedido do Alex: "quando a admin acatar alguma correção, envie um e-mail com o que foi feito pelo radioamador que
