@@ -118,7 +118,8 @@ Itens 18 a 20 do backlog (15/12/2026):
   `radioamadores_eventos`, gravada pelo `scripts/anatel_navegador.js` do alexpmr/repetidoras), com o nome do titular.
   Fora do changelog público; nunca CPF, Fistel ou e-mail. `no-store`, `noindex`.
 - `GET pendentes.php[?num=123]` → `{"pendentes": [{historico_id, num, acao, campo, valor_antigo, valor_novo,
-  indicativo, comentario, criado_em, sim, nao, repetidora}]}`: sugestões aguardando confirmação. Público. Em
+  indicativo, comentario, criado_em, sim, nao, repetidora}]}`: sugestões aguardando decisão. Só os gestores (`moderador`, `admin`) veem todas;
+  com login, cada um vê só as suas; sem login, lista vazia (Alex, 17/12/2026). Em
   `acao: "inclusao"`, `repetidora` é o registro completo da nova (mesmo formato da lista, com `lat`, `lon`, `rx`, `tx`,
   `removida: true` até ser aprovada) e `indicativo` é quem incluiu. Com Bearer, traz também o contato do responsável
   (`contato`, `contato_obs`, e os valores de sugestões desses campos); sem Bearer eles não vêm.
@@ -179,6 +180,12 @@ apoio à decisão, mas não aplica nem rejeita. Quem sugeriu não confirma a pr�
 na hora. Toda mudança aplicada
 atualiza `atualizado_em`, então chega aos apps na próxima sincronização incremental.
 
+O que está pendente não aparece para os outros usuários (pedido do Alex, 17/12/2026). Fica fora do `pendentes.php`
+(menos para gestores e para o autor), do `historico.php` e do `changelog.php` público até ser decidido. A inclusão
+pendente já ficava `removida` até a aprovação. Cada sugestão ou inclusão que fica pendente manda um e-mail
+(`rep_avisar_gestores()`) a cada gestor com e-mail cadastrado, menos ao autor. O e-mail diz o que foi pedido e traz o
+link da aba Administração. No `admin_lista.php`, `pendentes=1` também mostra as inclusões pendentes.
+
 Quando um gestor aceita ou rejeita em `confirmar.php` a sugestão ou inclusão de outro radioamador, o autor recebe
 um e-mail com o que pediu, o resultado e quem decidiu (`rep_avisar_autor()`, pedido do Alex de 17/12/2026). Visitantes
 e contas TEST* não recebem, e uma falha no envio só vai para o log.
@@ -197,6 +204,21 @@ decide sozinho as sugestões (`confirmar.php`) e as próprias sugestões dele va
 - `POST gestores.php {indicativo, gestor: true|false}` (admin): troca o papel entre `usuario` e `moderador`. Cria o
   usuário se não existir (precisa estar em `indicativos_anatel`, 400 `indicativo_invalido`). Não muda admin (409
   `admin`) nem visitante (400 `visitante`).
+
+**Frequência fora do padrão** (pedido do Alex, 17/12/2026), para os gestores triarem (corrigir ou apagar). Toda
+repetidora traz `fora_padrao`: `{categoria, motivo}` ou `null`. O critério é o do Ato Anatel 926/2024, Tabelas XIII a XIX:
+a saída (`tx`) tem de cair numa subfaixa "Saídas de Repetidoras" e a entrada (`rx`) na "Entradas de Repetidoras"
+correspondente (`rep_fora_padrao()` no `_lib.php`). As categorias são:
+- `fora`: alguma das duas está fora dessas subfaixas;
+- `simplex`: a mesma frequência na entrada e na saída (não se aplica a `tipo` hotspot nem a modo APRS, o digipeater);
+- `invertida`: trocando entrada e saída, fica certa;
+- `deslocamento`: as duas caem nas subfaixas, mas o par foge do padrão da subfaixa (por exemplo 70 cm sem −5 MHz)
+  ou está em outra banda (crossband).
+
+A marca fica nas colunas `fora_padrao` e `fora_padrao_motivo`. `fora_padrao` vale `NULL` (ainda não verificada),
+`ok`, `descartada` (o gestor disse que está certa) ou a categoria. `rep_marcar_fora_padrao()` verifica as `NULL`:
+roda em `rep_aplicar` e em `admin_lista.php`, e assim pega também as que entram pela sincronização. Quando `tx`, `rx`
+ou `tipo` mudam, a marca volta para `NULL` e é refeita.
 
 ## Teste
 
