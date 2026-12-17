@@ -120,6 +120,27 @@
     .rp-abas [role=tab]{background:none;border:0;border-bottom:3px solid transparent;color:var(--muted);font:inherit;font-weight:600;padding:10px 16px;cursor:pointer;margin-bottom:-1px}
     .rp-abas [role=tab]:hover{color:inherit}
     .rp-abas [role=tab][aria-selected=true]{color:inherit;border-bottom-color:var(--accent, #f9ce79)}
+    .rp-bloco + .rp-bloco{margin-top:64px}
+    .btn-ghost-dark{color:var(--text);border-color:var(--border);background:transparent}.btn-ghost-dark:hover{background:var(--bg-alt)}
+    #painel [hidden]{display:none !important}
+    .rp-btn-p{font-size:.9rem;padding:6px 14px;min-height:0}
+    .rp-adm-status{color:#f9ce79}
+    .rp-adm-filtros{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:flex-end;margin:0 0 12px}
+    .rp-adm-filtros label{display:flex;flex-direction:column;gap:4px;font-size:.85rem;font-weight:600}
+    .rp-adm-filtros input[type=text],.rp-adm-filtros select,.rp-adm-edit input,.rp-adm-edit select{font:inherit;font-weight:400;padding:7px 10px;border:1px solid var(--border);border-radius:8px;background:var(--surface);color:var(--text);min-width:0}
+    .rp-adm-filtros input[name=indicativo]{width:8em;text-transform:uppercase}
+    .rp-adm-filtros .rp-adm-check{flex-direction:row;align-items:center;font-weight:400;gap:6px}
+    .rp-adm-tabela td{vertical-align:top}
+    .rp-adm-tabela tr.removida td{opacity:.55}
+    .rp-adm-pend{display:inline-block;font-size:.75rem;padding:1px 8px;border-radius:999px;background:var(--accent);color:var(--on-accent);margin-left:6px}
+    .rp-adm-edit{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;padding:12px 0}
+    .rp-adm-edit label{display:flex;flex-direction:column;gap:4px;font-size:.8rem;font-weight:600}
+    .rp-adm-edit .largo{grid-column:1/-1}
+    .rp-adm-acoes{display:flex;flex-wrap:wrap;gap:8px;grid-column:1/-1}
+    .rp-adm-fila li > div button{margin:6px 6px 0 0}
+    .rp-adm-gestores{list-style:none;padding:0;margin:0 0 12px;display:flex;flex-wrap:wrap;gap:8px}
+    .rp-adm-gestores li{border:1px solid var(--border);border-radius:999px;padding:4px 6px 4px 12px;display:flex;align-items:center;gap:8px}
+    .rp-adm-paginas{display:flex;align-items:center;gap:12px}
     .rp-abas [role=tab]:focus-visible{outline:2px solid var(--accent, #f9ce79);outline-offset:2px}
     .rp-embreve{padding:32px 0}
   </style>
@@ -253,86 +274,87 @@
       </div>
     </section>
 
-    <section class="section" id="recursos" aria-labelledby="features-title">
-      <div class="container">
-        <div class="section-head"><h2 id="features-title">Recursos</h2></div>
-        <div class="rp-features">
-          <div class="rp-card rp-freq" aria-label="Exemplo ilustrativo de repetidora">
-            <div class="call">PY2XXX</div>
-            <div class="f">147,300 <span>MHz</span></div>
-            <p>Shift +600 kHz · 2 m<br>12,4 km · rumo NE · ilustrativo</p>
-          </div>
-          <article class="rp-card"><h3>Mais perto de você</h3><p>Lista das repetidoras ordenada pela distância até a sua posição, com o rumo (N, NE, L…) para apontar a antena.</p></article>
-          <article class="rp-card"><h3>Busca e filtros</h3><p>Procure por indicativo, cidade ou frequência (147.3 ou 439,1) e filtre por banda, de 10 m a 23 cm, modo (FM, D-STAR, DMR, C4FM), situação, estado, raio de 10 a 500 km e ligação via satélite. Sem filtro, mostra todas.</p></article>
-          <article class="rp-card"><h3>Tudo para programar o rádio</h3><p>Frequência de escuta e de transmissão, shift, potência, altura da antena, altitude, coordenadas e locator. Copie a frequência com um toque.</p></article>
-          <article class="rp-card"><h3>Mapa</h3><p>As repetidoras do filtro atual e a sua posição no mapa do OpenStreetMap. Abra qualquer uma no seu app de mapas ou compartilhe.</p></article>
-          <article class="rp-card"><h3>Base colaborativa do Brasil inteiro</h3><p>Mais de 1.300 repetidoras da Anatel, da LABRE-DF e do dstar.com.br, de todos os estados. O app baixa a base no primeiro uso e sincroniza sozinho: depois, a lista e a busca funcionam sem internet.</p></article>
-          <article class="rp-card"><h3>Está no ar?</h3><p>Marque se a repetidora está no ar ou fora do ar, com uma observação. A aferição chega a todos os apps em minutos, e as fora do ar aparecem esmaecidas.</p></article>
-          <article class="rp-card"><h3>Correções e repetidoras novas</h3><p>Sugira a frequência, o tom ou o modo certos, ou inclua uma repetidora que falta. A mudança entra com a confirmação de outros colegas e fica no histórico, com o indicativo de quem fez.</p></article>
-          <article class="rp-card"><h3>Selo de confiança e licença</h3><p>Cada repetidora mostra um selo com as aferições recentes e avisa quando a licença está vencida na Anatel. As licenciadas na última semana aparecem como "Nova".</p></article>
-          <article class="rp-card"><h3>Consulta de indicativos</h3><p>Procure um indicativo e veja o nome, a cidade, a classe e a validade da licença, com os dados abertos da Anatel.</p></article>
-          <article class="rp-card"><h3>Bússola e rumo</h3><p>Setas na lista e uma bússola no detalhe apontam para a repetidora, pelo GPS em movimento ou pela bússola do celular parado.</p></article>
-          <article class="rp-card"><h3>Para quem não é radioamador</h3><p>Escolha "Não sou radioamador" e use o app só com o e-mail, para consultar a base. Aferir e sugerir ficam com os radioamadores licenciados.</p></article>
-          <article class="rp-card"><h3>Sempre atualizado</h3><p>O app avisa quando sai versão nova no Google Play, com um botão que abre a loja.</p></article>
-        </div>
-        <p class="rp-credit">Dados das repetidoras: Anatel (dados abertos), LABRE-DF e dstar.com.br, com complementos e aferições de colegas radioamadores. Veja tudo o que mudou no <a href="#changelog">registro de alterações</a>. Mapa: © OpenStreetMap contributors.</p>
-      </div>
-    </section>
 
-    <section class="section" id="telas" aria-labelledby="shots-title">
-      <div class="container">
-        <div class="section-head"><h2 id="shots-title">Telas do app</h2></div>
-        <div class="rp-shots">
-          <figure><img src="/assets/img/repetidoras/lista.webp" width="540" height="1080" loading="lazy" alt="Lista de repetidoras mais perto, com busca, filtros por banda, estado e distância, frequência, shift, tom, distância e rumo"><figcaption>Lista: as mais perto de você, com busca e filtros</figcaption></figure>
-          <figure><img src="/assets/img/repetidoras/mapa.webp" width="540" height="1080" loading="lazy" alt="Mapa do Distrito Federal com os marcadores das repetidoras e os mesmos filtros da lista"><figcaption>Mapa: as repetidoras do filtro atual</figcaption></figure>
-        </div>
-      </div>
-    </section>
 
-    <section class="section section-alt google-play" id="google-play" aria-labelledby="play-title">
-      <div class="container">
-        <div class="section-head">
-          <h2 id="play-title">Como participar do teste no Google Play</h2>
-          <p>O PT2VHF Repetidoras para Android será distribuído pelo <strong>Google Play</strong>, com atualização pela loja. Antes de liberar o app para todos, o Google exige um <strong>teste fechado</strong>: só instala quem está na lista de testadores.</p>
-        </div>
-        <h3 id="testadores" class="speed-step"><span class="speed-step-n">Passo 1</span> Cadastre seu indicativo e o e-mail da sua conta Google</h3>
-        <p>Use o seu e-mail <strong>@gmail.com</strong>, da conta Google que está no celular Android. Eu incluo você na lista de testadores e você recebe as instruções por e-mail. Android 8 ou mais novo.</p>
-        <form class="testers-form" action="/testers.php" method="post" aria-labelledby="testadores">
-          <input type="hidden" name="product" value="repetidoras">
-          <input type="hidden" name="lang" value="pt">
-          <label style="flex:1 1 170px"><span>Indicativo</span>
-            <input type="text" name="call" required minlength="3" maxlength="16" pattern="[A-Za-z0-9/]{3,16}(-[0-9]{1,2})?" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="PY2ABC">
-          </label>
-          <label style="flex:2 1 280px"><span>E-mail do Gmail (conta Google)</span>
-            <input type="email" name="email" required maxlength="254" autocomplete="email" placeholder="seuemail@gmail.com"
-              pattern="[^@\s]+@(gmail|googlemail)\.com" title="Use um endereço @gmail.com: o teste do Google Play precisa de uma conta Google.">
-          </label>
-          <label style="position:absolute;left:-9999px" aria-hidden="true">Não preencha<input type="text" name="website" tabindex="-1" autocomplete="off"></label>
-          <button class="btn btn-primary" type="submit">Quero testar</button>
-        </form>
-        <p id="testers-status" role="status" class="mono" style="margin-top:10px;color:#f9ce79" hidden></p>
-        <p style="color: var(--muted); font-size: .9rem;">Seu indicativo e e-mail são usados só para o teste do app no Google Play.
-          Veja a <a href="/privacidade-repetidoras">política de privacidade</a>.</p>
-
-        <h3 class="speed-step"><span class="speed-step-n">Passo 2</span> Entre no teste e instale pelo Google Play</h3>
-        <ol class="speed-steps">
-          <li>Espere meu e-mail confirmando que você está na lista (pode levar algumas horas; veja também a caixa de spam).</li>
-          <li>No celular, abra o link do teste que vem no e-mail, com a <strong>mesma conta Google</strong> que você cadastrou.</li>
-          <li>Toque em <strong>"Torne-se um testador"</strong> (em inglês, "Become a tester").</li>
-          <li>Toque em <strong>"Baixe no Google Play"</strong> e depois em <strong>"Instalar"</strong>.</li>
-          <li>Continue no teste por pelo menos <strong>14 dias</strong>: é o que o Google exige para liberar o app para todos.</li>
-        </ol>
-        <p>Algum problema para instalar ou entrar no teste? Fale comigo pelo <a href="/contato">formulário de contato</a> ou pelo e-mail <a href="mailto:alexpmr@gmail.com">alexpmr@gmail.com</a>.</p>
-      </div>
-    </section>
-    <section class="section" id="painel" aria-label="Estatísticas, administração e relatórios">
+    <section class="section" id="painel" aria-label="Seções da página">
       <div class="container">
         <div class="rp-abas" role="tablist" aria-label="Seções da base">
-          <button type="button" role="tab" id="aba-estatisticas" aria-controls="painel-estatisticas" aria-selected="true">Estatísticas</button>
+          <button type="button" role="tab" id="aba-recursos" aria-controls="painel-recursos" aria-selected="true">Recursos</button>
+          <button type="button" role="tab" id="aba-download" aria-controls="painel-download" aria-selected="false" tabindex="-1">Download</button>
+          <button type="button" role="tab" id="aba-estatisticas" aria-controls="painel-estatisticas" aria-selected="false" tabindex="-1">Estatísticas</button>
           <button type="button" role="tab" id="aba-administracao" aria-controls="painel-administracao" aria-selected="false" tabindex="-1">Administração</button>
+          <button type="button" role="tab" id="aba-registros" aria-controls="painel-registros" aria-selected="false" tabindex="-1">Registros</button>
           <button type="button" role="tab" id="aba-relatorios" aria-controls="painel-relatorios" aria-selected="false" tabindex="-1">Relatórios e exportação para rádios</button>
         </div>
-        <div role="tabpanel" id="painel-estatisticas" aria-labelledby="aba-estatisticas" tabindex="0">
+        <div role="tabpanel" id="painel-recursos" aria-labelledby="aba-recursos" tabindex="0">
+          <div class="rp-bloco" id="recursos" aria-labelledby="features-title">
+              <div class="section-head"><h2 id="features-title">Recursos</h2></div>
+              <div class="rp-features">
+                <div class="rp-card rp-freq" aria-label="Exemplo ilustrativo de repetidora">
+                  <div class="call">PY2XXX</div>
+                  <div class="f">147,300 <span>MHz</span></div>
+                  <p>Shift +600 kHz · 2 m<br>12,4 km · rumo NE · ilustrativo</p>
+                </div>
+                <article class="rp-card"><h3>Mais perto de você</h3><p>Lista das repetidoras ordenada pela distância até a sua posição, com o rumo (N, NE, L…) para apontar a antena.</p></article>
+                <article class="rp-card"><h3>Busca e filtros</h3><p>Procure por indicativo, cidade ou frequência (147.3 ou 439,1) e filtre por banda, de 10 m a 23 cm, modo (FM, D-STAR, DMR, C4FM), situação, estado, raio de 10 a 500 km e ligação via satélite. Sem filtro, mostra todas.</p></article>
+                <article class="rp-card"><h3>Tudo para programar o rádio</h3><p>Frequência de escuta e de transmissão, shift, potência, altura da antena, altitude, coordenadas e locator. Copie a frequência com um toque.</p></article>
+                <article class="rp-card"><h3>Mapa</h3><p>As repetidoras do filtro atual e a sua posição no mapa do OpenStreetMap. Abra qualquer uma no seu app de mapas ou compartilhe.</p></article>
+                <article class="rp-card"><h3>Base colaborativa do Brasil inteiro</h3><p>Mais de 1.300 repetidoras da Anatel, da LABRE-DF e do dstar.com.br, de todos os estados. O app baixa a base no primeiro uso e sincroniza sozinho: depois, a lista e a busca funcionam sem internet.</p></article>
+                <article class="rp-card"><h3>Está no ar?</h3><p>Marque se a repetidora está no ar ou fora do ar, com uma observação. A aferição chega a todos os apps em minutos, e as fora do ar aparecem esmaecidas.</p></article>
+                <article class="rp-card"><h3>Correções e repetidoras novas</h3><p>Sugira a frequência, o tom ou o modo certos, ou inclua uma repetidora que falta. Subtom e "no ar ou fora do ar" valem na hora; o resto passa pelos gestores da base e fica no histórico, com o indicativo de quem fez.</p></article>
+                <article class="rp-card"><h3>Selo de confiança e licença</h3><p>Cada repetidora mostra um selo com as aferições recentes e avisa quando a licença está vencida na Anatel. As licenciadas na última semana aparecem como "Nova".</p></article>
+                <article class="rp-card"><h3>Consulta de indicativos</h3><p>Procure um indicativo e veja o nome, a cidade, a classe e a validade da licença, com os dados abertos da Anatel.</p></article>
+                <article class="rp-card"><h3>Bússola e rumo</h3><p>Setas na lista e uma bússola no detalhe apontam para a repetidora, pelo GPS em movimento ou pela bússola do celular parado.</p></article>
+                <article class="rp-card"><h3>Para quem não é radioamador</h3><p>Escolha "Não sou radioamador" e use o app só com o e-mail, para consultar a base. Aferir e sugerir ficam com os radioamadores licenciados.</p></article>
+                <article class="rp-card"><h3>Sempre atualizado</h3><p>O app avisa quando sai versão nova no Google Play, com um botão que abre a loja.</p></article>
+              </div>
+              <p class="rp-credit">Dados das repetidoras: Anatel (dados abertos), LABRE-DF e dstar.com.br, com complementos e aferições de colegas radioamadores. Veja tudo o que mudou no <a href="#changelog">registro de alterações</a>. Mapa: © OpenStreetMap contributors.</p>
+          </div>
+          <div class="rp-bloco" id="telas" aria-labelledby="shots-title">
+              <div class="section-head"><h2 id="shots-title">Telas do app</h2></div>
+              <div class="rp-shots">
+                <figure><img src="/assets/img/repetidoras/lista.webp" width="540" height="1080" loading="lazy" alt="Lista de repetidoras mais perto, com busca, filtros por banda, estado e distância, frequência, shift, tom, distância e rumo"><figcaption>Lista: as mais perto de você, com busca e filtros</figcaption></figure>
+                <figure><img src="/assets/img/repetidoras/mapa.webp" width="540" height="1080" loading="lazy" alt="Mapa do Distrito Federal com os marcadores das repetidoras e os mesmos filtros da lista"><figcaption>Mapa: as repetidoras do filtro atual</figcaption></figure>
+              </div>
+          </div>
+        </div>
+        <div role="tabpanel" id="painel-download" aria-labelledby="aba-download" tabindex="0" hidden>
+          <div class="rp-bloco google-play" id="google-play" aria-labelledby="play-title">
+              <div class="section-head">
+                <h2 id="play-title">Como participar do teste no Google Play</h2>
+                <p>O PT2VHF Repetidoras para Android será distribuído pelo <strong>Google Play</strong>, com atualização pela loja. Antes de liberar o app para todos, o Google exige um <strong>teste fechado</strong>: só instala quem está na lista de testadores.</p>
+              </div>
+              <h3 id="testadores" class="speed-step"><span class="speed-step-n">Passo 1</span> Cadastre seu indicativo e o e-mail da sua conta Google</h3>
+              <p>Use o seu e-mail <strong>@gmail.com</strong>, da conta Google que está no celular Android. Eu incluo você na lista de testadores e você recebe as instruções por e-mail. Android 8 ou mais novo.</p>
+              <form class="testers-form" action="/testers.php" method="post" aria-labelledby="testadores">
+                <input type="hidden" name="product" value="repetidoras">
+                <input type="hidden" name="lang" value="pt">
+                <label style="flex:1 1 170px"><span>Indicativo</span>
+                  <input type="text" name="call" required minlength="3" maxlength="16" pattern="[A-Za-z0-9/]{3,16}(-[0-9]{1,2})?" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="PY2ABC">
+                </label>
+                <label style="flex:2 1 280px"><span>E-mail do Gmail (conta Google)</span>
+                  <input type="email" name="email" required maxlength="254" autocomplete="email" placeholder="seuemail@gmail.com"
+                    pattern="[^@\s]+@(gmail|googlemail)\.com" title="Use um endereço @gmail.com: o teste do Google Play precisa de uma conta Google.">
+                </label>
+                <label style="position:absolute;left:-9999px" aria-hidden="true">Não preencha<input type="text" name="website" tabindex="-1" autocomplete="off"></label>
+                <button class="btn btn-primary" type="submit">Quero testar</button>
+              </form>
+              <p id="testers-status" role="status" class="mono" style="margin-top:10px;color:#f9ce79" hidden></p>
+              <p style="color: var(--muted); font-size: .9rem;">Seu indicativo e e-mail são usados só para o teste do app no Google Play.
+                Veja a <a href="/privacidade-repetidoras">política de privacidade</a>.</p>
+
+              <h3 class="speed-step"><span class="speed-step-n">Passo 2</span> Entre no teste e instale pelo Google Play</h3>
+              <ol class="speed-steps">
+                <li>Espere meu e-mail confirmando que você está na lista (pode levar algumas horas; veja também a caixa de spam).</li>
+                <li>No celular, abra o link do teste que vem no e-mail, com a <strong>mesma conta Google</strong> que você cadastrou.</li>
+                <li>Toque em <strong>"Torne-se um testador"</strong> (em inglês, "Become a tester").</li>
+                <li>Toque em <strong>"Baixe no Google Play"</strong> e depois em <strong>"Instalar"</strong>.</li>
+                <li>Continue no teste por pelo menos <strong>14 dias</strong>: é o que o Google exige para liberar o app para todos.</li>
+              </ol>
+              <p>Algum problema para instalar ou entrar no teste? Fale comigo pelo <a href="/contato">formulário de contato</a> ou pelo e-mail <a href="mailto:alexpmr@gmail.com">alexpmr@gmail.com</a>.</p>
+          </div>
+        </div>
+        <div role="tabpanel" id="painel-estatisticas" aria-labelledby="aba-estatisticas" tabindex="0" hidden>
           <div id="numeros" aria-labelledby="numeros-title" hidden>
             <div class="section-head">
               <h2 id="numeros-title">A base em números</h2>
@@ -353,72 +375,118 @@
               <div class="rp-graficos"><div class="rp-grafico largo" id="afericao-uf"></div></div>
             </div>
           </div>
+          <div class="rp-bloco" id="colaboradores" aria-labelledby="colaboradores-title" hidden>
+              <div class="section-head">
+                <h2 id="colaboradores-title">Colaboradores mais ativos</h2>
+                <p>Quem mais afere e atualiza a base, em ordem de total: verificações "no ar" ou "fora do ar" (pelo app e as aferições da LABRE-DF) e inclusões ou ajustes aprovados.</p>
+              </div>
+              <div class="table-wrap"><table class="rp-ranking">
+                <thead><tr><th>#</th><th>Indicativo</th><th class="n">Verificações</th><th class="n">Inclusões e ajustes</th><th class="n">Total</th></tr></thead>
+                <tbody id="colaboradores-corpo"></tbody>
+              </table></div>
+              <p class="rp-nota">Passe o mouse ou toque no indicativo para ver os dados públicos da Anatel.</p>
+              <div class="rp-pop" id="colab-pop" role="dialog" aria-live="polite" hidden></div>
+          </div>
+          <div class="rp-bloco stations" id="estacoes" data-stations-product="repetidoras" aria-labelledby="stations-title" hidden>
+              <div class="section-head">
+                <h2 id="stations-title">Estações usando o PT2VHF Repetidoras</h2>
+                <p id="stations-intro">Indicativos cadastrados pelo próprio aplicativo no primeiro uso.</p>
+              </div>
+              <div id="stations-body"></div>
+          </div>
         </div>
         <div role="tabpanel" id="painel-administracao" aria-labelledby="aba-administracao" tabindex="0" hidden>
-          <p class="rp-nota rp-embreve">Em breve.</p>
+          <div class="rp-bloco" id="administracao-base" aria-labelledby="adm-title">
+            <div class="section-head">
+              <h2 id="adm-title">Administração da base</h2>
+              <p>Para os gestores da base cadastrados pelo PT2VHF. Aqui aparece a base inteira, com filtros, para corrigir direto e decidir as sugestões que chegam pelo app. Subtom e "no ar ou desligada" valem na hora no app; o resto passa pelos administradores.</p>
+            </div>
+            <form id="adm-entrar" class="testers-form">
+              <label style="flex:1 1 150px"><span>Indicativo</span><input type="text" name="indicativo" required maxlength="12" autocomplete="username" autocapitalize="characters" spellcheck="false" placeholder="PT2VHF"></label>
+              <label style="flex:2 1 240px"><span>E-mail</span><input type="email" name="email" required maxlength="150" autocomplete="email"></label>
+              <button class="btn btn-primary" type="submit">Receber código</button>
+            </form>
+            <form id="adm-codigo" class="testers-form" hidden>
+              <label style="flex:1 1 150px"><span>Código do e-mail</span><input type="text" name="codigo" required inputmode="numeric" pattern="[0-9]{6}" maxlength="6" autocomplete="one-time-code"></label>
+              <button class="btn btn-primary" type="submit">Entrar</button>
+            </form>
+            <p id="adm-status" role="status" class="mono rp-adm-status" hidden></p>
+            <div id="adm-area" hidden>
+              <p class="rp-nota"><span id="adm-quem"></span> <button type="button" class="btn btn-ghost-dark rp-btn-p" id="adm-sair">Sair</button></p>
+
+              <h3 class="rp-sub">Sugestões aguardando decisão</h3>
+              <p class="rp-nota">Correções, inclusões e remoções enviadas pelo app. Aceitar aplica na hora; rejeitar descarta.</p>
+              <ol class="rp-log rp-adm-fila" id="adm-fila" aria-live="polite"></ol>
+
+              <h3 class="rp-sub">Base de repetidoras</h3>
+              <form id="adm-filtros" class="rp-adm-filtros">
+                <label><span>Indicativo</span><input type="text" name="indicativo" maxlength="12" autocapitalize="characters" spellcheck="false" placeholder="PY2"></label>
+                <label><span>Estado</span><select name="uf"><option value="">Todos</option></select></label>
+                <label><span>Cidade</span><input type="text" name="cidade" maxlength="80"></label>
+                <label><span>Modo</span><select name="modo"><option value="">Todos</option><option>FM</option><option>D-STAR</option></select></label>
+                <label><span>Status</span><select name="situacao"><option value="">Todos</option><option value="no_ar">No ar</option><option value="fora_do_ar">Fora do ar</option><option value="desconhecida">Sem aferição</option><option value="desativada">Desativada</option></select></label>
+                <label class="rp-adm-check"><input type="checkbox" name="pendentes" value="1"> Só com sugestão pendente</label>
+                <label class="rp-adm-check"><input type="checkbox" name="removidas" value="1"> Incluir removidas</label>
+                <button class="btn btn-primary rp-btn-p" type="submit">Filtrar</button>
+              </form>
+              <p class="rp-nota" id="adm-total" aria-live="polite"></p>
+              <div class="table-wrap"><table class="rp-ranking rp-adm-tabela">
+                <thead><tr><th>Indicativo</th><th class="n">Escuta (MHz)</th><th class="n">Transmite (MHz)</th><th class="n">Tom</th><th>Modo</th><th>Cidade</th><th>Status</th><th></th></tr></thead>
+                <tbody id="adm-corpo"></tbody>
+              </table></div>
+              <p class="rp-adm-paginas"><button type="button" class="btn btn-ghost-dark rp-btn-p" id="adm-ant">Anterior</button> <span id="adm-pag"></span> <button type="button" class="btn btn-ghost-dark rp-btn-p" id="adm-prox">Próxima</button></p>
+
+              <div id="adm-gestores" hidden>
+                <h3 class="rp-sub">Gestores da base</h3>
+                <p class="rp-nota">Só o administrador vê esta parte. O gestor entra aqui com o indicativo e o código do e-mail, como no app.</p>
+                <ul class="rp-adm-gestores" id="adm-gestores-lista"></ul>
+                <form id="adm-gestor-novo" class="testers-form">
+                  <label style="flex:1 1 150px"><span>Indicativo do novo gestor</span><input type="text" name="indicativo" required maxlength="12" autocapitalize="characters" spellcheck="false"></label>
+                  <button class="btn btn-primary" type="submit">Tornar gestor</button>
+                </form>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div role="tabpanel" id="painel-registros" aria-labelledby="aba-registros" tabindex="0" hidden>
+          <div id="changelog" aria-labelledby="changelog-title" hidden>
+            <div class="section-head">
+              <h2 id="changelog-title">Registro de alterações da base</h2>
+              <p>Tudo o que mudou nas repetidoras, do mais novo para o mais antigo: aferições e correções feitas pelo app, importações das fontes (Anatel, LABRE-DF, dstar.com.br) e decisões da triagem. Mostra as últimas 500 alterações.</p>
+            </div>
+            <div class="rp-ordem" role="group" aria-label="Mostrar">
+              <button type="button" data-origem="" aria-pressed="true">Tudo</button>
+              <button type="button" data-origem="app" aria-pressed="false">Pelo app</button>
+              <button type="button" data-origem="importacao" aria-pressed="false">Importações e triagem</button>
+            </div>
+            <ol class="rp-log" id="changelog-lista" aria-live="polite"></ol>
+            <p><button type="button" class="btn btn-primary" id="changelog-mais" hidden>Carregar mais</button></p>
+  
+            <div id="admin-log" class="rp-admin">
+              <h3 class="rp-sub">Parte reservada: radioamadores novos e baixas na Anatel</h3>
+              <p class="rp-nota" id="admin-nota">Só o administrador (PT2VHF) vê esta parte. Entre com o indicativo e o código que chega por e-mail, como no app.</p>
+              <form id="admin-entrar" class="testers-form" hidden>
+                <label style="flex:1 1 150px"><span>Indicativo</span><input type="text" name="indicativo" required maxlength="12" autocomplete="username" autocapitalize="characters" spellcheck="false" placeholder="PT2VHF"></label>
+                <label style="flex:2 1 240px"><span>E-mail</span><input type="email" name="email" required maxlength="150" autocomplete="email"></label>
+                <button class="btn btn-primary" type="submit">Receber código</button>
+              </form>
+              <form id="admin-codigo" class="testers-form" hidden>
+                <label style="flex:1 1 150px"><span>Código do e-mail</span><input type="text" name="codigo" required inputmode="numeric" pattern="[0-9]{6}" maxlength="6" autocomplete="one-time-code"></label>
+                <button class="btn btn-primary" type="submit">Entrar</button>
+              </form>
+              <p id="admin-status" role="status" class="mono" hidden></p>
+              <div id="admin-area" hidden>
+                <div class="rp-ordem" role="group" aria-label="Mostrar" id="admin-tipos"></div>
+                <ol class="rp-log" id="admin-lista" aria-live="polite"></ol>
+                <p><button type="button" class="btn btn-primary" id="admin-mais" hidden>Carregar mais</button>
+                  <button type="button" class="btn btn-ghost-dark" id="admin-sair">Sair</button></p>
+              </div>
+              <p><button type="button" class="btn btn-primary" id="admin-abrir">Entrar (admin)</button></p>
+            </div>
+          </div>
         </div>
         <div role="tabpanel" id="painel-relatorios" aria-labelledby="aba-relatorios" tabindex="0" hidden>
           <p class="rp-nota rp-embreve">Em breve.</p>
-        </div>
-      </div>
-    </section>
-    <section class="section section-alt" id="colaboradores" aria-labelledby="colaboradores-title" hidden>
-      <div class="container">
-        <div class="section-head">
-          <h2 id="colaboradores-title">Colaboradores mais ativos</h2>
-          <p>Quem mais afere e atualiza a base, em ordem de total: verificações "no ar" ou "fora do ar" (pelo app e as aferições da LABRE-DF) e inclusões ou ajustes aprovados.</p>
-        </div>
-        <div class="table-wrap"><table class="rp-ranking">
-          <thead><tr><th>#</th><th>Indicativo</th><th class="n">Verificações</th><th class="n">Inclusões e ajustes</th><th class="n">Total</th></tr></thead>
-          <tbody id="colaboradores-corpo"></tbody>
-        </table></div>
-        <p class="rp-nota">Passe o mouse ou toque no indicativo para ver os dados públicos da Anatel.</p>
-        <div class="rp-pop" id="colab-pop" role="dialog" aria-live="polite" hidden></div>
-      </div>
-    </section>
-    <section class="section stations" id="estacoes" data-stations-product="repetidoras" aria-labelledby="stations-title" hidden>
-      <div class="container">
-        <div class="section-head">
-          <h2 id="stations-title">Estações usando o PT2VHF Repetidoras</h2>
-          <p id="stations-intro">Indicativos cadastrados pelo próprio aplicativo no primeiro uso.</p>
-        </div>
-        <div id="stations-body"></div>
-      </div>
-    </section>
-    <section class="section section-alt" id="changelog" aria-labelledby="changelog-title" hidden>
-      <div class="container">
-        <div class="section-head">
-          <h2 id="changelog-title">Registro de alterações da base</h2>
-          <p>Tudo o que mudou nas repetidoras, do mais novo para o mais antigo: aferições e correções feitas pelo app, importações das fontes (Anatel, LABRE-DF, dstar.com.br) e decisões da triagem. Mostra as últimas 500 alterações.</p>
-        </div>
-        <div class="rp-ordem" role="group" aria-label="Mostrar">
-          <button type="button" data-origem="" aria-pressed="true">Tudo</button>
-          <button type="button" data-origem="app" aria-pressed="false">Pelo app</button>
-          <button type="button" data-origem="importacao" aria-pressed="false">Importações e triagem</button>
-        </div>
-        <ol class="rp-log" id="changelog-lista" aria-live="polite"></ol>
-        <p><button type="button" class="btn btn-primary" id="changelog-mais" hidden>Carregar mais</button></p>
-
-        <div id="admin-log" class="rp-admin">
-          <h3 class="rp-sub">Parte reservada: radioamadores novos e baixas na Anatel</h3>
-          <p class="rp-nota" id="admin-nota">Só o administrador (PT2VHF) vê esta parte. Entre com o indicativo e o código que chega por e-mail, como no app.</p>
-          <form id="admin-entrar" class="testers-form" hidden>
-            <label style="flex:1 1 150px"><span>Indicativo</span><input type="text" name="indicativo" required maxlength="12" autocomplete="username" autocapitalize="characters" spellcheck="false" placeholder="PT2VHF"></label>
-            <label style="flex:2 1 240px"><span>E-mail</span><input type="email" name="email" required maxlength="150" autocomplete="email"></label>
-            <button class="btn btn-primary" type="submit">Receber código</button>
-          </form>
-          <form id="admin-codigo" class="testers-form" hidden>
-            <label style="flex:1 1 150px"><span>Código do e-mail</span><input type="text" name="codigo" required inputmode="numeric" pattern="[0-9]{6}" maxlength="6" autocomplete="one-time-code"></label>
-            <button class="btn btn-primary" type="submit">Entrar</button>
-          </form>
-          <p id="admin-status" role="status" class="mono" hidden></p>
-          <div id="admin-area" hidden>
-            <div class="rp-ordem" role="group" aria-label="Mostrar" id="admin-tipos"></div>
-            <ol class="rp-log" id="admin-lista" aria-live="polite"></ol>
-            <p><button type="button" class="btn btn-primary" id="admin-mais" hidden>Carregar mais</button>
-              <button type="button" class="btn btn-ghost-dark" id="admin-sair">Sair</button></p>
-          </div>
-          <p><button type="button" class="btn btn-primary" id="admin-abrir">Entrar (admin)</button></p>
         </div>
       </div>
     </section>
@@ -850,9 +918,241 @@
   })();
   </script>
   <script>
+  // Aba Administração (pedido do Alex, 17/12/2026): gestores (papel moderador ou admin) entram com indicativo + código,
+  // veem a base com filtros (admin_lista.php), editam direto (sugerir.php: de gestor vale na hora), marcam no ar ou
+  // fora do ar (verificar.php) e decidem as sugestões do app (pendentes.php + confirmar.php). O admin cadastra
+  // gestores (gestores.php). Mesmo login da parte reservada do registro.
+  (function () {
+    if (!window.fetch) return;
+    var API = '/repetidoras-api/', CHAVE = 'pt2vhf-repetidoras-admin';
+    var $ = function (id) { return document.getElementById(id); };
+    var entrar = $('adm-entrar'), codigo = $('adm-codigo'), status = $('adm-status'), area = $('adm-area');
+    var filtros = $('adm-filtros'), corpo = $('adm-corpo'), fila = $('adm-fila');
+    var call = '', papel = '', pagina = 1, paginas = 1, itens = {};
+    var SIT = { no_ar: 'No ar', fora_do_ar: 'Fora do ar', desconhecida: 'Sem aferição', desativada: 'Desativada' };
+    var ACAO = { ajuste: 'Correção', inclusao: 'Inclusão', remocao: 'Remoção', restauracao: 'Restauração' };
+    var CAMPOS = [['indicativo', 'Indicativo'], ['tx', 'Escuta (MHz)'], ['rx', 'Transmite (MHz)'], ['tom', 'Tom (Hz)'], ['tom_rx', 'Tom de escuta (Hz)'],
+      ['modo', 'Modo'], ['tipo', 'Tipo'], ['cidade', 'Cidade'], ['uf', 'UF'], ['lat', 'Latitude'], ['lon', 'Longitude'], ['rpt1', 'RPT1'], ['rpt2', 'RPT2'],
+      ['potencia', 'Potência (W)'], ['altura', 'Altura (m)'], ['contato', 'Contato'], ['obs', 'Observação']];
+    var NOME = {}; CAMPOS.forEach(function (c) { NOME[c[0]] = c[1]; });
+    var UFS = 'AC AL AM AP BA CE DF ES GO MA MG MS MT PA PB PE PI PR RJ RN RO RR RS SC SE SP TO'.split(' ');
+    var dataFmt = new Intl.DateTimeFormat('pt-BR', { day: '2-digit', month: '2-digit', year: 'numeric', hour: '2-digit', minute: '2-digit', timeZone: 'America/Sao_Paulo' });
+    function esc(t) { return String(t == null ? '' : t).replace(/[&<>"]/g, function (c) { return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); }
+    function mhz(v) { return v == null ? '' : Number(v).toFixed(4).replace(/0$/, '').replace('.', ','); }
+    function msg(t) { status.textContent = t; status.hidden = !t; }
+    function token() { try { return localStorage.getItem(CHAVE) || ''; } catch (e) { return ''; } }
+    function guardar(t) { try { t ? localStorage.setItem(CHAVE, t) : localStorage.removeItem(CHAVE); } catch (e) {} }
+    function pedir(metodo, arq, corpo) {
+      var h = { 'Content-Type': 'application/json' };
+      if (token()) h.Authorization = 'Bearer ' + token();
+      return fetch(API + arq, { method: metodo, headers: h, cache: 'no-store', body: corpo ? JSON.stringify(corpo) : undefined })
+        .then(function (r) { return r.json().catch(function () { return {}; }).then(function (d) { d._s = r.status; return d; }); });
+    }
+    function tela(modo) { entrar.hidden = modo !== 'entrar'; codigo.hidden = modo !== 'codigo'; area.hidden = modo !== 'area'; }
+    function sair(t) { guardar(''); tela('entrar'); msg(t || ''); }
+    function recusa(d) {
+      if (d._s === 401) { sair('Sessão expirada. Entre de novo.'); return true; }
+      if (d._s === 403 && (d.erro === 'gestor' || d.erro === 'admin')) { sair('Esta aba é só para os gestores da base. Peça acesso ao PT2VHF.'); return true; }
+      return false;
+    }
+    filtros.uf.insertAdjacentHTML('beforeend', UFS.map(function (u) { return '<option>' + u + '</option>'; }).join(''));
+
+    function valorTxt(campo, v) {
+      if (v == null || v === '') return '(vazio)';
+      if (campo === 'tx' || campo === 'rx') return mhz(v) + ' MHz';
+      return String(v);
+    }
+    function descreve(p) {
+      if (p.acao === 'ajuste') return esc(NOME[p.campo] || p.campo) + ': ' + esc(valorTxt(p.campo, p.valor_antigo)) + ' → <strong>' + esc(valorTxt(p.campo, p.valor_novo)) + '</strong>';
+      return esc(ACAO[p.acao] || p.acao);
+    }
+    function carregarFila() {
+      pedir('GET', 'pendentes.php').then(function (d) {
+        var l = d.pendentes || [];
+        fila.innerHTML = l.length ? l.map(function (p) {
+          var r = p.repetidora || {};
+          return '<li><time datetime="' + esc(p.criado_em) + '">' + esc(dataFmt.format(new Date(p.criado_em))) + '</time><span class="tag app">' + esc(ACAO[p.acao] || p.acao) + '</span><div>' +
+            '<span class="mono">' + esc(r.indicativo) + '</span> ' + esc(mhz(r.tx)) + ' MHz · ' + esc([r.cidade, r.uf].filter(Boolean).join('/')) + '<br>' + descreve(p) +
+            '<br><small>Por ' + esc(p.indicativo) + (p.comentario ? ': "' + esc(p.comentario) + '"' : '') + (p.sim || p.nao ? ' · ' + p.sim + ' a favor, ' + p.nao + ' contra' : '') + '</small><br>' +
+            '<button type="button" class="btn btn-primary rp-btn-p" data-decidir="' + p.historico_id + '" data-sim="1">Aceitar</button>' +
+            '<button type="button" class="btn btn-ghost-dark rp-btn-p" data-decidir="' + p.historico_id + '" data-sim="0">Rejeitar</button></div></li>';
+        }).join('') : '<li><span></span><span></span><div>Nenhuma sugestão aguardando.</div></li>';
+      });
+    }
+    fila.addEventListener('click', function (e) {
+      var b = e.target.closest('button[data-decidir]'); if (!b) return;
+      b.disabled = true;
+      pedir('POST', 'confirmar.php', { historico_id: +b.getAttribute('data-decidir'), concorda: b.getAttribute('data-sim') === '1' }).then(function (d) {
+        if (recusa(d)) return;
+        if (d._s !== 200) { b.disabled = false; msg(d.mensagem || 'Não deu para decidir.'); return; }
+        msg(d.historico.situacao === 'aplicada' ? 'Sugestão aceita e aplicada.' : 'Sugestão rejeitada.');
+        carregarFila(); carregar();
+      });
+    });
+
+    function linha(r) {
+      itens[r.num] = r;
+      var np = (r.pendentes || []).length;
+      return '<tr data-num="' + r.num + '"' + (r.removida ? ' class="removida"' : '') + '><td class="mono">' + esc(r.indicativo) + (r.tipo === 'hotspot' ? ' <small>hotspot</small>' : '') +
+        (np ? '<span class="rp-adm-pend" title="Sugestões pendentes">' + np + '</span>' : '') + '</td><td class="n">' + mhz(r.tx) + '</td><td class="n">' + mhz(r.rx) + '</td><td class="n">' +
+        esc(r.tom == null ? '' : String(r.tom).replace('.', ',')) + '</td><td>' + esc(r.modo || 'FM') + '</td><td>' + esc([r.cidade, r.uf].filter(Boolean).join('/')) + '</td><td>' +
+        esc(r.removida ? 'Removida' : (SIT[r.situacao] || r.situacao)) + '</td><td><button type="button" class="btn btn-ghost-dark rp-btn-p" data-editar="' + r.num + '" aria-expanded="false">Editar</button></td></tr>';
+    }
+    function consulta() {
+      var q = [];
+      ['indicativo', 'uf', 'cidade', 'modo', 'situacao'].forEach(function (n) { var v = filtros[n].value.trim(); if (v) q.push(n + '=' + encodeURIComponent(v)); });
+      if (filtros.pendentes.checked) q.push('pendentes=1');
+      if (filtros.removidas.checked) q.push('removidas=1');
+      q.push('pagina=' + pagina);
+      return q.join('&');
+    }
+    function carregar() {
+      pedir('GET', 'admin_lista.php?' + consulta()).then(function (d) {
+        if (recusa(d)) return;
+        if (d._s !== 200) { msg(d.mensagem || 'Não deu para carregar a base.'); return; }
+        tela('area');
+        papel = d.papel; itens = {};
+        $('adm-quem').textContent = 'Você entrou como ' + (call || 'gestor') + (papel === 'admin' ? ' (administrador).' : ' (gestor).');
+        $('adm-gestores').hidden = papel !== 'admin';
+        if (papel === 'admin') carregarGestores();
+        pagina = d.pagina; paginas = d.paginas;
+        $('adm-total').textContent = d.total.toLocaleString('pt-BR') + (d.total === 1 ? ' repetidora' : ' repetidoras') + ' no filtro.';
+        corpo.innerHTML = d.itens.map(linha).join('') || '<tr><td colspan="8">Nada com este filtro.</td></tr>';
+        $('adm-pag').textContent = 'Página ' + pagina + ' de ' + paginas;
+        $('adm-ant').disabled = pagina <= 1; $('adm-prox').disabled = pagina >= paginas;
+      }).catch(function () { msg('Não deu para carregar a base.'); });
+    }
+    function abrirEdicao(tr, r) {
+      var cel = function (c) {
+        var v = r[c[0]] == null ? '' : r[c[0]];
+        if (c[0] === 'modo') return '<label>' + c[1] + '<select name="modo">' + ['FM', 'D-STAR'].map(function (m) { return '<option' + ((r.modo || 'FM') === m ? ' selected' : '') + '>' + m + '</option>'; }).join('') + '</select></label>';
+        if (c[0] === 'tipo') return '<label>' + c[1] + '<select name="tipo">' + ['repetidora', 'hotspot'].map(function (m) { return '<option' + ((r.tipo || 'repetidora') === m ? ' selected' : '') + '>' + m + '</option>'; }).join('') + '</select></label>';
+        return '<label' + (c[0] === 'obs' || c[0] === 'contato' ? ' class="largo"' : '') + '>' + c[1] + '<input type="text" name="' + c[0] + '" value="' + esc(v) + '"></label>';
+      };
+      var pend = (r.pendentes || []).map(function (p) { return '<li>' + descreve(p) + ' <small>(' + esc(p.indicativo) + ')</small></li>'; }).join('');
+      tr.insertAdjacentHTML('afterend', '<tr class="rp-adm-editor"><td colspan="8"><form class="rp-adm-edit" data-num="' + r.num + '">' + CAMPOS.map(cel).join('') +
+        '<label class="largo">Comentário (vai para o registro)<input type="text" name="_comentario" maxlength="300" placeholder="Ex.: conferido com o responsável"></label>' +
+        (pend ? '<div class="largo"><strong>Sugestões pendentes:</strong><ul>' + pend + '</ul></div>' : '') +
+        '<div class="rp-adm-acoes"><button class="btn btn-primary rp-btn-p" type="submit">Salvar alterações</button>' +
+        '<button type="button" class="btn btn-ghost-dark rp-btn-p" data-verif="no_ar">Marcar no ar</button>' +
+        '<button type="button" class="btn btn-ghost-dark rp-btn-p" data-verif="fora_do_ar">Marcar fora do ar</button>' +
+        (r.removida ? '' : '<button type="button" class="btn btn-ghost-dark rp-btn-p" data-remover="1">Remover da base</button>') +
+        '<button type="button" class="btn btn-ghost-dark rp-btn-p" data-fechar="1">Fechar</button></div></form></td></tr>');
+    }
+    corpo.addEventListener('click', function (e) {
+      var b = e.target.closest('button'); if (!b) return;
+      if (b.hasAttribute('data-editar')) {
+        var tr = b.closest('tr'), prox = tr.nextElementSibling;
+        if (prox && prox.classList.contains('rp-adm-editor')) { prox.remove(); b.setAttribute('aria-expanded', 'false'); return; }
+        abrirEdicao(tr, itens[b.getAttribute('data-editar')]); b.setAttribute('aria-expanded', 'true');
+        return;
+      }
+      var f = b.closest('form.rp-adm-edit'); if (!f) return;
+      var num = +f.getAttribute('data-num'), com = f._comentario.value.trim() || null;
+      if (b.hasAttribute('data-fechar')) { f.closest('tr').remove(); return; }
+      if (b.hasAttribute('data-verif')) {
+        pedir('POST', 'verificar.php', { num: num, resultado: b.getAttribute('data-verif'), comentario: com }).then(function (d) {
+          if (recusa(d)) return;
+          msg(d._s === 200 ? 'Situação gravada.' : (d.mensagem || 'Não deu para gravar a situação.'));
+          if (d._s === 200) carregar();
+        });
+        return;
+      }
+      if (b.hasAttribute('data-remover')) {
+        if (!confirm('Remover esta repetidora da base? Ela some do app e pode ser restaurada depois.')) return;
+        pedir('POST', 'sugerir.php', { num: num, remover: true, comentario: com }).then(function (d) {
+          if (recusa(d)) return;
+          msg(d._s === 200 ? (d.historico.situacao === 'aplicada' ? 'Repetidora removida.' : 'Remoção registrada, aguardando decisão.') : (d.mensagem || 'Não deu para remover.'));
+          if (d._s === 200) { carregar(); carregarFila(); }
+        });
+      }
+    });
+    corpo.addEventListener('submit', function (e) {
+      var f = e.target; if (!f.classList.contains('rp-adm-edit')) return;
+      e.preventDefault();
+      var num = +f.getAttribute('data-num'), r = itens[num], com = f._comentario.value.trim() || null, mud = [];
+      CAMPOS.forEach(function (c) {
+        var novo = f[c[0]].value.trim(), velho = r[c[0]] == null ? '' : String(r[c[0]]);
+        if (c[0] === 'modo' && !velho) velho = 'FM';
+        if (c[0] === 'tipo' && !velho) velho = 'repetidora';
+        var num1 = parseFloat(novo.replace(',', '.')), num2 = parseFloat(velho);
+        if (novo === velho || (novo !== '' && velho !== '' && !isNaN(num1) && num1 === num2 && /^[\d.,-]+$/.test(novo))) return;
+        mud.push({ num: num, campo: c[0], valor: novo, comentario: com });
+      });
+      if (!mud.length) { msg('Nada mudou.'); return; }
+      var feitos = 0, erros = [];
+      (function prox() {
+        if (!mud.length) {
+          msg(feitos + (feitos === 1 ? ' campo salvo.' : ' campos salvos.') + (erros.length ? ' Erros: ' + erros.join('; ') : ''));
+          carregar(); carregarFila(); return;
+        }
+        var m = mud.shift();
+        pedir('POST', 'sugerir.php', m).then(function (d) {
+          if (recusa(d)) return;
+          if (d._s === 200) feitos++; else erros.push((NOME[m.campo] || m.campo) + ': ' + (d.mensagem || d._s));
+          prox();
+        });
+      })();
+    });
+    filtros.addEventListener('submit', function (e) { e.preventDefault(); pagina = 1; carregar(); });
+    $('adm-ant').addEventListener('click', function () { pagina--; carregar(); });
+    $('adm-prox').addEventListener('click', function () { pagina++; carregar(); });
+
+    function carregarGestores() {
+      pedir('GET', 'gestores.php').then(function (d) {
+        if (d._s !== 200) return;
+        $('adm-gestores-lista').innerHTML = d.gestores.map(function (g) {
+          return '<li><span class="mono">' + esc(g.indicativo) + '</span>' + (g.papel === 'admin' ? ' <small>administrador</small>' :
+            '<button type="button" class="btn btn-ghost-dark rp-btn-p" data-tirar="' + esc(g.indicativo) + '">Tirar</button>') + '</li>';
+        }).join('');
+      });
+    }
+    function gestor(ind, sim) {
+      return pedir('POST', 'gestores.php', { indicativo: ind, gestor: sim }).then(function (d) {
+        if (recusa(d)) return;
+        msg(d._s === 200 ? (sim ? ind + ' agora é gestor.' : ind + ' deixou de ser gestor.') : (d.mensagem || 'Não deu para mudar o gestor.'));
+        carregarGestores();
+      });
+    }
+    $('adm-gestores-lista').addEventListener('click', function (e) {
+      var b = e.target.closest('button[data-tirar]'); if (!b) return;
+      if (confirm('Tirar ' + b.getAttribute('data-tirar') + ' dos gestores?')) gestor(b.getAttribute('data-tirar'), false);
+    });
+    $('adm-gestor-novo').addEventListener('submit', function (e) {
+      e.preventDefault();
+      var ind = this.indicativo.value.trim().toUpperCase(), f = this;
+      gestor(ind, true).then(function () { f.reset(); });
+    });
+
+    entrar.addEventListener('submit', function (e) {
+      e.preventDefault();
+      call = entrar.indicativo.value.trim().toUpperCase();
+      pedir('POST', 'pedir_codigo.php', { indicativo: call, email: entrar.email.value.trim() }).then(function (d) {
+        if (d._s === 200) { tela('codigo'); msg('Enviei um código para o e-mail. Ele vale por ' + (d.expira_em_min || 15) + ' minutos.'); codigo.codigo.focus(); }
+        else msg(d.mensagem || 'Não deu para enviar o código.');
+      }).catch(function () { msg('Não deu para enviar o código.'); });
+    });
+    codigo.addEventListener('submit', function (e) {
+      e.preventDefault();
+      pedir('POST', 'confirmar_codigo.php', { indicativo: call, codigo: codigo.codigo.value.trim() }).then(function (d) {
+        if (d._s !== 200 || !d.token) { msg(d.mensagem || 'Código inválido.'); return; }
+        guardar(d.token); codigo.reset();
+        try { localStorage.setItem(CHAVE + '-call', call); } catch (er) {}
+        if (d.papel !== 'admin' && d.papel !== 'moderador') { tela('entrar'); msg('Esta aba é só para os gestores da base. Peça acesso ao PT2VHF.'); return; }
+        msg(''); carregar(); carregarFila();
+      }).catch(function () { msg('Não deu para entrar.'); });
+    });
+    $('adm-sair').addEventListener('click', function () { sair('Você saiu.'); corpo.innerHTML = ''; fila.innerHTML = ''; });
+    try { call = localStorage.getItem(CHAVE + '-call') || ''; } catch (e) {}
+    tela('entrar');
+    if (token()) { carregar(); carregarFila(); }
+  })();
+  </script>
+  <script>
     (function () {
       var abas = [].slice.call(document.querySelectorAll('.rp-abas [role=tab]'));
-      var nomes = { estatisticas: 0, administracao: 1, relatorios: 2 };
+      var nomes = {};
+      abas.forEach(function (t, k) { nomes[t.id.replace('aba-', '')] = k; });
       function abrir(i, foco) {
         abas.forEach(function (t, k) {
           var on = k === i;
@@ -875,11 +1175,25 @@
           abrir((k + n + abas.length) % abas.length, true);
         });
       });
+      // #recursos, #download... abrem a aba; uma âncora de dentro (#testadores, #changelog, #colaboradores...) abre a aba dela.
       function pelaUrl() {
-        var h = location.hash.slice(1);
-        if (h in nomes) { abrir(nomes[h]); document.getElementById('painel').scrollIntoView(); }
+        var h = decodeURIComponent(location.hash.slice(1)), alvo;
+        if (!h) return;
+        if (h in nomes) { abrir(nomes[h]); alvo = document.getElementById('painel'); }
+        else {
+          alvo = document.getElementById(h);
+          var p = alvo && alvo.closest('[role=tabpanel]');
+          if (!p) return;
+          abrir(abas.indexOf(document.getElementById(p.getAttribute('aria-labelledby'))));
+        }
+        alvo.scrollIntoView();
       }
       window.addEventListener('hashchange', pelaUrl);
+      // link para o mesmo # que já está na barra não dispara hashchange: abre a aba do mesmo jeito
+      document.addEventListener('click', function (e) {
+        var a = e.target.closest && e.target.closest('a[href^="#"]');
+        if (a && a.getAttribute('href') === location.hash) setTimeout(pelaUrl);
+      });
       pelaUrl();
     })();
   </script>

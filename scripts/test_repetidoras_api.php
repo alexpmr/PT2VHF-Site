@@ -193,6 +193,35 @@ try {
     check($s === 400 && $rv['erro'] === 'tipo', 'Tipo inválido');
     [$s, $rv] = api('GET', 'log_admin.php');
     check($s === 401, 'Log reservado sem token');
+    // aba Administração (pedido do Alex, 17/12/2026): base com filtros para gestores e cadastro de gestores pelo admin
+    [$s, $rv] = api('GET', 'admin_lista.php', null, $tA, 'Mozilla/5.0');
+    check($s === 403 && $rv['erro'] === 'gestor', 'Base completa recusada a quem não é gestor');
+    [$s, $rv] = api('GET', 'admin_lista.php');
+    check($s === 401, 'Base completa sem token');
+    [$s, $rv] = api('POST', 'gestores.php', array('indicativo' => $C, 'gestor' => true), $tA);
+    check($s === 403 && $rv['erro'] === 'admin', 'Só o admin cadastra gestores');
+    [$s, $rv] = api('POST', 'gestores.php', array('indicativo' => $C, 'gestor' => true), $tD, 'Mozilla/5.0');
+    check($s === 200 && $rv['papel'] === 'moderador', 'Admin torna um indicativo gestor: ' . json_encode($rv));
+    [$s, $rv] = api('POST', 'gestores.php', array('indicativo' => $D, 'gestor' => false), $tD);
+    check($s === 409 && $rv['erro'] === 'admin', 'Admin não perde o papel por aqui');
+    [$s, $rv] = api('POST', 'gestores.php', array('indicativo' => 'PY9QZZ', 'gestor' => true), $tD);
+    check($s === 400 && $rv['erro'] === 'indicativo_invalido', 'Gestor novo precisa estar na Anatel');
+    [$s, $rv] = api('GET', 'gestores.php', null, $tD);
+    $gs = array_column($rv['gestores'] ?? array(), 'papel', 'indicativo');
+    check($s === 200 && ($gs[$C] ?? '') === 'moderador' && ($gs[$D] ?? '') === 'admin', 'Lista de gestores: ' . json_encode($rv));
+    [$s, $rv] = api('GET', 'admin_lista.php?indicativo=' . $A . '&removidas=1', null, $tC, 'Mozilla/5.0');
+    check($s === 200 && $rv['total'] >= 1 && $rv['itens'][0]['indicativo'] === $A && is_array($rv['itens'][0]['pendentes'])
+        && $rv['por_pagina'] === 50 && array_key_exists('contato', $rv['itens'][0]), 'Gestor vê a base filtrada: ' . json_encode(array_diff_key($rv, array('itens' => 1))));
+    [$s, $rv] = api('GET', 'admin_lista.php?pendentes=1', null, $tC);
+    check($s === 200 && count(array_filter($rv['itens'], static function ($i) { return !$i['pendentes']; })) === 0, 'Filtro só com pendentes');
+    [$s, $rv] = api('GET', 'admin_lista.php?modo=DMR', null, $tC);
+    check($s === 400 && $rv['erro'] === 'modo', 'Modo inválido');
+    [$s, $rv] = api('GET', 'admin_lista.php?uf=XX', null, $tC);
+    check($s === 400 && $rv['erro'] === 'uf', 'UF inválida');
+    [$s, $rv] = api('POST', 'gestores.php', array('indicativo' => $C, 'gestor' => false), $tD);
+    check($s === 200 && $rv['papel'] === 'usuario', 'Admin tira o papel de gestor');
+    [$s, $rv] = api('GET', 'admin_lista.php', null, $tC);
+    check($s === 403, 'Ex-gestor perde o acesso');
     // 5b) itens 35 a 37: RPT1/RPT2 do D-STAR, tipo hotspot e contato do responsável (só com login)
     $hs = array_merge($nova, array('cidade' => 'Ceilândia', 'modo' => 'D-STAR', 'tipo' => 'Hotspot', 'rpt1' => 'pt2zzb',
         'rpt2' => 'PT2ZZ G', 'contato' => 'fulano@example.com', 'contato_obs' => 'Ligar à noite'));

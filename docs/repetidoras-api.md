@@ -173,6 +173,21 @@ discordarem (`rejeitada`). Quem sugeriu não confirma a própria. Usuário com `
 no phpMyAdmin, tabela `usuarios`) aplica na hora o que sugere e decide sozinho uma confirmação. Toda mudança aplicada
 atualiza `atualizado_em`, então chega aos apps na próxima sincronização incremental.
 
+## Administração (gestores da base)
+
+Aba Administração da página /repetidoras (pedido do Alex, 17/12/2026). "Gestor" é o papel `moderador` de `usuarios`:
+decide sozinho as sugestões (`confirmar.php`) e as próprias sugestões dele valem na hora (`sugerir.php`).
+
+- `GET admin_lista.php` (Bearer de moderador ou admin; 403 `gestor`): a base com filtros `indicativo` (começo),
+  `uf`, `cidade` (trecho), `modo` (`FM` ou `D-STAR`), `situacao` (`no_ar`, `fora_do_ar`, `desconhecida`,
+  `desativada`), `pendentes=1`, `removidas=1` e `pagina`. 50 por página, sem opção de "tudo" (não serve de dump).
+  Resposta `{total, pagina, paginas, por_pagina, papel, itens}`; cada item é a repetidora completa (com contato) e
+  `pendentes` (sugestões aguardando, com `sim` e `nao`). Não exige o User-Agent do app.
+- `GET gestores.php` (Bearer de admin; 403 `admin`): `{gestores: [{indicativo, papel, ultimo_acesso}]}`.
+- `POST gestores.php {indicativo, gestor: true|false}` (admin): troca o papel entre `usuario` e `moderador`. Cria o
+  usuário se não existir (precisa estar em `indicativos_anatel`, 400 `indicativo_invalido`). Não muda admin (409
+  `admin`) nem visitante (400 `visitante`).
+
 ## Teste
 
 `scripts/test_repetidoras_api.php` roda todo o fluxo contra um MariaDB de teste (job `repetidoras-api` do workflow
