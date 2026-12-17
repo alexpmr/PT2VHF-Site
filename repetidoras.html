@@ -116,6 +116,12 @@
     .rp-pop dl{display:grid;grid-template-columns:auto 1fr;gap:2px 10px;margin:6px 0 0}
     .rp-pop dt{color:var(--muted)}.rp-pop dd{margin:0}
     .rp-pop .fonte{margin:8px 0 0;font-size:.8rem;color:var(--muted)}
+    .rp-abas{display:flex;flex-wrap:wrap;gap:4px;border-bottom:1px solid var(--line, rgba(255,255,255,.15));margin:0 0 24px}
+    .rp-abas [role=tab]{background:none;border:0;border-bottom:3px solid transparent;color:var(--muted);font:inherit;font-weight:600;padding:10px 16px;cursor:pointer;margin-bottom:-1px}
+    .rp-abas [role=tab]:hover{color:inherit}
+    .rp-abas [role=tab][aria-selected=true]{color:inherit;border-bottom-color:var(--accent, #f9ce79)}
+    .rp-abas [role=tab]:focus-visible{outline:2px solid var(--accent, #f9ce79);outline-offset:2px}
+    .rp-embreve{padding:32px 0}
   </style>
 </head>
 <body class="speed-page repetidoras-page" data-own-title>
@@ -319,25 +325,40 @@
         <p>Algum problema para instalar ou entrar no teste? Fale comigo pelo <a href="/contato">formulário de contato</a> ou pelo e-mail <a href="mailto:alexpmr@gmail.com">alexpmr@gmail.com</a>.</p>
       </div>
     </section>
-    <section class="section" id="numeros" aria-labelledby="numeros-title" hidden>
+    <section class="section" id="painel" aria-label="Estatísticas, gerenciamento e relatórios">
       <div class="container">
-        <div class="section-head">
-          <h2 id="numeros-title">A base em números</h2>
-          <p id="numeros-intro">Repetidoras ativas na base colaborativa do app, atualizada a cada 10 minutos.</p>
+        <div class="rp-abas" role="tablist" aria-label="Seções da base">
+          <button type="button" role="tab" id="aba-estatisticas" aria-controls="painel-estatisticas" aria-selected="true">Estatísticas</button>
+          <button type="button" role="tab" id="aba-gerenciamento" aria-controls="painel-gerenciamento" aria-selected="false" tabindex="-1">Gerenciamento</button>
+          <button type="button" role="tab" id="aba-relatorios" aria-controls="painel-relatorios" aria-selected="false" tabindex="-1">Relatórios e exportação para rádios</button>
         </div>
-        <div class="rp-num" id="numeros-resumo"></div>
-        <div class="rp-graficos" id="numeros-graficos"></div>
-        <div id="radioamadores" hidden>
-          <h3 class="rp-sub">Radioamadores ativos no Brasil</h3>
-          <p class="rp-nota" id="radioamadores-intro">Indicativos com licença ativa na Anatel (dados abertos), contando cada radioamador uma vez.</p>
-          <div class="rp-num" id="radioamadores-resumo"></div>
-          <div class="rp-graficos" id="radioamadores-graficos"></div>
+        <div role="tabpanel" id="painel-estatisticas" aria-labelledby="aba-estatisticas" tabindex="0">
+          <div id="numeros" aria-labelledby="numeros-title" hidden>
+            <div class="section-head">
+              <h2 id="numeros-title">A base em números</h2>
+              <p id="numeros-intro">Repetidoras ativas na base colaborativa do app, atualizada a cada 10 minutos.</p>
+            </div>
+            <div class="rp-num" id="numeros-resumo"></div>
+            <div class="rp-graficos" id="numeros-graficos"></div>
+            <div id="radioamadores" hidden>
+              <h3 class="rp-sub">Radioamadores ativos no Brasil</h3>
+              <p class="rp-nota" id="radioamadores-intro">Indicativos com licença ativa na Anatel (dados abertos), contando cada radioamador uma vez.</p>
+              <div class="rp-num" id="radioamadores-resumo"></div>
+              <div class="rp-graficos" id="radioamadores-graficos"></div>
+            </div>
+            <div id="afericao" hidden>
+              <h3 class="rp-sub">Aferição das repetidoras por estado</h3>
+              <p class="rp-nota">Situação mais recente de cada repetidora ativa: aferida no ar, desligada (fora do ar) ou ainda sem aferição. Mostra como o trabalho de aferição avança em cada estado.</p>
+              <div class="rp-num" id="afericao-resumo"></div>
+              <div class="rp-graficos"><div class="rp-grafico largo" id="afericao-uf"></div></div>
+            </div>
+          </div>
         </div>
-        <div id="afericao" hidden>
-          <h3 class="rp-sub">Aferição das repetidoras por estado</h3>
-          <p class="rp-nota">Situação mais recente de cada repetidora ativa: aferida no ar, desligada (fora do ar) ou ainda sem aferição. Mostra como o trabalho de aferição avança em cada estado.</p>
-          <div class="rp-num" id="afericao-resumo"></div>
-          <div class="rp-graficos"><div class="rp-grafico largo" id="afericao-uf"></div></div>
+        <div role="tabpanel" id="painel-gerenciamento" aria-labelledby="aba-gerenciamento" tabindex="0" hidden>
+          <p class="rp-nota rp-embreve">Em breve.</p>
+        </div>
+        <div role="tabpanel" id="painel-relatorios" aria-labelledby="aba-relatorios" tabindex="0" hidden>
+          <p class="rp-nota rp-embreve">Em breve.</p>
         </div>
       </div>
     </section>
@@ -827,6 +848,40 @@
     tela('fechado');
     if (token()) carregar(true);
   })();
+  </script>
+  <script>
+    (function () {
+      var abas = [].slice.call(document.querySelectorAll('.rp-abas [role=tab]'));
+      var nomes = { estatisticas: 0, gerenciamento: 1, relatorios: 2 };
+      function abrir(i, foco) {
+        abas.forEach(function (t, k) {
+          var on = k === i;
+          t.setAttribute('aria-selected', on ? 'true' : 'false');
+          t.tabIndex = on ? 0 : -1;
+          document.getElementById(t.getAttribute('aria-controls')).hidden = !on;
+        });
+        if (foco) abas[i].focus();
+      }
+      abas.forEach(function (t, k) {
+        t.addEventListener('click', function () {
+          abrir(k);
+          history.replaceState(null, '', '#' + t.id.replace('aba-', ''));
+        });
+        t.addEventListener('keydown', function (e) {
+          var n = { ArrowRight: 1, ArrowLeft: -1 }[e.key];
+          if (e.key === 'Home') n = -k; else if (e.key === 'End') n = abas.length - 1 - k;
+          if (n === undefined) return;
+          e.preventDefault();
+          abrir((k + n + abas.length) % abas.length, true);
+        });
+      });
+      function pelaUrl() {
+        var h = location.hash.slice(1);
+        if (h in nomes) { abrir(nomes[h]); document.getElementById('painel').scrollIntoView(); }
+      }
+      window.addEventListener('hashchange', pelaUrl);
+      pelaUrl();
+    })();
   </script>
   <script src="/assets/js/locales/pt.js?v=20261124-win7"></script>
   <script src="/assets/js/locales/en.js?v=20261127-sdr108"></script>
