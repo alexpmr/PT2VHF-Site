@@ -24,6 +24,8 @@ const REP_CONFIRMACOES_PARA_APLICAR = 2; // antigo: as confirmações da comunid
  * Regra do Alex (17/12/2026): reflete na hora pelo app só o subtom (tom, tom_rx) e a aferição no ar/desligada
  * (verificar.php); todo o resto fica pendente até um administrador (moderador/admin) aceitar ou rejeitar.
  */
+// Modos conhecidos (Alex, 17/12/2026: APRS entra ao lado de D-STAR, DMR e C4FM); sem modo = FM
+const REP_MODOS = array('FM', 'D-STAR', 'DMR', 'C4FM', 'APRS');
 const REP_CAMPOS_NA_HORA = array('tom', 'tom_rx');
 
 /**
@@ -283,6 +285,11 @@ function rep_moderador(array $u): bool {
 /** Valida um valor de campo sugerido; devolve o valor normalizado (string ou null) ou dá erro 400. */
 function rep_valor(string $campo, $valor): ?string {
     if (!isset(REP_CAMPOS[$campo])) rep_erro(400, 'campo', 'Campo desconhecido: ' . $campo);
+    if ($campo === 'modo' && is_string($valor)) {
+        // grafia única dos modos conhecidos: "aprs" → APRS, "dstar" → D-STAR
+        $k = preg_replace('~[^A-Z0-9]~', '', strtoupper($valor));
+        foreach (REP_MODOS as $m) if ($k === preg_replace('~[^A-Z0-9]~', '', $m)) { $valor = $m; break; }
+    }
     $tipo = REP_CAMPOS[$campo][1];
     if ($tipo === 'tipo') {
         $t = strtolower(trim(is_scalar($valor) ? (string)$valor : ''));
