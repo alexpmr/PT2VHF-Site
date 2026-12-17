@@ -177,6 +177,22 @@ try {
     [$s, $rv] = api('POST', 'confirmar.php', array('historico_id' => $rv['historico']['historico_id'], 'concorda' => true), $tA);
     check($s === 403 && $rv['erro'] === 'autor', 'Autor não confirma mudança na repetidora que incluiu');
 
+    // radioamadores novos e baixas: só o admin lê (pedido do Alex, 16/12/2026)
+    [$s, $rv] = api('GET', 'log_admin.php', null, $tA);
+    check($s === 403 && $rv['erro'] === 'admin', 'Log de radioamadores recusado a quem não é admin');
+    $pdo->exec("CREATE TABLE IF NOT EXISTS radioamadores_eventos (id INT AUTO_INCREMENT PRIMARY KEY, tipo ENUM('novo','baixa') NOT NULL,
+        indicativo VARCHAR(12) NOT NULL, classe CHAR(1) NULL, nome VARCHAR(200) NULL, cidade VARCHAR(80) NULL, uf VARCHAR(5) NULL,
+        carga DATE NOT NULL, criado_em DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP, UNIQUE KEY (tipo, indicativo, carga))");
+    $pdo->exec("INSERT IGNORE INTO radioamadores_eventos (tipo, indicativo, classe, nome, cidade, uf, carga) VALUES ('novo', 'PT2ZZZ', 'C', 'Fulano', 'Taguatinga', 'DF', '2026-12-14')");
+    [$s, $rv] = api('GET', 'log_admin.php', null, $tD, 'Mozilla/5.0');
+    check($s === 200 && $rv['total'] >= 1 && $rv['itens'][0]['indicativo'] === 'PT2ZZZ' && $rv['itens'][0]['tipo'] === 'radioamador_novo' && $rv['itens'][0]['nome'] === 'Fulano'
+        && !isset($rv['itens'][0]['cpf_cnpj_mascarado']), 'Admin lê o log de radioamadores pelo navegador: ' . json_encode($rv));
+    [$s, $rv] = api('GET', 'log_admin.php?tipo=radioamador_baixa', null, $tD);
+    check($s === 200 && $rv['total'] === 0, 'Filtro por tipo');
+    [$s, $rv] = api('GET', 'log_admin.php?tipo=x', null, $tD);
+    check($s === 400 && $rv['erro'] === 'tipo', 'Tipo inválido');
+    [$s, $rv] = api('GET', 'log_admin.php');
+    check($s === 401, 'Log reservado sem token');
     // 5b) itens 35 a 37: RPT1/RPT2 do D-STAR, tipo hotspot e contato do responsável (só com login)
     $hs = array_merge($nova, array('cidade' => 'Ceilândia', 'modo' => 'D-STAR', 'tipo' => 'Hotspot', 'rpt1' => 'pt2zzb',
         'rpt2' => 'PT2ZZ G', 'contato' => 'fulano@example.com', 'contato_obs' => 'Ligar à noite'));
