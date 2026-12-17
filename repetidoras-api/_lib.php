@@ -454,7 +454,7 @@ function rep_aplicar(array $h): void {
         $col = REP_CAMPOS[$h['campo']][0] ?? null;
         if ($col === null) return;
         $db->prepare("UPDATE repetidoras SET `$col` = ? WHERE id = ?")->execute(array($h['valor_novo'], $h['repetidora_id']));
-        if (in_array($col, array('tx_estacao', 'rx_estacao', 'tipo'), true)) {
+        if (in_array($col, array('tx_estacao', 'rx_estacao', 'tipo', 'modo'), true)) {
             // frequência ou tipo mudou: a marca de "fora do padrão" é refeita (rep_marcar_fora_padrao), menos a descartada
             $db->prepare("UPDATE repetidoras SET fora_padrao = NULL, fora_padrao_motivo = NULL WHERE id = ?")
                 ->execute(array($h['repetidora_id']));
@@ -496,7 +496,9 @@ function rep_subfaixa(float $f): ?array {
 }
 
 /** [categoria, motivo] ou null quando está dentro do padrão. */
-function rep_fora_padrao(float $tx, float $rx, ?string $tipo = null): ?array {
+function rep_fora_padrao(float $tx, float $rx, ?string $tipo = null, ?string $modo = null): ?array {
+    // digipeater APRS é simplex e fica fora das subfaixas de repetidora por natureza (Alex, 17/12/2026)
+    if ($modo !== null && strtoupper(trim($modo)) === 'APRS') return null;
     $mhz = static function (float $f): string { return number_format($f, 3, ',', ''); };
     if (abs($tx - $rx) < 0.0005) {
         if ($tipo === 'hotspot') return null;
@@ -531,11 +533,11 @@ function rep_fora_padrao(float $tx, float $rx, ?string $tipo = null): ?array {
 
 /** Verifica as repetidoras ainda não verificadas (fora_padrao NULL): novas da sincronização, inclusões, correções. */
 function rep_marcar_fora_padrao(PDO $db): int {
-    $st = $db->query('SELECT id, tx_estacao, rx_estacao, tipo FROM repetidoras WHERE fora_padrao IS NULL AND removida = 0');
+    $st = $db->query('SELECT id, tx_estacao, rx_estacao, tipo, modo FROM repetidoras WHERE fora_padrao IS NULL AND removida = 0');
     $up = $db->prepare('UPDATE repetidoras SET fora_padrao = ?, fora_padrao_motivo = ? WHERE id = ? AND fora_padrao IS NULL');
     $n = 0;
     foreach ($st->fetchAll() as $r) {
-        $fp = rep_fora_padrao((float)$r['tx_estacao'], (float)$r['rx_estacao'], $r['tipo'] ?? null);
+        $fp = rep_fora_padrao((float)$r['tx_estacao'], (float)$r['rx_estacao'], $r['tipo'] ?? null, $r['modo'] ?? null);
         $up->execute(array($fp[0] ?? 'ok', $fp[1] ?? null, (int)$r['id']));
         $n++;
     }

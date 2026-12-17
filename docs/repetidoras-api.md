@@ -196,7 +196,7 @@ repetidora traz `fora_padrao`: `{categoria, motivo}` ou `null`. O critério é o
 a saída (`tx`) tem de cair numa subfaixa "Saídas de Repetidoras" e a entrada (`rx`) na "Entradas de Repetidoras"
 correspondente (`rep_fora_padrao()` no `_lib.php`). As categorias são:
 - `fora`: alguma das duas está fora dessas subfaixas;
-- `simplex`: a mesma frequência na entrada e na saída (não se aplica a `tipo` hotspot);
+- `simplex`: a mesma frequência na entrada e na saída (não se aplica a `tipo` hotspot nem a modo APRS, o digipeater);
 - `invertida`: trocando entrada e saída, fica certa;
 - `deslocamento`: as duas caem nas subfaixas, mas o par foge do padrão da subfaixa (por exemplo 70 cm sem −5 MHz)
   ou está em outra banda (crossband).

@@ -258,6 +258,8 @@ try {
     $numFp = $rv['repetidora']['num'];
     [$s, $rv] = api('POST', 'incluir.php', array_merge($nova, array('cidade' => 'Sobradinho', 'rx' => '145.0', 'tx' => '145.0', 'tipo' => 'hotspot')), $tD);
     check($s === 200 && $rv['repetidora']['fora_padrao'] === null, 'Hotspot simplex não é marcado: ' . json_encode($rv));
+    [$s, $rv] = api('POST', 'incluir.php', array_merge($nova, array('cidade' => 'Paranoá', 'rx' => '145.57', 'tx' => '145.57', 'modo' => 'APRS')), $tD);
+    check($s === 200 && $rv['repetidora']['fora_padrao'] === null, 'Digipeater APRS não é marcado: ' . json_encode($rv));
     [$s, $rv] = api('POST', 'incluir.php', array_merge($nova, array('cidade' => 'Gama', 'rx' => '439.2', 'tx' => '434.2')), $tD);
     check($s === 200 && ($rv['repetidora']['fora_padrao']['categoria'] ?? '') === 'invertida', 'Invertida marcada: ' . json_encode($rv));
     [$s, $rv] = api('POST', 'incluir.php', array_merge($nova, array('cidade' => 'Guará', 'rx' => '434.3', 'tx' => '439.5')), $tD);
