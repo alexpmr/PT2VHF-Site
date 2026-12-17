@@ -34,7 +34,14 @@ const REP_CAMPOS = array(
     'cidade' => array('cidade', 'txt:80'), 'uf' => array('uf', 'uf'),
     'modo' => array('modo', 'txt:20'), 'tom' => array('tom_tx', 'tom'), 'tom_rx' => array('tom_rx', 'tom'),
     'dcs' => array('dcs', 'txt:6'), 'obs' => array('observacao', 'txt:500'),
+    // Itens 35 a 37 do backlog (Alex, 17/12/2026): RPT1/RPT2 do D-STAR, contato do responsável e tipo (repetidora ou hotspot).
+    'rpt1' => array('rpt1', 'rpt'), 'rpt2' => array('rpt2', 'rpt'),
+    'contato' => array('contato', 'txt:120'), 'contato_obs' => array('contato_obs', 'txt:500'),
+    'tipo' => array('tipo', 'tipo'),
 );
+/** Campos com dado pessoal do responsável: só para quem entrou (Bearer), nunca em resposta pública. */
+const REP_CAMPOS_CONTATO = array('contato', 'contato_obs');
+const REP_TIPOS = array('repetidora', 'hotspot');
 const REP_UFS = array('AC', 'AL', 'AM', 'AP', 'BA', 'CE', 'DF', 'ES', 'GO', 'MA', 'MG', 'MS', 'MT', 'PA', 'PB', 'PE', 'PI',
     'PR', 'RJ', 'RN', 'RO', 'RR', 'RS', 'SC', 'SE', 'SP', 'TO');
 
@@ -272,6 +279,12 @@ function rep_moderador(array $u): bool {
 function rep_valor(string $campo, $valor): ?string {
     if (!isset(REP_CAMPOS[$campo])) rep_erro(400, 'campo', 'Campo desconhecido: ' . $campo);
     $tipo = REP_CAMPOS[$campo][1];
+    if ($tipo === 'tipo') {
+        $t = strtolower(trim(is_scalar($valor) ? (string)$valor : ''));
+        if ($t === '') return 'repetidora';
+        if (!in_array($t, REP_TIPOS, true)) rep_erro(400, 'valor', 'Tipo inválido: use repetidora ou hotspot.');
+        return $t;
+    }
     if ($valor === null || (is_string($valor) && trim($valor) === '')) {
         if (in_array($tipo, array('call', 'freq', 'lat', 'lon', 'uf', 'bool'), true)) rep_erro(400, 'valor', "O campo $campo não pode ficar vazio.");
         return null;
@@ -300,6 +313,13 @@ function rep_valor(string $campo, $valor): ?string {
             $u = strtoupper($v);
             if (!in_array($u, REP_UFS, true)) rep_erro(400, 'valor', 'UF inválida.');
             return $u;
+        case 'rpt':
+            // RPT1/RPT2 do D-STAR: indicativo com o módulo no 8º caractere ("PT2AAA B", "PY2AB  G").
+            $t = strtoupper((string)preg_replace('/\s+/', ' ', $v));
+            if (!preg_match('/^([A-Z0-9]{3,7}) ?([A-Z])$/D', $t, $m) || rep_indicativo($m[1]) === null) {
+                rep_erro(400, 'valor', "Valor inválido em $campo: use o indicativo e a letra do módulo (ex.: PT2AAA B).");
+            }
+            return str_pad($m[1], 7) . $m[2];
         case 'bool':
             if (!in_array(strtolower($v), array('0', '1', 'true', 'false'), true)) rep_erro(400, 'valor', "Use true ou false em $campo.");
             return in_array(strtolower($v), array('1', 'true'), true) ? '1' : '0';
@@ -322,7 +342,10 @@ function rep_texto_curto($v, int $max): ?string {
 }
 
 /** Repetidora no formato do repetidoras.json do app (+ num, situação, datas e remoção). */
-function rep_formato(array $r): array {
+/**
+ * $contato = false nas respostas públicas (pendentes.php sem login): contato e contato_obs não saem.
+ */
+function rep_formato(array $r, bool $contato = true): array {
     $f = static function ($v) { return $v === null ? null : (float)$v; };
     $data = static function ($v) { return $v === null ? null : str_replace(' ', 'T', (string)$v) . 'Z'; };
     return array(
@@ -335,11 +358,35 @@ function rep_formato(array $r): array {
         'removida' => (int)$r['removida'] === 1, 'atualizado_em' => $data($r['atualizado_em']),
         // indicativo de quem incluiu pelo app (incluir.php); null nas que vieram das fontes (carga)
         'incluida_por' => $r['criado_por'] ?? null,
+        // Endereço pelas coordenadas (OpenStreetMap, enderecos.php), sem cidade/UF; null enquanto não houver
+        'endereco' => (isset($r['endereco']) && $r['endereco'] !== '') ? $r['endereco'] : null,
         // Licença na Anatel (itens 18 e 19): "AAAA-MM-DD" ou null quando a repetidora não casou com a Anatel
         'licenca_validade' => $r['licenca_validade'] ?? null, 'licenciada_em' => $r['licenciada_em'] ?? null,
         // Aferições recentes (item 20), de rep_afericoes(); a lista passa em _afericoes para não consultar uma a uma
         'afericoes' => array_key_exists('_afericoes', $r) ? $r['_afericoes'] : (rep_afericoes(array((int)$r['id']))[(int)$r['id']] ?? array()),
-    );
+        // Itens 35 a 37: RPT1/RPT2 do D-STAR, tipo (repetidora ou hotspot) e contato do responsável (só com login)
+        'rpt1' => $r['rpt1'] ?? null, 'rpt2' => $r['rpt2'] ?? null, 'tipo' => ($r['tipo'] ?? null) ?: 'repetidora',
+    ) + ($contato ? array('contato' => $r['contato'] ?? null, 'contato_obs' => $r['contato_obs'] ?? null) : array());
+}
+
+/** Usuário do Bearer, se houver; null sem Authorization (endpoints públicos que mostram mais a quem entrou). */
+function rep_usuario_opcional(): ?array {
+    $h = trim((string)($_SERVER['HTTP_AUTHORIZATION'] ?? $_SERVER['REDIRECT_HTTP_AUTHORIZATION'] ?? ''));
+    return $h === '' ? null : rep_usuario();
+}
+
+/** Tira o contato do responsável de um registro do histórico já formatado (respostas públicas). */
+function rep_historico_sem_contato(array $h): array {
+    if (in_array($h['campo'] ?? null, REP_CAMPOS_CONTATO, true)) {
+        $h['valor_antigo'] = null; $h['valor_novo'] = null; $h['oculto'] = true;
+    } elseif (is_string($h['valor_novo'] ?? null) && ($h['valor_novo'][0] ?? '') === '{') {
+        $j = json_decode($h['valor_novo'], true);
+        if (is_array($j) && array_intersect_key($j, array_flip(REP_CAMPOS_CONTATO))) {
+            foreach (REP_CAMPOS_CONTATO as $c) unset($j[$c]);
+            $h['valor_novo'] = json_encode($j, JSON_UNESCAPED_UNICODE);
+        }
+    }
+    return $h;
 }
 
 const REP_AFERICOES_DIAS = 90;   // janela das aferições mandadas ao app (o selo usa os últimos 30 dias)
@@ -399,6 +446,11 @@ function rep_aplicar(array $h): void {
         $col = REP_CAMPOS[$h['campo']][0] ?? null;
         if ($col === null) return;
         $db->prepare("UPDATE repetidoras SET `$col` = ? WHERE id = ?")->execute(array($h['valor_novo'], $h['repetidora_id']));
+        if ($col === 'lat' || $col === 'lon') {
+            // posição corrigida por um usuário deixa de ser aproximada: sai a nota, e enderecos.php refaz o endereço
+            $db->prepare("UPDATE repetidoras SET observacao = NULLIF(REPLACE(REPLACE(observacao, '; Posição aproximada', ''),
+                'Posição aproximada', ''), '') WHERE id = ?")->execute(array($h['repetidora_id']));
+        }
     }
     $db->prepare("UPDATE historico SET situacao = 'aplicada' WHERE id = ?")->execute(array($h['id']));
 }

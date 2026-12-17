@@ -58,6 +58,11 @@ CREATE TABLE IF NOT EXISTS repetidoras (
   criado_em        DATETIME     NOT NULL DEFAULT CURRENT_TIMESTAMP,
   atualizado_em    DATETIME(3)  NOT NULL DEFAULT CURRENT_TIMESTAMP(3) ON UPDATE CURRENT_TIMESTAMP(3),
   removida         TINYINT(1)   NOT NULL DEFAULT 0 COMMENT 'remoção lógica, para o app apagar na sincronização',
+  tipo             ENUM('repetidora','hotspot') NOT NULL DEFAULT 'repetidora',
+  rpt1             CHAR(8)      NULL,
+  rpt2             CHAR(8)      NULL,
+  contato          VARCHAR(120) NULL,
+  contato_obs      VARCHAR(500) NULL,
   -- Um indicativo pode ter várias estações (outras bandas, ou a mesma frequência em outra cidade).
   UNIQUE KEY uk_estacao (indicativo, tx_estacao, rx_estacao, uf, cidade),
   KEY ix_atualizado (atualizado_em),

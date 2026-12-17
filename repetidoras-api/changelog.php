@@ -57,10 +57,11 @@ if ($todos === null) {
             ORDER BY quando DESC, id DESC LIMIT $max";
         foreach ($db->query($sql)->fetchAll() as $r) {
             if ($oculto($r['indicativo'])) continue;
-            $todos[] = array('quando' => $data($r['quando']), 'origem' => 'app', 'tipo' => (string)$r['tipo'],
+            // contato do responsável nunca no log público (itens 35 a 37)
+            $todos[] = rep_historico_sem_contato(array('quando' => $data($r['quando']), 'origem' => 'app', 'tipo' => (string)$r['tipo'],
                 'indicativo' => (string)$r['indicativo'], '_rid' => (int)$r['repetidora_id'], 'resultado' => $r['resultado'],
                 'campo' => $r['campo'], 'valor_antigo' => $r['valor_antigo'], 'valor_novo' => $r['valor_novo'],
-                'comentario' => $r['comentario'], 'estado' => (string)$r['estado'], 'fonte' => null, 'n' => 1, 'itens' => array());
+                'comentario' => $r['comentario'], 'estado' => (string)$r['estado'], 'fonte' => null, 'n' => 1, 'itens' => array()));
         }
     }
 
@@ -77,8 +78,8 @@ if ($todos === null) {
             $itens = array();
             $exemplos->execute(array($g['fonte'], $g['acao'], $g['dia']));
             foreach ($exemplos->fetchAll() as $e) {
-                $itens[] = array('_rid' => (int)$e['repetidora_id'], 'campo' => $e['campo'],
-                    'valor_antigo' => $e['valor_antigo'], 'valor_novo' => $e['valor_novo']);
+                $itens[] = rep_historico_sem_contato(array('_rid' => (int)$e['repetidora_id'], 'campo' => $e['campo'],
+                    'valor_antigo' => $e['valor_antigo'], 'valor_novo' => $e['valor_novo']));
             }
             $todos[] = array('quando' => $data($g['quando']), 'origem' => 'importacao', 'tipo' => (string)$g['acao'],
                 'indicativo' => null, '_rid' => null, 'resultado' => null, 'campo' => null, 'valor_antigo' => null,

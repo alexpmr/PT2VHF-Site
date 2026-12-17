@@ -32,7 +32,8 @@ Mesmo formato do `repetidoras.json` do app, mais os campos da base colaborativa:
  "cidade": "Brasília", "uf": "DF", "modo": "FM", "tom": 88.5, "tom_rx": null, "dcs": null, "obs": null,
  "situacao": "no_ar", "verificada_em": "2026-12-14T18:00:00Z", "removida": false,
  "atualizado_em": "2026-12-14T18:00:00.123Z", "licenca_validade": "2036-11-22", "licenciada_em": "2016-11-22",
- "afericoes": [{"indicativo": "PT2VHF", "resultado": "no_ar", "em": "2026-12-14T00:00:00Z"}], "incluida_por": null}
+ "afericoes": [{"indicativo": "PT2VHF", "resultado": "no_ar", "em": "2026-12-14T00:00:00Z"}], "incluida_por": null,
+ "endereco": "Estrada da Serra, Zona Rural"}
 ```
 
 `rx`/`tx` são do ponto de vista da estação (Anatel): o radioamador **escuta em `tx`** e **transmite em `rx`**.
@@ -50,6 +51,15 @@ Itens 18 a 20 do backlog (15/12/2026):
   avança o `atualizado_em`.
 - `incluida_por` (item 25 do app, 16/12/2026): indicativo de quem incluiu a repetidora pelo app (`incluir.php`), ou
   `null` nas que vieram das fontes (Anatel, LABRE-DF, dstar). O app esconde aferir/confirmar para o autor.
+- `endereco` (item 26 do app, 16/12/2026): endereço pelas coordenadas, da geocodificação reversa do OpenStreetMap
+  (Nominatim), sem cidade, UF, CEP e país (ex.: "Serra da Piedade, Estrada da Serra, Zona Rural"); `null` enquanto
+  não houver, sem resultado no OSM ou quando a posição é aproximada (centro da cidade ou grid). Não substitui
+  `cidade`/`uf`. Onde aparecer, mostrar a atribuição "© OpenStreetMap". Veja "Endereços" abaixo.
+- Itens 35 a 37 (17/12/2026): `tipo` (`"repetidora"`, padrão, ou `"hotspot"` = pequeno alcance, de qualquer modo);
+  `rpt1` e `rpt2` do D-STAR (8 caracteres: indicativo completado com espaços e o módulo no 8º, ex. `"PT2AAA B"`,
+  `"PT2AAA G"`; `null` quando não informados); `contato` (e-mail ou telefone do responsável, até 120) e `contato_obs`
+  (observação livre, até 500). **Contato é dado pessoal**: só vem nas respostas com login (Bearer); `pendentes.php`
+  sem Bearer e `changelog.php` nunca o mostram.
 
 ## Leitura
 
@@ -71,6 +81,9 @@ Itens 18 a 20 do backlog (15/12/2026):
   Verificações = todas as `verificacoes`, inclusive as aferições da LABRE-DF (comentario `LABRE-DF`; somadas a pedido
   do Alex, 15/12/2026); contribuições = `historico` aplicado. Radioamadores: contagens de `anatel_radioamador` por
   indicativo pessoal com licença ativa (nunca nome, CPF ou Fistel).
+  `afericao_por_uf: [{uf, n, no_ar, fora_do_ar, sem, bandas: [{banda, n, no_ar, fora_do_ar}], ultima, aferidores,
+  aferidas: [{indicativo, tx, cidade, situacao, quando}]}]`: situação de cada repetidora ativa por estado, com os
+  detalhes da dica do gráfico (bandas, última aferição, quantos aferidores e as repetidoras aferidas).
   Guardado por 10 minutos em `../pt2vhf-private-data/repetidoras-estatisticas.json`.
 - `GET changelog.php?pagina=1[&origem=app|importacao]` → o registro público de alterações da base, para a seção
   `#changelog` da página: `{pagina, paginas, por_pagina, total, itens: [...]}`, do mais novo para o mais antigo, só os
@@ -94,10 +107,18 @@ Itens 18 a 20 do backlog (15/12/2026):
   15/12/2026). Visitante: 403 `radioamador`; indicativo inválido: 400 `indicativo`; não achado: 404 `nao_encontrado`;
   mais de 100 consultas da conta em 24 h: 429 `limite` (contadas em `consultas_indicativo`, inclusive as não achadas).
   `cidade`/`uf` e `situacao`/`validade` vêm da estação Fixa quando houver; `situacao` pode ser `null` (a Anatel não informa).
+- `GET log_admin.php?pagina=1[&tipo=radioamador_novo|radioamador_baixa]` (Bearer de **admin**; serve à página
+  /repetidoras logada e ao app; sem token `401 token`, outra conta `403 admin`) → `{pagina, paginas, por_pagina: 100,
+  total, atualizado_em, itens: [{quando, tipo, indicativo, classe, nome, cidade, uf, detalhe, fonte: "Anatel"}]}`, do
+  mais novo para o mais antigo. Parte reservada do log, **só para o Alex** (16/12/2026): radioamadores (indicativos
+  pessoais) que entraram ou saíram dos dados abertos da Anatel entre uma carga semanal e a seguinte (tabela
+  `radioamadores_eventos`, gravada pelo `scripts/anatel_navegador.js` do alexpmr/repetidoras), com o nome do titular.
+  Fora do changelog público; nunca CPF, Fistel ou e-mail. `no-store`, `noindex`.
 - `GET pendentes.php[?num=123]` → `{"pendentes": [{historico_id, num, acao, campo, valor_antigo, valor_novo,
   indicativo, comentario, criado_em, sim, nao, repetidora}]}`: sugestões aguardando confirmação. Público. Em
   `acao: "inclusao"`, `repetidora` é o registro completo da nova (mesmo formato da lista, com `lat`, `lon`, `rx`, `tx`,
-  `removida: true` até ser aprovada) e `indicativo` é quem incluiu.
+  `removida: true` até ser aprovada) e `indicativo` é quem incluiu. Com Bearer, traz também o contato do responsável
+  (`contato`, `contato_obs`, e os valores de sugestões desses campos); sem Bearer eles não vêm.
 
 - `GET colaborador.php?indicativo=PT2ABC` (público, sem login): cartão do colaborador que a página mostra ao passar
   o mouse (ou tocar) no indicativo do ranking. Só responde para os indicativos que estão no ranking público
@@ -142,9 +163,9 @@ Nos pedidos abaixo, mande `Authorization: Bearer <token>` (`401 token` = entrar 
   seguem aferíveis por todos.
 - `POST sugerir.php {num, campo, valor, comentario?}` → `{"historico": {...}, "repetidora": {...}}`. Campos: `tom`,
   `tom_rx`, `modo`, `dcs`, `obs`, `rx`, `tx`, `lat`, `lon`, `cidade`, `uf`, `potencia`, `altura`, `altitude`,
-  `satelite`, `indicativo`. Para pedir a remoção: `{num, remover: true, comentario?}`.
+  `satelite`, `indicativo`, `tipo`, `rpt1`, `rpt2`, `contato`, `contato_obs`. Para pedir a remoção: `{num, remover: true, comentario?}`.
 - `POST incluir.php {indicativo, rx, tx, lat, lon, uf, cidade?, satelite?, potencia?, altura?, altitude?, modo?, tom?,
-  tom_rx?, dcs?, obs?, comentario?}` → a repetidora nova nasce com `removida: true` e aparece para todos quando aprovada. Se já existe uma com o mesmo indicativo, frequências, UF e cidade, responde `409 existe`.
+  tom_rx?, dcs?, obs?, tipo?, rpt1?, rpt2?, contato?, contato_obs?, comentario?}` → a repetidora nova nasce com `removida: true` e aparece para todos quando aprovada. Se já existe uma com o mesmo indicativo, frequências, UF e cidade, responde `409 existe`.
 - `POST confirmar.php {historico_id, concorda: true|false}` → `{"historico": {..., "sim", "nao"}, "repetidora": {...}}`.
 
 Moderação: sugestão e inclusão ficam `pendente` até **2 outros indicativos** concordarem (vira `aplicada`) ou 2
@@ -156,6 +177,16 @@ atualiza `atualizado_em`, então chega aos apps na próxima sincronização incr
 
 `scripts/test_repetidoras_api.php` roda todo o fluxo contra um MariaDB de teste (job `repetidoras-api` do workflow
 de PHP).
+
+## Endereços (OpenStreetMap)
+
+`repetidoras-api/enderecos.php` (só linha de comando; pela web 404) cria, se faltarem, as colunas `endereco` e
+`endereco_pos` em `repetidoras` e consulta o Nominatim (`nominatim.openstreetmap.org/reverse`, User-Agent do PT2VHF,
+no máximo 1 consulta por segundo) para as repetidoras ativas sem endereço ou cuja posição mudou desde a consulta.
+Pula as de posição aproximada (observação "Posição aproximada", gravada pela carga). O resultado fica no banco: o
+app nunca consulta o OSM. Endereço novo ou mudado avança o `atualizado_em`. O workflow `enderecos-repetidoras.yml`
+roda todo dia às 03:30 de Brasília por SSH (e pode ser disparado à mão). Posição corrigida por um usuário
+(`sugerir.php` aplicado) tira a nota de posição aproximada, e o endereço é refeito na rodada seguinte.
 
 ## Backup do banco
 

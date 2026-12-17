@@ -1,0 +1,44 @@
+name: Endereços das repetidoras (OpenStreetMap)
+# Todo dia às 03:30 de Brasília roda repetidoras-api/enderecos.php no servidor por SSH: preenche o endereço das
+# repetidoras novas ou que mudaram de posição, pelo Nominatim (OpenStreetMap), no máximo 1 consulta por segundo.
+# A consulta sai do servidor; aqui só aparecem as contagens.
+on:
+  schedule:
+    - cron: '30 6 * * *'
+  workflow_dispatch:
+concurrency:
+  group: enderecos-repetidoras
+  cancel-in-progress: false
+env:
+  SSH_HOST: 46.202.145.243
+  SSH_PORT: '65002'
+  SSH_USER: u425340634
+  HOST_FP: SHA256:lA3jT54ZUqvR6HXriT8o73Z/bIOsPNIf0vPcWUHuGjE
+jobs:
+  enderecos:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - name: Chave e host conferido
+        env:
+          SSH_KEY: ${{ secrets.HOSTINGER_SSH_KEY }}
+        run: |
+          set -euo pipefail
+          test -n "$SSH_KEY" || { echo "Falta o secret HOSTINGER_SSH_KEY"; exit 1; }
+          install -d -m 700 ~/.ssh
+          printf '%s\n' "$SSH_KEY" > ~/.ssh/id_ed25519
+          chmod 600 ~/.ssh/id_ed25519
+          ok=0
+          for i in 1 2 3; do
+            if ssh-keyscan -T 20 -p "$SSH_PORT" -t ed25519 "$SSH_HOST" > /tmp/kh && [ -s /tmp/kh ]; then ok=1; break; fi
+            echo "Tentativa $i sem resposta"; sleep 10
+          done
+          [ "$ok" = 1 ] || { echo "Servidor SSH não respondeu (porta $SSH_PORT)"; exit 1; }
+          fp=$(ssh-keygen -lf /tmp/kh | awk '{print $2}')
+          [ "$fp" = "$HOST_FP" ] || { echo "Impressão digital do servidor não confere: $fp"; exit 1; }
+          sed "s/^\[\?$SSH_HOST\]\?:\?[0-9]* /[$SSH_HOST]:$SSH_PORT /" /tmp/kh > ~/.ssh/known_hosts
+      - name: Endereços
+        run: |
+          set -euo pipefail
+          ssh -p "$SSH_PORT" -o StrictHostKeyChecking=yes -o BatchMode=yes -o ConnectTimeout=30 -o ServerAliveInterval=60 \
+            "$SSH_USER@$SSH_HOST" 'cd domains/pt2vhf.com && php public_html/repetidoras-api/enderecos.php 3000'
