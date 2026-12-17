@@ -12,7 +12,7 @@ rep_metodo('GET');
 if (strncmp((string)($_SERVER['HTTP_USER_AGENT'] ?? ''), 'PT2VHF-Repetidoras/', 19) !== 0) {
     rep_erro(403, 'app', 'O histórico é servido só pelo app PT2VHF Repetidoras (www.pt2vhf.com/repetidoras).');
 }
-rep_usuario();
+$u = rep_usuario();
 $num = (int)($_GET['num'] ?? 0);
 if ($num <= 0) rep_erro(400, 'num', 'Informe num=<número da repetidora>.');
 rep_buscar($num); // 404 se não existir
@@ -34,6 +34,7 @@ $tipos = array('inclusao' => 'inclusao', 'ajuste' => 'sugestao', 'remocao' => 'r
 $st = $db->prepare('SELECT * FROM historico WHERE repetidora_id = ? AND indicativo IS NOT NULL ORDER BY criado_em DESC, id DESC LIMIT ' . REP_HISTORICO_MAX);
 $st->execute(array($num));
 foreach ($st->fetchAll() as $h) {
+    if (!rep_pendente_visivel($h, $u)) continue; // pendente: só gestores e o autor
     $itens[] = array('tipo' => $tipos[$h['acao']] ?? (string)$h['acao'], 'criado_em' => $data($h['criado_em']), 'indicativo' => $h['indicativo'],
         'resultado' => null, 'tom_usado' => null, 'historico_id' => (int)$h['id'], 'campo' => $h['campo'],
         'valor_antigo' => $h['valor_antigo'], 'valor_novo' => $h['valor_novo'], 'comentario' => $h['comentario'],
