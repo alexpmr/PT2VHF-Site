@@ -183,6 +183,10 @@ pendente já ficava `removida` até a aprovação. Cada sugestão ou inclusão q
 (`rep_avisar_gestores()`) a cada gestor com e-mail cadastrado, menos ao autor. O e-mail diz o que foi pedido e traz o
 link da aba Administração. No `admin_lista.php`, `pendentes=1` também mostra as inclusões pendentes.
 
+Quando um gestor aceita ou rejeita em `confirmar.php` a sugestão ou inclusão de outro radioamador, o autor recebe
+um e-mail com o que pediu, o resultado e quem decidiu (`rep_avisar_autor()`, pedido do Alex de 17/12/2026). Visitantes
+e contas TEST* não recebem, e uma falha no envio só vai para o log.
+
 ## Administração (gestores da base)
 
 Aba Administração da página /repetidoras (pedido do Alex, 17/12/2026). "Gestor" é o papel `moderador` de `usuarios`:
