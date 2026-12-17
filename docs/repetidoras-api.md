@@ -176,6 +176,10 @@ apoio à decisão, mas não aplica nem rejeita. Quem sugeriu não confirma a pr�
 na hora. Toda mudança aplicada
 atualiza `atualizado_em`, então chega aos apps na próxima sincronização incremental.
 
+Quando um gestor aceita ou rejeita em `confirmar.php` a sugestão ou inclusão de outro radioamador, o autor recebe
+um e-mail com o que pediu, o resultado e quem decidiu (`rep_avisar_autor()`, pedido do Alex de 17/12/2026). Visitantes
+e contas TEST* não recebem, e uma falha no envio só vai para o log.
+
 ## Administração (gestores da base)
 
 Aba Administração da página /repetidoras (pedido do Alex, 17/12/2026). "Gestor" é o papel `moderador` de `usuarios`:

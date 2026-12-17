@@ -5,6 +5,7 @@
  * "concorda" aplica, "discorda" rejeita. O voto dos demais radioamadores fica registrado (sim/nao) e ajuda o
  * administrador, mas não aplica nem rejeita (regra do Alex, 17/12/2026: "todo o resto precisa passar pelo crivo
  * dos administradores").
+ * Decidida pelo gestor, quem sugeriu recebe um e-mail com o resultado (rep_avisar_autor).
  * Quem incluiu a repetidora pelo app (criado_por) não confirma nada dela: 403 "autor" (contraprova).
  */
 declare(strict_types=1);
@@ -39,5 +40,6 @@ if (rep_moderador($u) && $concorda) {
 }
 $r = rep_buscar((int)$h['repetidora_id']);
 $db->commit();
+if (rep_moderador($u)) rep_avisar_autor($h, $r, $u); // resultado do crivo a quem sugeriu (Alex, 17/12)
 rep_resposta(200, array('historico' => rep_historico_formato($h) + array('sim' => (int)$c['sim'], 'nao' => (int)$c['nao']),
     'repetidora' => rep_formato($r)));

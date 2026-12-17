@@ -470,6 +470,39 @@ function rep_historico_formato(array $h): array {
 }
 
 /**
+ * E-mail a quem sugeriu com o resultado do crivo (pedido do Alex, 17/12/2026): quando um gestor (moderador ou admin)
+ * aceita ou rejeita a sugestão ou inclusão de outro radioamador. Nada a visitante, conta TEST* ou sem e-mail.
+ * Chamar depois do commit; falha de envio só vai ao log e não desfaz a decisão.
+ */
+function rep_avisar_autor(array $h, array $r, array $gestor): void {
+    $autor = (string)($h['indicativo'] ?? '');
+    if ($autor === '' || strcasecmp($autor, (string)$gestor['indicativo']) === 0 || preg_match('~^(TEST[0-9]*|VIS-.*)$~iD', $autor)) return;
+    $st = rep_db()->prepare('SELECT email, papel FROM usuarios WHERE indicativo = ?');
+    $st->execute(array($autor));
+    $a = $st->fetch();
+    if (!$a || ($a['papel'] ?? '') === 'visitante' || !filter_var((string)$a['email'], FILTER_VALIDATE_EMAIL)) return;
+    $mhz = static function ($v): string { return number_format((float)$v, 3, ',', ''); };
+    $rep = $r['indicativo'] . ' ' . $mhz($r['tx_estacao']) . ' MHz (' . $r['cidade'] . '/' . $r['uf'] . ')';
+    if ($h['acao'] === 'inclusao') $o = "a inclusão da repetidora $rep";
+    elseif ($h['acao'] === 'remocao') $o = "a remoção da repetidora $rep";
+    elseif ($h['acao'] === 'restauracao') $o = "a restauração da repetidora $rep";
+    elseif (in_array($h['campo'], REP_CAMPOS_CONTATO, true)) $o = "a correção do contato do responsável da repetidora $rep";
+    else $o = "a correção da repetidora $rep: " . $h['campo'] . ' de "' . ($h['valor_antigo'] ?? '(vazio)') . '" para "'
+        . ($h['valor_novo'] ?? '(vazio)') . '"';
+    $aceita = $h['situacao'] === 'aplicada';
+    $corpo = "Olá, $autor,\n\nA sua sugestão pelo app PT2VHF Repetidoras foi " . ($aceita ? 'ACEITA' : 'REJEITADA')
+        . ' por ' . $gestor['indicativo'] . ", gestor da base:\n\n" . ucfirst($o) . ".\n"
+        . (($h['comentario'] ?? '') !== '' ? "\nO seu comentário: " . $h['comentario'] . "\n" : '')
+        . ($aceita ? "\nA mudança já vale para todos e chega aos apps na próxima sincronização.\n"
+                   : "\nNada mudou na base. Se tiver mais informações, pode sugerir de novo pelo app.\n")
+        . "\nObrigado por colaborar!\n\n73,\nPT2VHF\nhttps://www.pt2vhf.com/repetidoras\n";
+    $err = null;
+    if (!pt2vhf_send_mail((string)$a['email'], 'PT2VHF Repetidoras: sua sugestão foi ' . ($aceita ? 'aceita' : 'rejeitada'), $corpo, '', '', $err)) {
+        error_log('repetidoras api: aviso ao autor: ' . (string)$err);
+    }
+}
+
+/**
  * Ranking de colaboradores (estatisticas.php e colaborador.php): verificações (pelo app e aferições da LABRE-DF,
  * somadas: pedido do Alex, 15/12/2026) e inclusões/ajustes aplicados, em ordem de total. Sem contas de teste
  * (TEST1 = revisor do Google Play) nem visitantes.
