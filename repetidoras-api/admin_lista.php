@@ -3,8 +3,8 @@
  * GET admin_lista.php (Authorization: Bearer de gestor: papel moderador ou admin) — aba Administração da página
  * /repetidoras (pedido do Alex, 17/12/2026): a base inteira com filtros, para os gestores atuarem direto.
  *   ?indicativo=PT2 (começo do indicativo) &uf=DF &cidade=bras (trecho) &modo=FM|D-STAR|DMR|C4FM|APRS
- *   &situacao=no_ar|fora_do_ar|desconhecida|desativada &pendentes=1 (só com sugestão aguardando) &removidas=1 (inclui
- *   as removidas) &pagina=1
+ *   &situacao=no_ar|fora_do_ar|desconhecida|desativada &pendentes=1 (só com sugestão aguardando) &fora_padrao=1 (só
+ *   as de frequência fora do padrão) &removidas=1 (inclui as removidas) ou removidas=so (só as apagadas) &pagina=1
  * → {"total", "pagina", "paginas", "por_pagina", "itens": [rep_formato + "pendentes": [historico pendente]]}.
  * 50 por página, sem opção de "tudo": não serve de dump (regra do Alex, 15/12/2026). Sem User-Agent do app (navegador).
  * Quem não é gestor: 403 "gestor".
@@ -44,12 +44,17 @@ if ($sit !== '') {
     if (!in_array($sit, array('no_ar', 'fora_do_ar', 'desconhecida', 'desativada'), true)) rep_erro(400, 'situacao', 'Situação inválida.');
     $onde[] = 'r.situacao = ?'; $args[] = $sit;
 }
+$rem = (string)($_GET['removidas'] ?? '');
+if ($rem === 'so') $onde[] = 'r.removida = 1';          // só as apagadas (pedido do Alex, 17/12/2026)
 // inclusão pendente fica removida até a decisão: com pendentes=1 ela aparece
-if (($_GET['removidas'] ?? '') !== '1' && ($_GET['pendentes'] ?? '') !== '1') $onde[] = 'r.removida = 0';
+elseif ($rem !== '1' && ($_GET['pendentes'] ?? '') !== '1') $onde[] = 'r.removida = 0';
+// frequência fora do padrão (pedido do Alex, 17/12/2026): categorias marcadas por rep_marcar_fora_padrao() do _lib.php
+if (($_GET['fora_padrao'] ?? '') === '1') $onde[] = "r.fora_padrao IN ('fora', 'simplex', 'invertida', 'deslocamento')";
 if (($_GET['pendentes'] ?? '') === '1') $onde[] = "EXISTS (SELECT 1 FROM historico h WHERE h.repetidora_id = r.id AND h.situacao = 'pendente')";
 $where = $onde ? ' WHERE ' . implode(' AND ', $onde) : '';
 
 $db = rep_db();
+rep_marcar_fora_padrao($db); // verifica as que ainda não foram (novas, frequência mudou)
 $st = $db->prepare('SELECT COUNT(*) FROM repetidoras r' . $where);
 $st->execute($args);
 $total = (int)$st->fetchColumn();

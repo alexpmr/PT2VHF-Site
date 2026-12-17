@@ -197,9 +197,13 @@ decide sozinho as sugestões (`confirmar.php`) e as próprias sugestões dele va
 
 - `GET admin_lista.php` (Bearer de moderador ou admin; 403 `gestor`): a base com filtros `indicativo` (começo),
   `uf`, `cidade` (trecho), `modo` (`FM`, `D-STAR`, `DMR`, `C4FM` ou `APRS`), `situacao` (`no_ar`, `fora_do_ar`, `desconhecida`,
-  `desativada`), `pendentes=1`, `removidas=1` e `pagina`. 50 por página, sem opção de "tudo" (não serve de dump).
+  `desativada`), `pendentes=1`, `fora_padrao=1` (só as de frequência fora do padrão), `removidas=1` (inclui as apagadas) ou `removidas=so` (só as apagadas) e `pagina`. 50 por página, sem opção de "tudo" (não serve de dump).
   Resposta `{total, pagina, paginas, por_pagina, papel, itens}`; cada item é a repetidora completa (com contato) e
   `pendentes` (sugestões aguardando, com `sim` e `nao`). Não exige o User-Agent do app.
+- `?fora_padrao=1` em `admin_lista.php`: só as de frequência fora do padrão (`fora_padrao` em fora, simplex, invertida
+  ou deslocamento). Antes de contar, `admin_lista.php` verifica as ainda não verificadas (`rep_marcar_fora_padrao`).
+- `POST fora_padrao.php {num, comentario?}` (gestor): "está certa assim"; `fora_padrao` vira `descartada` (o motivo
+  fica) e a decisão vai para o `historico` (campo `fora_padrao`). 409 `sem_marca` se não estiver marcada.
 - `GET gestores.php` (Bearer de admin; 403 `admin`): `{gestores: [{indicativo, papel, ultimo_acesso}]}`.
 - `POST gestores.php {indicativo, gestor: true|false}` (admin): troca o papel entre `usuario` e `moderador`. Cria o
   usuário se não existir (precisa estar em `indicativos_anatel`, 400 `indicativo_invalido`). Não muda admin (409

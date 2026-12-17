@@ -227,6 +227,8 @@ try {
         && $rv['por_pagina'] === 50 && array_key_exists('contato', $rv['itens'][0]), 'Gestor vê a base filtrada: ' . json_encode(array_diff_key($rv, array('itens' => 1))));
     [$s, $rv] = api('GET', 'admin_lista.php?pendentes=1', null, $tC);
     check($s === 200 && count(array_filter($rv['itens'], static function ($i) { return !$i['pendentes']; })) === 0, 'Filtro só com pendentes');
+    [$s, $rv] = api('GET', 'admin_lista.php?removidas=so', null, $tC);
+    check($s === 200 && count(array_filter($rv['itens'], static function ($i) { return !$i['removida']; })) === 0, 'Filtro só apagadas');
     [$s, $rv] = api('GET', 'admin_lista.php?modo=P25', null, $tC);
     check($s === 400 && $rv['erro'] === 'modo', 'Modo inválido');
     // modo APRS (Alex, 17/12): grafia única e filtro na Administração
@@ -237,6 +239,22 @@ try {
     api('POST', 'sugerir.php', array('num' => $rep['num'], 'campo' => 'modo', 'valor' => 'FM'), $tD);
     [$s, $rv] = api('GET', 'admin_lista.php?uf=XX', null, $tC);
     check($s === 400 && $rv['erro'] === 'uf', 'UF inválida');
+    // frequência fora do padrão (pedido do Alex, 17/12/2026): filtro e "está certa assim"
+    $pdo->prepare("UPDATE repetidoras SET fora_padrao = 'invertida', fora_padrao_motivo = 'saída na entrada' WHERE indicativo = ?")->execute(array($A));
+    [$s, $rv] = api('GET', 'admin_lista.php?fora_padrao=1&removidas=1', null, $tC);
+    check($s === 200 && $rv['total'] >= 1 && in_array($A, array_column($rv['itens'], 'indicativo'), true)
+        && count(array_filter($rv['itens'], static function ($i) { return empty($i['fora_padrao']['categoria']); })) === 0, 'Filtro de frequência fora do padrão: ' . json_encode(array_diff_key($rv, array('itens' => 1))));
+    $numFp = array_values(array_filter($rv['itens'], static function ($i) use ($A) { return $i['indicativo'] === $A; }))[0]['num'];
+    $pdo->prepare("UPDATE repetidoras SET fora_padrao = 'invertida', fora_padrao_motivo = 'saída na entrada' WHERE id = ?")->execute(array($numFp));
+    [$s, $rv] = api('POST', 'fora_padrao.php', array('num' => $numFp), $tA);
+    check($s === 403 && $rv['erro'] === 'gestor', 'Só gestor descarta a marca');
+    [$s, $rv] = api('POST', 'fora_padrao.php', array('num' => $numFp, 'comentario' => 'conferido'), $tC);
+    check($s === 200, 'Gestor marca como certa: ' . json_encode($rv));
+    $st = $pdo->prepare('SELECT fora_padrao, fora_padrao_motivo FROM repetidoras WHERE id = ?'); $st->execute(array($numFp)); $fp = $st->fetch();
+    check($fp['fora_padrao'] === 'descartada' && $fp['fora_padrao_motivo'] === 'saída na entrada', 'Descartada mantém o motivo: ' . json_encode($fp));
+    check((int)$pdo->query("SELECT COUNT(*) FROM historico WHERE campo = 'fora_padrao' AND repetidora_id = $numFp")->fetchColumn() === 1, 'Descarte vai para o histórico');
+    [$s, $rv] = api('POST', 'fora_padrao.php', array('num' => $numFp), $tC);
+    check($s === 409 && $rv['erro'] === 'sem_marca', 'Sem marca para descartar');
     [$s, $rv] = api('POST', 'gestores.php', array('indicativo' => $C, 'gestor' => false), $tD);
     check($s === 200 && $rv['papel'] === 'usuario', 'Admin tira o papel de gestor');
     [$s, $rv] = api('GET', 'admin_lista.php', null, $tC);
