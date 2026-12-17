@@ -12,6 +12,13 @@
   automaticamente). O select Shift mostra só as opções da banda da escuta (2 m: −600 kHz, simplex, +600 kHz; 70 cm:
   −5 MHz, simplex; etc., pela tabela do Ato Anatel 926/2024). Se o shift escolhido não bater com a subfaixa da escuta,
   mostrar um alerta "não bate com a regulamentação da Anatel" (sem bloquear o envio).
+- **Pedido do Alex (17/12/2026), na mesma tela:** "coloque o shift entre as 2 frequências. No registro da repetidora,
+  inclua um campo para informar o indicativo do radioamador responsável, não obrigatório."
+- Plano: coluna "Shift" (ex.: +600 kHz, −5 MHz, simplex) entre Escuta e Transmite na lista da Administração, e no editor
+  o campo Shift entre as duas frequências. Campo opcional "Indicativo do responsável" na repetidora: coluna nova
+  `responsavel` (migração + `scripts/fixtures/repetidoras-esquema.sql`, combinado com a thread do banco), aceito em
+  `sugerir.php`/`incluir.php` (formato de indicativo, vazio permitido), devolvido em `rep_formato` e editável na
+  Administração (e no app quando houver versão nova).
 
 ### IMPLEMENTADO, AGUARDANDO MERGE (17/12/2026) — repetidoras-api: e-mail a quem sugeriu com o resultado do crivo
 - Pedido do Alex: "quando a admin acatar alguma correção, envie um e-mail com o que foi feito pelo radioamador que
