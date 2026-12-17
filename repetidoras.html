@@ -73,6 +73,19 @@
     .rp-pilha .trilho span:last-child{border-radius:0 4px 4px 0}
     .rp-pilha .val{text-align:right;font-variant-numeric:tabular-nums;color:var(--muted)}
     .rp-grafico.largo{grid-column:1/-1}
+    .repetidoras-page{--st-ok:#0aac23;--st-fora:#dc3c3d}
+    .rp-afer li{grid-template-columns:34px minmax(0,1fr) minmax(150px,auto)}
+    .rp-afer .trilho span:first-child{border-radius:4px 0 0 4px}.rp-afer .trilho span:only-child{border-radius:4px}
+    .rp-afer .val b{color:var(--text);font-weight:600}
+    .rp-afer li{cursor:pointer;border-radius:6px}.rp-afer li:hover,.rp-afer li[aria-expanded=true]{background:var(--surface-2,rgba(127,127,127,.08))}
+    .rp-dica{position:fixed;z-index:60;max-width:340px;width:max-content;background:var(--surface);color:var(--text);border:1px solid var(--border);border-radius:10px;
+      box-shadow:0 8px 24px rgba(0,0,0,.18);padding:12px 14px;font-size:.85rem;line-height:1.35;pointer-events:none}
+    .rp-dica h4{margin:0 0 6px;font-size:1rem}.rp-dica h4 small{color:var(--muted);font-weight:400}
+    .rp-dica table{border-collapse:collapse;width:100%;margin:4px 0 8px;font-variant-numeric:tabular-nums}
+    .rp-dica td,.rp-dica th{padding:1px 6px 1px 0;text-align:left;font-weight:400}.rp-dica td.n,.rp-dica th.n{text-align:right}
+    .rp-dica th{color:var(--muted);font-size:.78rem}.rp-dica i{display:inline-block;width:9px;height:9px;border-radius:2px;margin-right:6px;vertical-align:0}
+    .rp-dica p{margin:4px 0;color:var(--muted)}.rp-dica ul{list-style:none;margin:2px 0 0;padding:0}.rp-dica ul li{display:block;padding:1px 0}
+    .rp-dica .mono{font-family:var(--mono,ui-monospace,monospace)}
     .rp-log{list-style:none;margin:0;padding:0;border-top:1px solid var(--border)}
     .rp-log>li{display:grid;grid-template-columns:150px 136px minmax(0,1fr);gap:12px;padding:10px 4px;border-bottom:1px solid var(--border);font-size:.93rem;line-height:1.5}
     .rp-log time{color:var(--muted);font-variant-numeric:tabular-nums;white-space:nowrap}
@@ -89,6 +102,16 @@
     .rp-shots figure{margin:0;flex:0 1 260px;text-align:center}
     .rp-shots img{width:100%;height:auto;border-radius:18px;border:1px solid var(--border);box-shadow:0 8px 24px rgba(0,0,0,.35)}
     .rp-shots figcaption{margin-top:10px;color:var(--muted);font-size:.92rem}
+    .rp-colab{font:inherit;font-family:var(--font-mono,ui-monospace,monospace);background:none;border:0;padding:2px 0;color:var(--accent);cursor:pointer;text-decoration:underline dotted;text-underline-offset:3px}
+    .rp-colab:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:4px}
+    .rp-pop{position:fixed;z-index:60;max-width:300px;min-width:220px;background:var(--surface);color:var(--text);border:1px solid var(--border);border-radius:var(--radius,12px);box-shadow:0 8px 28px rgba(0,0,0,.22);padding:12px 14px;font-size:.92rem;line-height:1.45}
+    .rp-pop[hidden]{display:none!important}
+    .rp-pop .cab{display:flex;align-items:baseline;gap:8px;margin-bottom:4px}
+    .rp-pop .cab strong{font-family:var(--font-mono,ui-monospace,monospace);font-size:1.05rem}
+    .rp-pop .cl{font-size:.78rem;padding:1px 7px;border-radius:999px;border:1px solid var(--border);color:var(--muted)}
+    .rp-pop dl{display:grid;grid-template-columns:auto 1fr;gap:2px 10px;margin:6px 0 0}
+    .rp-pop dt{color:var(--muted)}.rp-pop dd{margin:0}
+    .rp-pop .fonte{margin:8px 0 0;font-size:.8rem;color:var(--muted)}
   </style>
 </head>
 <body class="speed-page repetidoras-page" data-own-title>
@@ -306,6 +329,12 @@
           <div class="rp-num" id="radioamadores-resumo"></div>
           <div class="rp-graficos" id="radioamadores-graficos"></div>
         </div>
+        <div id="afericao" hidden>
+          <h3 class="rp-sub">Aferição das repetidoras por estado</h3>
+          <p class="rp-nota">Situação mais recente de cada repetidora ativa: aferida no ar, desligada (fora do ar) ou ainda sem aferição. Mostra como o trabalho de aferição avança em cada estado.</p>
+          <div class="rp-num" id="afericao-resumo"></div>
+          <div class="rp-graficos"><div class="rp-grafico largo" id="afericao-uf"></div></div>
+        </div>
       </div>
     </section>
     <section class="section section-alt" id="colaboradores" aria-labelledby="colaboradores-title" hidden>
@@ -318,6 +347,8 @@
           <thead><tr><th>#</th><th>Indicativo</th><th class="n">Verificações</th><th class="n">Inclusões e ajustes</th><th class="n">Total</th></tr></thead>
           <tbody id="colaboradores-corpo"></tbody>
         </table></div>
+        <p class="rp-nota">Passe o mouse ou toque no indicativo para ver os dados públicos da Anatel.</p>
+        <div class="rp-pop" id="colab-pop" role="dialog" aria-live="polite" hidden></div>
       </div>
     </section>
     <section class="section stations" id="estacoes" data-stations-product="repetidoras" aria-labelledby="stations-title" hidden>
@@ -433,6 +464,92 @@
         b.addEventListener('click', function () { ufClasse(lista, b.getAttribute('data-k')); });
       });
     }
+    // Aferição por estado (Alex, 16/12/2026): barras empilhadas no ar / desligadas / sem aferição, em quantidade ou %.
+    function afericao(lista, modo) {
+      var el = document.getElementById('afericao-uf');
+      var max = lista.reduce(function (m, u) { return Math.max(m, u.n); }, 1);
+      var partes = [['no_ar', 'var(--st-ok)', 'no ar'], ['fora_do_ar', 'var(--st-fora)', 'desligadas'], ['sem', 'var(--cl-x)', 'sem aferição']];
+      el.innerHTML = '<div class="rp-ordem" role="group" aria-label="Mostrar">' + [['abs', 'Quantidade'], ['pct', 'Proporção (%)']].map(function (m) {
+          return '<button type="button" data-m="' + m[0] + '" aria-pressed="' + (m[0] === modo) + '">' + m[1] + '</button>';
+        }).join('') + '</div><p class="rp-cores">' + partes.map(function (p) {
+          return '<span><i style="background:' + p[1] + '"></i>' + (p[0] === 'no_ar' ? 'Aferida no ar' : p[0] === 'sem' ? 'Sem aferição' : 'Desligada') + '</span>';
+        }).join('') + '</p><ul class="rp-pilha rp-afer">' + lista.map(function (u) {
+          var base = modo === 'pct' ? u.n : max, aferidas = u.no_ar + u.fora_do_ar;
+          var dica = u.uf + ': ' + fmt.format(u.n) + ' repetidoras; no ar ' + fmt.format(u.no_ar) + ' (' + pct(u.no_ar, u.n) + '), desligadas ' +
+            fmt.format(u.fora_do_ar) + ' (' + pct(u.fora_do_ar, u.n) + '), sem aferição ' + fmt.format(u.sem) + ' (' + pct(u.sem, u.n) + ')';
+          return '<li tabindex="0" aria-label="' + esc(dica) + '" aria-expanded="false" data-uf="' + esc(u.uf) + '"><span class="mono">' + esc(u.uf) + '</span><span class="trilho">' + partes.map(function (p) {
+            return u[p[0]] ? '<span style="width:' + (u[p[0]] * 100 / base).toFixed(2) + '%;background:' + p[1] + '"></span>' : '';
+          }).join('') + '</span><span class="val"><b>' + fmt.format(u.n) + '</b> · aferidas ' + fmt.format(aferidas) + ' (' + pct(aferidas, u.n) + ')</span></li>';
+        }).join('') + '</ul>';
+      el.querySelectorAll('button[data-m]').forEach(function (b) {
+        b.addEventListener('click', function () { afericao(lista, b.getAttribute('data-m')); });
+      });
+      var porUf = {};
+      lista.forEach(function (u) { porUf[u.uf] = u; });
+      el.querySelectorAll('.rp-afer li[data-uf]').forEach(function (li) {
+        var u = porUf[li.getAttribute('data-uf')];
+        li.addEventListener('mouseenter', function (e) { dicaAbrir(li, u, e); });
+        li.addEventListener('mousemove', function (e) { dicaPosicao(e.clientX, e.clientY); });
+        li.addEventListener('mouseleave', dicaFechar);
+        li.addEventListener('focus', function () { dicaAbrir(li, u); });
+        li.addEventListener('blur', dicaFechar);
+        li.addEventListener('click', function (e) {
+          if (li.getAttribute('aria-expanded') === 'true' && e.pointerType !== 'mouse') dicaFechar(); else dicaAbrir(li, u, e);
+        });
+      });
+    }
+    // Dica detalhada da aferição (Alex, 16/12/2026): passar o mouse (ou tocar) numa barra mostra o estado em detalhe.
+    var dicaEl = null, dicaLi = null;
+    function data(iso) {
+      if (!iso) return '';
+      var d = new Date(iso);
+      return isNaN(d) ? '' : d.toLocaleDateString('pt-BR', { timeZone: 'America/Sao_Paulo' });
+    }
+    function dicaAbrir(li, u, e) {
+      if (!u) return;
+      if (!dicaEl) { dicaEl = document.createElement('div'); dicaEl.className = 'rp-dica'; dicaEl.setAttribute('role', 'tooltip'); document.body.appendChild(dicaEl); }
+      if (dicaLi && dicaLi !== li) dicaLi.setAttribute('aria-expanded', 'false');
+      dicaLi = li; li.setAttribute('aria-expanded', 'true');
+      var aferidas = u.no_ar + u.fora_do_ar;
+      var linhas = [['var(--st-ok)', 'Aferidas no ar', u.no_ar], ['var(--st-fora)', 'Desligadas', u.fora_do_ar], ['var(--cl-x)', 'Sem aferição', u.sem]];
+      var h = '<h4>' + esc(u.uf) + ' <small>· ' + fmt.format(u.n) + ' repetidoras</small></h4><table>' + linhas.map(function (l) {
+        return '<tr><td><i style="background:' + l[0] + '"></i>' + l[1] + '</td><td class="n"><b>' + fmt.format(l[2]) + '</b></td><td class="n">' + pct(l[2], u.n) + '</td></tr>';
+      }).join('') + '</table>';
+      if (u.bandas && u.bandas.length) {
+        h += '<table><tr><th>Banda</th><th class="n">Total</th><th class="n">No ar</th><th class="n">Desl.</th><th class="n">Aferidas</th></tr>' + u.bandas.map(function (b) {
+          return '<tr><td>' + esc(b.banda) + '</td><td class="n">' + fmt.format(b.n) + '</td><td class="n">' + fmt.format(b.no_ar) + '</td><td class="n">' +
+            fmt.format(b.fora_do_ar) + '</td><td class="n">' + pct(b.no_ar + b.fora_do_ar, b.n) + '</td></tr>';
+        }).join('') + '</table>';
+      }
+      if (u.ultima) h += '<p>Última aferição em ' + data(u.ultima) + (u.aferidores ? ' · ' + fmt.format(u.aferidores) + (u.aferidores === 1 ? ' aferidor' : ' aferidores') : '') + '</p>';
+      else h += '<p>Nenhuma repetidora aferida ainda.</p>';
+      var lst = u.aferidas || [];
+      if (lst.length) {
+        h += '<ul>' + lst.slice(0, 8).map(function (a) {
+          return '<li><i style="background:' + (a.situacao === 'no_ar' ? 'var(--st-ok)' : 'var(--st-fora)') + '"></i><span class="mono">' + esc(a.indicativo) +
+            '</span> ' + esc(String(a.tx).replace('.', ',')) + ' · ' + esc(a.cidade) + (a.quando ? ' · ' + data(a.quando) : '') + '</li>';
+        }).join('') + (lst.length > 8 ? '<li>e mais ' + fmt.format(lst.length - 8) + '</li>' : '') + '</ul>';
+      }
+      dicaEl.innerHTML = h;
+      dicaEl.hidden = false;
+      if (e && e.clientX) dicaPosicao(e.clientX, e.clientY);
+      else { var r = li.getBoundingClientRect(); dicaPosicao(r.left + r.width / 2, r.bottom); }
+    }
+    function dicaPosicao(x, y) {
+      if (!dicaEl || dicaEl.hidden) return;
+      var w = dicaEl.offsetWidth, hh = dicaEl.offsetHeight, vw = window.innerWidth, vh = window.innerHeight;
+      var l = x + 16, t = y + 16;
+      if (l + w > vw - 8) l = Math.max(8, x - w - 16);
+      if (t + hh > vh - 8) t = Math.max(72, y - hh - 16);
+      dicaEl.style.left = l + 'px'; dicaEl.style.top = t + 'px';
+    }
+    function dicaFechar() {
+      if (dicaEl) dicaEl.hidden = true;
+      if (dicaLi) dicaLi.setAttribute('aria-expanded', 'false');
+      dicaLi = null;
+    }
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape') dicaFechar(); });
+    document.addEventListener('click', function (e) { if (dicaLi && !dicaLi.contains(e.target)) dicaFechar(); });
     fetch('/repetidoras-api/estatisticas.php', { cache: 'no-cache' }).then(function (r) { return r.ok ? r.json() : null; }).then(function (d) {
       if (!d || typeof d.total !== 'number') return;
       var s = d.situacao || {};
@@ -466,15 +583,85 @@
         }
         document.getElementById('radioamadores').hidden = false;
       }
+      var af = d.afericao_por_uf || [];
+      if (af.length) {
+        var at = af.reduce(function (t, u) { return { n: t.n + u.n, ok: t.ok + u.no_ar, fora: t.fora + u.fora_do_ar, sem: t.sem + u.sem }; }, { n: 0, ok: 0, fora: 0, sem: 0 });
+        document.getElementById('afericao-resumo').innerHTML = [['Aferidas no ar', at.ok], ['Desligadas', at.fora], ['Sem aferição', at.sem]].map(function (c) {
+          return '<div><b>' + fmt.format(c[1]) + '</b><span>' + esc(c[0]) + ' · ' + pct(c[1], at.n) + '</span></div>';
+        }).join('');
+        afericao(af, 'abs');
+        document.getElementById('afericao').hidden = false;
+      }
       var col = d.colaboradores || [];
       if (col.length) {
         document.getElementById('colaboradores-corpo').innerHTML = col.map(function (c, i) {
-          return '<tr><td>' + (i + 1) + '</td><td class="mono">' + esc(c.indicativo) + '</td><td class="n">' + fmt.format(c.verificacoes) + '</td><td class="n">' + fmt.format(c.contribuicoes) +
+          return '<tr><td>' + (i + 1) + '</td><td><button type="button" class="rp-colab" data-call="' + esc(c.indicativo) + '" aria-haspopup="dialog">' + esc(c.indicativo) + '</button></td><td class="n">' + fmt.format(c.verificacoes) + '</td><td class="n">' + fmt.format(c.contribuicoes) +
             '</td><td class="n"><strong>' + fmt.format(c.total) + '</strong></td></tr>';
         }).join('');
         document.getElementById('colaboradores').hidden = false;
       }
     }).catch(function () {});
+  })();
+  </script>
+  <script>
+  // Cartão do colaborador (repetidoras-api/colaborador.php): dados da Anatel buscados só quando o popup abre.
+  (function () {
+    var pop = document.getElementById('colab-pop'), corpo = document.getElementById('colaboradores-corpo');
+    if (!pop || !corpo || !window.fetch) return;
+    var cache = {}, atual = null, fechar = null, fixo = false;
+    function esc(t) { return String(t).replace(/[&<>"]/g, function (c) { return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); }
+    function data(v) { var p = String(v || '').slice(0, 10).split('-'); return p.length === 3 ? p[2] + '/' + p[1] + '/' + p[0] : null; }
+    function linha(rot, v) { return v ? '<dt>' + rot + '</dt><dd>' + esc(v) + '</dd>' : ''; }
+    function montar(call, d) {
+      if (!d) return '<div class="cab"><strong>' + esc(call) + '</strong></div><p class="fonte">Não foi possível carregar agora.</p>';
+      if (d.carregando) return '<div class="cab"><strong>' + esc(call) + '</strong></div><p class="fonte">Carregando…</p>';
+      var h = '<div class="cab"><strong>' + esc(d.indicativo) + '</strong>' + (d.classe ? '<span class="cl">Classe ' + esc(d.classe) + '</span>' : '') + '</div>';
+      if (!d.nome && !d.desde && !d.cidade) return h + '<p class="fonte">Não encontrado nos dados abertos da Anatel.</p>';
+      var lugar = [d.cidade, d.uf].filter(Boolean).join(' / ');
+      h += '<dl>' + linha('Nome', d.nome) + linha('Cidade', lugar) + linha('Na Anatel desde', data(d.desde)) +
+        linha('Último licenciamento', data(d.ultimo_licenciamento)) + linha('Licença', d.situacao) + '</dl>';
+      return h + '<p class="fonte">Fonte: Anatel (dados abertos' + (d.atualizado_em ? ', ' + data(d.atualizado_em) : '') + ')</p>';
+    }
+    function posicionar(btn) {
+      var r = btn.getBoundingClientRect(), w = pop.offsetWidth, h = pop.offsetHeight;
+      var x = Math.min(Math.max(8, r.left), window.innerWidth - w - 8);
+      var y = r.bottom + 6 + h > window.innerHeight - 8 ? r.top - h - 6 : r.bottom + 6;
+      pop.style.left = x + 'px'; pop.style.top = Math.max(8, y) + 'px';
+    }
+    function mostrar(btn) {
+      clearTimeout(fechar);
+      var call = btn.getAttribute('data-call');
+      atual = btn;
+      pop.innerHTML = montar(call, cache[call] || { carregando: true });
+      pop.hidden = false; posicionar(btn);
+      btn.setAttribute('aria-expanded', 'true');
+      if (cache[call]) return;
+      cache[call] = { carregando: true };
+      fetch('/repetidoras-api/colaborador.php?indicativo=' + encodeURIComponent(call)).then(function (r) { return r.ok ? r.json() : null; })
+        .catch(function () { return null; }).then(function (d) {
+          if (d) cache[call] = d; else delete cache[call];
+          if (atual === btn && !pop.hidden) { pop.innerHTML = montar(call, d); posicionar(btn); }
+        });
+    }
+    function esconder() {
+      if (atual) atual.setAttribute('aria-expanded', 'false');
+      pop.hidden = true; atual = null; fixo = false;
+    }
+    function depois() { if (!fixo) fechar = setTimeout(esconder, 200); }
+    corpo.addEventListener('mouseover', function (e) { var b = e.target.closest('.rp-colab'); if (b && b !== atual) { fixo = false; mostrar(b); } });
+    corpo.addEventListener('mouseout', function (e) { if (e.target.closest('.rp-colab')) depois(); });
+    corpo.addEventListener('focusin', function (e) { var b = e.target.closest('.rp-colab'); if (b) mostrar(b); });
+    corpo.addEventListener('focusout', function (e) { if (e.target.closest('.rp-colab')) depois(); });
+    corpo.addEventListener('click', function (e) {
+      var b = e.target.closest('.rp-colab'); if (!b) return;
+      if (atual === b && fixo) { esconder(); return; }
+      mostrar(b); fixo = true; // no toque (celular) o cartão fica aberto até tocar fora
+    });
+    pop.addEventListener('mouseover', function () { clearTimeout(fechar); });
+    pop.addEventListener('mouseout', depois);
+    document.addEventListener('click', function (e) { if (!pop.hidden && !e.target.closest('.rp-colab') && !pop.contains(e.target)) esconder(); });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !pop.hidden) { var b = atual; esconder(); if (b) b.focus(); } });
+    window.addEventListener('scroll', function () { if (!pop.hidden && atual) posicionar(atual); }, { passive: true });
   })();
   </script>
   <script>

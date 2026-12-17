@@ -193,6 +193,30 @@ try {
     check($s === 400 && $rv['erro'] === 'tipo', 'Tipo inválido');
     [$s, $rv] = api('GET', 'log_admin.php');
     check($s === 401, 'Log reservado sem token');
+    // 5b) itens 35 a 37: RPT1/RPT2 do D-STAR, tipo hotspot e contato do responsável (só com login)
+    $hs = array_merge($nova, array('cidade' => 'Ceilândia', 'modo' => 'D-STAR', 'tipo' => 'Hotspot', 'rpt1' => 'pt2zzb',
+        'rpt2' => 'PT2ZZ G', 'contato' => 'fulano@example.com', 'contato_obs' => 'Ligar à noite'));
+    [$s, $rh] = api('POST', 'incluir.php', $hs, $tB);
+    $rr = $rh['repetidora'] ?? array();
+    check($s === 200 && $rr['tipo'] === 'hotspot' && $rr['rpt1'] === 'PT2ZZ  B' && $rr['rpt2'] === 'PT2ZZ  G'
+        && $rr['contato'] === 'fulano@example.com' && $rr['contato_obs'] === 'Ligar à noite', 'Inclusão de hotspot D-STAR: ' . json_encode($rh));
+    check($r2['repetidora']['tipo'] === 'repetidora' && $r2['repetidora']['rpt1'] === null, 'Tipo padrão repetidora');
+    [$s, $rv] = api('POST', 'incluir.php', array_merge($hs, array('cidade' => 'Gama', 'rpt1' => 'B')), $tB);
+    check($s === 400 && $rv['erro'] === 'valor', 'RPT1 sem indicativo recusado');
+    [$s, $rv] = api('POST', 'incluir.php', array_merge($hs, array('cidade' => 'Gama', 'tipo' => 'satelite')), $tB);
+    check($s === 400 && $rv['erro'] === 'valor', 'Tipo inválido recusado');
+    [$s, $rv] = api('POST', 'sugerir.php', array('num' => $numNova, 'campo' => 'contato', 'valor' => '(61) 99999-0000'), $tC);
+    check($s === 200 && $rv['historico']['situacao'] === 'pendente', 'Sugestão de contato fica pendente');
+    [$s, $rv] = api('GET', 'pendentes.php');
+    $txt = json_encode($rv, JSON_UNESCAPED_UNICODE);
+    check($s === 200 && strpos($txt, 'fulano@example.com') === false && strpos($txt, '99999-0000') === false && strpos($txt, 'Ligar à noite') === false
+        && strpos($txt, '"contato":') === false, 'Pendentes público sem contato: ' . $txt);
+    [$s, $rv] = api('GET', 'pendentes.php', null, $tA);
+    $txt = json_encode($rv, JSON_UNESCAPED_UNICODE);
+    check($s === 200 && strpos($txt, 'fulano@example.com') !== false && strpos($txt, '99999-0000') !== false, 'Pendentes com login traz o contato');
+    [$s, $rv] = api('GET', 'lista.php', null, $tC); // $tA já gastou os downloads completos do dia
+    $txt = json_encode($rv, JSON_UNESCAPED_UNICODE);
+    check($s === 200 && strpos($txt, '"contato":') !== false && strpos($txt, '"tipo":"repetidora"') !== false, 'Lista traz tipo e contato');
 
     // 6) remoção pedida por admin vale na hora; 2 "discorda" rejeitam uma sugestão
     [$s, $r] = api('POST', 'sugerir.php', array('num' => $r['repetidora']['num'], 'remover' => true), $tD);
@@ -286,6 +310,8 @@ try {
     $pdo->prepare("INSERT INTO historico (repetidora_id, acao, campo, valor_antigo, valor_novo, comentario) VALUES (?, 'ajuste', 'tom_tx', NULL, '88.5', 'correção de teste')")
         ->execute(array($rep['num']));
     [$s, $r] = api('GET', 'changelog.php', null, '', 'Mozilla/5.0');
+    check(strpos(json_encode($r, JSON_UNESCAPED_UNICODE), 'fulano@example.com') === false
+        && strpos(json_encode($r, JSON_UNESCAPED_UNICODE), '99999-0000') === false, 'Changelog público sem contato');
     $tipos = array_count_values(array_map(static function ($i) { return $i['origem'] . ':' . $i['tipo']; }, $r['itens'] ?? array()));
     check($s === 200 && $r['pagina'] === 1 && ($tipos['app:verificacao'] ?? 0) >= 1 && ($tipos['importacao:afericao'] ?? 0) >= 1
         && ($tipos['importacao:ajuste'] ?? 0) >= 1, 'Changelog: ' . json_encode($tipos));
@@ -318,6 +344,29 @@ try {
     $uc = array_column($rad['por_uf_classe'] ?? array(), null, 'uf');
     check(($uc['SP']['a'] ?? 0) === 1 && ($uc['SP']['b'] ?? 0) === 1 && ($uc['SP']['c'] ?? -1) === 0 && ($uc['SP']['n'] ?? 0) === 2, 'Radioamadores por estado e classe');
     check(strpos(json_encode($r), 'Fulano') === false && strpos(json_encode($r), '123456') === false, 'Estatísticas sem dados pessoais');
+    $af = $r['afericao_por_uf'] ?? array();
+    $comAferidas = array_values(array_filter($af, static function ($u) { return ($u['no_ar'] + $u['fora_do_ar']) > 0; }));
+    check($comAferidas && count($comAferidas[0]['aferidas']) === $comAferidas[0]['no_ar'] + $comAferidas[0]['fora_do_ar']
+        && $comAferidas[0]['ultima'] !== null && $comAferidas[0]['aferidores'] >= 1 && !empty($comAferidas[0]['bandas'])
+        && array_sum(array_column($comAferidas[0]['bandas'], 'n')) === $comAferidas[0]['n'], 'Aferição por estado com detalhes: ' . json_encode($af));
+
+    // 7c) cartão do colaborador: só quem está no ranking; nome, classe, cidade, UF e desde quando, sem CPF/Fistel
+    $pdo->prepare("INSERT INTO anatel_radioamador (nome_entidade, cpf_cnpj_mascarado, fistel, indicativo, uf_entidade, coer,
+        tipo_estacao, municipio_estacao, uf_estacao, primeiro_licenciamento, ultimo_licenciamento, validade, status_validade, atualizado_em)
+        VALUES ('Beltrano Colaborador', '***654321**', '99887766554', ?, 'DF', ?, ?, 'Brasília', 'DF', ?, ?, '2030-01-01', 'Ativa', CURDATE())")
+        ->execute(array($A, 'Classe B', 'Fixa', '2001-05-10', '2021-05-10'));
+    $pdo->prepare("INSERT INTO anatel_radioamador (nome_entidade, indicativo, coer, tipo_estacao, primeiro_licenciamento, status_validade, atualizado_em)
+        VALUES ('Beltrano Colaborador', ?, 'Classe A', 'Móvel', '1998-03-02', 'Ativa', CURDATE())")->execute(array($A));
+    [$s, $r] = api('GET', 'colaborador.php?indicativo=' . strtolower($A), null, '', 'Mozilla/5.0');
+    check($s === 200 && $r['nome'] === 'Beltrano Colaborador' && $r['classe'] === 'A' && $r['cidade'] === 'Brasília' && $r['uf'] === 'DF'
+        && $r['desde'] === '1998-03-02' && $r['fonte'] === 'Anatel', 'Cartão do colaborador: ' . $s . ' ' . json_encode($r));
+    check(strpos(json_encode($r), '654321') === false && strpos(json_encode($r), '99887766554') === false, 'Cartão sem CPF e Fistel');
+    [$s, $r] = api('GET', 'colaborador.php?indicativo=PY9QAB', null, '', 'Mozilla/5.0');
+    check($s === 404 && $r['erro'] === 'fora_do_ranking', 'Cartão só para quem está no ranking');
+    [$s, $r] = api('GET', 'colaborador.php?indicativo=x', null, '', 'Mozilla/5.0');
+    check($s === 400, 'Cartão recusa indicativo inválido');
+    check((int)$pdo->query("SELECT COUNT(*) FROM consultas_indicativo WHERE conta LIKE '~%'")->fetchColumn() >= 1, 'Cartão conta as consultas por IP');
+    $pdo->exec("DELETE FROM consultas_indicativo WHERE conta LIKE '~%'");
     $pdo->exec('DELETE FROM anatel_radioamador');
 
     // limpeza dos dados de teste

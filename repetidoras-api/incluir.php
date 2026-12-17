@@ -1,7 +1,8 @@
 <?php
 /**
  * POST incluir.php (Authorization: Bearer)
- *   {indicativo, rx, tx, lat, lon, cidade, uf, satelite?, potencia?, altura?, altitude?, modo?, tom?, tom_rx?, dcs?, obs?, comentario?}
+ *   {indicativo, rx, tx, lat, lon, cidade, uf, satelite?, potencia?, altura?, altitude?, modo?, tom?, tom_rx?, dcs?, obs?,
+ *    tipo?, rpt1?, rpt2?, contato?, contato_obs?, comentario?}
  *   rx/tx do ponto de vista da estação, como na Anatel: o radioamador ESCUTA em tx e TRANSMITE em rx.
  * → {"historico": {...}, "repetidora": {...}}. A repetidora nova nasce oculta ("removida": true) e aparece para todos
  * quando 2 outros indicativos confirmarem a inclusão ou um moderador/admin aprovar (inclusão de moderador vale na hora).

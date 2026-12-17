@@ -58,6 +58,11 @@ CREATE TABLE IF NOT EXISTS repetidoras (
   criado_em        DATETIME     NOT NULL DEFAULT CURRENT_TIMESTAMP,
   atualizado_em    DATETIME(3)  NOT NULL DEFAULT CURRENT_TIMESTAMP(3) ON UPDATE CURRENT_TIMESTAMP(3),
   removida         TINYINT(1)   NOT NULL DEFAULT 0 COMMENT 'remoção lógica, para o app apagar na sincronização',
+  tipo             ENUM('repetidora','hotspot') NOT NULL DEFAULT 'repetidora',
+  rpt1             CHAR(8)      NULL,
+  rpt2             CHAR(8)      NULL,
+  contato          VARCHAR(120) NULL,
+  contato_obs      VARCHAR(500) NULL,
   -- Um indicativo pode ter várias estações (outras bandas, ou a mesma frequência em outra cidade).
   UNIQUE KEY uk_estacao (indicativo, tx_estacao, rx_estacao, uf, cidade),
   KEY ix_atualizado (atualizado_em),
@@ -145,4 +150,13 @@ CREATE TABLE IF NOT EXISTS anatel_radioamador (
   status_validade        VARCHAR(20)  NULL COMMENT 'Ativa, Vencida ou NULL (N/I)',
   atualizado_em          DATE         NOT NULL COMMENT 'data da carga',
   KEY ix_anatel_indicativo (indicativo)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+-- Consultas de indicativo (callbook.php por conta; colaborador.php por IP, conta = '~' + chave do IP)
+CREATE TABLE IF NOT EXISTS consultas_indicativo (
+  id          INT UNSIGNED NOT NULL AUTO_INCREMENT PRIMARY KEY,
+  conta       VARCHAR(12)  NOT NULL,
+  consultado  VARCHAR(12)  NOT NULL,
+  criado_em   DATETIME     NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  KEY ix_cons_conta (conta, criado_em)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;

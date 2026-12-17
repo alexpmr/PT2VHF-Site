@@ -2,6 +2,20 @@
 
 ## Pendentes
 
+### PENDENTE (16/12/2026) — repetidoras-api: campo "endereço" pelas coordenadas (OSM)
+
+- **Pedido do Alex (16/12/2026):** "incluir um campo endereço na repetidora, baseado nas coordenadas, consultando no
+  OSM. Não irá substituir a cidade e estado mas dará uma noção mais precisa de onde ela está."
+- **Ideia:** coluna `endereco` em `repetidoras` (banco do alexpmr/repetidoras), preenchida por geocodificação reversa
+  do Nominatim (OpenStreetMap) a partir de `lat`/`lon`, e devolvida em `lista.php` (campo `endereco`, `null` quando não
+  houver). Cidade e UF continuam como estão.
+- **Cuidados:** respeitar a política do Nominatim (no máximo 1 consulta por segundo, User-Agent identificando o
+  PT2VHF, sem consulta em massa repetida); mostrar a atribuição "© OpenStreetMap" onde o endereço aparecer; gravar o
+  resultado no banco uma vez (e de novo só quando a posição mudar), nunca consultar a cada exibição; não gerar
+  endereço para as repetidoras com posição aproximada no centro da cidade (fonte "posição aproximada"), que dariam
+  um endereço falso.
+- Lado do app: a thread do app registra a exibição no BACKLOG.md do alexpmr/repetidoras.
+
 ### FEITO (16/12/2026) — repetidoras-api: quem incluiu não afere nem confirma (contraprova)
 
 - **Regra de negócio do Alex (16/12/2026):** "Quem inseriu não afere, para ter uma contra-prova."
