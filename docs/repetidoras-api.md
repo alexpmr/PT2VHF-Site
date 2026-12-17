@@ -50,6 +50,11 @@ Itens 18 a 20 do backlog (15/12/2026):
   avança o `atualizado_em`.
 - `incluida_por` (item 25 do app, 16/12/2026): indicativo de quem incluiu a repetidora pelo app (`incluir.php`), ou
   `null` nas que vieram das fontes (Anatel, LABRE-DF, dstar). O app esconde aferir/confirmar para o autor.
+- Itens 35 a 37 (17/12/2026): `tipo` (`"repetidora"`, padrão, ou `"hotspot"` = pequeno alcance, de qualquer modo);
+  `rpt1` e `rpt2` do D-STAR (8 caracteres: indicativo completado com espaços e o módulo no 8º, ex. `"PT2AAA B"`,
+  `"PT2AAA G"`; `null` quando não informados); `contato` (e-mail ou telefone do responsável, até 120) e `contato_obs`
+  (observação livre, até 500). **Contato é dado pessoal**: só vem nas respostas com login (Bearer); `pendentes.php`
+  sem Bearer e `changelog.php` nunca o mostram.
 
 ## Leitura
 
@@ -100,7 +105,8 @@ Itens 18 a 20 do backlog (15/12/2026):
 - `GET pendentes.php[?num=123]` → `{"pendentes": [{historico_id, num, acao, campo, valor_antigo, valor_novo,
   indicativo, comentario, criado_em, sim, nao, repetidora}]}`: sugestões aguardando confirmação. Público. Em
   `acao: "inclusao"`, `repetidora` é o registro completo da nova (mesmo formato da lista, com `lat`, `lon`, `rx`, `tx`,
-  `removida: true` até ser aprovada) e `indicativo` é quem incluiu.
+  `removida: true` até ser aprovada) e `indicativo` é quem incluiu. Com Bearer, traz também o contato do responsável
+  (`contato`, `contato_obs`, e os valores de sugestões desses campos); sem Bearer eles não vêm.
 
 - `GET colaborador.php?indicativo=PT2ABC` (público, sem login): cartão do colaborador que a página mostra ao passar
   o mouse (ou tocar) no indicativo do ranking. Só responde para os indicativos que estão no ranking público
@@ -145,9 +151,9 @@ Nos pedidos abaixo, mande `Authorization: Bearer <token>` (`401 token` = entrar 
   seguem aferíveis por todos.
 - `POST sugerir.php {num, campo, valor, comentario?}` → `{"historico": {...}, "repetidora": {...}}`. Campos: `tom`,
   `tom_rx`, `modo`, `dcs`, `obs`, `rx`, `tx`, `lat`, `lon`, `cidade`, `uf`, `potencia`, `altura`, `altitude`,
-  `satelite`, `indicativo`. Para pedir a remoção: `{num, remover: true, comentario?}`.
+  `satelite`, `indicativo`, `tipo`, `rpt1`, `rpt2`, `contato`, `contato_obs`. Para pedir a remoção: `{num, remover: true, comentario?}`.
 - `POST incluir.php {indicativo, rx, tx, lat, lon, uf, cidade?, satelite?, potencia?, altura?, altitude?, modo?, tom?,
-  tom_rx?, dcs?, obs?, comentario?}` → a repetidora nova nasce com `removida: true` e aparece para todos quando aprovada. Se já existe uma com o mesmo indicativo, frequências, UF e cidade, responde `409 existe`.
+  tom_rx?, dcs?, obs?, tipo?, rpt1?, rpt2?, contato?, contato_obs?, comentario?}` → a repetidora nova nasce com `removida: true` e aparece para todos quando aprovada. Se já existe uma com o mesmo indicativo, frequências, UF e cidade, responde `409 existe`.
 - `POST confirmar.php {historico_id, concorda: true|false}` → `{"historico": {..., "sim", "nao"}, "repetidora": {...}}`.
 
 Moderação: sugestão e inclusão ficam `pendente` até **2 outros indicativos** concordarem (vira `aplicada`) ou 2
