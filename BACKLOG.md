@@ -2,6 +2,20 @@
 
 ## Pendentes
 
+### BACKLOG (17/12/2026) — /repetidoras: aba "Recursos" (aba padrão)
+
+- **Pedido do Alex (17/12/2026):** "Crie uma aba Recursos e mova para lá tudo que for relacionado aos recursos do app.
+  Será o padrão assim que abrir a página de repetidoras."
+- Plano: aba `#aba-recursos` / `#painel-recursos` (link `/repetidoras#recursos`), primeira e selecionada ao abrir a
+  página sem hash; recebe as seções de recursos e funcionamento do app.
+
+### BACKLOG (17/12/2026) — /repetidoras: aba "Download"
+
+- **Pedido do Alex (17/12/2026):** "crie uma aba Download e mova a parte do formulário de testador e relacionados para lá."
+- Plano: aba `#aba-download` / `#painel-download` (link `/repetidoras#download`) com o formulário de testador
+  (`#testadores`), as instruções de instalação pelo Google Play e o resultado do cadastro (`?testers=...#testadores`
+  continua abrindo esta aba).
+
 ### BACKLOG (17/12/2026) — /repetidoras: aba "Administração" (gestores da base)
 
 - **Pedido do Alex (17/12/2026):** "aba gerenciamento, troque para Administração. Nela, crie uma forma de login para
