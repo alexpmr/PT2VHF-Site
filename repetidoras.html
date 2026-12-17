@@ -73,6 +73,19 @@
     .rp-pilha .trilho span:last-child{border-radius:0 4px 4px 0}
     .rp-pilha .val{text-align:right;font-variant-numeric:tabular-nums;color:var(--muted)}
     .rp-grafico.largo{grid-column:1/-1}
+    .repetidoras-page{--st-ok:#0aac23;--st-fora:#dc3c3d}
+    .rp-afer li{grid-template-columns:34px minmax(0,1fr) minmax(150px,auto)}
+    .rp-afer .trilho span:first-child{border-radius:4px 0 0 4px}.rp-afer .trilho span:only-child{border-radius:4px}
+    .rp-afer .val b{color:var(--text);font-weight:600}
+    .rp-afer li{cursor:pointer;border-radius:6px}.rp-afer li:hover,.rp-afer li[aria-expanded=true]{background:var(--surface-2,rgba(127,127,127,.08))}
+    .rp-dica{position:fixed;z-index:60;max-width:340px;width:max-content;background:var(--surface);color:var(--text);border:1px solid var(--border);border-radius:10px;
+      box-shadow:0 8px 24px rgba(0,0,0,.18);padding:12px 14px;font-size:.85rem;line-height:1.35;pointer-events:none}
+    .rp-dica h4{margin:0 0 6px;font-size:1rem}.rp-dica h4 small{color:var(--muted);font-weight:400}
+    .rp-dica table{border-collapse:collapse;width:100%;margin:4px 0 8px;font-variant-numeric:tabular-nums}
+    .rp-dica td,.rp-dica th{padding:1px 6px 1px 0;text-align:left;font-weight:400}.rp-dica td.n,.rp-dica th.n{text-align:right}
+    .rp-dica th{color:var(--muted);font-size:.78rem}.rp-dica i{display:inline-block;width:9px;height:9px;border-radius:2px;margin-right:6px;vertical-align:0}
+    .rp-dica p{margin:4px 0;color:var(--muted)}.rp-dica ul{list-style:none;margin:2px 0 0;padding:0}.rp-dica ul li{display:block;padding:1px 0}
+    .rp-dica .mono{font-family:var(--mono,ui-monospace,monospace)}
     .rp-log{list-style:none;margin:0;padding:0;border-top:1px solid var(--border)}
     .rp-log>li{display:grid;grid-template-columns:150px 136px minmax(0,1fr);gap:12px;padding:10px 4px;border-bottom:1px solid var(--border);font-size:.93rem;line-height:1.5}
     .rp-log time{color:var(--muted);font-variant-numeric:tabular-nums;white-space:nowrap}
@@ -316,6 +329,12 @@
           <div class="rp-num" id="radioamadores-resumo"></div>
           <div class="rp-graficos" id="radioamadores-graficos"></div>
         </div>
+        <div id="afericao" hidden>
+          <h3 class="rp-sub">Aferição das repetidoras por estado</h3>
+          <p class="rp-nota">Situação mais recente de cada repetidora ativa: aferida no ar, desligada (fora do ar) ou ainda sem aferição. Mostra como o trabalho de aferição avança em cada estado.</p>
+          <div class="rp-num" id="afericao-resumo"></div>
+          <div class="rp-graficos"><div class="rp-grafico largo" id="afericao-uf"></div></div>
+        </div>
       </div>
     </section>
     <section class="section section-alt" id="colaboradores" aria-labelledby="colaboradores-title" hidden>
@@ -445,6 +464,92 @@
         b.addEventListener('click', function () { ufClasse(lista, b.getAttribute('data-k')); });
       });
     }
+    // Aferição por estado (Alex, 16/12/2026): barras empilhadas no ar / desligadas / sem aferição, em quantidade ou %.
+    function afericao(lista, modo) {
+      var el = document.getElementById('afericao-uf');
+      var max = lista.reduce(function (m, u) { return Math.max(m, u.n); }, 1);
+      var partes = [['no_ar', 'var(--st-ok)', 'no ar'], ['fora_do_ar', 'var(--st-fora)', 'desligadas'], ['sem', 'var(--cl-x)', 'sem aferição']];
+      el.innerHTML = '<div class="rp-ordem" role="group" aria-label="Mostrar">' + [['abs', 'Quantidade'], ['pct', 'Proporção (%)']].map(function (m) {
+          return '<button type="button" data-m="' + m[0] + '" aria-pressed="' + (m[0] === modo) + '">' + m[1] + '</button>';
+        }).join('') + '</div><p class="rp-cores">' + partes.map(function (p) {
+          return '<span><i style="background:' + p[1] + '"></i>' + (p[0] === 'no_ar' ? 'Aferida no ar' : p[0] === 'sem' ? 'Sem aferição' : 'Desligada') + '</span>';
+        }).join('') + '</p><ul class="rp-pilha rp-afer">' + lista.map(function (u) {
+          var base = modo === 'pct' ? u.n : max, aferidas = u.no_ar + u.fora_do_ar;
+          var dica = u.uf + ': ' + fmt.format(u.n) + ' repetidoras; no ar ' + fmt.format(u.no_ar) + ' (' + pct(u.no_ar, u.n) + '), desligadas ' +
+            fmt.format(u.fora_do_ar) + ' (' + pct(u.fora_do_ar, u.n) + '), sem aferição ' + fmt.format(u.sem) + ' (' + pct(u.sem, u.n) + ')';
+          return '<li tabindex="0" aria-label="' + esc(dica) + '" aria-expanded="false" data-uf="' + esc(u.uf) + '"><span class="mono">' + esc(u.uf) + '</span><span class="trilho">' + partes.map(function (p) {
+            return u[p[0]] ? '<span style="width:' + (u[p[0]] * 100 / base).toFixed(2) + '%;background:' + p[1] + '"></span>' : '';
+          }).join('') + '</span><span class="val"><b>' + fmt.format(u.n) + '</b> · aferidas ' + fmt.format(aferidas) + ' (' + pct(aferidas, u.n) + ')</span></li>';
+        }).join('') + '</ul>';
+      el.querySelectorAll('button[data-m]').forEach(function (b) {
+        b.addEventListener('click', function () { afericao(lista, b.getAttribute('data-m')); });
+      });
+      var porUf = {};
+      lista.forEach(function (u) { porUf[u.uf] = u; });
+      el.querySelectorAll('.rp-afer li[data-uf]').forEach(function (li) {
+        var u = porUf[li.getAttribute('data-uf')];
+        li.addEventListener('mouseenter', function (e) { dicaAbrir(li, u, e); });
+        li.addEventListener('mousemove', function (e) { dicaPosicao(e.clientX, e.clientY); });
+        li.addEventListener('mouseleave', dicaFechar);
+        li.addEventListener('focus', function () { dicaAbrir(li, u); });
+        li.addEventListener('blur', dicaFechar);
+        li.addEventListener('click', function (e) {
+          if (li.getAttribute('aria-expanded') === 'true' && e.pointerType !== 'mouse') dicaFechar(); else dicaAbrir(li, u, e);
+        });
+      });
+    }
+    // Dica detalhada da aferição (Alex, 16/12/2026): passar o mouse (ou tocar) numa barra mostra o estado em detalhe.
+    var dicaEl = null, dicaLi = null;
+    function data(iso) {
+      if (!iso) return '';
+      var d = new Date(iso);
+      return isNaN(d) ? '' : d.toLocaleDateString('pt-BR', { timeZone: 'America/Sao_Paulo' });
+    }
+    function dicaAbrir(li, u, e) {
+      if (!u) return;
+      if (!dicaEl) { dicaEl = document.createElement('div'); dicaEl.className = 'rp-dica'; dicaEl.setAttribute('role', 'tooltip'); document.body.appendChild(dicaEl); }
+      if (dicaLi && dicaLi !== li) dicaLi.setAttribute('aria-expanded', 'false');
+      dicaLi = li; li.setAttribute('aria-expanded', 'true');
+      var aferidas = u.no_ar + u.fora_do_ar;
+      var linhas = [['var(--st-ok)', 'Aferidas no ar', u.no_ar], ['var(--st-fora)', 'Desligadas', u.fora_do_ar], ['var(--cl-x)', 'Sem aferição', u.sem]];
+      var h = '<h4>' + esc(u.uf) + ' <small>· ' + fmt.format(u.n) + ' repetidoras</small></h4><table>' + linhas.map(function (l) {
+        return '<tr><td><i style="background:' + l[0] + '"></i>' + l[1] + '</td><td class="n"><b>' + fmt.format(l[2]) + '</b></td><td class="n">' + pct(l[2], u.n) + '</td></tr>';
+      }).join('') + '</table>';
+      if (u.bandas && u.bandas.length) {
+        h += '<table><tr><th>Banda</th><th class="n">Total</th><th class="n">No ar</th><th class="n">Desl.</th><th class="n">Aferidas</th></tr>' + u.bandas.map(function (b) {
+          return '<tr><td>' + esc(b.banda) + '</td><td class="n">' + fmt.format(b.n) + '</td><td class="n">' + fmt.format(b.no_ar) + '</td><td class="n">' +
+            fmt.format(b.fora_do_ar) + '</td><td class="n">' + pct(b.no_ar + b.fora_do_ar, b.n) + '</td></tr>';
+        }).join('') + '</table>';
+      }
+      if (u.ultima) h += '<p>Última aferição em ' + data(u.ultima) + (u.aferidores ? ' · ' + fmt.format(u.aferidores) + (u.aferidores === 1 ? ' aferidor' : ' aferidores') : '') + '</p>';
+      else h += '<p>Nenhuma repetidora aferida ainda.</p>';
+      var lst = u.aferidas || [];
+      if (lst.length) {
+        h += '<ul>' + lst.slice(0, 8).map(function (a) {
+          return '<li><i style="background:' + (a.situacao === 'no_ar' ? 'var(--st-ok)' : 'var(--st-fora)') + '"></i><span class="mono">' + esc(a.indicativo) +
+            '</span> ' + esc(String(a.tx).replace('.', ',')) + ' · ' + esc(a.cidade) + (a.quando ? ' · ' + data(a.quando) : '') + '</li>';
+        }).join('') + (lst.length > 8 ? '<li>e mais ' + fmt.format(lst.length - 8) + '</li>' : '') + '</ul>';
+      }
+      dicaEl.innerHTML = h;
+      dicaEl.hidden = false;
+      if (e && e.clientX) dicaPosicao(e.clientX, e.clientY);
+      else { var r = li.getBoundingClientRect(); dicaPosicao(r.left + r.width / 2, r.bottom); }
+    }
+    function dicaPosicao(x, y) {
+      if (!dicaEl || dicaEl.hidden) return;
+      var w = dicaEl.offsetWidth, hh = dicaEl.offsetHeight, vw = window.innerWidth, vh = window.innerHeight;
+      var l = x + 16, t = y + 16;
+      if (l + w > vw - 8) l = Math.max(8, x - w - 16);
+      if (t + hh > vh - 8) t = Math.max(72, y - hh - 16);
+      dicaEl.style.left = l + 'px'; dicaEl.style.top = t + 'px';
+    }
+    function dicaFechar() {
+      if (dicaEl) dicaEl.hidden = true;
+      if (dicaLi) dicaLi.setAttribute('aria-expanded', 'false');
+      dicaLi = null;
+    }
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape') dicaFechar(); });
+    document.addEventListener('click', function (e) { if (dicaLi && !dicaLi.contains(e.target)) dicaFechar(); });
     fetch('/repetidoras-api/estatisticas.php', { cache: 'no-cache' }).then(function (r) { return r.ok ? r.json() : null; }).then(function (d) {
       if (!d || typeof d.total !== 'number') return;
       var s = d.situacao || {};
@@ -477,6 +582,15 @@
             ' Atualizado em ' + p[2].slice(0, 2) + '/' + p[1] + '/' + p[0] + '.';
         }
         document.getElementById('radioamadores').hidden = false;
+      }
+      var af = d.afericao_por_uf || [];
+      if (af.length) {
+        var at = af.reduce(function (t, u) { return { n: t.n + u.n, ok: t.ok + u.no_ar, fora: t.fora + u.fora_do_ar, sem: t.sem + u.sem }; }, { n: 0, ok: 0, fora: 0, sem: 0 });
+        document.getElementById('afericao-resumo').innerHTML = [['Aferidas no ar', at.ok], ['Desligadas', at.fora], ['Sem aferição', at.sem]].map(function (c) {
+          return '<div><b>' + fmt.format(c[1]) + '</b><span>' + esc(c[0]) + ' · ' + pct(c[1], at.n) + '</span></div>';
+        }).join('');
+        afericao(af, 'abs');
+        document.getElementById('afericao').hidden = false;
       }
       var col = d.colaboradores || [];
       if (col.length) {
