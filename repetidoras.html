@@ -325,11 +325,11 @@
         <p>Algum problema para instalar ou entrar no teste? Fale comigo pelo <a href="/contato">formulário de contato</a> ou pelo e-mail <a href="mailto:alexpmr@gmail.com">alexpmr@gmail.com</a>.</p>
       </div>
     </section>
-    <section class="section" id="painel" aria-label="Estatísticas, gerenciamento e relatórios">
+    <section class="section" id="painel" aria-label="Estatísticas, administração e relatórios">
       <div class="container">
         <div class="rp-abas" role="tablist" aria-label="Seções da base">
           <button type="button" role="tab" id="aba-estatisticas" aria-controls="painel-estatisticas" aria-selected="true">Estatísticas</button>
-          <button type="button" role="tab" id="aba-gerenciamento" aria-controls="painel-gerenciamento" aria-selected="false" tabindex="-1">Gerenciamento</button>
+          <button type="button" role="tab" id="aba-administracao" aria-controls="painel-administracao" aria-selected="false" tabindex="-1">Administração</button>
           <button type="button" role="tab" id="aba-relatorios" aria-controls="painel-relatorios" aria-selected="false" tabindex="-1">Relatórios e exportação para rádios</button>
         </div>
         <div role="tabpanel" id="painel-estatisticas" aria-labelledby="aba-estatisticas" tabindex="0">
@@ -354,7 +354,7 @@
             </div>
           </div>
         </div>
-        <div role="tabpanel" id="painel-gerenciamento" aria-labelledby="aba-gerenciamento" tabindex="0" hidden>
+        <div role="tabpanel" id="painel-administracao" aria-labelledby="aba-administracao" tabindex="0" hidden>
           <p class="rp-nota rp-embreve">Em breve.</p>
         </div>
         <div role="tabpanel" id="painel-relatorios" aria-labelledby="aba-relatorios" tabindex="0" hidden>
@@ -852,7 +852,7 @@
   <script>
     (function () {
       var abas = [].slice.call(document.querySelectorAll('.rp-abas [role=tab]'));
-      var nomes = { estatisticas: 0, gerenciamento: 1, relatorios: 2 };
+      var nomes = { estatisticas: 0, administracao: 1, relatorios: 2 };
       function abrir(i, foco) {
         abas.forEach(function (t, k) {
           var on = k === i;
