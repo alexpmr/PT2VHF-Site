@@ -460,6 +460,54 @@ function rep_aplicar(array $h): void {
     $db->prepare("UPDATE historico SET situacao = 'aplicada' WHERE id = ?")->execute(array($h['id']));
 }
 
+/**
+ * Aviso por e-mail aos gestores (moderador e admin) de cada sugestão ou inclusão que ficou pendente (pedido do Alex,
+ * 17/12/2026): o que há para decidir na aba Administração. Chamar depois do commit; falha de envio só vai ao log.
+ */
+function rep_avisar_gestores(array $h, array $r): void {
+    $db = rep_db();
+    $st = $db->prepare("SELECT indicativo, email FROM usuarios WHERE papel IN ('moderador', 'admin') AND bloqueado = 0
+        AND email IS NOT NULL AND email <> '' AND indicativo <> ?");
+    $st->execute(array((string)$h['indicativo']));
+    $gestores = $st->fetchAll();
+    if (!$gestores) return;
+    $mhz = static function ($v): string { return number_format((float)$v, 3, ',', ''); };
+    $rep = $r['indicativo'] . ' ' . $mhz($r['tx_estacao']) . ' MHz (' . $r['cidade'] . '/' . $r['uf'] . ')';
+    if ($h['acao'] === 'inclusao') {
+        $o = 'Inclusão de repetidora nova: ' . $r['indicativo'] . ', escuta ' . $mhz($r['tx_estacao']) . ' / transmite '
+            . $mhz($r['rx_estacao']) . ' MHz, ' . $r['cidade'] . '/' . $r['uf']
+            . ($r['modo'] ? ', ' . $r['modo'] : '') . ($r['tom_tx'] !== null ? ', subtom ' . $r['tom_tx'] : '') . '.';
+        $assunto = "inclusão de $rep";
+    } elseif ($h['acao'] === 'remocao') {
+        $o = "Pedido de remoção (repetidora que não existe mais): $rep.";
+        $assunto = "remoção de $rep";
+    } elseif (in_array($h['campo'], REP_CAMPOS_CONTATO, true)) {
+        $o = "Correção em $rep: contato do responsável (veja na aba Administração).";
+        $assunto = "correção em $rep";
+    } else {
+        $o = "Correção em $rep: " . $h['campo'] . ' de "' . ($h['valor_antigo'] ?? '(vazio)') . '" para "'
+            . ($h['valor_novo'] ?? '(vazio)') . '".';
+        $assunto = "correção em $rep";
+    }
+    $corpo = "Olá,\n\n" . $h['indicativo'] . " enviou pelo app PT2VHF Repetidoras uma sugestão que espera a decisão de um gestor:\n\n"
+        . $o . "\n" . (($h['comentario'] ?? '') !== '' ? "\nComentário: " . $h['comentario'] . "\n" : '')
+        . "\nAceite ou rejeite na aba Administração: https://www.pt2vhf.com/repetidoras#administracao\n"
+        . "Enquanto não for decidida, a sugestão não aparece para os outros usuários.\n\n73,\nPT2VHF\n";
+    foreach ($gestores as $g) {
+        $err = null;
+        if (!pt2vhf_send_mail((string)$g['email'], 'PT2VHF Repetidoras: ' . $assunto . ' para decidir', $corpo, '', '', $err)) {
+            error_log('repetidoras api: aviso aos gestores: ' . (string)$err);
+        }
+    }
+}
+
+/** Sugestão pendente só aparece para os gestores e para quem a fez (pedido do Alex, 17/12/2026). */
+function rep_pendente_visivel(array $h, ?array $u): bool {
+    if (($h['situacao'] ?? '') !== 'pendente') return true;
+    if ($u === null) return false;
+    return rep_moderador($u) || strcasecmp((string)$h['indicativo'], (string)$u['indicativo']) === 0;
+}
+
 function rep_historico_formato(array $h): array {
     return array(
         'historico_id' => (int)$h['id'], 'num' => (int)$h['repetidora_id'], 'acao' => $h['acao'], 'campo' => $h['campo'],

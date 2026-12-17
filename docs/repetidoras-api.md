@@ -115,7 +115,8 @@ Itens 18 a 20 do backlog (15/12/2026):
   `radioamadores_eventos`, gravada pelo `scripts/anatel_navegador.js` do alexpmr/repetidoras), com o nome do titular.
   Fora do changelog público; nunca CPF, Fistel ou e-mail. `no-store`, `noindex`.
 - `GET pendentes.php[?num=123]` → `{"pendentes": [{historico_id, num, acao, campo, valor_antigo, valor_novo,
-  indicativo, comentario, criado_em, sim, nao, repetidora}]}`: sugestões aguardando confirmação. Público. Em
+  indicativo, comentario, criado_em, sim, nao, repetidora}]}`: sugestões aguardando decisão. Só os gestores (`moderador`, `admin`) veem todas;
+  com login, cada um vê só as suas; sem login, lista vazia (Alex, 17/12/2026). Em
   `acao: "inclusao"`, `repetidora` é o registro completo da nova (mesmo formato da lista, com `lat`, `lon`, `rx`, `tx`,
   `removida: true` até ser aprovada) e `indicativo` é quem incluiu. Com Bearer, traz também o contato do responsável
   (`contato`, `contato_obs`, e os valores de sugestões desses campos); sem Bearer eles não vêm.
@@ -175,6 +176,12 @@ até um administrador (`papel` `moderador` ou `admin` na tabela `usuarios`) acei
 apoio à decisão, mas não aplica nem rejeita. Quem sugeriu não confirma a própria. O que um administrador sugere vale
 na hora. Toda mudança aplicada
 atualiza `atualizado_em`, então chega aos apps na próxima sincronização incremental.
+
+O que está pendente não aparece para os outros usuários (pedido do Alex, 17/12/2026). Fica fora do `pendentes.php`
+(menos para gestores e para o autor), do `historico.php` e do `changelog.php` público até ser decidido. A inclusão
+pendente já ficava `removida` até a aprovação. Cada sugestão ou inclusão que fica pendente manda um e-mail
+(`rep_avisar_gestores()`) a cada gestor com e-mail cadastrado, menos ao autor. O e-mail diz o que foi pedido e traz o
+link da aba Administração. No `admin_lista.php`, `pendentes=1` também mostra as inclusões pendentes.
 
 ## Administração (gestores da base)
 
