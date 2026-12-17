@@ -2,6 +2,17 @@
 
 ## Pendentes
 
+### BACKLOG (17/12/2026) — /repetidoras, Administração: frequência com 3 casas e shift só o que a banda permite
+
+- **Pedido do Alex (17/12/2026):** "Ajuste para que sempre apareça a frequência completa, com 3 casas decimais. Neste
+  exemplo, ficou 147.18 e não 180. Deixe o offset do shift de acordo com a banda, por exemplo 600 em 144mhz. Permita só
+  o que banda permitir, -600, simplex, +600. Se escolher um shift fora das regras da anatel, faça um alarme que não bate
+  com a regulamentação." (exemplo: PP7TT, escuta 147,180, editor mostrava 147.18)
+- Plano: no editor da aba Administração, Escuta e Transmite sempre com 3 casas decimais (147.180, também ao preencher
+  automaticamente). O select Shift mostra só as opções da banda da escuta (2 m: −600 kHz, simplex, +600 kHz; 70 cm:
+  −5 MHz, simplex; etc., pela tabela do Ato Anatel 926/2024). Se o shift escolhido não bater com a subfaixa da escuta,
+  mostrar um alerta "não bate com a regulamentação da Anatel" (sem bloquear o envio).
+
 ### IMPLEMENTADO, AGUARDANDO MERGE (17/12/2026) — repetidoras-api: e-mail a quem sugeriu com o resultado do crivo
 - Pedido do Alex: "quando a admin acatar alguma correção, envie um e-mail com o que foi feito pelo radioamador que
   indicou, com o resultado do crivo."
