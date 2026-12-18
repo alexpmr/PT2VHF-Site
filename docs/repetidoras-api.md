@@ -63,8 +63,12 @@ Itens 18 a 20 do backlog (15/12/2026):
   `"PT2AAA G"`; `null` quando não informados); `contato` (e-mail ou telefone do responsável, até 120) e `contato_obs`
   (observação livre, até 500). **Contato é dado pessoal**: só vem nas respostas com login (Bearer); `pendentes.php`
   sem Bearer e `changelog.php` nunca o mostram.
-- `responsavel` (17/12/2026, pedido do Alex): indicativo do radioamador responsável, opcional (`null` quando não
-  informado); vale a mesma regra do contato (só com login).
+- `responsavel` (17/12/2026, pedido do Alex): responsável pela repetidora, texto até 200 (`null` quando não
+  informado). Desde 18/12/2026 (pedido do Alex) vem preenchido com o nome completo do titular na Anatel (estação de
+  mesmo indicativo); um indicativo digitado sai na grafia normal. `fistel` (18/12/2026): Fistel do titular na Anatel,
+  só dígitos, `null` sem estação na Anatel; somente leitura (`sugerir.php` responde 400). CPF/CNPJ nunca saem. Os dois
+  seguem a regra do contato (só com login). O preenchimento é `banco/anatel_responsavel.sql` do alexpmr/repetidoras,
+  que roda nas cargas e vale também para inativas e removidas.
 
 ## Leitura
 

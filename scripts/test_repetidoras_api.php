@@ -291,12 +291,16 @@ try {
     // responsável (indicativo, opcional; pedido do Alex, 17/12/2026): gestor ajusta na hora, grafia normalizada
     [$s, $rv] = api('POST', 'sugerir.php', array('num' => $numNova, 'campo' => 'responsavel', 'valor' => 'pt2zz'), $tD);
     check($s === 200 && ($rv['repetidora']['responsavel'] ?? '') === 'PT2ZZ', 'Responsável gravado: ' . json_encode($rv));
-    [$s, $rv] = api('POST', 'sugerir.php', array('num' => $numNova, 'campo' => 'responsavel', 'valor' => 'fulano'), $tD);
-    check($s === 400 && $rv['erro'] === 'valor', 'Responsável precisa ser indicativo');
+    [$s, $rv] = api('POST', 'sugerir.php', array('num' => $numNova, 'campo' => 'responsavel', 'valor' => 'Associação de Teste do Radioamador'), $tD);
+    check($s === 200 && ($rv['repetidora']['responsavel'] ?? '') === 'Associação de Teste do Radioamador' && array_key_exists('fistel', $rv['repetidora']), 'Responsável aceita nome (Anatel): ' . json_encode($rv));
+    [$s, $rv] = api('POST', 'sugerir.php', array('num' => $numNova, 'campo' => 'responsavel', 'valor' => str_repeat('a', 201)), $tD);
+    check($s === 400 && $rv['erro'] === 'valor', 'Responsável até 200');
+    [$s, $rv] = api('POST', 'sugerir.php', array('num' => $numNova, 'campo' => 'fistel', 'valor' => '123'), $tD);
+    check($s === 400, 'Fistel é só leitura');
     [$s, $rv] = api('GET', 'pendentes.php');
     $txt = json_encode($rv, JSON_UNESCAPED_UNICODE);
     check($s === 200 && strpos($txt, 'fulano@example.com') === false && strpos($txt, '99999-0000') === false && strpos($txt, 'Ligar à noite') === false
-        && strpos($txt, '"contato":') === false, 'Pendentes público sem contato: ' . $txt);
+        && strpos($txt, '"contato":') === false && strpos($txt, '"fistel":') === false, 'Pendentes público sem contato: ' . $txt);
     [$s, $rv] = api('GET', 'pendentes.php', null, $tD);
     $txt = json_encode($rv, JSON_UNESCAPED_UNICODE);
     check($s === 200 && strpos($txt, 'fulano@example.com') !== false && strpos($txt, '99999-0000') !== false, 'Pendentes com login traz o contato');
