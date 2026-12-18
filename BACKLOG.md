@@ -2,6 +2,16 @@
 
 ## Pendentes
 
+### BACKLOG (18/12/2026) — /repetidoras, Administração: UF em lista e campos com a largura mínima
+
+- **Pedido do Alex (18/12/2026):** "Site, edição de repetidora, UF deve ser um menu pulldown com todas as UF, com 2
+  caracteres de tamanho. Está livre e grande. Reveja todos os outros campos para deixar com a menor largura sem cortar
+  nada."
+- Plano: no editor da aba Administração, UF vira um select com as 27 UFs, estreito (2 caracteres). Os outros campos
+  ganham largura conforme o conteúdo: indicativo, RPT1 e RPT2 com uns 9 caracteres; frequências com 8; tons, potência e
+  altura curtos; latitude e longitude com 10. Cidade, Contato e Observação continuam largos. A grade deixa de ter
+  colunas iguais e passa a ser fluida.
+
 ### IMPLEMENTADO, AGUARDANDO MERGE (17/12/2026) — /repetidoras, Administração: frequência com 3 casas e shift só o que a banda permite
 
 - **Pedido do Alex (17/12/2026):** "Ajuste para que sempre apareça a frequência completa, com 3 casas decimais. Neste
