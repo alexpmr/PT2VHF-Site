@@ -2,6 +2,20 @@
 
 ## Pendentes
 
+### BACKLOG (18/12/2026) — /repetidoras, Administração: mais filtros (responsável, tipo etc.)
+
+- **Pedido do Alex (18/12/2026):** "administração de repetidoras, inclua pesquisa pelo nome do responsável, por modo,
+  por tipo, etc.."
+- Plano: no `admin_lista.php` e nos filtros da aba Administração, incluir:
+  - responsável (trecho do nome ou indicativo);
+  - tipo (repetidora ou hotspot);
+  - banda (10 m, 6 m, 2 m, 1,25 m, 70 cm, 33 cm, 23 cm);
+  - frequência (trecho, ex. 147.3);
+  - Fistel;
+  - subtom (com ou sem, ou um tom).
+
+  O modo já existe e segue, agora com todas as opções.
+
 ### BACKLOG (18/12/2026) — /repetidoras, Administração: UF em lista e campos com a largura mínima
 
 - **Pedido do Alex (18/12/2026):** "Site, edição de repetidora, UF deve ser um menu pulldown com todas as UF, com 2
