@@ -45,11 +45,12 @@ const REP_CAMPOS = array(
     'rpt1' => array('rpt1', 'rpt'), 'rpt2' => array('rpt2', 'rpt'),
     'contato' => array('contato', 'txt:120'), 'contato_obs' => array('contato_obs', 'txt:500'),
     'tipo' => array('tipo', 'tipo'),
-    // Indicativo do radioamador responsável, opcional (pedido do Alex, 17/12/2026)
+    // Responsável, opcional (pedido do Alex, 17/12/2026): nome (o da Anatel, Alex 18/12/2026) ou indicativo, até 200
     'responsavel' => array('responsavel', 'resp'),
 );
 /** Campos com dado pessoal do responsável: só para quem entrou (Bearer), nunca em resposta pública. */
 const REP_CAMPOS_CONTATO = array('responsavel', 'contato', 'contato_obs');
+// fistel (Alex, 18/12/2026) vem da Anatel, só leitura: não está em REP_CAMPOS, sai só com login, junto do contato
 const REP_TIPOS = array('repetidora', 'hotspot');
 const REP_UFS = array('AC', 'AL', 'AM', 'AP', 'BA', 'CE', 'DF', 'ES', 'GO', 'MA', 'MG', 'MS', 'MT', 'PA', 'PB', 'PE', 'PI',
     'PR', 'RJ', 'RN', 'RO', 'RR', 'RS', 'SC', 'SE', 'SP', 'TO');
@@ -311,10 +312,12 @@ function rep_valor(string $campo, $valor): ?string {
             $c = rep_indicativo($v);
             if ($c === null) rep_erro(400, 'valor', 'Indicativo inválido.');
             return $c;
-        case 'resp':
+        case 'resp': // indicativo sai na grafia normal; nome é texto livre até 200
             $c = rep_indicativo($v);
-            if ($c === null) rep_erro(400, 'valor', 'Indicativo do responsável inválido.');
-            return $c;
+            if ($c !== null) return $c;
+            $t = trim((string)preg_replace('/[\x00-\x1F\x7F]+/u', ' ', (string)$valor));
+            if (mb_strlen($t, 'UTF-8') > 200) rep_erro(400, 'valor', 'Responsável longo demais (máximo 200).');
+            return $t;
         case 'freq':
             if (!is_numeric($v) || (float)$v < 26 || (float)$v > 1300) rep_erro(400, 'valor', "Frequência inválida em $campo (MHz).");
             return rtrim(rtrim(sprintf('%.5f', (float)$v), '0'), '.');
@@ -387,7 +390,8 @@ function rep_formato(array $r, bool $contato = true): array {
         // Frequência fora do padrão (Alex, 17/12/2026), para os gestores triarem: {categoria, motivo} ou null
         'fora_padrao' => in_array($r['fora_padrao'] ?? null, REP_FORA_PADRAO, true)
             ? array('categoria' => $r['fora_padrao'], 'motivo' => $r['fora_padrao_motivo'] ?? null) : null,
-    ) + ($contato ? array('responsavel' => $r['responsavel'] ?? null, 'contato' => $r['contato'] ?? null,
+    ) + ($contato ? array('responsavel' => $r['responsavel'] ?? null, 'fistel' => ($r['fistel'] ?? '') !== '' ? (string)$r['fistel'] : null,
+        'contato' => $r['contato'] ?? null,
         'contato_obs' => $r['contato_obs'] ?? null) : array());
 }
 
