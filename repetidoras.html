@@ -47,6 +47,7 @@
     .rp-grafico h3{margin:0 0 12px;font-size:1.05rem}
     .rp-barras{list-style:none;margin:0;padding:0;display:grid;gap:6px}
     .rp-barras li{display:grid;grid-template-columns:112px minmax(0,1fr) 52px;align-items:center;gap:8px;font-size:.92rem}
+    .rp-barras.com-pct li{grid-template-columns:112px minmax(0,1fr) 92px}
     .rp-barras .rot{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
     .rp-barras .trilho{height:12px}.rp-barras .barra{display:block;height:12px;min-width:3px;border-radius:0 4px 4px 0;background:var(--accent)}
     .rp-barras li:hover .barra{background:var(--accent-strong)}.rp-barras .val{text-align:right;font-variant-numeric:tabular-nums;color:var(--muted)}
@@ -120,7 +121,8 @@
     .rp-abas [role=tab]{background:none;border:0;border-bottom:3px solid transparent;color:var(--muted);font:inherit;font-weight:600;padding:10px 16px;cursor:pointer;margin-bottom:-1px}
     .rp-abas [role=tab]:hover{color:inherit}
     .rp-abas [role=tab][aria-selected=true]{color:inherit;border-bottom-color:var(--accent, #f9ce79)}
-    .rp-bloco + .rp-bloco{margin-top:64px}
+    .rp-bloco + .rp-bloco,#numeros + .rp-bloco{margin-top:64px}
+    .rp-num small{font-size:.6em;color:var(--muted);font-weight:500}.rp-barras .val small{font-size:.8em;color:var(--muted)}
     .btn-ghost-dark{color:var(--text);border-color:var(--border);background:transparent}.btn-ghost-dark:hover{background:var(--bg-alt)}
     #painel [hidden]{display:none !important}
     .rp-btn-p{font-size:.9rem;padding:6px 14px;min-height:0}
@@ -367,12 +369,6 @@
             </div>
             <div class="rp-num" id="numeros-resumo"></div>
             <div class="rp-graficos" id="numeros-graficos"></div>
-            <div id="radioamadores" hidden>
-              <h3 class="rp-sub">Radioamadores ativos no Brasil</h3>
-              <p class="rp-nota" id="radioamadores-intro">Indicativos com licença ativa na Anatel (dados abertos), contando cada radioamador uma vez.</p>
-              <div class="rp-num" id="radioamadores-resumo"></div>
-              <div class="rp-graficos" id="radioamadores-graficos"></div>
-            </div>
             <div id="afericao" hidden>
               <h3 class="rp-sub">Aferição das repetidoras por estado</h3>
               <p class="rp-nota">Situação mais recente de cada repetidora ativa: confirmada no ar, confirmada desligada ou não verificada. Mostra como o trabalho de aferição avança em cada estado.</p>
@@ -391,6 +387,14 @@
               </table></div>
               <p class="rp-nota">Passe o mouse ou toque no indicativo para ver os dados públicos da Anatel.</p>
               <div class="rp-pop" id="colab-pop" role="dialog" aria-live="polite" hidden></div>
+          </div>
+          <div class="rp-bloco" id="radioamadores" aria-labelledby="radioamadores-title" hidden>
+              <div class="section-head">
+                <h2 id="radioamadores-title">Radioamadores ativos no Brasil</h2>
+                <p id="radioamadores-intro">Indicativos com licença ativa na Anatel (dados abertos), contando cada radioamador uma vez.</p>
+              </div>
+              <div class="rp-num" id="radioamadores-resumo"></div>
+              <div class="rp-graficos" id="radioamadores-graficos"></div>
           </div>
           <div class="rp-bloco stations" id="estacoes" data-stations-product="repetidoras" aria-labelledby="stations-title" hidden>
               <div class="section-head">
@@ -530,13 +534,14 @@
     if (!window.fetch) return;
     var fmt = new Intl.NumberFormat('pt-BR');
     function esc(t) { return String(t).replace(/[&<>"]/g, function (c) { return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); }
-    function barras(titulo, itens, total, unidade) {
+    function barras(titulo, itens, total, unidade, comPct) {
       var max = itens.reduce(function (m, i) { return Math.max(m, i.n); }, 1);
-      return '<div class="rp-grafico"><h3>' + esc(titulo) + '</h3><ul class="rp-barras">' + itens.map(function (i) {
+      return '<div class="rp-grafico"><h3>' + esc(titulo) + '</h3><ul class="rp-barras' + (comPct ? ' com-pct' : '') + '">' + itens.map(function (i) {
         var pct = total ? Math.round(i.n * 1000 / total) / 10 : 0;
         var dica = i.rotulo + ': ' + fmt.format(i.n) + ' ' + (unidade || 'repetidoras') + ' (' + String(pct).replace('.', ',') + '%)';
         return '<li title="' + esc(dica) + '"><span class="rot">' + esc(i.rotulo) + '</span><span class="trilho"><span class="barra" style="width:' +
-          (i.n * 100 / max).toFixed(1) + '%"></span></span><span class="val">' + fmt.format(i.n) + '</span></li>';
+          (i.n * 100 / max).toFixed(1) + '%"></span></span><span class="val">' + fmt.format(i.n) +
+          (comPct ? ' <small>' + String(pct).replace('.', ',') + '%</small>' : '') + '</span></li>';
       }).join('') + '</ul></div>';
     }
     var CORES = { 'Classe A': 'var(--cl-a)', 'Classe B': 'var(--cl-b)', 'Classe C': 'var(--cl-c)' };
@@ -676,8 +681,8 @@
       var s = d.situacao || {};
       var cards = [['Repetidoras', d.total], ['Aferidas', d.aferidas], ['Nunca aferidas', d.nunca_aferidas],
         ['Confirmadas no ar', s.no_ar], ['Confirmadas desligadas', s.fora_do_ar], ['Não verificadas', s.desconhecida]];
-      document.getElementById('numeros-resumo').innerHTML = cards.map(function (c) {
-        return '<div><b>' + fmt.format(c[1] || 0) + '</b><span>' + esc(c[0]) + '</span></div>';
+      document.getElementById('numeros-resumo').innerHTML = cards.map(function (c, i) {
+        return '<div><b>' + fmt.format(c[1] || 0) + (i ? ' <small>' + pct(c[1] || 0, d.total) + '</small>' : '') + '</b><span>' + esc(c[0]) + '</span></div>';
       }).join('');
       var modos = d.por_modo || [];
       if (modos.length > 7) {
@@ -685,7 +690,7 @@
         modos = modos.slice(0, 6).concat([{ rotulo: 'Outros', n: resto }]);
       }
       document.getElementById('numeros-graficos').innerHTML =
-        barras('Por banda', d.por_banda || [], d.total) + barras('Por modo', modos, d.total) + barras('Por estado', d.por_uf || [], d.total);
+        barras('Por banda', d.por_banda || [], d.total, '', true) + barras('Por modo', modos, d.total, '', true) + barras('Por estado', d.por_uf || [], d.total, '', true);
       document.getElementById('numeros').hidden = false;
       var ra = d.radioamadores;
       if (ra && ra.total) {
@@ -708,7 +713,7 @@
       if (af.length) {
         var at = af.reduce(function (t, u) { return { n: t.n + u.n, ok: t.ok + u.no_ar, fora: t.fora + u.fora_do_ar, sem: t.sem + u.sem }; }, { n: 0, ok: 0, fora: 0, sem: 0 });
         document.getElementById('afericao-resumo').innerHTML = [['Confirmadas no ar', at.ok], ['Confirmadas desligadas', at.fora], ['Não verificadas', at.sem]].map(function (c) {
-          return '<div><b>' + fmt.format(c[1]) + '</b><span>' + esc(c[0]) + ' · ' + pct(c[1], at.n) + '</span></div>';
+          return '<div><b>' + fmt.format(c[1]) + ' <small>' + pct(c[1], at.n) + '</small></b><span>' + esc(c[0]) + '</span></div>';
         }).join('');
         afericao(af, 'abs');
         document.getElementById('afericao').hidden = false;
