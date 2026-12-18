@@ -63,6 +63,8 @@ Itens 18 a 20 do backlog (15/12/2026):
   `"PT2AAA G"`; `null` quando não informados); `contato` (e-mail ou telefone do responsável, até 120) e `contato_obs`
   (observação livre, até 500). **Contato é dado pessoal**: só vem nas respostas com login (Bearer); `pendentes.php`
   sem Bearer e `changelog.php` nunca o mostram.
+- `responsavel` (17/12/2026, pedido do Alex): indicativo do radioamador responsável, opcional (`null` quando não
+  informado); vale a mesma regra do contato (só com login).
 
 ## Leitura
 
@@ -167,9 +169,9 @@ Nos pedidos abaixo, mande `Authorization: Bearer <token>` (`401 token` = entrar 
   seguem aferíveis por todos.
 - `POST sugerir.php {num, campo, valor, comentario?}` → `{"historico": {...}, "repetidora": {...}}`. Campos: `tom`,
   `tom_rx`, `modo`, `dcs`, `obs`, `rx`, `tx`, `lat`, `lon`, `cidade`, `uf`, `potencia`, `altura`, `altitude`,
-  `satelite`, `indicativo`, `tipo`, `rpt1`, `rpt2`, `contato`, `contato_obs`. Para pedir a remoção: `{num, remover: true, comentario?}`.
+  `satelite`, `indicativo`, `tipo`, `rpt1`, `rpt2`, `responsavel`, `contato`, `contato_obs`. Para pedir a remoção: `{num, remover: true, comentario?}`.
 - `POST incluir.php {indicativo, rx, tx, lat, lon, uf, cidade?, satelite?, potencia?, altura?, altitude?, modo?, tom?,
-  tom_rx?, dcs?, obs?, tipo?, rpt1?, rpt2?, contato?, contato_obs?, comentario?}` → a repetidora nova nasce com `removida: true` e aparece para todos quando aprovada. Se já existe uma com o mesmo indicativo, frequências, UF e cidade, responde `409 existe`.
+  tom_rx?, dcs?, obs?, tipo?, rpt1?, rpt2?, responsavel?, contato?, contato_obs?, comentario?}` → a repetidora nova nasce com `removida: true` e aparece para todos quando aprovada. Se já existe uma com o mesmo indicativo, frequências, UF e cidade, responde `409 existe`.
 - `POST confirmar.php {historico_id, concorda: true|false}` → `{"historico": {..., "sim", "nao"}, "repetidora": {...}}`.
 
 Moderação (regra do Alex, 17/12/2026): vale **na hora** a aferição no ar/desligada (`verificar.php`) e a sugestão de

@@ -136,6 +136,7 @@
     .rp-adm-fora{display:inline-block;white-space:nowrap;font-family:var(--font, inherit);font-size:.72rem;padding:1px 8px;border-radius:999px;border:1px solid #f9ce79;color:#f9ce79;margin-top:4px;font-family:inherit}
     .rp-adm-aviso{border-left:3px solid #f9ce79;padding:6px 10px;font-weight:400}
     .rp-adm-shift{font-weight:400;color:var(--muted)}
+    .rp-adm-shift.alarme{color:#ff8a80;font-weight:600}
     .rp-adm-edit{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;padding:12px 0}
     .rp-adm-edit label{display:flex;flex-direction:column;gap:4px;font-size:.8rem;font-weight:600}
     .rp-adm-edit .largo{grid-column:1/-1}
@@ -435,7 +436,7 @@
               </form>
               <p class="rp-nota" id="adm-total" aria-live="polite"></p>
               <div class="table-wrap"><table class="rp-ranking rp-adm-tabela">
-                <thead><tr><th>Indicativo</th><th class="n">Escuta (MHz)</th><th class="n">Transmite (MHz)</th><th class="n">Tom</th><th>Modo</th><th>Cidade</th><th>Status</th><th></th></tr></thead>
+                <thead><tr><th>Indicativo</th><th class="n">Escuta (MHz)</th><th class="n">Shift</th><th class="n">Transmite (MHz)</th><th class="n">Tom</th><th>Modo</th><th>Cidade</th><th>Status</th><th></th></tr></thead>
                 <tbody id="adm-corpo"></tbody>
               </table></div>
               <p class="rp-adm-paginas"><button type="button" class="btn btn-ghost-dark rp-btn-p" id="adm-ant">Anterior</button> <span id="adm-pag"></span> <button type="button" class="btn btn-ghost-dark rp-btn-p" id="adm-prox">Próxima</button></p>
@@ -937,15 +938,39 @@
     var ACAO = { ajuste: 'Correção', inclusao: 'Inclusão', remocao: 'Remoção', restauracao: 'Restauração' };
     var CAMPOS = [['indicativo', 'Indicativo'], ['tx', 'Escuta (MHz)'], ['rx', 'Transmite (MHz)'], ['tom', 'Tom (Hz)'], ['tom_rx', 'Tom de escuta (Hz)'],
       ['modo', 'Modo'], ['tipo', 'Tipo'], ['cidade', 'Cidade'], ['uf', 'UF'], ['lat', 'Latitude'], ['lon', 'Longitude'], ['rpt1', 'RPT1'], ['rpt2', 'RPT2'],
-      ['potencia', 'Potência (W)'], ['altura', 'Altura (m)'], ['contato', 'Contato'], ['obs', 'Observação']];
+      ['potencia', 'Potência (W)'], ['altura', 'Altura (m)'], ['responsavel', 'Responsável (indicativo)'], ['contato', 'Contato'], ['obs', 'Observação']];
     var FORA = { fora: 'Fora da faixa de repetidoras', simplex: 'Simplex', invertida: 'Escuta e transmissão invertidas', deslocamento: 'Shift fora do padrão' };
     // Shift pela subfaixa de saída das repetidoras (Ato Anatel 926/2024, tabelas XIII a XIX): pedido do Alex, 17/12/2026.
     // Escuta = saída da repetidora (tx da estação); transmite = escuta + shift.
     var SAIDAS = [[29.62, 29.7, -0.1], [51.61, 52, -0.5], [145.2, 145.5, -0.6], [146.6, 146.99, -0.6], [146.99, 147.4, 0.6],
       [223.85, 225, -1.6], [439, 440, -5], [927.125, 928, -25], [1282, 1288, -12]];
     var SHIFTS = [-25, -12, -5, -1.6, -0.6, -0.5, -0.1, 0, 0.1, 0.5, 0.6, 1.6, 5, 12, 25];
+    // Shifts que cada banda permite (pedido do Alex, 17/12/2026: "Permita só o que banda permitir, -600, simplex, +600")
+    var BANDAS = [[28, 29.7, [-0.1]], [50, 54, [-0.5]], [144, 148, [-0.6, 0.6]], [220, 225, [-1.6]], [430, 440, [-5]],
+      [902, 928, [-25]], [1240, 1300, [-12]]];
+    function shiftsBanda(f) {
+      for (var i = 0; i < BANDAS.length; i++) if (f >= BANDAS[i][0] && f <= BANDAS[i][1]) return BANDAS[i][2].concat([0]).sort(function (a, b) { return a - b; });
+      return SHIFTS;
+    }
+    function freq3(v) { return v === '' || v == null || isNaN(Number(v)) ? (v == null ? '' : String(v)) : Number(v).toFixed(4).replace(/0$/, ''); } // sempre 3 casas: 147.180
+    function opcoesShift(tx, atual) {
+      var lista = shiftsBanda(tx), tem = atual !== null && lista.indexOf(atual) >= 0;
+      return lista.map(function (x) { return '<option value="' + x + '"' + (tem && x === atual ? ' selected' : '') + '>' + shiftTxt(x) + '</option>'; }).join('') +
+        (tem ? '' : '<option value="" selected>' + (atual === null || isNaN(atual) ? 'Escolha o shift' : 'Outro: ' + shiftTxt(atual)) + '</option>');
+    }
+    // alarme quando o shift não bate com a regulamentação (Ato Anatel 926/2024); não impede salvar
+    function confereShift(f) {
+      var dica = f.querySelector('.rp-adm-shift'), t = num(f.tx.value), r = num(f.rx.value);
+      if (isNaN(t) || isNaN(r)) { dica.textContent = ''; dica.classList.remove('alarme'); return; }
+      var d = Math.round((r - t) * 1000) / 1000, leg = shiftLegal(t), txt = '';
+      if (f.modo.value === 'APRS') txt = '';
+      else if (d === 0) txt = f.tipo.value === 'hotspot' ? '' : 'Não bate com a regulamentação da Anatel: simplex só para hotspot ou APRS.';
+      else if (leg === null) txt = 'Não bate com a regulamentação da Anatel: a escuta está fora das subfaixas de saída de repetidora.';
+      else if (d !== leg) txt = 'Não bate com a regulamentação da Anatel: nesta escuta o shift é ' + shiftTxt(leg) + '.';
+      dica.textContent = txt; dica.classList.toggle('alarme', !!txt);
+    }
     function shiftLegal(f) { for (var i = 0; i < SAIDAS.length; i++) if (f >= SAIDAS[i][0] && f <= SAIDAS[i][1]) return SAIDAS[i][2]; return null; }
-    function shiftTxt(v) { return v === 0 ? 'Simplex (0)' : (v > 0 ? '+' : '−') + (Math.abs(v) >= 1 ? String(Math.abs(v)).replace('.', ',') + ' MHz' : Math.round(Math.abs(v) * 1000) + ' kHz'); }
+    function shiftTxt(v) { return v === 0 ? 'Simplex' : (v > 0 ? '+' : '−') + (Math.abs(v) >= 1 ? String(Math.abs(v)).replace('.', ',') + ' MHz' : Math.round(Math.abs(v) * 1000) + ' kHz'); }
     function num(t) { return parseFloat(String(t).replace(',', '.')); }
     var MODOS = ['FM', 'D-STAR', 'DMR', 'C4FM', 'APRS']; // REP_MODOS da API (APRS = digipeater, pedido do Alex)
     var NOME = {}; CAMPOS.forEach(function (c) { NOME[c[0]] = c[1]; });
@@ -1010,7 +1035,7 @@
       var np = (r.pendentes || []).length;
       return '<tr data-num="' + r.num + '"' + (r.removida ? ' class="removida"' : '') + '><td class="mono">' + esc(r.indicativo) + (r.tipo === 'hotspot' ? ' <small>hotspot</small>' : '') +
         (np ? '<span class="rp-adm-pend" title="Sugestões pendentes">' + np + '</span>' : '') +
-        (r.fora_padrao ? '<br><span class="rp-adm-fora" title="' + esc(r.fora_padrao.motivo) + '">' + esc(FORA[r.fora_padrao.categoria] || 'Frequência fora do padrão') + '</span>' : '') + '</td><td class="n">' + mhz(r.tx) + '</td><td class="n">' + mhz(r.rx) + '</td><td class="n">' +
+        (r.fora_padrao ? '<br><span class="rp-adm-fora" title="' + esc(r.fora_padrao.motivo) + '">' + esc(FORA[r.fora_padrao.categoria] || 'Frequência fora do padrão') + '</span>' : '') + '</td><td class="n">' + mhz(r.tx) + '</td><td class="n">' + esc(shiftTxt(Math.round((num(r.rx) - num(r.tx)) * 1000) / 1000)) + '</td><td class="n">' + mhz(r.rx) + '</td><td class="n">' +
         esc(r.tom == null ? '' : String(r.tom).replace('.', ',')) + '</td><td>' + esc(r.modo || 'FM') + '</td><td>' + esc([r.cidade, r.uf].filter(Boolean).join('/')) + '</td><td>' +
         esc(r.removida ? 'Apagada' : (SIT[r.situacao] || r.situacao)) + '</td><td><button type="button" class="btn btn-ghost-dark rp-btn-p" data-editar="' + r.num + '" aria-expanded="false">Editar</button></td></tr>';
     }
@@ -1036,7 +1061,7 @@
         if (papel === 'admin') carregarGestores();
         pagina = d.pagina; paginas = d.paginas;
         $('adm-total').textContent = d.total.toLocaleString('pt-BR') + (d.total === 1 ? ' repetidora' : ' repetidoras') + ' no filtro.';
-        corpo.innerHTML = d.itens.map(linha).join('') || '<tr><td colspan="8">Nada com este filtro.</td></tr>';
+        corpo.innerHTML = d.itens.map(linha).join('') || '<tr><td colspan="9">Nada com este filtro.</td></tr>';
         $('adm-pag').textContent = 'Página ' + pagina + ' de ' + paginas;
         $('adm-ant').disabled = pagina <= 1; $('adm-prox').disabled = pagina >= paginas;
       }).catch(function () { msg('Não deu para carregar a base.'); });
@@ -1045,13 +1070,14 @@
       var cel = function (c) {
         var v = r[c[0]] == null ? '' : r[c[0]];
         if (c[0] === 'modo') return '<label>' + c[1] + '<select name="modo">' + MODOS.map(function (m) { return '<option' + ((r.modo || 'FM') === m ? ' selected' : '') + '>' + m + '</option>'; }).join('') + '</select></label>';
-        if (c[0] === 'rx') {
-          var sh = Math.round((num(r.rx) - num(r.tx)) * 1000) / 1000, conhecido = SHIFTS.indexOf(sh) >= 0;
-          return '<label>' + c[1] + '<input type="text" name="rx" value="' + esc(v) + '"></label>' +
-            '<label>Shift<select name="_shift"><option value=""' + (conhecido ? '' : ' selected') + '>Outro (digite a transmissão)</option>' +
-            SHIFTS.map(function (x) { return '<option value="' + x + '"' + (conhecido && x === sh ? ' selected' : '') + '>' + shiftTxt(x) + '</option>'; }).join('') +
-            '</select><small class="rp-adm-shift"></small></label>';
+        if (c[0] === 'tx') {
+          // shift entre as duas frequências (pedido do Alex, 17/12/2026), só com as opções da banda
+          var sh = Math.round((num(r.rx) - num(r.tx)) * 1000) / 1000;
+          return '<label>' + c[1] + '<input type="text" name="tx" inputmode="decimal" value="' + esc(freq3(v)) + '"></label>' +
+            '<label>Shift<select name="_shift">' + opcoesShift(num(r.tx), isNaN(sh) ? null : sh) + '</select><small class="rp-adm-shift"></small></label>';
         }
+        if (c[0] === 'rx') return '<label>' + c[1] + '<input type="text" name="rx" inputmode="decimal" value="' + esc(freq3(v)) + '"></label>';
+        if (c[0] === 'responsavel') return '<label>' + c[1] + '<input type="text" name="responsavel" maxlength="12" placeholder="Opcional, ex.: PT2AAA" value="' + esc(v) + '"></label>';
         if (c[0] === 'tom' || c[0] === 'tom_rx') {
           // lista dos tons CTCSS padrão em vez de campo livre (pedido do Alex, 17/12/2026); valor fora da lista continua visível
           var atual = v === '' ? '' : Number(v).toFixed(1), lista = TONS.indexOf(atual) < 0 && atual ? TONS.concat([atual]) : TONS;
@@ -1062,7 +1088,7 @@
         return '<label' + (c[0] === 'obs' || c[0] === 'contato' ? ' class="largo"' : '') + '>' + c[1] + '<input type="text" name="' + c[0] + '" value="' + esc(v) + '"></label>';
       };
       var pend = (r.pendentes || []).map(function (p) { return '<li>' + descreve(p) + ' <small>(' + esc(p.indicativo) + ')</small></li>'; }).join('');
-      tr.insertAdjacentHTML('afterend', '<tr class="rp-adm-editor"><td colspan="8"><form class="rp-adm-edit" data-num="' + r.num + '">' + CAMPOS.map(cel).join('') +
+      tr.insertAdjacentHTML('afterend', '<tr class="rp-adm-editor"><td colspan="9"><form class="rp-adm-edit" data-num="' + r.num + '">' + CAMPOS.map(cel).join('') +
         '<label class="largo">Comentário (vai para o registro)<input type="text" name="_comentario" maxlength="300" placeholder="Ex.: conferido com o responsável"></label>' +
         (pend ? '<div class="largo"><strong>Sugestões pendentes:</strong><ul>' + pend + '</ul></div>' : '') +
         (r.fora_padrao ? '<div class="largo rp-adm-aviso"><strong>Frequência fora do padrão:</strong> ' + esc(FORA[r.fora_padrao.categoria] || r.fora_padrao.categoria) +
@@ -1081,6 +1107,7 @@
         var tr = b.closest('tr'), prox = tr.nextElementSibling;
         if (prox && prox.classList.contains('rp-adm-editor')) { prox.remove(); b.setAttribute('aria-expanded', 'false'); return; }
         abrirEdicao(tr, itens[b.getAttribute('data-editar')]); b.setAttribute('aria-expanded', 'true');
+        var fe = tr.nextElementSibling && tr.nextElementSibling.querySelector('form.rp-adm-edit'); if (fe) confereShift(fe);
         return;
       }
       var f = b.closest('form.rp-adm-edit'); if (!f) return;
@@ -1118,21 +1145,29 @@
       }
     });
     // escuta digitada: shift da legislação e transmissão calculada; shift trocado: recalcula a transmissão
-    corpo.addEventListener('input', function (e) {
-      var f = e.target.form; if (!f || !f.classList.contains('rp-adm-edit')) return;
-      var dica = f.querySelector('.rp-adm-shift');
-      if (e.target.name === 'tx') {
-        var tx = num(f.tx.value), leg = isNaN(tx) ? null : shiftLegal(tx);
-        dica.textContent = leg === null ? (isNaN(tx) ? '' : 'Escuta fora das subfaixas de saída de repetidora.') : 'Shift da legislação para esta escuta.';
-        f._shift.value = leg === null ? '' : String(leg); // fora das subfaixas: escolha o shift ou digite a transmissão
-      }
-      if (e.target.name === 'tx' || e.target.name === '_shift') {
-        var t = num(f.tx.value), d = f._shift.value;
-        if (!isNaN(t) && d !== '') f.rx.value = String(Math.round((t + Number(d)) * 100000) / 100000);
-        if (e.target.name === '_shift') dica.textContent = '';
-      }
-      if (e.target.name === 'rx') { f._shift.value = ''; dica.textContent = ''; }
+    corpo.addEventListener('input', function (e) { mudouEdicao(e); });
+    corpo.addEventListener('change', function (e) { if (e.target.tagName === 'SELECT') mudouEdicao(e); });
+    // ao sair do campo, frequência com 3 casas (147.180) e indicativo do responsável em maiúsculas
+    corpo.addEventListener('focusout', function (e) {
+      var c = e.target; if (!c.form || !c.form.classList.contains('rp-adm-edit')) return;
+      if ((c.name === 'tx' || c.name === 'rx') && c.value.trim() !== '' && !isNaN(num(c.value))) c.value = freq3(num(c.value));
+      if (c.name === 'responsavel') c.value = c.value.trim().toUpperCase();
     });
+    function mudouEdicao(e) {
+      var f = e.target.form; if (!f || !f.classList.contains('rp-adm-edit')) return;
+      var n = e.target.name;
+      if (n === 'tx') {
+        // escuta digitada: opções de shift da banda, o shift da legislação e a transmissão calculada
+        var tx = num(f.tx.value), leg = isNaN(tx) ? null : shiftLegal(tx);
+        f._shift.innerHTML = opcoesShift(tx, leg);
+      }
+      if (n === 'tx' || n === '_shift') {
+        var t = num(f.tx.value), d = f._shift.value;
+        if (!isNaN(t) && d !== '') f.rx.value = (Math.round((t + Number(d)) * 100000) / 100000).toFixed(4).replace(/0$/, '');
+      }
+      if (n === 'rx') { var s2 = Math.round((num(f.rx.value) - num(f.tx.value)) * 1000) / 1000; f._shift.innerHTML = opcoesShift(num(f.tx.value), isNaN(s2) ? null : s2); }
+      confereShift(f);
+    }
     corpo.addEventListener('submit', function (e) {
       var f = e.target; if (!f.classList.contains('rp-adm-edit')) return;
       e.preventDefault();

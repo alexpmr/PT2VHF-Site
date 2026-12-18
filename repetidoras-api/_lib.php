@@ -45,9 +45,11 @@ const REP_CAMPOS = array(
     'rpt1' => array('rpt1', 'rpt'), 'rpt2' => array('rpt2', 'rpt'),
     'contato' => array('contato', 'txt:120'), 'contato_obs' => array('contato_obs', 'txt:500'),
     'tipo' => array('tipo', 'tipo'),
+    // Indicativo do radioamador responsável, opcional (pedido do Alex, 17/12/2026)
+    'responsavel' => array('responsavel', 'resp'),
 );
 /** Campos com dado pessoal do responsável: só para quem entrou (Bearer), nunca em resposta pública. */
-const REP_CAMPOS_CONTATO = array('contato', 'contato_obs');
+const REP_CAMPOS_CONTATO = array('responsavel', 'contato', 'contato_obs');
 const REP_TIPOS = array('repetidora', 'hotspot');
 const REP_UFS = array('AC', 'AL', 'AM', 'AP', 'BA', 'CE', 'DF', 'ES', 'GO', 'MA', 'MG', 'MS', 'MT', 'PA', 'PB', 'PE', 'PI',
     'PR', 'RJ', 'RN', 'RO', 'RR', 'RS', 'SC', 'SE', 'SP', 'TO');
@@ -309,6 +311,10 @@ function rep_valor(string $campo, $valor): ?string {
             $c = rep_indicativo($v);
             if ($c === null) rep_erro(400, 'valor', 'Indicativo inválido.');
             return $c;
+        case 'resp':
+            $c = rep_indicativo($v);
+            if ($c === null) rep_erro(400, 'valor', 'Indicativo do responsável inválido.');
+            return $c;
         case 'freq':
             if (!is_numeric($v) || (float)$v < 26 || (float)$v > 1300) rep_erro(400, 'valor', "Frequência inválida em $campo (MHz).");
             return rtrim(rtrim(sprintf('%.5f', (float)$v), '0'), '.');
@@ -355,7 +361,7 @@ function rep_texto_curto($v, int $max): ?string {
 
 /** Repetidora no formato do repetidoras.json do app (+ num, situação, datas e remoção). */
 /**
- * $contato = false nas respostas públicas (pendentes.php sem login): contato e contato_obs não saem.
+ * $contato = false nas respostas públicas (pendentes.php sem login): responsavel, contato e contato_obs não saem.
  */
 function rep_formato(array $r, bool $contato = true): array {
     $f = static function ($v) { return $v === null ? null : (float)$v; };
@@ -381,7 +387,8 @@ function rep_formato(array $r, bool $contato = true): array {
         // Frequência fora do padrão (Alex, 17/12/2026), para os gestores triarem: {categoria, motivo} ou null
         'fora_padrao' => in_array($r['fora_padrao'] ?? null, REP_FORA_PADRAO, true)
             ? array('categoria' => $r['fora_padrao'], 'motivo' => $r['fora_padrao_motivo'] ?? null) : null,
-    ) + ($contato ? array('contato' => $r['contato'] ?? null, 'contato_obs' => $r['contato_obs'] ?? null) : array());
+    ) + ($contato ? array('responsavel' => $r['responsavel'] ?? null, 'contato' => $r['contato'] ?? null,
+        'contato_obs' => $r['contato_obs'] ?? null) : array());
 }
 
 /** Usuário do Bearer, se houver; null sem Authorization (endpoints públicos que mostram mais a quem entrou). */

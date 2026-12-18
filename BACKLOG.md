@@ -2,7 +2,7 @@
 
 ## Pendentes
 
-### BACKLOG (17/12/2026) — /repetidoras, Administração: frequência com 3 casas e shift só o que a banda permite
+### IMPLEMENTADO, AGUARDANDO MERGE (17/12/2026) — /repetidoras, Administração: frequência com 3 casas e shift só o que a banda permite
 
 - **Pedido do Alex (17/12/2026):** "Ajuste para que sempre apareça a frequência completa, com 3 casas decimais. Neste
   exemplo, ficou 147.18 e não 180. Deixe o offset do shift de acordo com a banda, por exemplo 600 em 144mhz. Permita só
