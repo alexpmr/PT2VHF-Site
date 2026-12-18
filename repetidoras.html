@@ -939,7 +939,7 @@
     var ACAO = { ajuste: 'Correção', inclusao: 'Inclusão', remocao: 'Remoção', restauracao: 'Restauração' };
     var CAMPOS = [['indicativo', 'Indicativo'], ['tx', 'Escuta (MHz)'], ['rx', 'Transmite (MHz)'], ['tom', 'Tom (Hz)'], ['tom_rx', 'Tom de escuta (Hz)'],
       ['modo', 'Modo'], ['tipo', 'Tipo'], ['cidade', 'Cidade'], ['uf', 'UF'], ['lat', 'Latitude'], ['lon', 'Longitude'], ['rpt1', 'RPT1'], ['rpt2', 'RPT2'],
-      ['potencia', 'Potência (W)'], ['altura', 'Altura (m)'], ['responsavel', 'Responsável (indicativo)'], ['contato', 'Contato'], ['obs', 'Observação']];
+      ['potencia', 'Potência (W)'], ['altura', 'Altura (m)'], ['responsavel', 'Responsável'], ['contato', 'Contato'], ['obs', 'Observação']];
     var FORA = { fora: 'Fora da faixa de repetidoras', simplex: 'Simplex', invertida: 'Escuta e transmissão invertidas', deslocamento: 'Shift fora do padrão' };
     // Shift pela subfaixa de saída das repetidoras (Ato Anatel 926/2024, tabelas XIII a XIX): pedido do Alex, 17/12/2026.
     // Escuta = saída da repetidora (tx da estação); transmite = escuta + shift.
@@ -1078,7 +1078,9 @@
             '<label>Shift<select name="_shift">' + opcoesShift(num(r.tx), isNaN(sh) ? null : sh) + '</select><small class="rp-adm-shift"></small></label>';
         }
         if (c[0] === 'rx') return '<label>' + c[1] + '<input type="text" name="rx" inputmode="decimal" value="' + esc(freq3(v)) + '"></label>';
-        if (c[0] === 'responsavel') return '<label class="largo rp-adm-resp">' + c[1] + '<input type="text" name="responsavel" maxlength="12" placeholder="Opcional, ex.: PT2AAA" value="' + esc(v) + '"></label>';
+        // Responsável: nome do titular na Anatel ou indicativo, até 200 (Alex, 18/12/2026); Fistel da Anatel só para leitura
+        if (c[0] === 'responsavel') return '<label class="largo">' + c[1] + '<input type="text" name="responsavel" maxlength="200" placeholder="Opcional: nome do titular na Anatel ou indicativo" value="' + esc(v) + '"></label>' +
+          '<label class="rp-adm-resp">Fistel (Anatel)<input type="text" readonly tabindex="-1" value="' + esc(r.fistel == null ? '' : r.fistel) + '" placeholder="Sem Fistel"></label>';
         if (c[0] === 'tom' || c[0] === 'tom_rx') {
           // lista dos tons CTCSS padrão em vez de campo livre (pedido do Alex, 17/12/2026); valor fora da lista continua visível
           var atual = v === '' ? '' : Number(v).toFixed(1), lista = TONS.indexOf(atual) < 0 && atual ? TONS.concat([atual]) : TONS;
@@ -1148,11 +1150,11 @@
     // escuta digitada: shift da legislação e transmissão calculada; shift trocado: recalcula a transmissão
     corpo.addEventListener('input', function (e) { mudouEdicao(e); });
     corpo.addEventListener('change', function (e) { if (e.target.tagName === 'SELECT') mudouEdicao(e); });
-    // ao sair do campo, frequência com 3 casas (147.180) e indicativo do responsável em maiúsculas
+    // ao sair do campo, frequência com 3 casas (147.180) e espaços extras do responsável removidos
     corpo.addEventListener('focusout', function (e) {
       var c = e.target; if (!c.form || !c.form.classList.contains('rp-adm-edit')) return;
       if ((c.name === 'tx' || c.name === 'rx') && c.value.trim() !== '' && !isNaN(num(c.value))) c.value = freq3(num(c.value));
-      if (c.name === 'responsavel') c.value = c.value.trim().toUpperCase();
+      if (c.name === 'responsavel') c.value = c.value.trim().replace(/\s+/g, ' ');
     });
     function mudouEdicao(e) {
       var f = e.target.form; if (!f || !f.classList.contains('rp-adm-edit')) return;
