@@ -157,7 +157,8 @@
     .rp-adm-paginas{display:flex;align-items:center;gap:12px}
     .rp-abas [role=tab]:focus-visible{outline:2px solid var(--accent, #f9ce79);outline-offset:2px}
     .rp-embreve{padding:32px 0}
-  </style>
+  .rp-recursos{max-width:860px;margin:0 auto;padding-left:1.2em;line-height:1.6}.rp-recursos li{margin:0 0 10px}.rp-recursos li::marker{color:#f9ce79}
+</style>
 </head>
 <body class="speed-page repetidoras-page" data-own-title>
   <a class="skip" href="#conteudo">Pular para o conteúdo</a>
@@ -315,25 +316,20 @@
           </div>
           <div class="rp-bloco" id="recursos" aria-labelledby="features-title">
               <div class="section-head"><h2 id="features-title">Recursos</h2></div>
-              <div class="rp-features">
-                <div class="rp-card rp-freq" aria-label="Exemplo ilustrativo de repetidora">
-                  <div class="call">PY2XXX</div>
-                  <div class="f">147,300 <span>MHz</span></div>
-                  <p>Shift +600 kHz · 2 m<br>12,4 km · rumo NE · ilustrativo</p>
-                </div>
-                <article class="rp-card"><h3>Mais perto de você</h3><p>Lista das repetidoras ordenada pela distância até a sua posição, com o rumo (N, NE, L…) para apontar a antena.</p></article>
-                <article class="rp-card"><h3>Busca e filtros</h3><p>Procure por indicativo, cidade ou frequência (147.3 ou 439,1) e filtre por banda, de 10 m a 23 cm, modo (FM, D-STAR, DMR, C4FM), situação, estado, raio de 10 a 500 km e ligação via satélite. Sem filtro, mostra todas.</p></article>
-                <article class="rp-card"><h3>Tudo para programar o rádio</h3><p>Frequência de escuta e de transmissão, shift, potência, altura da antena, altitude, coordenadas e locator. Copie a frequência com um toque.</p></article>
-                <article class="rp-card"><h3>Mapa</h3><p>As repetidoras do filtro atual e a sua posição no mapa do OpenStreetMap. Abra qualquer uma no seu app de mapas ou compartilhe.</p></article>
-                <article class="rp-card"><h3>Base colaborativa do Brasil inteiro</h3><p>Mais de 1.300 repetidoras da Anatel, da LABRE-DF e do dstar.com.br, de todos os estados. O app baixa a base no primeiro uso e sincroniza sozinho: depois, a lista e a busca funcionam sem internet.</p></article>
-                <article class="rp-card"><h3>Está no ar?</h3><p>Marque se a repetidora está no ar ou fora do ar, com uma observação. A aferição chega a todos os apps em minutos, e as fora do ar aparecem esmaecidas.</p></article>
-                <article class="rp-card"><h3>Correções e repetidoras novas</h3><p>Sugira a frequência, o tom ou o modo certos, ou inclua uma repetidora que falta. Subtom e "no ar ou fora do ar" valem na hora; o resto passa pelos gestores da base e fica no histórico, com o indicativo de quem fez.</p></article>
-                <article class="rp-card"><h3>Selo de confiança e licença</h3><p>Cada repetidora mostra um selo com as aferições recentes e avisa quando a licença está vencida na Anatel. As licenciadas na última semana aparecem como "Nova".</p></article>
-                <article class="rp-card"><h3>Consulta de indicativos</h3><p>Procure um indicativo e veja o nome, a cidade, a classe e a validade da licença, com os dados abertos da Anatel.</p></article>
-                <article class="rp-card"><h3>Bússola e rumo</h3><p>Setas na lista e uma bússola no detalhe apontam para a repetidora, pelo GPS em movimento ou pela bússola do celular parado.</p></article>
-                <article class="rp-card"><h3>Para quem não é radioamador</h3><p>Escolha "Não sou radioamador" e use o app só com o e-mail, para consultar a base. Aferir e sugerir ficam com os radioamadores licenciados.</p></article>
-                <article class="rp-card"><h3>Sempre atualizado</h3><p>O app avisa quando sai versão nova no Google Play, com um botão que abre a loja.</p></article>
-              </div>
+              <ul class="rp-recursos">
+                <li><strong>Mais perto de você:</strong> Lista das repetidoras ordenada pela distância até a sua posição, com o rumo (N, NE, L…) para apontar a antena.</li>
+                <li><strong>Busca e filtros:</strong> Procure por indicativo, cidade ou frequência (147.3 ou 439,1) e filtre por banda, de 10 m a 23 cm, modo (FM, D-STAR, DMR, C4FM, APRS), tipo (repetidora ou hotspot), situação, estado, raio de 10 a 500 km e ligação via satélite. Sem filtro, mostra todas.</li>
+                <li><strong>Tudo para programar o rádio:</strong> Frequência de escuta e de transmissão, shift, potência, altura da antena, altitude, coordenadas e locator. Copie a frequência com um toque.</li>
+                <li><strong>Mapa:</strong> As repetidoras do filtro atual e a sua posição no mapa do OpenStreetMap. Abra qualquer uma no seu app de mapas ou compartilhe.</li>
+                <li><strong>Base colaborativa do Brasil inteiro:</strong> Mais de 1.300 repetidoras da Anatel, da LABRE-DF e do dstar.com.br, de todos os estados. O app baixa a base no primeiro uso e sincroniza sozinho: depois, a lista e a busca funcionam sem internet.</li>
+                <li><strong>Está no ar?</strong> Marque se a repetidora está no ar ou fora do ar, com uma observação. A aferição chega a todos os apps em minutos, e as fora do ar aparecem esmaecidas.</li>
+                <li><strong>Correções e repetidoras novas:</strong> Sugira a frequência, o tom ou o modo certos, ou inclua uma repetidora que falta. Subtom e "no ar ou fora do ar" valem na hora; o resto passa pelos gestores da base e fica no histórico, com o indicativo de quem fez.</li>
+                <li><strong>Selo de confiança e licença:</strong> Cada repetidora mostra um selo com as aferições recentes e avisa quando a licença está vencida na Anatel. As licenciadas na última semana aparecem como "Nova".</li>
+                <li><strong>Consulta de indicativos:</strong> Procure um indicativo e veja o nome, a cidade, a classe e a validade da licença, com os dados abertos da Anatel.</li>
+                <li><strong>Bússola e rumo:</strong> Setas na lista e uma bússola no detalhe apontam para a repetidora, pelo GPS em movimento ou pela bússola do celular parado.</li>
+                <li><strong>Para quem não é radioamador:</strong> Escolha "Não sou radioamador" e use o app só com o e-mail, para consultar a base. Aferir e sugerir ficam com os radioamadores licenciados.</li>
+                <li><strong>Sempre atualizado:</strong> O app avisa quando sai versão nova no Google Play, com um botão que abre a loja.</li>
+              </ul>
               <p class="rp-credit">Dados das repetidoras: Anatel (dados abertos), LABRE-DF e dstar.com.br, com complementos e aferições de colegas radioamadores. Veja tudo o que mudou no <a href="#changelog">registro de alterações</a>. Mapa: © OpenStreetMap contributors.</p>
           </div>
           <div class="rp-bloco" id="telas" aria-labelledby="shots-title">
