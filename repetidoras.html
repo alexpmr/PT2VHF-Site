@@ -137,6 +137,7 @@
     .rp-adm-aviso{border-left:3px solid #f9ce79;padding:6px 10px;font-weight:400}
     .rp-adm-shift{font-weight:400;color:var(--muted)}
     .rp-adm-shift.alarme{color:#ff8a80;font-weight:600}
+    .rp-adm-resp input{max-width:220px}
     .rp-adm-edit{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;padding:12px 0}
     .rp-adm-edit label{display:flex;flex-direction:column;gap:4px;font-size:.8rem;font-weight:600}
     .rp-adm-edit .largo{grid-column:1/-1}
@@ -1077,7 +1078,7 @@
             '<label>Shift<select name="_shift">' + opcoesShift(num(r.tx), isNaN(sh) ? null : sh) + '</select><small class="rp-adm-shift"></small></label>';
         }
         if (c[0] === 'rx') return '<label>' + c[1] + '<input type="text" name="rx" inputmode="decimal" value="' + esc(freq3(v)) + '"></label>';
-        if (c[0] === 'responsavel') return '<label>' + c[1] + '<input type="text" name="responsavel" maxlength="12" placeholder="Opcional, ex.: PT2AAA" value="' + esc(v) + '"></label>';
+        if (c[0] === 'responsavel') return '<label class="largo rp-adm-resp">' + c[1] + '<input type="text" name="responsavel" maxlength="12" placeholder="Opcional, ex.: PT2AAA" value="' + esc(v) + '"></label>';
         if (c[0] === 'tom' || c[0] === 'tom_rx') {
           // lista dos tons CTCSS padrão em vez de campo livre (pedido do Alex, 17/12/2026); valor fora da lista continua visível
           var atual = v === '' ? '' : Number(v).toFixed(1), lista = TONS.indexOf(atual) < 0 && atual ? TONS.concat([atual]) : TONS;
