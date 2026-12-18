@@ -121,6 +121,9 @@
     .rp-abas [role=tab]{background:none;border:0;border-bottom:3px solid transparent;color:var(--muted);font:inherit;font-weight:600;padding:10px 16px;cursor:pointer;margin-bottom:-1px}
     .rp-abas [role=tab]:hover{color:inherit}
     .rp-abas [role=tab][aria-selected=true]{color:inherit;border-bottom-color:var(--accent, #f9ce79)}
+    /* Vídeo de divulgação (YouTube sem cookies, como em /android). */
+    .app-video-frame{position:relative;width:100%;max-width:960px;aspect-ratio:16/9;margin:0 auto;border-radius:14px;overflow:hidden;border:1px solid var(--border);background:#000}
+    .app-video-frame iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
     .rp-bloco + .rp-bloco,#numeros + .rp-bloco{margin-top:64px}
     .rp-num small{font-size:.6em;color:var(--muted);font-weight:500}.rp-barras .val small{font-size:.8em;color:var(--muted)}
     .btn-ghost-dark{color:var(--text);border-color:var(--border);background:transparent}.btn-ghost-dark:hover{background:var(--bg-alt)}
@@ -294,6 +297,18 @@
           <button type="button" role="tab" id="aba-relatorios" aria-controls="painel-relatorios" aria-selected="false" tabindex="-1">Relatórios e exportação para rádios</button>
         </div>
         <div role="tabpanel" id="painel-recursos" aria-labelledby="aba-recursos" tabindex="0">
+          <div class="rp-bloco" id="video" aria-labelledby="video-title">
+              <div class="section-head">
+                <h2 id="video-title">Conheça o PT2VHF Repetidoras</h2>
+                <p>Vídeo de divulgação do app.</p>
+              </div>
+              <div class="app-video-frame">
+                <iframe src="https://www.youtube-nocookie.com/embed/-kgCvDJGcKA?rel=0" title="Vídeo de divulgação do PT2VHF Repetidoras"
+                        loading="lazy" referrerpolicy="strict-origin-when-cross-origin"
+                        allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+              </div>
+              <p style="text-align:center;margin-top:10px"><a href="https://www.youtube.com/watch?v=-kgCvDJGcKA" target="_blank" rel="noopener">Assistir no YouTube</a></p>
+          </div>
           <div class="rp-bloco" id="recursos" aria-labelledby="features-title">
               <div class="section-head"><h2 id="features-title">Recursos</h2></div>
               <div class="rp-features">
