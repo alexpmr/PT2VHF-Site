@@ -36,4 +36,5 @@ if ($res === 'no_ar') {
 $db->prepare('UPDATE repetidoras SET atualizado_em = NOW(3) WHERE id = ?')->execute(array($num));
 $r = rep_buscar($num);
 $db->commit();
+rep_avisar_afericao($r, $u, $res, $tom, rep_texto_curto($in['comentario'] ?? null, 300)); // agradecimento com a ficha (Alex, 18/12)
 rep_resposta(200, array('ok' => true, 'repetidora' => rep_formato($r)));

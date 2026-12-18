@@ -185,6 +185,11 @@ O que está pendente não aparece para os outros usuários (pedido do Alex, 17/1
 pendente já ficava `removida` até a aprovação. Cada sugestão ou inclusão que fica pendente manda um e-mail
 (`rep_avisar_gestores()`) a cada gestor com e-mail cadastrado, menos ao autor. O e-mail diz o que foi pedido e traz o
 link da aba Administração. No `admin_lista.php`, `pendentes=1` também mostra as inclusões pendentes.
+Quem colabora recebe na hora um e-mail de agradecimento com a ficha completa da repetidora (`rep_ficha()`, sem o
+contato do responsável), pedido do Alex de 18/12/2026: "recebemos sua sugestão" (`rep_avisar_recebida()`, em
+`sugerir.php` e `incluir.php`; diz se espera o crivo ou se já vale, como o subtom) e "aferição registrada"
+(`rep_avisar_afericao()`, em `verificar.php`, no ar ou desligada). O e-mail do resultado do crivo também traz a ficha.
+Gestores, visitantes e contas TEST* não recebem esses avisos.
 
 Quando um gestor aceita ou rejeita em `confirmar.php` a sugestão ou inclusão de outro radioamador, o autor recebe
 um e-mail com o que pediu, o resultado e quem decidiu (`rep_avisar_autor()`, pedido do Alex de 17/12/2026). Visitantes

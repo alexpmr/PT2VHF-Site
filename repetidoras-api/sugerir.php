@@ -46,4 +46,5 @@ if (rep_moderador($u) || ($acao === 'ajuste' && in_array($campo, REP_CAMPOS_NA_H
 $r = rep_buscar($num);
 $db->commit();
 if ($h['situacao'] === 'pendente') rep_avisar_gestores($h, $r);
+rep_avisar_recebida($h, $r); // "recebemos sua sugestão" ao autor, pendente ou já aplicada (Alex, 18/12)
 rep_resposta(200, array('historico' => rep_historico_formato($h), 'repetidora' => rep_formato($r)));
