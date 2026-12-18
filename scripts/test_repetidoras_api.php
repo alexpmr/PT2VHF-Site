@@ -49,6 +49,17 @@ function ultimo_codigo(string $box): string {
     check(preg_match('/^\s+(\d{6})\s*$/m', $body, $m) === 1, 'Código no e-mail');
     return $m[1];
 }
+/** Corpo do e-mail mais novo cujo assunto contém $trecho ('' se não houver). */
+function email_com_assunto(string $box, string $trecho): string {
+    $fs = glob($box . '/*.eml') ?: array();
+    rsort($fs);
+    foreach ($fs as $f) {
+        $raw = (string)file_get_contents($f);
+        $assunto = (string)(iconv_mime_decode_headers($raw, ICONV_MIME_DECODE_CONTINUE_ON_ERROR, 'UTF-8')['Subject'] ?? '');
+        if (strpos($assunto, $trecho) !== false) return quoted_printable_decode($raw);
+    }
+    return '';
+}
 function entrar(string $call, string $email): string {
     global $box;
     [$s, $r] = api('POST', 'pedir_codigo.php', array('indicativo' => $call, 'email' => $email));
@@ -123,6 +134,8 @@ try {
     check($s === 401, 'Sem token: 401');
     [$s, $r] = api('POST', 'verificar.php', array('num' => $rep['num'], 'resultado' => 'no_ar', 'tom_usado' => '88,5'), $tA);
     check($s === 200 && $r['repetidora']['situacao'] === 'no_ar' && $r['repetidora']['verificada_em'] !== null, 'Verificação: ' . json_encode($r));
+    $m = email_com_assunto($box, 'aferição registrada');
+    check(strpos($m, 'NO AR') !== false && strpos($m, 'com subtom 88,5 Hz') !== false && strpos($m, 'Subtom: ') !== false, 'Quem aferiu recebe o agradecimento com a ficha');
     [$s, $r] = api('POST', 'verificar.php', array('num' => $rep['num'], 'resultado' => 'fora_do_ar'), $tA);
     check($s === 429, 'Relato repetido em 10 min');
     usleep(5000);
@@ -136,12 +149,8 @@ try {
     [$s, $r] = api('POST', 'sugerir.php', array('num' => $rep['num'], 'campo' => 'dcs', 'valor' => '023'), $tA);
     check($s === 200 && $r['historico']['situacao'] === 'pendente', 'Sugestão pendente: ' . json_encode($r));
     $hid = $r['historico']['historico_id'];
-    $recebida = false;
-    foreach (glob($box . '/*.eml') ?: array() as $f) {
-        $assunto = (string)(iconv_mime_decode_headers((string)file_get_contents($f), ICONV_MIME_DECODE_CONTINUE_ON_ERROR, 'UTF-8')['Subject'] ?? '');
-        if (strpos($assunto, 'recebemos sua sugestão') !== false) $recebida = true;
-    }
-    check($recebida, 'Autor recebe "recebemos sua sugestão"');
+    $m = email_com_assunto($box, 'recebemos sua sugestão');
+    check($m !== '' && strpos($m, 'Indicativo: ' . $rep['indicativo']) !== false && strpos($m, 'Cidade: ') !== false, 'Autor recebe "recebemos sua sugestão" com a ficha');
     [$s, $r] = api('POST', 'sugerir.php', array('num' => $rep['num'], 'campo' => 'dcs', 'valor' => '023'), $tB);
     check($s === 409 && $r['erro'] === 'pendente', 'Sugestão igual pendente não duplica');
     // pendente só aparece para os gestores e para quem sugeriu (Alex, 17/12)

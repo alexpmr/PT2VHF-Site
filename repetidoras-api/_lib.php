@@ -622,27 +622,93 @@ function rep_sugestao_texto(array $h, array $r): string {
 }
 
 /**
- * E-mail a quem enviou uma sugestão ou inclusão que ficou pendente (pedido do Alex, 18/12/2026): confirma que foi
- * registrada e que vai receber o resultado quando um gestor decidir. Mesmas exceções do rep_avisar_autor (visitante,
- * TEST*, sem e-mail) e nada ao próprio gestor (a dele vale na hora). Chamar depois do commit; falha só vai ao log.
+ * Ficha da repetidora para os e-mails a quem colaborou (pedido do Alex, 18/12/2026: "todas as informações da
+ * repetidora, para ele se lembrar"). Sem o contato do responsável (dado pessoal) e sem a marcação dos gestores.
  */
-function rep_avisar_recebida(array $h, array $r): void {
-    if (($h['situacao'] ?? '') !== 'pendente') return;
-    $autor = (string)($h['indicativo'] ?? '');
-    if ($autor === '' || preg_match('~^(TEST[0-9]*|VIS-.*)$~iD', $autor)) return;
+function rep_ficha(array $r): string {
+    $mhz = static function ($v): string { return number_format((float)$v, 3, ',', '') . ' MHz'; };
+    $num = static function ($v, string $u): ?string { return $v === null || $v === '' ? null : rtrim(rtrim(number_format((float)$v, 1, ',', ''), '0'), ',') . $u; };
+    $sit = array('no_ar' => 'confirmada no ar', 'fora_do_ar' => 'confirmada desligada', 'desconhecida' => 'não verificada', 'desativada' => 'inativa');
+    $shift = (float)$r['rx_estacao'] - (float)$r['tx_estacao'];
+    $l = array(
+        'Indicativo' => $r['indicativo'],
+        'Tipo' => ($r['tipo'] ?? '') === 'hotspot' ? 'hotspot' : 'repetidora',
+        'Escuta (o rádio recebe)' => $mhz($r['tx_estacao']),
+        'Transmite (o rádio transmite)' => $mhz($r['rx_estacao']),
+        'Shift' => abs($shift) < 0.0005 ? 'simplex' : ($shift > 0 ? '+' : '-') . number_format(abs($shift), 3, ',', '') . ' MHz',
+        'Modo' => ($r['modo'] ?? '') !== '' ? $r['modo'] : 'FM',
+        'Subtom' => $r['tom_tx'] !== null ? number_format((float)$r['tom_tx'], 1, ',', '') . ' Hz' : 'não',
+        'Subtom RX' => ($r['tom_rx'] ?? null) !== null ? number_format((float)$r['tom_rx'], 1, ',', '') . ' Hz' : null,
+        'DCS' => ($r['dcs'] ?? '') !== '' ? $r['dcs'] : null,
+        'RPT1' => ($r['rpt1'] ?? '') !== '' ? $r['rpt1'] : null,
+        'RPT2' => ($r['rpt2'] ?? '') !== '' ? $r['rpt2'] : null,
+        'Cidade' => $r['cidade'] . '/' . $r['uf'],
+        'Endereço' => ($r['endereco'] ?? '') !== '' ? $r['endereco'] . ' (© OpenStreetMap)' : null,
+        'Posição' => number_format((float)$r['lat'], 5, '.', '') . ', ' . number_format((float)$r['lon'], 5, '.', ''),
+        'Potência' => $num($r['potencia_w'] ?? null, ' W'),
+        'Altura da antena' => $num($r['altura_m'] ?? null, ' m'),
+        'Altitude' => $num($r['altitude_m'] ?? null, ' m'),
+        'Satélite' => (int)($r['satelite'] ?? 0) === 1 ? 'sim' : null,
+        'Situação' => $sit[$r['situacao']] ?? $r['situacao'],
+        'Validade da licença (Anatel)' => ($r['licenca_validade'] ?? '') !== '' ? implode('/', array_reverse(explode('-', (string)$r['licenca_validade']))) : null,
+        'Observação' => ($r['observacao'] ?? '') !== '' ? $r['observacao'] : null,
+    );
+    $t = '';
+    foreach ($l as $k => $v) if ($v !== null) $t .= "  $k: $v\n";
+    return $t . '  Na base: https://www.pt2vhf.com/repetidoras (nº ' . (int)$r['id'] . ")\n";
+}
+
+/**
+ * E-mail de quem colaborou (pedido do Alex, 18/12/2026), para os avisos de "recebemos": null para conta TEST*,
+ * visitante, gestor (o que ele faz vale na hora e ele mesmo tria) e quem não tem e-mail válido.
+ */
+function rep_email_colaborador(string $indicativo): ?string {
+    if ($indicativo === '' || preg_match('~^(TEST[0-9]*|VIS-.*)$~iD', $indicativo)) return null;
     $st = rep_db()->prepare('SELECT email, papel FROM usuarios WHERE indicativo = ?');
-    $st->execute(array($autor));
+    $st->execute(array($indicativo));
     $a = $st->fetch();
     if (!$a || in_array($a['papel'] ?? '', array('visitante', 'moderador', 'admin'), true)
-        || !filter_var((string)$a['email'], FILTER_VALIDATE_EMAIL)) return;
-    $corpo = "Olá, $autor,\n\nRecebemos a sua sugestão pelo app PT2VHF Repetidoras e ela foi registrada:\n\n"
+        || !filter_var((string)$a['email'], FILTER_VALIDATE_EMAIL)) return null;
+    return (string)$a['email'];
+}
+
+/**
+ * E-mail a quem enviou uma sugestão ou inclusão (pedido do Alex, 18/12/2026): confirma que foi registrada, agradece
+ * e traz a ficha da repetidora. Pendente: avisa que vai receber o resultado do crivo; aplicada na hora (subtom):
+ * avisa que já vale. Chamar depois do commit; falha só vai ao log.
+ */
+function rep_avisar_recebida(array $h, array $r): void {
+    $autor = (string)($h['indicativo'] ?? '');
+    $email = rep_email_colaborador($autor);
+    if ($email === null) return;
+    $pend = ($h['situacao'] ?? '') === 'pendente';
+    $corpo = "Olá, $autor,\n\nRecebemos a sua sugestão pelo app PT2VHF Repetidoras e ela foi registrada com sucesso:\n\n"
         . ucfirst(rep_sugestao_texto($h, $r)) . ".\n"
         . (($h['comentario'] ?? '') !== '' ? "\nO seu comentário: " . $h['comentario'] . "\n" : '')
-        . "\nUm gestor da base vai conferir. Você recebe outro e-mail quando ela for aceita ou rejeitada.\n"
-        . "\nObrigado por colaborar!\n\n73,\nPT2VHF\nhttps://www.pt2vhf.com/repetidoras\n";
+        . ($pend ? "\nUm gestor da base vai conferir. Você recebe outro e-mail quando ela for aceita ou rejeitada.\n"
+                 : "\nA mudança já vale para todos e chega aos apps na próxima sincronização.\n")
+        . "\nA repetidora" . ($pend ? ' (como está hoje na base)' : '') . ":\n" . rep_ficha($r)
+        . "\nObrigado pela informação!\n\n73,\nPT2VHF\n";
     $err = null;
-    if (!pt2vhf_send_mail((string)$a['email'], 'PT2VHF Repetidoras: recebemos sua sugestão', $corpo, '', '', $err)) {
+    if (!pt2vhf_send_mail($email, 'PT2VHF Repetidoras: recebemos sua sugestão', $corpo, '', '', $err)) {
         error_log('repetidoras api: aviso de recebida: ' . (string)$err);
+    }
+}
+
+/** E-mail a quem aferiu (no ar ou desligada), agradecendo e com a ficha da repetidora (pedido do Alex, 18/12/2026). */
+function rep_avisar_afericao(array $r, array $u, string $resultado, $tom, ?string $comentario): void {
+    $email = rep_email_colaborador((string)$u['indicativo']);
+    if ($email === null) return;
+    $corpo = "Olá, " . $u['indicativo'] . ",\n\nA sua aferição pelo app PT2VHF Repetidoras foi registrada com sucesso: "
+        . ($resultado === 'no_ar' ? 'repetidora NO AR' : 'repetidora DESLIGADA')
+        . ($tom !== null ? ', com subtom ' . number_format((float)$tom, 1, ',', '') . ' Hz' : '') . ".\n"
+        . ($comentario !== null && $comentario !== '' ? "\nO seu comentário: $comentario\n" : '')
+        . "\nEla já vale para todos e chega aos apps na próxima sincronização.\n\nA repetidora:\n" . rep_ficha($r)
+        . "\nObrigado pela informação!\n\n73,\nPT2VHF\n";
+    $err = null;
+    if (!pt2vhf_send_mail($email, 'PT2VHF Repetidoras: aferição registrada (' . $r['indicativo'] . ' '
+        . number_format((float)$r['tx_estacao'], 3, ',', '') . ')', $corpo, '', '', $err)) {
+        error_log('repetidoras api: aviso de aferição: ' . (string)$err);
     }
 }
 
@@ -665,7 +731,8 @@ function rep_avisar_autor(array $h, array $r, array $gestor): void {
         . (($h['comentario'] ?? '') !== '' ? "\nO seu comentário: " . $h['comentario'] . "\n" : '')
         . ($aceita ? "\nA mudança já vale para todos e chega aos apps na próxima sincronização.\n"
                    : "\nNada mudou na base. Se tiver mais informações, pode sugerir de novo pelo app.\n")
-        . "\nObrigado por colaborar!\n\n73,\nPT2VHF\nhttps://www.pt2vhf.com/repetidoras\n";
+        . "\nA repetidora:\n" . rep_ficha($r)
+        . "\nObrigado por colaborar!\n\n73,\nPT2VHF\n";
     $err = null;
     if (!pt2vhf_send_mail((string)$a['email'], 'PT2VHF Repetidoras: sua sugestão foi ' . ($aceita ? 'aceita' : 'rejeitada'), $corpo, '', '', $err)) {
         error_log('repetidoras api: aviso ao autor: ' . (string)$err);
