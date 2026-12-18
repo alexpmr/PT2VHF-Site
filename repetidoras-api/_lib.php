@@ -608,6 +608,44 @@ function rep_historico_formato(array $h): array {
     );
 }
 
+/** Frase da sugestão para os e-mails ao autor ("a correção da repetidora ...", "a inclusão da repetidora ..."). */
+function rep_sugestao_texto(array $h, array $r): string {
+    $mhz = static function ($v): string { return number_format((float)$v, 3, ',', ''); };
+    $rep = $r['indicativo'] . ' ' . $mhz($r['tx_estacao']) . ' MHz (' . $r['cidade'] . '/' . $r['uf'] . ')';
+    if ($h['acao'] === 'inclusao') $o = "a inclusão da repetidora $rep";
+    elseif ($h['acao'] === 'remocao') $o = "a remoção da repetidora $rep";
+    elseif ($h['acao'] === 'restauracao') $o = "a restauração da repetidora $rep";
+    elseif (in_array($h['campo'], REP_CAMPOS_CONTATO, true)) $o = "a correção do contato do responsável da repetidora $rep";
+    else $o = "a correção da repetidora $rep: " . $h['campo'] . ' de "' . ($h['valor_antigo'] ?? '(vazio)') . '" para "'
+        . ($h['valor_novo'] ?? '(vazio)') . '"';
+    return $o;
+}
+
+/**
+ * E-mail a quem enviou uma sugestão ou inclusão que ficou pendente (pedido do Alex, 18/12/2026): confirma que foi
+ * registrada e que vai receber o resultado quando um gestor decidir. Mesmas exceções do rep_avisar_autor (visitante,
+ * TEST*, sem e-mail) e nada ao próprio gestor (a dele vale na hora). Chamar depois do commit; falha só vai ao log.
+ */
+function rep_avisar_recebida(array $h, array $r): void {
+    if (($h['situacao'] ?? '') !== 'pendente') return;
+    $autor = (string)($h['indicativo'] ?? '');
+    if ($autor === '' || preg_match('~^(TEST[0-9]*|VIS-.*)$~iD', $autor)) return;
+    $st = rep_db()->prepare('SELECT email, papel FROM usuarios WHERE indicativo = ?');
+    $st->execute(array($autor));
+    $a = $st->fetch();
+    if (!$a || in_array($a['papel'] ?? '', array('visitante', 'moderador', 'admin'), true)
+        || !filter_var((string)$a['email'], FILTER_VALIDATE_EMAIL)) return;
+    $corpo = "Olá, $autor,\n\nRecebemos a sua sugestão pelo app PT2VHF Repetidoras e ela foi registrada:\n\n"
+        . ucfirst(rep_sugestao_texto($h, $r)) . ".\n"
+        . (($h['comentario'] ?? '') !== '' ? "\nO seu comentário: " . $h['comentario'] . "\n" : '')
+        . "\nUm gestor da base vai conferir. Você recebe outro e-mail quando ela for aceita ou rejeitada.\n"
+        . "\nObrigado por colaborar!\n\n73,\nPT2VHF\nhttps://www.pt2vhf.com/repetidoras\n";
+    $err = null;
+    if (!pt2vhf_send_mail((string)$a['email'], 'PT2VHF Repetidoras: recebemos sua sugestão', $corpo, '', '', $err)) {
+        error_log('repetidoras api: aviso de recebida: ' . (string)$err);
+    }
+}
+
 /**
  * E-mail a quem sugeriu com o resultado do crivo (pedido do Alex, 17/12/2026): quando um gestor (moderador ou admin)
  * aceita ou rejeita a sugestão ou inclusão de outro radioamador. Nada a visitante, conta TEST* ou sem e-mail.
@@ -620,14 +658,7 @@ function rep_avisar_autor(array $h, array $r, array $gestor): void {
     $st->execute(array($autor));
     $a = $st->fetch();
     if (!$a || ($a['papel'] ?? '') === 'visitante' || !filter_var((string)$a['email'], FILTER_VALIDATE_EMAIL)) return;
-    $mhz = static function ($v): string { return number_format((float)$v, 3, ',', ''); };
-    $rep = $r['indicativo'] . ' ' . $mhz($r['tx_estacao']) . ' MHz (' . $r['cidade'] . '/' . $r['uf'] . ')';
-    if ($h['acao'] === 'inclusao') $o = "a inclusão da repetidora $rep";
-    elseif ($h['acao'] === 'remocao') $o = "a remoção da repetidora $rep";
-    elseif ($h['acao'] === 'restauracao') $o = "a restauração da repetidora $rep";
-    elseif (in_array($h['campo'], REP_CAMPOS_CONTATO, true)) $o = "a correção do contato do responsável da repetidora $rep";
-    else $o = "a correção da repetidora $rep: " . $h['campo'] . ' de "' . ($h['valor_antigo'] ?? '(vazio)') . '" para "'
-        . ($h['valor_novo'] ?? '(vazio)') . '"';
+    $o = rep_sugestao_texto($h, $r);
     $aceita = $h['situacao'] === 'aplicada';
     $corpo = "Olá, $autor,\n\nA sua sugestão pelo app PT2VHF Repetidoras foi " . ($aceita ? 'ACEITA' : 'REJEITADA')
         . ' por ' . $gestor['indicativo'] . ", gestor da base:\n\n" . ucfirst($o) . ".\n"

@@ -185,6 +185,8 @@ O que está pendente não aparece para os outros usuários (pedido do Alex, 17/1
 pendente já ficava `removida` até a aprovação. Cada sugestão ou inclusão que fica pendente manda um e-mail
 (`rep_avisar_gestores()`) a cada gestor com e-mail cadastrado, menos ao autor. O e-mail diz o que foi pedido e traz o
 link da aba Administração. No `admin_lista.php`, `pendentes=1` também mostra as inclusões pendentes.
+O autor também recebe na hora um e-mail "recebemos sua sugestão" (`rep_avisar_recebida()`, pedido do Alex de
+18/12/2026), com o que pediu e o aviso de que vai receber o resultado. Gestores, visitantes e contas TEST* não recebem.
 
 Quando um gestor aceita ou rejeita em `confirmar.php` a sugestão ou inclusão de outro radioamador, o autor recebe
 um e-mail com o que pediu, o resultado e quem decidiu (`rep_avisar_autor()`, pedido do Alex de 17/12/2026). Visitantes

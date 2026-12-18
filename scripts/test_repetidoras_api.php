@@ -136,6 +136,12 @@ try {
     [$s, $r] = api('POST', 'sugerir.php', array('num' => $rep['num'], 'campo' => 'dcs', 'valor' => '023'), $tA);
     check($s === 200 && $r['historico']['situacao'] === 'pendente', 'Sugestão pendente: ' . json_encode($r));
     $hid = $r['historico']['historico_id'];
+    $recebida = false;
+    foreach (glob($box . '/*.eml') ?: array() as $f) {
+        $assunto = (string)(iconv_mime_decode_headers((string)file_get_contents($f), ICONV_MIME_DECODE_CONTINUE_ON_ERROR, 'UTF-8')['Subject'] ?? '');
+        if (strpos($assunto, 'recebemos sua sugestão') !== false) $recebida = true;
+    }
+    check($recebida, 'Autor recebe "recebemos sua sugestão"');
     [$s, $r] = api('POST', 'sugerir.php', array('num' => $rep['num'], 'campo' => 'dcs', 'valor' => '023'), $tB);
     check($s === 409 && $r['erro'] === 'pendente', 'Sugestão igual pendente não duplica');
     // pendente só aparece para os gestores e para quem sugeriu (Alex, 17/12)
