@@ -458,7 +458,9 @@
     frame.focus();
   });
 
-  function meshChangelog(p) {
+  // Na página única o histórico sai só no bloco "Novidades" (inBlock), nunca dentro da seção da plataforma.
+  function meshChangelog(p, inBlock) {
+    if (HUB && !inBlock) return "";
     if (!Array.isArray(p.changelog) || !p.changelog.length) return "";
     var rows=p.changelog.slice(0,5).map(function (entry) {
       if (!entry || !/^\d+\.\d+(?:\.\d+)?$/.test(String(entry.version || ""))) return "";
@@ -773,7 +775,7 @@
           codeSigningPolicy(p) +
           "</div>" +
           (p.id === "qsl" ? screenshotGallery(p) : "") +
-          (HUB ? "" : meshChangelog(p)) +
+          meshChangelog(p) +
           "</div>" +
           "</section>"
         );
@@ -787,7 +789,7 @@
       Array.prototype.forEach.call(document.querySelectorAll("[data-hub-" + kind + "]"), function (el) {
         var id = el.getAttribute("data-hub-" + kind);
         var p = products.filter(function (item) { return item.id === id; })[0];
-        el.innerHTML = p ? kinds[kind](p)
+        el.innerHTML = p ? kinds[kind](p, true)
           .replace(/<h3[^>]*>[\s\S]*?<\/h3>/, "")
           .replace(/ (id|aria-labelledby)="[^"]*"/g, "") : "";
       });
