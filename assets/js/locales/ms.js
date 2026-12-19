@@ -292,7 +292,6 @@ window.PT2VHF_I18N["ms"] = {
         "TNC KISS melalui Bluetooth LE (Mobilinkd TNC4, PicoAPRS, penjejak LoRa APRS) dan, dalam mod audio, PTT melalui RTS/DTR atau CAT (Kenwood, Yaesu, Icom CI-V) melalui penyesuai USB-siri",
         "Helaian stesen menunjukkan radio/aplikasi yang digunakan (jadual aprs-deviceid), status Mic-E, PHG, frekuensi yang diumumkan dan laluan; stesen Mic-E muncul pada peta",
         "E-mel dan laman web dalam komen menjadi pautan; bunyi untuk pengakuan mesej dan untuk paket saya yang diulang oleh digipeater",
-        "Android Auto: stesen berdekatan, Beacon sekarang dan mesej terakhir pada paparan kereta (mod pembangun Android Auto untuk APK di luar Play Store)",
         "Tetingkap \"SSID mana yang patut digunakan?\" dengan cadangan WB4APR, tab Perihal dan butang Simpan yang sentiasa kelihatan dalam Tetapan",
         "Mesej keluar tanpa aksen secara lalai, untuk radio dan klien yang hanya memaparkan ASCII",
         "APRS-IS dengan senarai pelayan (lalai soam.aprs2.net) atau pelayan anda sendiri, passcode automatik dan penapis boleh disunting (lalai r/4000)",

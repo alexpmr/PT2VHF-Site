@@ -292,7 +292,6 @@ window.PT2VHF_I18N["de"] = {
         "KISS-TNC über Bluetooth LE (Mobilinkd TNC4, PicoAPRS, LoRa-APRS-Tracker) und im Audiomodus PTT über RTS/DTR oder CAT (Kenwood, Yaesu, Icom CI-V) per USB-Seriell-Adapter",
         "Stationsansicht zeigt Funkgerät/App (aprs-deviceid-Tabelle), Mic-E-Status, PHG, angekündigte Frequenz und Pfad; Mic-E-Stationen erscheinen auf der Karte",
         "E-Mails und Websites im Kommentar werden zu Links; Töne für Nachrichtenbestätigung (ack) und für mein vom Digipeater wiederholtes Paket",
-        "Android Auto: Stationen in der Nähe, Bake jetzt und letzte Nachricht auf dem Autodisplay (Entwicklermodus von Android Auto für APKs außerhalb des Play Store)",
         "Fenster „Welche SSID?“ mit den Empfehlungen von WB4APR, Reiter „Über“ und immer sichtbare Speichern-Schaltfläche in den Einstellungen",
         "Gesendete Nachrichten standardmäßig ohne Akzente, für Funkgeräte und Clients, die nur ASCII anzeigen",
         "APRS-IS mit Serverliste (Standard soam.aprs2.net) oder eigenem Server, automatischem Passcode und editierbarem Filter (Standard r/4000)",

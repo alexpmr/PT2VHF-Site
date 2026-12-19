@@ -292,7 +292,6 @@ window.PT2VHF_I18N["hu"] = {
         "KISS TNC Bluetooth LE-n keresztül (Mobilinkd TNC4, PicoAPRS, LoRa APRS trackerek), hang módban pedig PTT RTS/DTR-rel vagy CAT-tel (Kenwood, Yaesu, Icom CI-V) USB-soros adapteren át",
         "Az állomás-adatlap mutatja a használt rádiót/alkalmazást (aprs-deviceid táblázat), a Mic-E állapotot, a PHG-t, a bejelentett frekvenciát és az útvonalat; a Mic-E állomások megjelennek a térképen",
         "A megjegyzésekben lévő e-mail-címek és weboldalak linkké válnak; hangjelzés üzenetnyugtára és arra, ha egy digipeater ismétli a csomagomat",
-        "Android Auto: közeli állomások, Beacon most és utolsó üzenet az autó kijelzőjén (Play Áruházon kívüli APK-khoz Android Auto fejlesztői mód szükséges)",
         "„Melyik SSID-t használjam?” ablak WB4APR ajánlásaival, Névjegy fül és mindig látható Mentés gomb a Beállításokban",
         "A kimenő üzenetek alapértelmezésben ékezetek nélkül mennek, a csak ASCII-t megjelenítő rádiók és kliensek miatt",
         "APRS-IS szerverlistával (alapértelmezés soam.aprs2.net) vagy saját szerverrel, automatikus passcode-dal és szerkeszthető szűrővel (alapértelmezés r/4000)",
