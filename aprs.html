@@ -29,7 +29,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/assets/css/style.css?v=20261219-hub">
+  <link rel="stylesheet" href="/assets/css/style.css?v=20261219-hub2">
   <link rel="stylesheet" href="/assets/css/aprs-language-menu.css?v=20261203-i18n14">
 </head>
 <body class="program-page aprs-hub" data-program="aprs" data-programs="aprs aprs-android">
@@ -160,8 +160,10 @@
         <a href="#android" data-hub-i18n="navAndroid">Android</a>
         <a href="#pc" data-hub-i18n="navPc">Computador</a>
         <a href="#ios" data-hub-i18n="navIos">iPhone/iPad</a>
+        <a href="#capturas" data-hub-i18n="navShots">Capturas</a>
         <a href="#comparacao" data-hub-i18n="navCompare">Comparação</a>
         <a href="#estacoes" data-hub-i18n="navStations">Estações</a>
+        <a href="#novidades" data-hub-i18n="navNews">Novidades</a>
       </div>
     </nav>
     <section class="section hub-platforms" id="plataformas" aria-labelledby="platforms-title">
@@ -205,16 +207,6 @@
           </a>
         </p>
         <p data-gp-i18n="playNoteLive">Algum problema para instalar? Fale comigo pelo <a href="/contato">formulário de contato</a> ou pelo e-mail <a href="mailto:alexpmr@gmail.com">alexpmr@gmail.com</a>.</p>
-        <div class="app-video" id="android-video">
-          <h3 data-gp-i18n="videoTitle">Veja o app em ação</h3>
-          <p data-gp-i18n="videoIntro">Um passeio pelo PT2VHF APRS Client para Android: mapa, estações, mensagens, beacon e conexão com o rádio.</p>
-          <div class="app-video-frame">
-            <iframe src="https://www.youtube-nocookie.com/embed/dPuZt7jmOLU?rel=0" title="Vídeo de apresentação do PT2VHF APRS Client para Android"
-                    loading="lazy" referrerpolicy="strict-origin-when-cross-origin"
-                    allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
-          </div>
-          <p class="app-video-link"><a href="https://www.youtube.com/watch?v=dPuZt7jmOLU" target="_blank" rel="noopener" data-gp-i18n="videoLink">Assistir no YouTube</a></p>
-        </div>
       </div>
       <div class="hub-program" data-program-id="aprs-android" aria-live="polite"></div>
     </section>
@@ -224,6 +216,34 @@
       </div>
       <div id="program-sections" aria-live="polite">
         <noscript><div class="container section"><p>Ative o JavaScript para consultar os recursos e os downloads oficiais.</p></div></noscript>
+      </div>
+    </section>
+    <section class="section section-alt hub-media" id="capturas" aria-labelledby="shots-title">
+      <div class="container">
+        <div class="section-head"><h2 id="shots-title" data-hub-i18n="shotsTitle">Capturas de tela</h2></div>
+        <div class="hub-block">
+          <h3 data-hub-i18n="blockAndroid">Android</h3>
+          <div class="hub-gallery-android" data-hub-gallery="aprs-android"></div>
+        </div>
+        <div class="hub-block">
+          <h3 data-hub-i18n="blockPc">Computador (Windows, Linux e macOS)</h3>
+          <div data-hub-gallery="aprs"></div>
+        </div>
+      </div>
+    </section>
+    <section class="section hub-media" id="videos" aria-labelledby="videos-title">
+      <div class="container">
+        <div class="section-head"><h2 id="videos-title" data-hub-i18n="videosTitle">Vídeos</h2></div>
+        <div class="hub-videos">
+          <div class="hub-block" id="android-video">
+            <h3 data-hub-i18n="blockAndroid">Android</h3>
+            <div data-hub-video="aprs-android"></div>
+          </div>
+          <div class="hub-block" id="pc-video">
+            <h3 data-hub-i18n="blockPc">Computador (Windows, Linux e macOS)</h3>
+            <div data-hub-video="aprs"></div>
+          </div>
+        </div>
       </div>
     </section>
     <section class="section section-alt ios-app" id="ios" aria-labelledby="ios-title">
@@ -265,7 +285,22 @@
         </div>
       </div>
     </section>
-    <section class="section section-alt related-projects" aria-labelledby="related-title">
+    <section class="section section-alt hub-media" id="novidades" aria-labelledby="news-title">
+      <div class="container">
+        <div class="section-head"><h2 id="news-title" data-hub-i18n="newsTitle">Novidades das versões</h2></div>
+        <div class="hub-videos">
+          <div class="hub-block">
+            <h3 data-hub-i18n="blockAndroid">Android</h3>
+            <div data-hub-changelog="aprs-android"></div>
+          </div>
+          <div class="hub-block">
+            <h3 data-hub-i18n="blockPc">Computador (Windows, Linux e macOS)</h3>
+            <div data-hub-changelog="aprs"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section class="section related-projects" aria-labelledby="related-title">
       <div class="container">
         <div class="section-head">
           <h2 id="related-title">Outros projetos PT2VHF</h2>
@@ -306,13 +341,13 @@
   <script src="/assets/js/locales/id.js?v=20261219-hub"></script>
   <script src="/assets/js/locales/th.js?v=20261219-hub"></script>
   <script src="/assets/js/products.js?v=20261219-hub"></script>
-  <script src="/assets/js/gallery.js?v=20261123-aprsshots"></script>
+  <script src="/assets/js/gallery.js?v=20261219-hub2"></script>
     <script src="/assets/js/contact-data.js?v=20261207-nowa"></script>
-  <script src="/assets/js/changelog-data.js?v=20261215-sdr1018"></script>
-  <script src="/assets/js/compare-data-aprs-all.js?v=20261219-hub"></script>
-  <script src="/assets/js/main.js?v=20261219-hub"></script>
+  <script src="/assets/js/changelog-data.js?v=20261219-android142"></script>
+  <script src="/assets/js/compare-data-aprs-all.js?v=20261219-hub2"></script>
+  <script src="/assets/js/main.js?v=20261219-hub2"></script>
   <script src="/assets/js/android-play-i18n.js?v=20261219-hub"></script>
-  <script src="/assets/js/aprs-hub.js?v=20261219-hub"></script>
+  <script src="/assets/js/aprs-hub.js?v=20261219-hub2"></script>
   <script src="/assets/js/visit.js?v=20261123-stats" defer></script>
 </body>
 </html>

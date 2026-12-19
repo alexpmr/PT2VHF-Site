@@ -17,6 +17,7 @@
       cardPcText: "Windows x64/ARM64, Linux x86_64 e macOS Apple Silicon. A interface também abre no navegador, no próprio computador ou na rede local.",
       cardIosTitle: "iPhone e iPad", cardIosText: "iOS 17 ou superior. O link de instalação aparece aqui quando o teste for liberado.",
       cardVersion: "Versão {v}", cardTesting: "Em testes", cardMore: "Ver detalhes",
+      shotsTitle: "Capturas de tela", videosTitle: "Vídeos", newsTitle: "Novidades das versões", blockAndroid: "Android", blockPc: "Computador (Windows, Linux e macOS)", navShots: "Capturas", navNews: "Novidades",
       androidTitle: "PT2VHF APRS Client para Android", pcTitle: "PT2VHF APRS Client para Windows, Linux e macOS"
     },
     en: {
@@ -31,6 +32,7 @@
       cardPcText: "Windows x64/ARM64, Linux x86_64 and macOS Apple Silicon. The interface also opens in a browser, on the computer itself or on the local network.",
       cardIosTitle: "iPhone and iPad", cardIosText: "iOS 17 or newer. The install link will appear here when testing opens.",
       cardVersion: "Version {v}", cardTesting: "In testing", cardMore: "See details",
+      shotsTitle: "Screenshots", videosTitle: "Videos", newsTitle: "What's new in each version", blockAndroid: "Android", blockPc: "Computer (Windows, Linux and macOS)", navShots: "Screenshots", navNews: "What's new",
       androidTitle: "PT2VHF APRS Client for Android", pcTitle: "PT2VHF APRS Client for Windows, Linux and macOS"
     },
     es: {
@@ -45,6 +47,7 @@
       cardPcText: "Windows x64/ARM64, Linux x86_64 y macOS Apple Silicon. La interfaz también se abre en el navegador, en el propio ordenador o en la red local.",
       cardIosTitle: "iPhone y iPad", cardIosText: "iOS 17 o superior. El enlace de instalación aparecerá aquí cuando se abra la prueba.",
       cardVersion: "Versión {v}", cardTesting: "En pruebas", cardMore: "Ver detalles",
+      shotsTitle: "Capturas de pantalla", videosTitle: "Vídeos", newsTitle: "Novedades de las versiones", blockAndroid: "Android", blockPc: "Ordenador (Windows, Linux y macOS)", navShots: "Capturas", navNews: "Novedades",
       androidTitle: "PT2VHF APRS Client para Android", pcTitle: "PT2VHF APRS Client para Windows, Linux y macOS"
     },
     fr: {
@@ -59,6 +62,7 @@
       cardPcText: "Windows x64/ARM64, Linux x86_64 et macOS Apple Silicon. L'interface s'ouvre aussi dans un navigateur, sur l'ordinateur lui-même ou sur le réseau local.",
       cardIosTitle: "iPhone et iPad", cardIosText: "iOS 17 ou plus récent. Le lien d'installation apparaîtra ici à l'ouverture des tests.",
       cardVersion: "Version {v}", cardTesting: "En test", cardMore: "Voir les détails",
+      shotsTitle: "Captures d'écran", videosTitle: "Vidéos", newsTitle: "Nouveautés des versions", blockAndroid: "Android", blockPc: "Ordinateur (Windows, Linux et macOS)", navShots: "Captures", navNews: "Nouveautés",
       androidTitle: "PT2VHF APRS Client pour Android", pcTitle: "PT2VHF APRS Client pour Windows, Linux et macOS"
     },
     de: {
@@ -73,6 +77,7 @@
       cardPcText: "Windows x64/ARM64, Linux x86_64 und macOS Apple Silicon. Die Oberfläche öffnet sich auch im Browser, am Computer selbst oder im lokalen Netzwerk.",
       cardIosTitle: "iPhone und iPad", cardIosText: "iOS 17 oder neuer. Der Installationslink erscheint hier, sobald der Test startet.",
       cardVersion: "Version {v}", cardTesting: "Im Test", cardMore: "Details ansehen",
+      shotsTitle: "Bildschirmfotos", videosTitle: "Videos", newsTitle: "Neuerungen der Versionen", blockAndroid: "Android", blockPc: "Computer (Windows, Linux und macOS)", navShots: "Bilder", navNews: "Neuerungen",
       androidTitle: "PT2VHF APRS Client für Android", pcTitle: "PT2VHF APRS Client für Windows, Linux und macOS"
     },
     it: {
@@ -87,6 +92,7 @@
       cardPcText: "Windows x64/ARM64, Linux x86_64 e macOS Apple Silicon. L'interfaccia si apre anche nel browser, sul computer stesso o nella rete locale.",
       cardIosTitle: "iPhone e iPad", cardIosText: "iOS 17 o successivo. Il link di installazione comparirà qui all'apertura dei test.",
       cardVersion: "Versione {v}", cardTesting: "In test", cardMore: "Vedi dettagli",
+      shotsTitle: "Schermate", videosTitle: "Video", newsTitle: "Novità delle versioni", blockAndroid: "Android", blockPc: "Computer (Windows, Linux e macOS)", navShots: "Schermate", navNews: "Novità",
       androidTitle: "PT2VHF APRS Client per Android", pcTitle: "PT2VHF APRS Client per Windows, Linux e macOS"
     },
     zh: {
@@ -101,6 +107,7 @@
       cardPcText: "Windows x64/ARM64、Linux x86_64 和 macOS Apple Silicon。界面也可在浏览器中打开，无论是在本机还是局域网内。",
       cardIosTitle: "iPhone 和 iPad", cardIosText: "iOS 17 或更高版本。测试开放后，安装链接将显示在这里。",
       cardVersion: "版本 {v}", cardTesting: "测试中", cardMore: "查看详情",
+      shotsTitle: "截图", videosTitle: "视频", newsTitle: "各版本更新内容", blockAndroid: "Android", blockPc: "电脑（Windows、Linux 和 macOS）", navShots: "截图", navNews: "更新内容",
       androidTitle: "PT2VHF APRS Client Android 版", pcTitle: "PT2VHF APRS Client Windows、Linux 和 macOS 版"
     },
     pl: {
@@ -115,6 +122,7 @@
       cardPcText: "Windows x64/ARM64, Linux x86_64 i macOS Apple Silicon. Interfejs otwiera się też w przeglądarce, na tym samym komputerze lub w sieci lokalnej.",
       cardIosTitle: "iPhone i iPad", cardIosText: "iOS 17 lub nowszy. Link do instalacji pojawi się tutaj po otwarciu testów.",
       cardVersion: "Wersja {v}", cardTesting: "W testach", cardMore: "Zobacz szczegóły",
+      shotsTitle: "Zrzuty ekranu", videosTitle: "Wideo", newsTitle: "Nowości w wersjach", blockAndroid: "Android", blockPc: "Komputer (Windows, Linux i macOS)", navShots: "Zrzuty", navNews: "Nowości",
       androidTitle: "PT2VHF APRS Client na Androida", pcTitle: "PT2VHF APRS Client na Windows, Linuksa i macOS"
     },
     ms: {
@@ -129,6 +137,7 @@
       cardPcText: "Windows x64/ARM64, Linux x86_64 dan macOS Apple Silicon. Antara muka juga dibuka dalam pelayar, pada komputer itu sendiri atau dalam rangkaian setempat.",
       cardIosTitle: "iPhone dan iPad", cardIosText: "iOS 17 atau lebih baharu. Pautan pemasangan akan dipaparkan di sini apabila ujian dibuka.",
       cardVersion: "Versi {v}", cardTesting: "Dalam ujian", cardMore: "Lihat butiran",
+      shotsTitle: "Tangkapan skrin", videosTitle: "Video", newsTitle: "Apa yang baharu dalam versi", blockAndroid: "Android", blockPc: "Komputer (Windows, Linux dan macOS)", navShots: "Tangkapan", navNews: "Terkini",
       androidTitle: "PT2VHF APRS Client untuk Android", pcTitle: "PT2VHF APRS Client untuk Windows, Linux dan macOS"
     },
     hu: {
@@ -143,6 +152,7 @@
       cardPcText: "Windows x64/ARM64, Linux x86_64 és macOS Apple Silicon. A felület böngészőben is megnyílik, magán a számítógépen vagy a helyi hálózaton.",
       cardIosTitle: "iPhone és iPad", cardIosText: "iOS 17 vagy újabb. A telepítési hivatkozás itt jelenik meg, amikor a teszt elindul.",
       cardVersion: "{v} verzió", cardTesting: "Tesztelés alatt", cardMore: "Részletek",
+      shotsTitle: "Képernyőképek", videosTitle: "Videók", newsTitle: "A verziók újdonságai", blockAndroid: "Android", blockPc: "Számítógép (Windows, Linux és macOS)", navShots: "Képek", navNews: "Újdonságok",
       androidTitle: "PT2VHF APRS Client Androidra", pcTitle: "PT2VHF APRS Client Windowsra, Linuxra és macOS-re"
     },
     tr: {
@@ -157,6 +167,7 @@
       cardPcText: "Windows x64/ARM64, Linux x86_64 ve macOS Apple Silicon. Arayüz tarayıcıda da açılır; bilgisayarın kendisinde veya yerel ağda.",
       cardIosTitle: "iPhone ve iPad", cardIosText: "iOS 17 veya üzeri. Test açıldığında kurulum bağlantısı burada görünecek.",
       cardVersion: "Sürüm {v}", cardTesting: "Test aşamasında", cardMore: "Ayrıntıları gör",
+      shotsTitle: "Ekran görüntüleri", videosTitle: "Videolar", newsTitle: "Sürümlerdeki yenilikler", blockAndroid: "Android", blockPc: "Bilgisayar (Windows, Linux ve macOS)", navShots: "Görüntüler", navNews: "Yenilikler",
       androidTitle: "Android için PT2VHF APRS Client", pcTitle: "Windows, Linux ve macOS için PT2VHF APRS Client"
     },
     cs: {
@@ -171,6 +182,7 @@
       cardPcText: "Windows x64/ARM64, Linux x86_64 a macOS Apple Silicon. Rozhraní se otevře i v prohlížeči, na samotném počítači nebo v místní síti.",
       cardIosTitle: "iPhone a iPad", cardIosText: "iOS 17 nebo novější. Odkaz na instalaci se zde objeví po spuštění testu.",
       cardVersion: "Verze {v}", cardTesting: "V testování", cardMore: "Zobrazit podrobnosti",
+      shotsTitle: "Snímky obrazovky", videosTitle: "Videa", newsTitle: "Novinky ve verzích", blockAndroid: "Android", blockPc: "Počítač (Windows, Linux a macOS)", navShots: "Snímky", navNews: "Novinky",
       androidTitle: "PT2VHF APRS Client pro Android", pcTitle: "PT2VHF APRS Client pro Windows, Linux a macOS"
     },
     id: {
@@ -185,6 +197,7 @@
       cardPcText: "Windows x64/ARM64, Linux x86_64, dan macOS Apple Silicon. Antarmuka juga terbuka di peramban, di komputer itu sendiri atau di jaringan lokal.",
       cardIosTitle: "iPhone dan iPad", cardIosText: "iOS 17 atau lebih baru. Tautan instalasi akan muncul di sini saat pengujian dibuka.",
       cardVersion: "Versi {v}", cardTesting: "Dalam pengujian", cardMore: "Lihat detail",
+      shotsTitle: "Tangkapan layar", videosTitle: "Video", newsTitle: "Yang baru di setiap versi", blockAndroid: "Android", blockPc: "Komputer (Windows, Linux, dan macOS)", navShots: "Tangkapan", navNews: "Yang baru",
       androidTitle: "PT2VHF APRS Client untuk Android", pcTitle: "PT2VHF APRS Client untuk Windows, Linux, dan macOS"
     },
     th: {
@@ -199,6 +212,7 @@
       cardPcText: "Windows x64/ARM64, Linux x86_64 และ macOS Apple Silicon อินเทอร์เฟซยังเปิดในเบราว์เซอร์ได้ ทั้งบนเครื่องเองหรือในเครือข่ายท้องถิ่น",
       cardIosTitle: "iPhone และ iPad", cardIosText: "iOS 17 ขึ้นไป ลิงก์ติดตั้งจะแสดงที่นี่เมื่อเปิดการทดสอบ",
       cardVersion: "เวอร์ชัน {v}", cardTesting: "กำลังทดสอบ", cardMore: "ดูรายละเอียด",
+      shotsTitle: "ภาพหน้าจอ", videosTitle: "วิดีโอ", newsTitle: "มีอะไรใหม่ในแต่ละเวอร์ชัน", blockAndroid: "Android", blockPc: "คอมพิวเตอร์ (Windows, Linux และ macOS)", navShots: "ภาพหน้าจอ", navNews: "มีอะไรใหม่",
       androidTitle: "PT2VHF APRS Client สำหรับ Android", pcTitle: "PT2VHF APRS Client สำหรับ Windows, Linux และ macOS"
     }
   };

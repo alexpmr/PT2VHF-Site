@@ -8,6 +8,8 @@
   var programIds = (document.body.getAttribute("data-programs") || programId).split(/\s+/).filter(Boolean);
   // Produtos que aparecem como plataforma de outro (não ganham cartão próprio no catálogo).
   var PLATFORM_OF = { "aprs-android": "aprs" };
+  // Na página única, capturas, vídeos e changelog de cada plataforma vão para blocos próprios (lado a lado / no fim).
+  var HUB = document.body.hasAttribute("data-programs");
   var LANGS = ["pt", "en", "es", "fr", "de", "it", "zh", "pl", "ms", "hu", "tr", "cs", "id", "th"];
   var LOCALES = { pt:"pt-BR", en:"en-US", es:"es-ES", fr:"fr-FR", de:"de-DE", it:"it-IT", zh:"zh-CN", pl:"pl-PL", ms:"ms-MY", hu:"hu-HU", tr:"tr-TR", cs:"cs-CZ", id:"id-ID", th:"th-TH" };
   var LANG_DICT = window.PT2VHF_I18N || {};
@@ -55,6 +57,7 @@
       var found = meshLanguage && meshLanguage.captions && meshLanguage.captions[key];
       if (found) return found;
     }
+    if (shot.captions && shot.captions[selectedLang]) return shot.captions[selectedLang];
     var own = LANG_DICT[selectedLang] && LANG_DICT[selectedLang].captions;
     var fallback = LANG_DICT.pt && LANG_DICT.pt.captions;
     return (own && own[key]) || (fallback && fallback[key]) || shot.caption;
@@ -455,7 +458,9 @@
     frame.focus();
   });
 
-  function meshChangelog(p) {
+  // Na página única o histórico sai só no bloco "Novidades" (inBlock), nunca dentro da seção da plataforma.
+  function meshChangelog(p, inBlock) {
+    if (HUB && !inBlock) return "";
     if (!Array.isArray(p.changelog) || !p.changelog.length) return "";
     var rows=p.changelog.slice(0,5).map(function (entry) {
       if (!entry || !/^\d+\.\d+(?:\.\d+)?$/.test(String(entry.version || ""))) return "";
@@ -500,7 +505,7 @@
 
   // Vídeo de demonstração do produto (YouTube sem cookies, responsivo 16:9).
   // Só carrega o iframe do YouTube quando a seção chega perto da tela (loading="lazy").
-  var productVideos = { aprs: "v14kYRk6rEs" };
+  var productVideos = { aprs: "v14kYRk6rEs", "aprs-android": "dPuZt7jmOLU" };
   var videoLabels = {
     pt:{title:"Vídeo",intro:"Veja o PT2VHF APRS Client em funcionamento.",open:"Assistir no YouTube"},
     en:{title:"Video",intro:"See PT2VHF APRS Client in action.",open:"Watch on YouTube"},
@@ -761,8 +766,8 @@
           "</div>" +
           (aside ? '<aside class="program-aside">' + aside + "</aside>" : "") +
           "</div>" +
-          (p.id === "qsl" ? "" : screenshotGallery(p)) +
-          productVideo(p) +
+          (p.id === "qsl" || HUB ? "" : screenshotGallery(p)) +
+          (HUB ? "" : productVideo(p)) +
           '<div class="program-downloads" id="' + esc(p.id) + '-downloads">' +
           '<h3 id="downloads">' + esc(t("downloadsTitle")) + '</h3>' +
           downloadTable(p) +
@@ -774,6 +779,21 @@
           "</div>" +
           "</section>"
         );
+  }
+
+  // Página única: cada bloco [data-hub-gallery|video|changelog="produto"] recebe o conteúdo daquela plataforma,
+  // sem o título e sem os ids internos (o bloco já tem o próprio título, e não pode haver ids repetidos).
+  function renderHubBlocks() {
+    var kinds = { gallery: screenshotGallery, video: productVideo, changelog: meshChangelog };
+    Object.keys(kinds).forEach(function (kind) {
+      Array.prototype.forEach.call(document.querySelectorAll("[data-hub-" + kind + "]"), function (el) {
+        var id = el.getAttribute("data-hub-" + kind);
+        var p = products.filter(function (item) { return item.id === id; })[0];
+        el.innerHTML = p ? kinds[kind](p, true)
+          .replace(/<h3[^>]*>[\s\S]*?<\/h3>/, "")
+          .replace(/ (id|aria-labelledby)="[^"]*"/g, "") : "";
+      });
+    });
   }
 
   // Junta os textos de products.js com versões e arquivos de updates.json
@@ -805,6 +825,7 @@
     if (overviewEl) renderOverview(overviewEl);
 
     Array.prototype.forEach.call(document.querySelectorAll("#program-sections, [data-program-id]"), renderSections);
+    if (HUB) renderHubBlocks();
     renderPropIntro();
     renderDownloadCounters();
     renderStations();
