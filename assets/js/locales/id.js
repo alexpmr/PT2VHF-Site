@@ -300,7 +300,6 @@ window.PT2VHF_I18N["id"] = {
         "Pesan: percakapan, kanal umum (CQ), dan buletin, dengan ACK, pengiriman ulang, dan notifikasi",
         "Tombol kirim beacon dan tracker SmartBeaconing di latar belakang",
         "TNC KISS melalui Bluetooth (Mobilinkd, BTECH UV-Pro, Radtel RT-950 Pro, ICOM ID-5200, dan sejenisnya) dengan monitor langsung",
-        "Pemberitahuan versi baru dan unduhan dari situs web resmi",
         "Profil Base, Mobile, Portable, dan Hanya-terima, dengan peralihan cepat di Tracker",
         "TNC KISS melalui TCP di jaringan lokal (Dire Wolf dan sejenisnya) selain Bluetooth",
         "Riwayat pesan dalam basis data lokal dengan masa penyimpanan yang dapat diatur; balasan berkutip, pesan langsung, filter, dan pencarian tanda panggil",
@@ -317,7 +316,6 @@ window.PT2VHF_I18N["id"] = {
       ],
       "requirements": [
         "Android 8.0 atau lebih baru",
-        "Pasang APK dari situs web: izinkan \"instal aplikasi tidak dikenal\" saat diminta Android",
         "Izin lokasi (beacon/tracker), notifikasi, Bluetooth (TNC), mikrofon (modem audio), dan USB (TNC USB-OTG)"
       ],
       "supported": [

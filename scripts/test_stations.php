@@ -80,6 +80,12 @@ try {
     check($sds === 200 && $jd['product'] === 'aprs' && $jd['total'] === 1
         && $jd['countries'][0]['cc'] === 'BR' && $jd['countries'][0]['calls'] === array('PY2APR'), 'aprs: resumo ' . $summaryD);
     check(json_decode(get($base . '/stations.php?product=aprs-android')[1], true)['total'] === 1, 'Android não pode listar estações do APRS desktop');
+    // Página única /aprs: lista só de leitura que junta PC e Android, cada indicativo uma vez.
+    [$sall, $summaryAll] = get($base . '/stations.php?product=aprs-all');
+    $jall = json_decode($summaryAll, true);
+    check($sall === 200 && $jall['product'] === 'aprs-all' && $jall['total'] === 2
+        && $jall['countries'][0]['calls'] === array('PY2APR', 'PY2XYZ'), 'aprs-all: resumo ' . $summaryAll);
+    check(strpos($summaryAll, 'CT/PY2ABC/P') === false, 'aprs-all não pode listar estações do SAT');
 
     // Limite de indicativos novos por IP por dia, somando os produtos (4 já usados).
     for ($i = 1; $i <= 12; $i++) get($base . '/update.php?product=sat&call=PY' . $i . 'LIM');

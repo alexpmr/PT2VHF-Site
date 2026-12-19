@@ -21,8 +21,13 @@ RewriteCond %{HTTPS} off [OR]
 RewriteCond %{HTTP_HOST} !^www\. [NC]
 RewriteRule ^ https://www.pt2vhf.com%{REQUEST_URI} [L,R=301]
 
-# URL oficial do APRS Android: mantém /android como endereço legado.
-RewriteRule ^aprs-android/?$ android.html [END,NC]
+# PT2VHF APRS Client: página única /aprs com Android, computador e iOS (19/12/2026).
+# /aprs-android e /android (links gravados nos apps Android e iOS e na ficha do Google Play) vão para a seção Android.
+# O destino não tem #fragmento, para o navegador manter o original (ex.: /aprs-android#ios → /aprs?de=android#ios);
+# o aprs-hub.js completa com #android quando não há fragmento e limpa o ?de= da barra de endereço.
+RewriteRule ^(aprs-android|android)(/|\.html)?$ /aprs?de=android [R=301,L,NC]
+RewriteRule ^(aprs-ios|ios)/?$ /aprs#ios [R=301,L,NC,NE]
+RewriteRule ^aprs-pc/?$ /aprs#pc [R=301,L,NC,NE]
 
 # Página do PT2VHF Sat Tool for Android (teste fechado no Google Play)
 RewriteRule ^sat-tool-android/?$ sat-tool-android.html [END,NC]
@@ -45,9 +50,9 @@ RewriteRule ^stats/?$ stats.php [END,NC]
 
 # Estas páginas funcionam sem extensão e com barra final opcional.
 # A condição THE_REQUEST limita o redirecionamento a requisições .html externas.
-RewriteCond %{THE_REQUEST} "^[A-Z]+[ ]/+(aprs|android|prop|mesh|sat|sdr|prog|qsl|contato|sobre|privacidade|support)[.]html([ ?]|$)" [NC]
-RewriteRule ^(aprs|android|prop|mesh|sat|sdr|prog|qsl|contato|sobre|privacidade|support)[.]html$ /$1 [R=301,L,NC]
-RewriteRule ^(aprs|android|prop|mesh|sat|sdr|prog|qsl|contato|sobre|privacidade|support)/?$ $1.html [END,NC]
+RewriteCond %{THE_REQUEST} "^[A-Z]+[ ]/+(aprs|prop|mesh|sat|sdr|prog|qsl|contato|sobre|privacidade|support)[.]html([ ?]|$)" [NC]
+RewriteRule ^(aprs|prop|mesh|sat|sdr|prog|qsl|contato|sobre|privacidade|support)[.]html$ /$1 [R=301,L,NC]
+RewriteRule ^(aprs|prop|mesh|sat|sdr|prog|qsl|contato|sobre|privacidade|support)/?$ $1.html [END,NC]
 # Endereço em português da página de apoio: leva para /support.
 RewriteRule ^apoie(?:[.]html)?/?$ /support [R=301,L,NC]
 

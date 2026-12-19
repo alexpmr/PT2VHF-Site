@@ -31,7 +31,10 @@ uma release finalizada apenas porque o APK saiu no GitHub Actions.
    `category`, `counterKey`), além do campo global `updated`. Manter
    `counterKey: "android-apk"` estável entre versões: a contagem histórica é
    cumulativa por tipo de instalador, não por versão.
-4. Atualizar a página `/android`: recursos e requisitos quando mudarem,
+   Desde 19/12/2026 o Android sai **só pelo Google Play** (sem APK novo no site): quando o Google aprovar
+   uma versão, atualizar o campo `play` do produto `aprs-android` (`version`, `code` = versionCode, `url` da loja),
+   que a página `/aprs` mostra; o APK 1.4 continua em `downloads/aprs-android/` só para o OTA de quem instalou pelo site.
+4. Atualizar a seção Android da página única `/aprs` (`#android`; `/android` e `/aprs-android` redirecionam para ela): recursos e requisitos quando mudarem,
    changelog das **últimas cinco versões** em `assets/js/changelog-data.js`,
    textos/traduções pertinentes e cache busting dos scripts quando modificados.
    A tabela de downloads é montada de `updates.json` por `assets/js/main.js`;
@@ -41,7 +44,7 @@ uma release finalizada apenas porque o APK saiu no GitHub Actions.
    `update.php?product=aprs-android`. A verificação OTA do app deve apontar
    somente para `www.pt2vhf.com`.
 6. Publicar mudanças do site em `main` e **verificar o endereço público**
-   `https://www.pt2vhf.com/android`, `/updates.json`, o endpoint OTA e
+   `https://www.pt2vhf.com/aprs#android`, `/updates.json`, o endpoint OTA e
    o download real após implantação Hostinger; se a implantação não se confirmar,
    registrar e informar a pendência. Nunca afirmar "site atualizado" apenas pelo
    sucesso do commit.

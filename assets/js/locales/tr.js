@@ -300,7 +300,6 @@ window.PT2VHF_I18N["tr"] = {
         "Mesajlar: ACK, yeniden denemeler ve bildirimlerle konuşmalar, genel kanal (CQ) ve bültenler",
         "Beacon gönder düğmesi ve arka planda SmartBeaconing izleyici",
         "Canlı izlemeli Bluetooth üzerinden KISS TNC (Mobilinkd, BTECH UV-Pro, Radtel RT-950 Pro, ICOM ID-5200 ve benzerleri)",
-        "Yeni sürüm bildirimi ve resmî siteden indirmeler",
         "İzleyicide hızlı geçişli Sabit, Mobil, Taşınabilir ve Yalnızca alım profilleri",
         "Bluetooth'un yanı sıra yerel ağda TCP üzerinden KISS TNC (Dire Wolf ve benzerleri)",
         "Yapılandırılabilir saklama süreli yerel veritabanında mesaj geçmişi; alıntılı yanıtlar, doğrudan mesajlar, filtreler ve çağrı işareti araması",
@@ -317,7 +316,6 @@ window.PT2VHF_I18N["tr"] = {
       ],
       "requirements": [
         "Android 8.0 veya üstü",
-        "APK'yı siteden yükleyin: Android sorduğunda \"bilinmeyen uygulamaları yükle\"ye izin verin",
         "Konum (beacon/izleyici), bildirim, Bluetooth (TNC), mikrofon (ses modemi) ve USB (USB-OTG TNC) izinleri"
       ],
       "supported": [

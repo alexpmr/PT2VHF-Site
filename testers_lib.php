@@ -20,7 +20,7 @@ const PT2VHF_REPETIDORAS_PLAY_LIVE = true;
 const PT2VHF_SAT_ANDROID_PLAY_LIVE = false;
 const PT2VHF_TESTERS_APPS = array(
     'aprs-android' => array('name' => 'PT2VHF APRS Client', 'package' => 'com.pt2vhf.aprs', 'csv' => 'testers-aprs-android.csv',
-        'page' => '/aprs-android', 'anchor' => 'google-play', 'apk_over' => true),
+        'page' => '/aprs', 'anchor' => 'google-play', 'apk_over' => true),
     'speed' => array('name' => 'PT2VHF Speed Alert', 'package' => 'com.pt2vhf.speedalert', 'csv' => 'testers-speed.csv',
         'page' => '/speed', 'anchor' => 'testadores', 'apk_over' => false),
     // Sonde Finder: teste fechado aprovado no Google Play (28/11/2026). Mesmo fluxo dos demais: o mantenedor inclui o

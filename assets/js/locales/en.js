@@ -300,7 +300,6 @@ window.PT2VHF_I18N["en"] = {
         "Messages: conversations, general channel (CQ) and bulletins, with ACK, retries and notifications",
         "Send beacon button and background SmartBeaconing tracker",
         "KISS TNC over Bluetooth (Mobilinkd, BTECH UV-Pro, Radtel RT-950 Pro, ICOM ID-5200 and similar) with live monitor",
-        "New-version notice and downloads from the official website",
         "Base, Mobile, Portable and Receive-only profiles, with quick switching in the Tracker",
         "KISS TNC over TCP on the local network (Dire Wolf and similar) as well as Bluetooth",
         "Message history in a local database with configurable retention; quoted replies, direct messages, filters and callsign search",
@@ -317,7 +316,6 @@ window.PT2VHF_I18N["en"] = {
       ],
       "requirements": [
         "Android 8.0 or later",
-        "Install the APK from the website: allow \"install unknown apps\" when Android asks",
         "Location (beacon/tracker), notification, Bluetooth (TNC), microphone (audio modem) and USB (USB-OTG TNC) permissions"
       ],
       "supported": [
