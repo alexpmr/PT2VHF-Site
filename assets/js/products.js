@@ -78,8 +78,7 @@ window.PT2VHF_PRODUCTS = [
       "Mensagens: conversas, canal geral (CQ) e boletins, com ACK, novas tentativas e notificações",
       "Botão Enviar beacon e modo tracker com SmartBeaconing em segundo plano",
       "TNC KISS por Bluetooth (Mobilinkd, BTECH UV-Pro, Radtel RT-950 Pro, ICOM ID-5200 e similares) com monitor ao vivo",
-      "Aviso de nova versão e downloads pelo site oficial",
-      "Símbolos APRS convencionais nas tabelas primária e alternativa, inclusive overlays; disponíveis offline dentro do APK",
+      "Símbolos APRS convencionais nas tabelas primária e alternativa, inclusive overlays; disponíveis offline dentro do app",
       "Restauração da visualização anterior do mapa, preservando centro e zoom, com ação Minha localização",
       "Filtro combinado de estações por indicativo, tipo, fonte APRS-IS/RF, período de recepção e distância",
       "Ordenação ascendente ou descendente por indicativo, tipo, primeira/última recepção e distância, com histórico local",
@@ -122,7 +121,6 @@ window.PT2VHF_PRODUCTS = [
     ],
     requirements: [
       "Android 8.0 ou superior",
-      "Instalação pelo APK do site: permita \"instalar apps desconhecidos\" quando o Android pedir",
       "Permissões de localização (beacon/tracker), notificações, Bluetooth (TNC), microfone (modem de áudio) e USB (TNC USB-OTG)"
     ],
     icon: "android"

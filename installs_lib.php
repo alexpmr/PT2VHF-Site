@@ -15,6 +15,8 @@
 declare(strict_types=1);
 
 const PT2VHF_INSTALLS_PRODUCTS = array('mesh', 'aprs', 'prop', 'sat', 'sdr', 'prog', 'qsl', 'aprs-android', 'speed', 'sonde', 'cw', 'sat-android');
+// Somas só de leitura (página única /aprs: PC + Android). Nada é gravado com estas chaves.
+const PT2VHF_INSTALLS_GROUPS = array('aprs-all' => array('aprs', 'aprs-android'));
 const PT2VHF_INSTALLS_KEEP_DAYS = 400;      // histórico de totais diários
 const PT2VHF_INSTALLS_MAX_PER_DAY = 200000; // teto de hashes por dia (todos os produtos)
 
@@ -82,7 +84,12 @@ function pt2vhf_installs_summary(string $product): ?array {
     $raw = @file_get_contents(pt2vhf_installs_file());
     $data = pt2vhf_installs_decode($raw === false ? '' : $raw);
     if ($data === null) return null;
-    $daily = is_array($data['daily'][$product] ?? null) ? $data['daily'][$product] : array();
+    $daily = array();
+    foreach (PT2VHF_INSTALLS_GROUPS[$product] ?? array($product) as $member) {
+        foreach ((is_array($data['daily'][$member] ?? null) ? $data['daily'][$member] : array()) as $d => $n) {
+            $daily[$d] = (int)($daily[$d] ?? 0) + (int)$n;
+        }
+    }
     $today = gmdate('Y-m-d');
     $days = array();
     for ($i = 29; $i >= 0; $i--) {

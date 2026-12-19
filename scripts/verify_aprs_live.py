@@ -67,7 +67,7 @@ def main():
     req = urllib.request.Request(BASE + "/aprs", headers=HEADERS)
     with urllib.request.urlopen(req, timeout=30) as response:
         html = response.read().decode("utf-8", "replace")
-    for marker in ('id="comparacao"', 'data-stations-product="aprs"', "compare-data-aprs.js"):
+    for marker in ('id="comparacao"', 'data-stations-product="aprs-all"', "compare-data-aprs-all.js"):
         assert marker in html, ("/aprs", marker)
     print(f"HOSTINGER_VERIFIED version={VERSION} binaries={N} OTA=available SHA256=matched stations=ok page=ok", flush=True)
 

@@ -5,7 +5,7 @@ const vm=require("node:vm");
 const assert=require("node:assert/strict");
 const root=path.resolve(__dirname,"..");
 const load=(f)=>fs.readFileSync(path.join(root,f),"utf8");
-const pages=["index","aprs","android","prop","mesh","sat","prog","qsl","sobre","contato","cw"];
+const pages=["index","aprs","prop","mesh","sat","prog","qsl","sobre","contato","cw"];
 for(const name of pages){
  const s=load(name+".html");
  assert(s.includes("/assets/js/contact-data.js"),name+": traducoes do menu nao foram carregadas");
@@ -13,7 +13,9 @@ for(const name of pages){
  assert(s.includes('href="/contato"'),name+": menu Contato ausente");
  assert(s.includes('href="/sobre"'),name+": menu Sobre ausente");
  assert(s.includes('class="site-nav-projects"'),name+": menu de projetos ausente");
- for(const project of ["aprs","aprs-android","prop","mesh","sat","prog","qsl","cw"]){
+ // PT2VHF APRS Client é um produto só (PC e celular em /aprs): o menu não tem mais "APRS Android".
+ assert(!s.includes('href="/aprs-android"'),name+": menu ainda aponta para /aprs-android");
+ for(const project of ["aprs","prop","mesh","sat","prog","qsl","cw"]){
    assert(s.includes('href="/'+project+'"'),name+": projeto ausente: "+project);
  }
  assert(s.includes('class="site-nav-home"'),name+": Inicio ausente");
@@ -49,7 +51,10 @@ for(const lang of ["pt","en","es","fr","de","it","zh","pl","ms","hu","tr","cs","
  }
 }
 const ht=load(".htaccess");
-assert(/\(aprs\|android\|prop\|mesh\|sat\|(?:sdr\|)?prog\|qsl\|contato\|sobre(?:\|privacidade)?(?:\|support)?\)\/\?/.test(ht),"Falta rota /contato, /sobre, /qsl ou /android");
+assert(/\(aprs\|prop\|mesh\|sat\|(?:sdr\|)?prog\|qsl\|contato\|sobre(?:\|privacidade)?(?:\|support)?\)\/\?/.test(ht),"Falta rota /contato, /sobre ou /qsl");
+// Endereços antigos do Android levam à página única, sem #fragmento no destino (o navegador mantém o original).
+assert(ht.includes("RewriteRule ^(aprs-android|android)(/|\\.html)?$ /aprs?de=android [R=301,L,NC]"),"Falta o 301 de /aprs-android e /android para /aprs");
+assert(!fs.existsSync(path.join(root,"android.html")),"android.html não deve mais existir (página única /aprs)");
 // PT2VHF Support: botão "Apoie o projeto" no menu de todas as páginas, rota /support e textos nos sete idiomas.
 assert(/RewriteRule \^\([a-z|]*\|support\)\/\?\$ \$1\.html \[END,NC\]/.test(ht),"Falta a rota /support");
 assert(ht.includes("RewriteRule ^apoie(?:[.]html)?/?$ /support [R=301,L,NC]"),"Falta o redirecionamento de /apoie para /support");

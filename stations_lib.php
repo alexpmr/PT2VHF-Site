@@ -18,6 +18,8 @@
 declare(strict_types=1);
 
 const PT2VHF_STATION_PRODUCTS = array('sat', 'aprs-android', 'aprs', 'repetidoras', 'sat-android');
+// Listas só de leitura que juntam produtos (página única /aprs: PC + Android). Nada é gravado com estas chaves.
+const PT2VHF_STATION_GROUPS = array('aprs-all' => array('aprs', 'aprs-android'));
 const PT2VHF_STATION_NEW_PER_IP_DAY = 10;   // indicativos novos por IP por dia
 const PT2VHF_STATION_NEW_PER_DAY = 300;     // indicativos novos por dia, total
 const PT2VHF_STATION_MAX = 50000;           // teto de registros por produto
@@ -173,7 +175,16 @@ function pt2vhf_station_summary(string $product): ?array {
     $withActive = true;
     $activeSince = gmdate('Y-m-d', time() - 2 * 86400);
     $activeTotal = 0;
-    foreach (($data['products'][$product] ?? array()) as $call => $row) {
+    // Grupo (ex.: aprs-all): cada indicativo aparece uma vez, com o acesso mais recente entre os produtos.
+    $rows = array();
+    foreach (PT2VHF_STATION_GROUPS[$product] ?? array($product) as $member) {
+        foreach (($data['products'][$member] ?? array()) as $call => $row) {
+            if (!is_array($row)) continue;
+            $call = (string)$call;
+            if (!isset($rows[$call]) || (string)($row['last'] ?? '') > (string)($rows[$call]['last'] ?? '')) $rows[$call] = $row;
+        }
+    }
+    foreach ($rows as $call => $row) {
         if (!is_array($row) || pt2vhf_station_normalize((string)$call) === null) continue; // inclui os já gravados antes do filtro
         $cc = (string)($row['cc'] ?? '');
         $key = $cc !== '' ? $cc : (string)($row['entity'] ?? '?');

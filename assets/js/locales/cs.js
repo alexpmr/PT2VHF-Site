@@ -300,7 +300,6 @@ window.PT2VHF_I18N["cs"] = {
         "Zprávy: konverzace, obecný kanál (CQ) a bulletiny, s ACK, opakováním a oznámeními",
         "Tlačítko Odeslat beacon a tracker SmartBeaconing na pozadí",
         "KISS TNC přes Bluetooth (Mobilinkd, BTECH UV-Pro, Radtel RT-950 Pro, ICOM ID-5200 a podobné) s živým monitorem",
-        "Upozornění na novou verzi a stažení z oficiálního webu",
         "Profily Základnová, Mobilní, Přenosná a Pouze příjem, s rychlým přepínáním v Trackeru",
         "KISS TNC přes TCP v místní síti (Dire Wolf a podobné) i přes Bluetooth",
         "Historie zpráv v místní databázi s nastavitelnou dobou uchování; odpovědi s citací, přímé zprávy, filtry a vyhledávání volacích znaků",
@@ -317,7 +316,6 @@ window.PT2VHF_I18N["cs"] = {
       ],
       "requirements": [
         "Android 8.0 nebo novější",
-        "Nainstalujte APK z webu: když se Android zeptá, povolte „instalaci neznámých aplikací“",
         "Oprávnění k poloze (beacon/tracker), oznámením, Bluetooth (TNC), mikrofonu (zvukový modem) a USB (TNC přes USB-OTG)"
       ],
       "supported": [

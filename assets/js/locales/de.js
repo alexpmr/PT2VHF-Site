@@ -300,7 +300,6 @@ window.PT2VHF_I18N["de"] = {
         "Nachrichten: Unterhaltungen, allgemeiner Kanal (CQ) und Bulletins, mit ACK, Wiederholungen und Benachrichtigungen",
         "Schaltfläche Bake senden und SmartBeaconing-Tracker im Hintergrund",
         "KISS-TNC über Bluetooth (Mobilinkd, BTECH UV-Pro, Radtel RT-950 Pro, ICOM ID-5200 u. ä.) mit Live-Monitor",
-        "Hinweis auf neue Versionen und Downloads über die offizielle Website",
         "Profile Basis, Mobil, Portabel und Nur Empfang, mit schnellem Wechsel im Tracker",
         "KISS-TNC auch über TCP im lokalen Netz (Dire Wolf und ähnliche), zusätzlich zu Bluetooth",
         "Nachrichtenverlauf in lokaler Datenbank mit einstellbarer Aufbewahrung; Antworten mit Zitat, Direktnachricht, Filter und Rufzeichensuche",
@@ -317,7 +316,6 @@ window.PT2VHF_I18N["de"] = {
       ],
       "requirements": [
         "Android 8.0 oder neuer",
-        "Installation per APK von der Website: „Unbekannte Apps installieren“ erlauben, wenn Android fragt",
         "Berechtigungen für Standort (Bake/Tracker), Benachrichtigungen, Bluetooth (TNC), Mikrofon (Audiomodem) und USB (USB-OTG-TNC)"
       ],
       "supported": [

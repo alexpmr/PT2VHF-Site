@@ -300,7 +300,6 @@ window.PT2VHF_I18N["es"] = {
         "Mensajes: conversaciones, canal general (CQ) y boletines, con ACK, reintentos y notificaciones",
         "Botón Enviar baliza y tracker SmartBeaconing en segundo plano",
         "TNC KISS por Bluetooth (Mobilinkd, BTECH UV-Pro, Radtel RT-950 Pro, ICOM ID-5200 y similares) con monitor en vivo",
-        "Aviso de nueva versión y descargas desde el sitio oficial",
         "Perfiles Base, Móvil, Portátil y Solo recepción, con cambio rápido en el Rastreador",
         "TNC KISS también por TCP en la red local (Dire Wolf y similares), además de Bluetooth",
         "Historial de mensajes en base de datos local con retención configurable; respuestas con cita, mensaje directo, filtros y búsqueda de indicativo",
@@ -317,7 +316,6 @@ window.PT2VHF_I18N["es"] = {
       ],
       "requirements": [
         "Android 8.0 o superior",
-        "Instalación con el APK del sitio: permita \"instalar apps desconocidas\" cuando Android lo pida",
         "Permisos de ubicación (baliza/tracker), notificaciones, Bluetooth (TNC), micrófono (módem de audio) y USB (TNC USB-OTG)"
       ],
       "supported": [

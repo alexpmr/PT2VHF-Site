@@ -300,7 +300,6 @@ window.PT2VHF_I18N["zh"] = {
         "消息：会话、公共频道（CQ）和公告，支持 ACK、重发和通知",
         "发送信标按钮和后台 SmartBeaconing 跟踪器",
         "蓝牙 KISS TNC（Mobilinkd、BTECH UV-Pro、Radtel RT-950 Pro、ICOM ID-5200 等）及实时监视",
-        "新版本提醒，官方网站下载",
         "基地、车载、便携和仅接收配置文件，可在跟踪页快速切换",
         "除蓝牙外，也支持局域网 TCP 方式的 KISS TNC（Dire Wolf 等）",
         "消息历史保存在本地数据库，保留期限可设置；支持引用回复、私信、筛选和呼号搜索",
@@ -317,7 +316,6 @@ window.PT2VHF_I18N["zh"] = {
       ],
       "requirements": [
         "Android 8.0 或更高版本",
-        "从网站安装 APK：在 Android 提示时允许“安装未知应用”",
         "位置（信标/跟踪器）、通知、蓝牙（TNC）、麦克风（音频调制解调器）和 USB（USB-OTG TNC）权限"
       ],
       "supported": [

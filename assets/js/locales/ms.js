@@ -300,7 +300,6 @@ window.PT2VHF_I18N["ms"] = {
         "Mesej: perbualan, saluran umum (CQ) dan buletin, dengan ACK, cubaan semula dan pemberitahuan",
         "Butang hantar beacon dan penjejak SmartBeaconing latar belakang",
         "TNC KISS melalui Bluetooth (Mobilinkd, BTECH UV-Pro, Radtel RT-950 Pro, ICOM ID-5200 dan seumpamanya) dengan monitor langsung",
-        "Notis versi baharu dan muat turun dari laman web rasmi",
         "Profil Pangkalan, Bergerak, Mudah Alih dan Terima sahaja, dengan pertukaran pantas dalam Penjejak",
         "TNC KISS melalui TCP pada rangkaian tempatan (Dire Wolf dan seumpamanya) serta Bluetooth",
         "Sejarah mesej dalam pangkalan data tempatan dengan tempoh penyimpanan boleh dikonfigurasi; balasan berpetik, mesej terus, penapis dan carian tanda panggilan",
@@ -317,7 +316,6 @@ window.PT2VHF_I18N["ms"] = {
       ],
       "requirements": [
         "Android 8.0 atau lebih baharu",
-        "Pasang APK dari laman web: benarkan \"pasang aplikasi tidak diketahui\" apabila Android bertanya",
         "Kebenaran lokasi (beacon/penjejak), pemberitahuan, Bluetooth (TNC), mikrofon (modem audio) dan USB (TNC USB-OTG)"
       ],
       "supported": [

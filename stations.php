@@ -13,7 +13,7 @@ header('X-Content-Type-Options: nosniff');
 header('Referrer-Policy: no-referrer');
 header('X-Robots-Tag: noindex');
 $product = (string)($_GET['product'] ?? '');
-if (!in_array($product, PT2VHF_STATION_PRODUCTS, true)) {
+if (!in_array($product, PT2VHF_STATION_PRODUCTS, true) && !isset(PT2VHF_STATION_GROUPS[$product])) {
     http_response_code(400);
     echo json_encode(array('error' => 'Produto invalido'));
     exit;
