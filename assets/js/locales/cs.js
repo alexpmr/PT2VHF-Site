@@ -292,7 +292,6 @@ window.PT2VHF_I18N["cs"] = {
         "KISS TNC přes Bluetooth LE (Mobilinkd TNC4, PicoAPRS, LoRa APRS trackery) a ve zvukovém režimu PTT přes RTS/DTR nebo CAT (Kenwood, Yaesu, Icom CI-V) pomocí adaptéru USB-sériový port",
         "Karta stanice ukazuje použité rádio/aplikaci (tabulka aprs-deviceid), stav Mic-E, PHG, oznámený kmitočet a cestu; stanice Mic-E se zobrazují na mapě",
         "E-maily a weby v komentářích se stávají odkazy; zvuky pro potvrzení zpráv a pro můj paket zopakovaný digipeaterem",
-        "Android Auto: stanice v okolí, Beacon nyní a poslední zpráva na displeji vozu (režim vývojáře Android Auto pro APK mimo Obchod Play)",
         "Okno „Jaké SSID použít?“ s doporučeními WB4APR, karta O aplikaci a vždy viditelné tlačítko Uložit v Nastavení",
         "Odchozí zprávy ve výchozím stavu bez diakritiky, pro rádia a klienty zobrazující jen ASCII",
         "APRS-IS se seznamem serverů (výchozí soam.aprs2.net) nebo vlastním serverem, automatickým passcodem a upravitelným filtrem (výchozí r/4000)",

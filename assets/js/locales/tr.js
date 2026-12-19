@@ -292,7 +292,6 @@ window.PT2VHF_I18N["tr"] = {
         "Bluetooth LE üzerinden KISS TNC (Mobilinkd TNC4, PicoAPRS, LoRa APRS izleyiciler) ve ses modunda USB-seri adaptör üzerinden RTS/DTR veya CAT (Kenwood, Yaesu, Icom CI-V) ile PTT",
         "İstasyon kartı kullanılan telsizi/uygulamayı (aprs-deviceid tablosu), Mic-E durumunu, PHG'yi, duyurulan frekansı ve yolu gösterir; Mic-E istasyonları haritada görünür",
         "Yorumlardaki e-postalar ve web siteleri bağlantıya dönüşür; mesaj onayları ve paketimin bir digipeater tarafından tekrarlanması için sesler",
-        "Android Auto: araç ekranında yakındaki istasyonlar, Şimdi beacon ve son mesaj (Play Store dışındaki APK'lar için Android Auto geliştirici modu)",
         "WB4APR önerileriyle \"Hangi SSID kullanılmalı?\" penceresi, Hakkında sekmesi ve Ayarlar'da her zaman görünür Kaydet düğmesi",
         "Yalnızca ASCII gösteren telsizler ve istemciler için giden mesajlar varsayılan olarak aksansız",
         "Sunucu listeli (varsayılan soam.aprs2.net) veya kendi sunucunuzla APRS-IS, otomatik passcode ve düzenlenebilir filtre (varsayılan r/4000)",

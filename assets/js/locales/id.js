@@ -292,7 +292,6 @@ window.PT2VHF_I18N["id"] = {
         "TNC KISS melalui Bluetooth LE (Mobilinkd TNC4, PicoAPRS, tracker LoRa APRS) dan, dalam mode audio, PTT via RTS/DTR atau CAT (Kenwood, Yaesu, Icom CI-V) melalui adaptor USB-serial",
         "Lembar stasiun menampilkan radio/aplikasi yang digunakan (tabel aprs-deviceid), status Mic-E, PHG, frekuensi yang diumumkan, dan jalur; stasiun Mic-E muncul di peta",
         "E-mail dan situs web dalam komentar menjadi tautan; bunyi untuk konfirmasi pesan dan saat paket saya diulang oleh digipeater",
-        "Android Auto: stasiun terdekat, Beacon sekarang, dan pesan terakhir di layar mobil (mode pengembang Android Auto untuk APK di luar Play Store)",
         "Jendela \"SSID mana yang digunakan?\" dengan rekomendasi WB4APR, tab Tentang, dan tombol Simpan yang selalu terlihat di Pengaturan",
         "Pesan keluar tanpa aksen secara bawaan, untuk radio dan klien yang hanya menampilkan ASCII",
         "APRS-IS dengan daftar server (bawaan soam.aprs2.net) atau server Anda sendiri, passcode otomatis, dan filter yang dapat diubah (bawaan r/4000)",
