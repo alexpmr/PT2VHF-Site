@@ -4,6 +4,10 @@
   var baseProducts = window.PT2VHF_PRODUCTS || [];
   var products = baseProducts.slice();
   var programId = document.body.getAttribute("data-program") || "";
+  // Página única do PT2VHF APRS Client (/aprs): um produto com várias distribuições (data-programs="aprs aprs-android").
+  var programIds = (document.body.getAttribute("data-programs") || programId).split(/\s+/).filter(Boolean);
+  // Produtos que aparecem como plataforma de outro (não ganham cartão próprio no catálogo).
+  var PLATFORM_OF = { "aprs-android": "aprs" };
   var LANGS = ["pt", "en", "es", "fr", "de", "it", "zh", "pl", "ms", "hu", "tr", "cs", "id", "th"];
   var LOCALES = { pt:"pt-BR", en:"en-US", es:"es-ES", fr:"fr-FR", de:"de-DE", it:"it-IT", zh:"zh-CN", pl:"pl-PL", ms:"ms-MY", hu:"hu-HU", tr:"tr-TR", cs:"cs-CZ", id:"id-ID", th:"th-TH" };
   var LANG_DICT = window.PT2VHF_I18N || {};
@@ -132,7 +136,7 @@
       };
       Object.keys(selectors).forEach(function (sel) { textAt(sel, selectors[sel]); });
       var current = products.filter(function (p) { return p.id === programId; })[0];
-      if (current) {
+      if (current && !document.body.hasAttribute("data-programs")) {
         var lead = document.querySelector(".program-hero .lead");
         if (lead) lead.textContent = current.summary || current.tagline;
       }
@@ -185,7 +189,9 @@
     syncQuickLanguageButtons();
     var meta = document.querySelector('meta[name="description"]');
     var currentProduct = products.filter(function (p) { return p.id === programId; })[0];
-    if (currentProduct) {
+    if (document.body.hasAttribute("data-programs")) {
+      // Página única do APRS Client: título e descrição traduzidos por aprs-hub.js.
+    } else if (currentProduct) {
       var suffixes = { pt:"Recursos e downloads", en:"Features and downloads", es:"Funciones y descargas", fr:"Fonctions et téléchargements", de:"Funktionen und Downloads", it:"Funzioni e download", zh:"功能与下载", pl:"Funkcje i pobieranie", ms:"Ciri dan muat turun", hu:"Funkciók és letöltések", tr:"Özellikler ve indirmeler", cs:"Funkce a stažení", id:"Fitur dan unduhan", th:"คุณสมบัติและดาวน์โหลด" };
       document.title = currentProduct.name + " — " + suffixes[selectedLang];
       if (meta) meta.setAttribute("content", currentProduct.summary || currentProduct.tagline);
@@ -644,13 +650,14 @@
   function renderOverview(el) {
     var otherOnly = el.getAttribute("data-overview-other") === "true";
     el.innerHTML = products
-      .filter(function (p) { return !otherOnly || p.id !== programId; })
+      .filter(function (p) { return !PLATFORM_OF[p.id] && (!otherOnly || programIds.indexOf(p.id) === -1); })
       .map(function (p) {
         return (
           '<a class="ov-card" href="/' + esc(p.id) + '">' +
           '<span class="product-icon">' + icon(p.icon) + "</span>" +
           '<span class="ov-text"><strong>' + esc(shortName(p)) + "</strong>" +
           '<span class="ov-tagline">' + esc(p.cardSummary || p.summary || p.tagline || "") + "</span>" +
+          (p.id === "aprs" ? '<span class="ov-platforms mono">Android · Windows · Linux · macOS · iOS</span>' : "") +
           '<span class="ov-version' + (p.version ? "" : " is-soon") + '">' + versionLabel(p) + "</span>" +
           (!p.version && p.developmentVersion ? '<span class="ov-dev">Código v' + esc(p.developmentVersion) + '</span>' : '') +
           '<span class="ov-cta">' + esc(t("cardOpen")) + '</span></span>' +
@@ -699,10 +706,27 @@
       "</div>";
   }
 
+  // Na página única, a seção de cada plataforma tem o próprio contêiner (data-program-id); as âncoras
+  // internas (#recursos, #downloads, #video, #changelog) ficam com o produto principal e as das outras
+  // plataformas ganham prefixo (ex.: #aprs-android-recursos), para não haver ids repetidos.
+  var INNER_IDS = ["recursos", "downloads", "video", "video-title", "changelog", "mesh-history-title", "capturas"];
   function renderSections(el) {
+    var sectionId = el.getAttribute("data-program-id") || programId;
     el.innerHTML = products
-      .filter(function (p) { return p.id === programId; })
+      .filter(function (p) { return p.id === sectionId; })
       .map(function (p, i) {
+        if (sectionId !== programId) {
+          return sectionHtml(p, i).replace(/ (id|aria-labelledby)="([^"]+)"/g, function (m, attr, value) {
+            if (INNER_IDS.indexOf(value) === -1) return m;
+            // "#aprs-android-downloads" já é o bloco de downloads; o título ganha outro nome.
+            return " " + attr + '="' + p.id + "-" + (value === "downloads" ? "downloads-title" : value) + '"';
+          });
+        }
+        return sectionHtml(p, i);
+      })
+      .join("");
+  }
+  function sectionHtml(p, i) {
         var paragraphs = [].concat(p.description || []);
         var aside =
           listBlock(esc(t("supportedTitle")), p.supported, function (s) {
@@ -750,8 +774,6 @@
           "</div>" +
           "</section>"
         );
-      })
-      .join("");
   }
 
   // Junta os textos de products.js com versões e arquivos de updates.json
@@ -770,6 +792,8 @@
       p.releaseStatus = (u && u.releaseStatus) || "";
       p.ciUrl = (u && u.ciUrl) || "";
       p.ciLabel = (u && u.ciLabel) || "";
+      // Android só pelo Google Play: a versão exibida é a da loja (campo play), não a do APK antigo do site.
+      if (PLATFORM_OF[p.id] && u && u.play && u.play.version) { p.version = u.play.version; p.date = ""; }
     });
   }
 
@@ -780,8 +804,7 @@
     var overviewEl = document.getElementById("overview-list");
     if (overviewEl) renderOverview(overviewEl);
 
-    var sectionsEl = document.getElementById("program-sections");
-    if (sectionsEl) renderSections(sectionsEl);
+    Array.prototype.forEach.call(document.querySelectorAll("#program-sections, [data-program-id]"), renderSections);
     renderPropIntro();
     renderDownloadCounters();
     renderStations();
