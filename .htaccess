@@ -29,8 +29,10 @@ RewriteRule ^(aprs-android|android)(/|\.html)?$ /aprs?de=android [R=301,L,NC]
 RewriteRule ^(aprs-ios|ios)/?$ /aprs#ios [R=301,L,NC,NE]
 RewriteRule ^aprs-pc/?$ /aprs#pc [R=301,L,NC,NE]
 
-# Página do PT2VHF Sat Tool for Android (teste fechado no Google Play)
-RewriteRule ^sat-tool-android/?$ sat-tool-android.html [END,NC]
+# PT2VHF SAT Tool: página única /sat com computador e Android (20/12/2026).
+# /sat-tool-android (link nos e-mails de testadores e no app) vai para a seção Android; sem #fragmento no destino,
+# para o navegador manter o original (ex.: /sat-tool-android#testadores → /sat?de=android#testadores).
+RewriteRule ^sat-tool-android(/|\.html)?$ /sat?de=android [R=301,L,NC]
 # Página oficial do Speed Alert
 RewriteRule ^speed/?$ speed.html [END,NC]
 # Página oficial do Sonde Finder

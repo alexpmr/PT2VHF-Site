@@ -355,7 +355,7 @@ window.PT2VHF_I18N["hu"] = {
     },
     "sat": {
       "summary": "Amatőr műholdak követése, áthaladások előrejelzése és a TS-2000 vezérlése CAT-en keresztül.",
-      "cardSummary": "Műhold- és ISS-követő szoftver valós idejű rádióvezérléssel CAT/soros porton keresztül.",
+      "cardSummary": "Műhold- és ISS-követő szoftver valós idejű rádióvezérléssel CAT/soros porton keresztül. Windowsra, Linuxra, macOS-re és Androidra.",
       "tagline": "Amatőr műholdak, áthaladások és Kenwood TS-2000 CAT",
       "description": [
         "Kövesd az amatőr műholdakat pályatérképekkel, TLE/OMM adatokkal, áthaladás-előrejelzésekkel és üzemi frekvenciákkal.",

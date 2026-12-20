@@ -355,7 +355,7 @@ window.PT2VHF_I18N["en"] = {
     },
     "sat": {
       "summary": "Track amateur satellites, predict passes and control the TS-2000 over CAT.",
-      "cardSummary": "Satellite and ISS tracking software with real-time radio control over CAT/serial.",
+      "cardSummary": "Satellite and ISS tracking software with real-time radio control over CAT/serial. For Windows, Linux, macOS and Android.",
       "tagline": "Amateur satellites, passes and Kenwood TS-2000 CAT",
       "description": [
         "Track amateur satellites with orbital maps, TLE/OMM data, pass predictions and operating frequencies.",

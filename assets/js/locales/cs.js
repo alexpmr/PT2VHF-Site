@@ -355,7 +355,7 @@ window.PT2VHF_I18N["cs"] = {
     },
     "sat": {
       "summary": "Sledujte radioamatérské družice, předpovídejte přelety a ovládejte TS-2000 přes CAT.",
-      "cardSummary": "Software pro sledování družic a ISS s ovládáním rádia v reálném čase přes CAT/sériový port.",
+      "cardSummary": "Software pro sledování družic a ISS s ovládáním rádia v reálném čase přes CAT/sériový port. Pro Windows, Linux, macOS a Android.",
       "tagline": "Radioamatérské družice, přelety a CAT pro Kenwood TS-2000",
       "description": [
         "Sledujte radioamatérské družice s orbitálními mapami, daty TLE/OMM, předpovědí přeletů a provozními kmitočty.",

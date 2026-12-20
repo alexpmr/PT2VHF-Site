@@ -355,7 +355,7 @@ window.PT2VHF_I18N["ms"] = {
     },
     "sat": {
       "summary": "Jejaki satelit amatur, ramalkan laluan dan kawal TS-2000 melalui CAT.",
-      "cardSummary": "Perisian penjejakan satelit dan ISS dengan kawalan radio masa nyata melalui CAT/siri.",
+      "cardSummary": "Perisian penjejakan satelit dan ISS dengan kawalan radio masa nyata melalui CAT/siri. Untuk Windows, Linux, macOS dan Android.",
       "tagline": "Satelit amatur, laluan dan CAT Kenwood TS-2000",
       "description": [
         "Jejaki satelit amatur dengan peta orbit, data TLE/OMM, ramalan laluan dan frekuensi operasi.",

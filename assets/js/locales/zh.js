@@ -355,7 +355,7 @@ window.PT2VHF_I18N["zh"] = {
     },
     "sat": {
       "summary": "跟踪业余卫星、预测过境并通过 CAT 控制 TS-2000。",
-      "cardSummary": "卫星与国际空间站（ISS）跟踪软件，可通过 CAT/串口实时控制电台。",
+      "cardSummary": "卫星与国际空间站（ISS）跟踪软件，可通过 CAT/串口实时控制电台。适用于 Windows、Linux、macOS 和 Android。",
       "tagline": "业余卫星、过境预测和 Kenwood TS-2000 CAT",
       "description": [
         "通过轨道地图、TLE/OMM 数据、过境预测及工作频率跟踪业余无线电卫星。",

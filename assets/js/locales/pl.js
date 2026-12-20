@@ -355,7 +355,7 @@ window.PT2VHF_I18N["pl"] = {
     },
     "sat": {
       "summary": "Śledź satelity amatorskie, przewiduj przeloty i steruj TS-2000 przez CAT.",
-      "cardSummary": "Program do śledzenia satelitów i ISS ze sterowaniem radiem w czasie rzeczywistym przez CAT/port szeregowy.",
+      "cardSummary": "Program do śledzenia satelitów i ISS ze sterowaniem radiem w czasie rzeczywistym przez CAT/port szeregowy. Dla Windows, Linux, macOS i Androida.",
       "tagline": "Satelity amatorskie, przeloty i CAT Kenwood TS-2000",
       "description": [
         "Śledź satelity amatorskie dzięki mapom orbitalnym, danym TLE/OMM, prognozom przelotów i częstotliwościom pracy.",

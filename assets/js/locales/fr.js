@@ -355,7 +355,7 @@ window.PT2VHF_I18N["fr"] = {
     },
     "sat": {
       "summary": "Suivre les satellites, prévoir les passages et piloter le TS-2000 par CAT.",
-      "cardSummary": "Logiciel de suivi des satellites et de l'ISS avec pilotage de la radio en temps réel par CAT/série.",
+      "cardSummary": "Logiciel de suivi des satellites et de l'ISS avec pilotage de la radio en temps réel par CAT/série. Pour Windows, Linux, macOS et Android.",
       "tagline": "Satellites amateurs, passages et CAT Kenwood TS-2000",
       "description": [
         "Suivez les satellites amateurs avec carte orbitale, données TLE/OMM, prévisions de passages et fréquences d’exploitation.",

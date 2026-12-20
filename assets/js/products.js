@@ -205,7 +205,7 @@ window.PT2VHF_PRODUCTS = [
   {
     id: "sat",
     summary: "Rastreie satélites amadores, preveja passagens e controle o TS-2000 via CAT.",
-    cardSummary: "Software de rastreamento de satélites e da ISS com controle em tempo real do rádio via CAT/Serial.",
+    cardSummary: "Rastreamento de satélites e da ISS com controle do rádio via CAT/Serial. Para Windows, Linux, macOS e Android.",
     name: "PT2VHF Sat Tool",
     tagline: "Satélites amadores, passagens e CAT para o Kenwood TS-2000",
     description: [

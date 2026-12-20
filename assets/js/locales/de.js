@@ -355,7 +355,7 @@ window.PT2VHF_I18N["de"] = {
     },
     "sat": {
       "summary": "Amateurfunksatelliten verfolgen, Überflüge berechnen und TS-2000 per CAT steuern.",
-      "cardSummary": "Software zur Verfolgung von Satelliten und der ISS mit Echtzeit-Steuerung des Funkgeräts über CAT/seriell.",
+      "cardSummary": "Software zur Verfolgung von Satelliten und der ISS mit Echtzeit-Steuerung des Funkgeräts über CAT/seriell. Für Windows, Linux, macOS und Android.",
       "tagline": "Amateurfunksatelliten, Überflüge und Kenwood TS-2000 CAT",
       "description": [
         "Amateurfunksatelliten mit Orbitkarte, TLE/OMM-Daten, Überflugvorhersagen und Betriebsfrequenzen beobachten.",
