@@ -16,7 +16,8 @@
       cardPcTitle: "Windows, Linux e macOS", cardPcText: "Windows 10/11 x64, Linux x64 e macOS Apple Silicon, com controle CAT, RTL-SDR e atualização pelo site.",
       cardAndroidText: "Android 8 ou superior, pelo Google Play. Em teste fechado: cadastre-se para testar.",
       cardVersion: "Versão {v}", cardTesting: "Teste fechado", cardMore: "Ver detalhes",
-      pcTitle: "PT2VHF SAT Tool para Windows, Linux e macOS", androidTitle: "PT2VHF SAT Tool para Android"
+      pcTitle: "PT2VHF SAT Tool para Windows, Linux e macOS", androidTitle: "PT2VHF SAT Tool para Android",
+      shotsTitle: "Capturas de tela", newsTitle: "Novidades das versões", blockAndroid: "Android", blockPc: "Computador (Windows, Linux e macOS)", navShots: "Capturas", navNews: "Novidades"
     },
     en: {
       title: "PT2VHF SAT Tool — Satellites for Windows, Linux, macOS and Android",
@@ -28,7 +29,8 @@
       cardPcTitle: "Windows, Linux and macOS", cardPcText: "Windows 10/11 x64, Linux x64 and macOS Apple Silicon, with CAT control, RTL-SDR and updates from the website.",
       cardAndroidText: "Android 8 or newer, on Google Play. In closed testing: sign up to test it.",
       cardVersion: "Version {v}", cardTesting: "Closed testing", cardMore: "See details",
-      pcTitle: "PT2VHF SAT Tool for Windows, Linux and macOS", androidTitle: "PT2VHF SAT Tool for Android"
+      pcTitle: "PT2VHF SAT Tool for Windows, Linux and macOS", androidTitle: "PT2VHF SAT Tool for Android",
+      shotsTitle: "Screenshots", newsTitle: "What's new in each version", blockAndroid: "Android", blockPc: "Computer (Windows, Linux and macOS)", navShots: "Screenshots", navNews: "What's new"
     },
     es: {
       title: "PT2VHF SAT Tool — Satélites para Windows, Linux, macOS y Android",
@@ -40,7 +42,8 @@
       cardPcTitle: "Windows, Linux y macOS", cardPcText: "Windows 10/11 x64, Linux x64 y macOS Apple Silicon, con control CAT, RTL-SDR y actualización desde el sitio.",
       cardAndroidText: "Android 8 o superior, en Google Play. En prueba cerrada: regístrate para probarlo.",
       cardVersion: "Versión {v}", cardTesting: "Prueba cerrada", cardMore: "Ver detalles",
-      pcTitle: "PT2VHF SAT Tool para Windows, Linux y macOS", androidTitle: "PT2VHF SAT Tool para Android"
+      pcTitle: "PT2VHF SAT Tool para Windows, Linux y macOS", androidTitle: "PT2VHF SAT Tool para Android",
+      shotsTitle: "Capturas de pantalla", newsTitle: "Novedades de las versiones", blockAndroid: "Android", blockPc: "Ordenador (Windows, Linux y macOS)", navShots: "Capturas", navNews: "Novedades"
     },
     fr: {
       title: "PT2VHF SAT Tool — Satellites pour Windows, Linux, macOS et Android",
@@ -52,7 +55,8 @@
       cardPcTitle: "Windows, Linux et macOS", cardPcText: "Windows 10/11 x64, Linux x64 et macOS Apple Silicon, avec contrôle CAT, RTL-SDR et mises à jour depuis le site.",
       cardAndroidText: "Android 8 ou plus récent, sur Google Play. En test fermé : inscrivez-vous pour le tester.",
       cardVersion: "Version {v}", cardTesting: "Test fermé", cardMore: "Voir les détails",
-      pcTitle: "PT2VHF SAT Tool pour Windows, Linux et macOS", androidTitle: "PT2VHF SAT Tool pour Android"
+      pcTitle: "PT2VHF SAT Tool pour Windows, Linux et macOS", androidTitle: "PT2VHF SAT Tool pour Android",
+      shotsTitle: "Captures d'écran", newsTitle: "Nouveautés des versions", blockAndroid: "Android", blockPc: "Ordinateur (Windows, Linux et macOS)", navShots: "Captures", navNews: "Nouveautés"
     },
     de: {
       title: "PT2VHF SAT Tool — Satelliten für Windows, Linux, macOS und Android",
@@ -64,7 +68,8 @@
       cardPcTitle: "Windows, Linux und macOS", cardPcText: "Windows 10/11 x64, Linux x64 und macOS Apple Silicon, mit CAT-Steuerung, RTL-SDR und Updates über die Website.",
       cardAndroidText: "Android 8 oder neuer, über Google Play. Im geschlossenen Test: zum Testen anmelden.",
       cardVersion: "Version {v}", cardTesting: "Geschlossener Test", cardMore: "Details ansehen",
-      pcTitle: "PT2VHF SAT Tool für Windows, Linux und macOS", androidTitle: "PT2VHF SAT Tool für Android"
+      pcTitle: "PT2VHF SAT Tool für Windows, Linux und macOS", androidTitle: "PT2VHF SAT Tool für Android",
+      shotsTitle: "Bildschirmfotos", newsTitle: "Neuerungen der Versionen", blockAndroid: "Android", blockPc: "Computer (Windows, Linux und macOS)", navShots: "Bilder", navNews: "Neuerungen"
     },
     it: {
       title: "PT2VHF SAT Tool — Satelliti per Windows, Linux, macOS e Android",
@@ -76,7 +81,8 @@
       cardPcTitle: "Windows, Linux e macOS", cardPcText: "Windows 10/11 x64, Linux x64 e macOS Apple Silicon, con controllo CAT, RTL-SDR e aggiornamenti dal sito.",
       cardAndroidText: "Android 8 o superiore, su Google Play. In test chiuso: iscriviti per provarlo.",
       cardVersion: "Versione {v}", cardTesting: "Test chiuso", cardMore: "Vedi dettagli",
-      pcTitle: "PT2VHF SAT Tool per Windows, Linux e macOS", androidTitle: "PT2VHF SAT Tool per Android"
+      pcTitle: "PT2VHF SAT Tool per Windows, Linux e macOS", androidTitle: "PT2VHF SAT Tool per Android",
+      shotsTitle: "Schermate", newsTitle: "Novità delle versioni", blockAndroid: "Android", blockPc: "Computer (Windows, Linux e macOS)", navShots: "Schermate", navNews: "Novità"
     },
     zh: {
       title: "PT2VHF SAT Tool — 适用于 Windows、Linux、macOS 和 Android 的卫星工具",
@@ -88,7 +94,8 @@
       cardPcTitle: "Windows、Linux 和 macOS", cardPcText: "Windows 10/11 x64、Linux x64 和 macOS Apple Silicon，支持 CAT 控制、RTL-SDR，并通过网站更新。",
       cardAndroidText: "Android 8 或更高版本，通过 Google Play 分发。封闭测试中：注册即可参与测试。",
       cardVersion: "版本 {v}", cardTesting: "封闭测试", cardMore: "查看详情",
-      pcTitle: "PT2VHF SAT Tool（Windows、Linux 和 macOS）", androidTitle: "PT2VHF SAT Tool（Android）"
+      pcTitle: "PT2VHF SAT Tool（Windows、Linux 和 macOS）", androidTitle: "PT2VHF SAT Tool（Android）",
+      shotsTitle: "截图", newsTitle: "各版本更新内容", blockAndroid: "Android", blockPc: "电脑（Windows、Linux 和 macOS）", navShots: "截图", navNews: "更新内容"
     },
     pl: {
       title: "PT2VHF SAT Tool — satelity dla Windows, Linux, macOS i Android",
@@ -100,7 +107,8 @@
       cardPcTitle: "Windows, Linux i macOS", cardPcText: "Windows 10/11 x64, Linux x64 i macOS Apple Silicon, ze sterowaniem CAT, RTL-SDR i aktualizacjami ze strony.",
       cardAndroidText: "Android 8 lub nowszy, w Google Play. Test zamknięty: zapisz się, aby testować.",
       cardVersion: "Wersja {v}", cardTesting: "Test zamknięty", cardMore: "Zobacz szczegóły",
-      pcTitle: "PT2VHF SAT Tool dla Windows, Linux i macOS", androidTitle: "PT2VHF SAT Tool dla Androida"
+      pcTitle: "PT2VHF SAT Tool dla Windows, Linux i macOS", androidTitle: "PT2VHF SAT Tool dla Androida",
+      shotsTitle: "Zrzuty ekranu", newsTitle: "Nowości w wersjach", blockAndroid: "Android", blockPc: "Komputer (Windows, Linux i macOS)", navShots: "Zrzuty", navNews: "Nowości"
     },
     ms: {
       title: "PT2VHF SAT Tool — Satelit untuk Windows, Linux, macOS dan Android",
@@ -112,7 +120,8 @@
       cardPcTitle: "Windows, Linux dan macOS", cardPcText: "Windows 10/11 x64, Linux x64 dan macOS Apple Silicon, dengan kawalan CAT, RTL-SDR dan kemas kini dari laman web.",
       cardAndroidText: "Android 8 atau lebih baharu, di Google Play. Dalam ujian tertutup: daftar untuk menguji.",
       cardVersion: "Versi {v}", cardTesting: "Ujian tertutup", cardMore: "Lihat butiran",
-      pcTitle: "PT2VHF SAT Tool untuk Windows, Linux dan macOS", androidTitle: "PT2VHF SAT Tool untuk Android"
+      pcTitle: "PT2VHF SAT Tool untuk Windows, Linux dan macOS", androidTitle: "PT2VHF SAT Tool untuk Android",
+      shotsTitle: "Tangkapan skrin", newsTitle: "Apa yang baharu dalam versi", blockAndroid: "Android", blockPc: "Komputer (Windows, Linux dan macOS)", navShots: "Tangkapan", navNews: "Terkini"
     },
     hu: {
       title: "PT2VHF SAT Tool — műholdak Windowsra, Linuxra, macOS-re és Androidra",
@@ -124,7 +133,8 @@
       cardPcTitle: "Windows, Linux és macOS", cardPcText: "Windows 10/11 x64, Linux x64 és macOS Apple Silicon, CAT-vezérléssel, RTL-SDR-rel és frissítéssel a weboldalról.",
       cardAndroidText: "Android 8 vagy újabb, a Google Playen. Zárt teszt: jelentkezzen tesztelőnek.",
       cardVersion: "Verzió: {v}", cardTesting: "Zárt teszt", cardMore: "Részletek",
-      pcTitle: "PT2VHF SAT Tool Windowsra, Linuxra és macOS-re", androidTitle: "PT2VHF SAT Tool Androidra"
+      pcTitle: "PT2VHF SAT Tool Windowsra, Linuxra és macOS-re", androidTitle: "PT2VHF SAT Tool Androidra",
+      shotsTitle: "Képernyőképek", newsTitle: "A verziók újdonságai", blockAndroid: "Android", blockPc: "Számítógép (Windows, Linux és macOS)", navShots: "Képek", navNews: "Újdonságok"
     },
     tr: {
       title: "PT2VHF SAT Tool — Windows, Linux, macOS ve Android için uydular",
@@ -136,7 +146,8 @@
       cardPcTitle: "Windows, Linux ve macOS", cardPcText: "Windows 10/11 x64, Linux x64 ve macOS Apple Silicon; CAT kontrolü, RTL-SDR ve siteden güncelleme ile.",
       cardAndroidText: "Android 8 veya üzeri, Google Play'de. Kapalı testte: test etmek için kaydolun.",
       cardVersion: "Sürüm {v}", cardTesting: "Kapalı test", cardMore: "Ayrıntıları gör",
-      pcTitle: "Windows, Linux ve macOS için PT2VHF SAT Tool", androidTitle: "Android için PT2VHF SAT Tool"
+      pcTitle: "Windows, Linux ve macOS için PT2VHF SAT Tool", androidTitle: "Android için PT2VHF SAT Tool",
+      shotsTitle: "Ekran görüntüleri", newsTitle: "Sürümlerdeki yenilikler", blockAndroid: "Android", blockPc: "Bilgisayar (Windows, Linux ve macOS)", navShots: "Görüntüler", navNews: "Yenilikler"
     },
     cs: {
       title: "PT2VHF SAT Tool — satelity pro Windows, Linux, macOS a Android",
@@ -148,7 +159,8 @@
       cardPcTitle: "Windows, Linux a macOS", cardPcText: "Windows 10/11 x64, Linux x64 a macOS Apple Silicon, s ovládáním CAT, RTL-SDR a aktualizacemi z webu.",
       cardAndroidText: "Android 8 nebo novější, na Google Play. V uzavřeném testu: zaregistrujte se k testování.",
       cardVersion: "Verze {v}", cardTesting: "Uzavřený test", cardMore: "Zobrazit podrobnosti",
-      pcTitle: "PT2VHF SAT Tool pro Windows, Linux a macOS", androidTitle: "PT2VHF SAT Tool pro Android"
+      pcTitle: "PT2VHF SAT Tool pro Windows, Linux a macOS", androidTitle: "PT2VHF SAT Tool pro Android",
+      shotsTitle: "Snímky obrazovky", newsTitle: "Novinky ve verzích", blockAndroid: "Android", blockPc: "Počítač (Windows, Linux a macOS)", navShots: "Snímky", navNews: "Novinky"
     },
     id: {
       title: "PT2VHF SAT Tool — Satelit untuk Windows, Linux, macOS, dan Android",
@@ -160,7 +172,8 @@
       cardPcTitle: "Windows, Linux, dan macOS", cardPcText: "Windows 10/11 x64, Linux x64, dan macOS Apple Silicon, dengan kontrol CAT, RTL-SDR, dan pembaruan dari situs.",
       cardAndroidText: "Android 8 atau lebih baru, di Google Play. Dalam uji tertutup: daftar untuk menguji.",
       cardVersion: "Versi {v}", cardTesting: "Uji tertutup", cardMore: "Lihat detail",
-      pcTitle: "PT2VHF SAT Tool untuk Windows, Linux, dan macOS", androidTitle: "PT2VHF SAT Tool untuk Android"
+      pcTitle: "PT2VHF SAT Tool untuk Windows, Linux, dan macOS", androidTitle: "PT2VHF SAT Tool untuk Android",
+      shotsTitle: "Tangkapan layar", newsTitle: "Yang baru di setiap versi", blockAndroid: "Android", blockPc: "Komputer (Windows, Linux, dan macOS)", navShots: "Tangkapan", navNews: "Yang baru"
     },
     th: {
       title: "PT2VHF SAT Tool — ดาวเทียมสำหรับ Windows, Linux, macOS และ Android",
@@ -172,7 +185,8 @@
       cardPcTitle: "Windows, Linux และ macOS", cardPcText: "Windows 10/11 x64, Linux x64 และ macOS Apple Silicon พร้อมควบคุม CAT, RTL-SDR และอัปเดตจากเว็บไซต์",
       cardAndroidText: "Android 8 ขึ้นไป ผ่าน Google Play อยู่ในช่วงทดสอบแบบปิด: ลงทะเบียนเพื่อทดสอบ",
       cardVersion: "เวอร์ชัน {v}", cardTesting: "ทดสอบแบบปิด", cardMore: "ดูรายละเอียด",
-      pcTitle: "PT2VHF SAT Tool สำหรับ Windows, Linux และ macOS", androidTitle: "PT2VHF SAT Tool สำหรับ Android"
+      pcTitle: "PT2VHF SAT Tool สำหรับ Windows, Linux และ macOS", androidTitle: "PT2VHF SAT Tool สำหรับ Android",
+      shotsTitle: "ภาพหน้าจอ", newsTitle: "มีอะไรใหม่ในแต่ละเวอร์ชัน", blockAndroid: "Android", blockPc: "คอมพิวเตอร์ (Windows, Linux และ macOS)", navShots: "ภาพหน้าจอ", navNews: "มีอะไรใหม่"
     }
   };
   var LOCALES = { pt:"pt-BR", en:"en-US", es:"es-ES", fr:"fr-FR", de:"de-DE", it:"it-IT", zh:"zh-CN", pl:"pl-PL", ms:"ms-MY", hu:"hu-HU", tr:"tr-TR", cs:"cs-CZ", id:"id-ID", th:"th-TH" };
