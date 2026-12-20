@@ -355,7 +355,7 @@ window.PT2VHF_I18N["tr"] = {
     },
     "sat": {
       "summary": "Amatör uyduları takip edin, geçişleri tahmin edin ve TS-2000'i CAT ile kontrol edin.",
-      "cardSummary": "CAT/seri üzerinden gerçek zamanlı telsiz kontrolüyle uydu ve ISS takip yazılımı.",
+      "cardSummary": "CAT/seri üzerinden gerçek zamanlı telsiz kontrolüyle uydu ve ISS takip yazılımı. Windows, Linux, macOS ve Android için.",
       "tagline": "Amatör uydular, geçişler ve Kenwood TS-2000 CAT",
       "description": [
         "Yörünge haritaları, TLE/OMM verileri, geçiş tahminleri ve çalışma frekanslarıyla amatör uyduları takip edin.",

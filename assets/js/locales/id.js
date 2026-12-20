@@ -355,7 +355,7 @@ window.PT2VHF_I18N["id"] = {
     },
     "sat": {
       "summary": "Lacak satelit amatir, prediksi lintasan, dan kendalikan TS-2000 melalui CAT.",
-      "cardSummary": "Perangkat lunak pelacakan satelit dan ISS dengan kontrol radio waktu nyata melalui CAT/serial.",
+      "cardSummary": "Perangkat lunak pelacakan satelit dan ISS dengan kontrol radio waktu nyata melalui CAT/serial. Untuk Windows, Linux, macOS, dan Android.",
       "tagline": "Satelit amatir, lintasan, dan CAT Kenwood TS-2000",
       "description": [
         "Lacak satelit amatir dengan peta orbit, data TLE/OMM, prediksi lintasan, dan frekuensi operasi.",

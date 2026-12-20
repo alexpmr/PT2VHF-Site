@@ -16,7 +16,7 @@ declare(strict_types=1);
 
 const PT2VHF_INSTALLS_PRODUCTS = array('mesh', 'aprs', 'prop', 'sat', 'sdr', 'prog', 'qsl', 'aprs-android', 'speed', 'sonde', 'cw', 'sat-android');
 // Somas só de leitura (página única /aprs: PC + Android). Nada é gravado com estas chaves.
-const PT2VHF_INSTALLS_GROUPS = array('aprs-all' => array('aprs', 'aprs-android'));
+const PT2VHF_INSTALLS_GROUPS = array('aprs-all' => array('aprs', 'aprs-android'), 'sat-all' => array('sat', 'sat-android'));
 const PT2VHF_INSTALLS_KEEP_DAYS = 400;      // histórico de totais diários
 const PT2VHF_INSTALLS_MAX_PER_DAY = 200000; // teto de hashes por dia (todos os produtos)
 

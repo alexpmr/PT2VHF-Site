@@ -86,6 +86,12 @@ try {
     check($sall === 200 && $jall['product'] === 'aprs-all' && $jall['total'] === 2
         && $jall['countries'][0]['calls'] === array('PY2APR', 'PY2XYZ'), 'aprs-all: resumo ' . $summaryAll);
     check(strpos($summaryAll, 'CT/PY2ABC/P') === false, 'aprs-all não pode listar estações do SAT');
+    // Página única /sat: lista que junta computador e Android (sem Android cadastrado aqui, igual à do SAT).
+    $jsat = json_decode(get($base . '/stations.php?product=sat')[1], true);
+    [$ssa, $summarySat] = get($base . '/stations.php?product=sat-all');
+    $jsa = json_decode($summarySat, true);
+    check($ssa === 200 && $jsa['product'] === 'sat-all' && $jsa['total'] === $jsat['total'], 'sat-all: resumo ' . $summarySat);
+    check(strpos($summarySat, 'PY2APR') === false, 'sat-all não pode listar estações do APRS');
 
     // Limite de indicativos novos por IP por dia, somando os produtos (4 já usados).
     for ($i = 1; $i <= 12; $i++) get($base . '/update.php?product=sat&call=PY' . $i . 'LIM');

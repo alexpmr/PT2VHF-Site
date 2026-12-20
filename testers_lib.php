@@ -35,7 +35,7 @@ const PT2VHF_TESTERS_APPS = array(
         'page' => '/repetidoras', 'anchor' => 'testadores', 'apk_over' => false, 'call_required' => true,
         'instructions' => PT2VHF_REPETIDORAS_PLAY_LIVE, 'instructions_on_signup' => false, 'received_mail' => false, 'gmail_only' => true),
     'sat-android' => array('name' => 'PT2VHF Sat Tool for Android', 'package' => 'com.pt2vhf.sattool', 'csv' => 'testers-sat-android.csv',
-        'page' => '/sat-tool-android', 'anchor' => 'testadores', 'apk_over' => false,
+        'page' => '/sat', 'anchor' => 'testadores', 'apk_over' => false,
         'instructions' => PT2VHF_SAT_ANDROID_PLAY_LIVE, 'live_flag' => 'PT2VHF_SAT_ANDROID_PLAY_LIVE'),
 );
 

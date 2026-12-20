@@ -2,7 +2,7 @@
 /**
  * Cadastro de testadores do PT2VHF Sat Tool for Android (testers.php + testers_lib.php), sem rede e sem SMTP:
  * o mail() do PHP grava cada mensagem num arquivo (sendmail_path falso).
- * - indicativo opcional; e-mail vai para testers-sat-android.csv; volta para /sat-tool-android#testadores;
+ * - indicativo opcional; e-mail vai para testers-sat-android.csv; volta para /sat#testadores;
  * - antes do teste abrir no Google Play: o inscrito recebe só a confirmação;
  * - com o teste aberto: o e-mail traz "Tornar-se testador" e a loja do pacote com.pt2vhf.sattool.
  * Uso: php scripts/test_testers_sat_android.php
@@ -46,12 +46,12 @@ try {
     $live = strpos((string)file_get_contents($public . '/testers_lib.php'), 'const PT2VHF_SAT_ANDROID_PLAY_LIVE = true;') !== false;
     // 1) e-mail inválido: erro, nada gravado
     $loc = post($port, array('product' => 'sat-android', 'email' => 'nao-e-email', 'lang' => 'pt'));
-    check($loc === '/sat-tool-android?testers=erro#testadores', "E-mail inválido deveria dar erro, veio $loc");
+    check($loc === '/sat?testers=erro#testadores', "E-mail inválido deveria dar erro, veio $loc");
     check(!is_file($csv), 'E-mail inválido não grava');
 
     // 2) cadastro válido sem indicativo (opcional): grava e responde na hora
     $loc = post($port, array('product' => 'sat-android', 'email' => 'Tester@Gmail.com', 'call' => 'py2abc', 'lang' => 'pt'));
-    check($loc === '/sat-tool-android?testers=ok#testadores', "Cadastro deveria dar ok, veio $loc");
+    check($loc === '/sat?testers=ok#testadores', "Cadastro deveria dar ok, veio $loc");
     $rows = array_values(array_filter(explode("\n", (string)file_get_contents($csv))));
     check(count($rows) === 1 && strpos($rows[0], 'tester@gmail.com,PY2ABC,') === 0, 'Linha no CSV: ' . ($rows[0] ?? ''));
     usleep(300000);
@@ -69,9 +69,9 @@ try {
 
     // 3) repetido: dup; inglês funciona
     $loc = post($port, array('product' => 'sat-android', 'email' => 'tester@gmail.com', 'lang' => 'pt'));
-    check($loc === '/sat-tool-android?testers=dup#testadores', "Repetido deveria dar dup, veio $loc");
+    check($loc === '/sat?testers=dup#testadores', "Repetido deveria dar dup, veio $loc");
     $loc = post($port, array('product' => 'sat-android', 'email' => 'other@gmail.com', 'lang' => 'en'));
-    check($loc === '/sat-tool-android?testers=ok#testadores', "Sem indicativo deveria dar ok, veio $loc");
+    check($loc === '/sat?testers=ok#testadores', "Sem indicativo deveria dar ok, veio $loc");
 
     // 4) com o teste aberto: instruções com o pacote do Sat Tool
     array_map('unlink', glob($box . '/*.eml') ?: array());
@@ -82,7 +82,7 @@ try {
     check($rc === 0, "Envio das instruções, código $rc");
     $m = mails($box);
     foreach (array('https://play.google.com/apps/testing/com.pt2vhf.sattool?hl=pt-BR',
-                   'https://play.google.com/store/apps/details?id=com.pt2vhf.sattool', 'https://www.pt2vhf.com/sat-tool-android') as $x)
+                   'https://play.google.com/store/apps/details?id=com.pt2vhf.sattool', 'https://www.pt2vhf.com/sat') as $x)
         check(strpos($m[0] ?? '', $x) !== false, "Instruções sem: $x");
     echo "ok\n";
 } finally {
