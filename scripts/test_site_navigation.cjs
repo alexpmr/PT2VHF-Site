@@ -15,9 +15,6 @@ for(const name of pages){
  assert(s.includes('class="site-nav-projects"'),name+": menu de projetos ausente");
  // PT2VHF APRS Client é um produto só (PC e celular em /aprs): o menu não tem mais "APRS Android".
  assert(!s.includes('href="/aprs-android"'),name+": menu ainda aponta para /aprs-android");
- for(const project of ["aprs","prop","mesh","sat","prog","qsl","cw"]){
-   assert(s.includes('href="/'+project+'"'),name+": projeto ausente: "+project);
- }
  assert(s.includes('class="site-nav-home"'),name+": Inicio ausente");
  // Todo script do site leva a marca ?v= para não ficar preso no cache depois de uma publicação.
  for(const m of s.matchAll(/<script src="([^"]+)"/g))assert(m[1].includes("?v="),name+": script sem ?v=: "+m[1]);
@@ -61,6 +58,10 @@ assert(ht.includes("RewriteRule ^apoie(?:[.]html)?/?$ /support [R=301,L,NC]"),"F
 for(const file of fs.readdirSync(root).filter((f)=>f.endsWith(".html"))){
  const s=load(file);
  if(!s.includes('class="site-nav"'))continue;
+ const dropdown=s.match(/<div class="site-nav-dropdown"[^>]*>([\s\S]*?)<\/div>/);
+ assert(dropdown,file+": submenu Projetos ausente");
+ const projectLinks=Array.from(dropdown[1].matchAll(/<a\b[^>]*\bhref="([^"]+)"[^>]*>([^<]*)<\/a>/g),m=>[m[1],m[2]]);
+ assert.deepEqual(projectLinks,[["/aprs","APRS Client"],["/sdr","SDR Tool"],["/sat","SAT Tool"],["/sonde","Sonde Finder"],["/mesh","Mesh Analyzer"],["/repetidoras","Repetidoras"],["/prop","Prop Tool"],["/cw","CW Decoder"],["/qsl","QSL Manager"],["/prog","Prog Tool"]],file+": lista ou ordem dos Projetos incorreta");
  assert(s.includes('<a class="site-nav-support" href="/support"'),file+": item Apoie o projeto ausente no menu");
  // No menu superior, logo depois de Contato e no mesmo nível (filho direto do <nav>, fora do submenu Projetos).
  assert(/<a class="site-nav-contact" href="\/contato"[^>]*>[^<]*<\/a>\s*<a class="site-nav-support" href="\/support"[^>]*>[^<]*<\/a>\s*<\/nav>/.test(s),file+": Apoie o projeto fora do lugar (depois de Contato)");
