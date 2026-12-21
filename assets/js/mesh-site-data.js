@@ -33,6 +33,13 @@ window.PT2VHF_MESH_SITE = {
     "historyIntro": "Novidades e correções documentadas no changelog oficial do projeto.",
     "changelog": [
       {
+        "version": "0.7.7",
+        "title": "Conversão automática de emoticons",
+        "changes": [
+          "Em canais e conversas privadas, :) vira 🙂 e :( vira 🙁 enquanto você digita. O contador acompanha os bytes do texto convertido."
+        ]
+      },
+      {
         "version": "0.7.6",
         "title": "Idioma no cabeçalho e seis idiomas novos",
         "changes": [
@@ -65,14 +72,6 @@ window.PT2VHF_MESH_SITE = {
         "changes": [
           "Apoie o projeto: o Pix agora é um cartão com a marca, o QR Code e a chave embaixo. Aponte a câmera do aplicativo do seu banco, digite o valor e confira o nome do beneficiário antes de confirmar.",
           "Saíram o campo com a chave e o botão de copiar. A chave embaixo do QR Code continua selecionável."
-        ]
-      },
-      {
-        "version": "0.7.2",
-        "title": "Atualização automática sem clique",
-        "changes": [
-          "Windows: com a atualização automática ligada, o aplicativo baixa a versão nova assim que a encontra e instala logo que o pacote é conferido. Não é mais preciso clicar em \"Nova Versão\".",
-          "O botão do topo mostra \"Atualizando...\" enquanto a atualização automática está agindo."
         ]
       }
     ],
@@ -119,6 +118,13 @@ window.PT2VHF_MESH_SITE = {
     "historyIntro": "Updates and fixes documented in the official project changelog.",
     "changelog": [
       {
+        "version": "0.7.7",
+        "title": "Automatic emoticon conversion",
+        "changes": [
+          "In channels and direct messages, :) becomes 🙂 and :( becomes 🙁 as you type. The counter shows the byte count of the converted text."
+        ]
+      },
+      {
         "version": "0.7.6",
         "title": "Language in the header and six new languages",
         "changes": [
@@ -151,14 +157,6 @@ window.PT2VHF_MESH_SITE = {
         "changes": [
           "Support the project: Pix is now a card with the brand, the QR code and the key below it. Point your banking app’s camera at it, type the amount and check the recipient’s name before confirming.",
           "The key field and the copy button were removed. The key below the QR code can still be selected."
-        ]
-      },
-      {
-        "version": "0.7.2",
-        "title": "Automatic update with no click",
-        "changes": [
-          "Windows: with automatic update on, the app downloads the new version as soon as it finds it and installs it as soon as the package is verified. You no longer need to click \"Nova Versão\" (New version).",
-          "The top button shows \"Atualizando...\" (Updating) while the automatic update is working."
         ]
       }
     ],
@@ -205,6 +203,13 @@ window.PT2VHF_MESH_SITE = {
     "historyIntro": "Novedades y correcciones del registro oficial del proyecto.",
     "changelog": [
       {
+        "version": "0.7.7",
+        "title": "Conversión automática de emoticonos",
+        "changes": [
+          "En canales y mensajes privados, :) se convierte en 🙂 y :( en 🙁 al escribir. El contador muestra los bytes del texto convertido."
+        ]
+      },
+      {
         "version": "0.7.6",
         "title": "Idioma en la cabecera y seis idiomas nuevos",
         "changes": [
@@ -237,14 +242,6 @@ window.PT2VHF_MESH_SITE = {
         "changes": [
           "Apoye el proyecto: el Pix ahora es una tarjeta con la marca, el código QR y la clave debajo. Apunte la cámara de la aplicación de su banco, escriba el valor y verifique el nombre del beneficiario antes de confirmar.",
           "Se quitaron el campo con la clave y el botón de copiar. La clave debajo del código QR sigue siendo seleccionable."
-        ]
-      },
-      {
-        "version": "0.7.2",
-        "title": "Actualización automática sin clic",
-        "changes": [
-          "Windows: con la actualización automática activada, la aplicación descarga la versión nueva en cuanto la encuentra y la instala en cuanto se verifica el paquete. Ya no hace falta pulsar \"Nova Versão\" (Nueva versión).",
-          "El botón superior muestra \"Atualizando...\" (Actualizando) mientras la actualización automática está en curso."
         ]
       }
     ],
@@ -291,6 +288,13 @@ window.PT2VHF_MESH_SITE = {
     "historyIntro": "Améliorations et correctifs consignés dans le changelog officiel.",
     "changelog": [
       {
+        "version": "0.7.7",
+        "title": "Conversion automatique des émoticônes",
+        "changes": [
+          "Dans les canaux et les messages privés, :) devient 🙂 et :( devient 🙁 pendant la saisie. Le compteur indique la taille en octets du texte converti."
+        ]
+      },
+      {
         "version": "0.7.6",
         "title": "Langue dans l’en-tête et six nouvelles langues",
         "changes": [
@@ -323,14 +327,6 @@ window.PT2VHF_MESH_SITE = {
         "changes": [
           "Soutenez le projet : le Pix est maintenant une carte avec la marque, le code QR et la clé en dessous. Pointez la caméra de l’application de votre banque, saisissez le montant et vérifiez le nom du bénéficiaire avant de confirmer.",
           "Le champ de la clé et le bouton de copie ont été retirés. La clé sous le code QR reste sélectionnable."
-        ]
-      },
-      {
-        "version": "0.7.2",
-        "title": "Mise à jour automatique sans clic",
-        "changes": [
-          "Windows : avec la mise à jour automatique activée, l’application télécharge la nouvelle version dès qu’elle la trouve et l’installe dès que le paquet est vérifié. Il n’est plus nécessaire de cliquer sur « Nova Versão » (Nouvelle version).",
-          "Le bouton du haut affiche « Atualizando... » (Mise à jour) pendant que la mise à jour automatique est en cours."
         ]
       }
     ],
@@ -376,6 +372,13 @@ window.PT2VHF_MESH_SITE = {
     "historyIntro": "Änderungen und Fehlerbehebungen aus dem offiziellen Changelog.",
     "changelog": [
       {
+        "version": "0.7.7",
+        "title": "Automatische Umwandlung von Emoticons",
+        "changes": [
+          "In Kanälen und privaten Nachrichten wird :) beim Tippen zu 🙂 und :( zu 🙁. Der Zähler zeigt die Bytezahl des umgewandelten Textes an."
+        ]
+      },
+      {
         "version": "0.7.6",
         "title": "Sprache in der Kopfzeile und sechs neue Sprachen",
         "changes": [
@@ -408,14 +411,6 @@ window.PT2VHF_MESH_SITE = {
         "changes": [
           "Projekt unterstützen: Pix ist jetzt eine Karte mit der Marke, dem QR-Code und dem Schlüssel darunter. Richten Sie die Kamera Ihrer Banking-App darauf, geben Sie den Betrag ein und prüfen Sie den Namen des Empfängers, bevor Sie bestätigen.",
           "Das Feld mit dem Schlüssel und die Schaltfläche zum Kopieren wurden entfernt. Der Schlüssel unter dem QR-Code bleibt markierbar."
-        ]
-      },
-      {
-        "version": "0.7.2",
-        "title": "Automatische Aktualisierung ohne Klick",
-        "changes": [
-          "Windows: Bei eingeschalteter automatischer Aktualisierung lädt die Anwendung die neue Version herunter, sobald sie sie findet, und installiert sie, sobald das Paket geprüft ist. Ein Klick auf „Nova Versão“ (Neue Version) ist nicht mehr nötig.",
-          "Die Schaltfläche oben zeigt „Atualizando...“ (Aktualisierung läuft), solange die automatische Aktualisierung arbeitet."
         ]
       }
     ],
@@ -461,6 +456,13 @@ window.PT2VHF_MESH_SITE = {
     "historyIntro": "Novità e correzioni del changelog ufficiale.",
     "changelog": [
       {
+        "version": "0.7.7",
+        "title": "Conversione automatica delle emoticon",
+        "changes": [
+          "Nei canali e nei messaggi privati, :) diventa 🙂 e :( diventa 🙁 durante la digitazione. Il contatore indica i byte del testo convertito."
+        ]
+      },
+      {
         "version": "0.7.6",
         "title": "Lingua nell’intestazione e sei nuove lingue",
         "changes": [
@@ -493,14 +495,6 @@ window.PT2VHF_MESH_SITE = {
         "changes": [
           "Sostieni il progetto: il Pix ora è una scheda con il marchio, il codice QR e la chiave sotto. Inquadra con la fotocamera dell’app della tua banca, inserisci l’importo e controlla il nome del beneficiario prima di confermare.",
           "Sono stati rimossi il campo con la chiave e il pulsante per copiarla. La chiave sotto il codice QR resta selezionabile."
-        ]
-      },
-      {
-        "version": "0.7.2",
-        "title": "Aggiornamento automatico senza clic",
-        "changes": [
-          "Windows: con l’aggiornamento automatico attivo, l’applicazione scarica la nuova versione appena la trova e la installa appena il pacchetto è verificato. Non serve più fare clic su \"Nova Versão\" (Nuova versione).",
-          "Il pulsante in alto mostra \"Atualizando...\" (Aggiornamento in corso) mentre l’aggiornamento automatico è in corso."
         ]
       }
     ],
@@ -546,6 +540,13 @@ window.PT2VHF_MESH_SITE = {
     "historyIntro": "根据项目官方更新日志整理的功能与修复。",
     "changelog": [
       {
+        "version": "0.7.7",
+        "title": "自动将表情符号转换为 emoji",
+        "changes": [
+          "在频道和私聊中，输入 :) 会自动变成 🙂，输入 :( 会自动变成 🙁。计数器显示转换后文本的字节数。"
+        ]
+      },
+      {
         "version": "0.7.6",
         "title": "页眉语言切换与六种新语言",
         "changes": [
@@ -578,14 +579,6 @@ window.PT2VHF_MESH_SITE = {
         "changes": [
           "支持本项目：Pix 现在是一张卡片，包含标志、二维码和下方的密钥。用银行应用的摄像头扫描，输入金额，并在确认前核对收款人姓名。",
           "密钥输入框和复制按钮已移除。二维码下方的密钥仍可选中。"
-        ]
-      },
-      {
-        "version": "0.7.2",
-        "title": "无需点击的自动更新",
-        "changes": [
-          "Windows：开启自动更新后，本应用一发现新版本就开始下载，安装包校验通过后立即安装。不再需要点击“Nova Versão”（新版本）。",
-          "自动更新进行时，顶部按钮显示“Atualizando...”（正在更新）。"
         ]
       }
     ],
@@ -631,6 +624,13 @@ window.PT2VHF_MESH_SITE = {
     "historyIntro": "Aktualizacje i poprawki opisane w oficjalnej historii zmian projektu.",
     "changelog": [
       {
+        "version": "0.7.7",
+        "title": "Automatyczna zamiana emotikonów",
+        "changes": [
+          "W kanałach i wiadomościach prywatnych wpisanie :) daje 🙂, a wpisanie :( daje 🙁. Licznik pokazuje liczbę bajtów po zamianie."
+        ]
+      },
+      {
         "version": "0.7.6",
         "title": "Język w nagłówku i sześć nowych języków",
         "changes": [
@@ -663,14 +663,6 @@ window.PT2VHF_MESH_SITE = {
         "changes": [
           "Wesprzyj projekt: Pix to teraz karta z logo, kodem QR i kluczem pod spodem. Skieruj na nią aparat aplikacji bankowej, wpisz kwotę i sprawdź nazwę odbiorcy przed potwierdzeniem.",
           "Usunięto pole klucza i przycisk kopiowania. Klucz pod kodem QR nadal można zaznaczyć."
-        ]
-      },
-      {
-        "version": "0.7.2",
-        "title": "Automatyczna aktualizacja bez klikania",
-        "changes": [
-          "Windows: przy włączonej automatycznej aktualizacji aplikacja pobiera nową wersję, gdy tylko ją znajdzie, i instaluje ją zaraz po weryfikacji pakietu. Nie trzeba już klikać „Nova Versão” (Nowa wersja).",
-          "Górny przycisk pokazuje „Atualizando...” (Aktualizowanie), gdy trwa automatyczna aktualizacja."
         ]
       }
     ],
@@ -717,6 +709,13 @@ window.PT2VHF_MESH_SITE = {
     "historyIntro": "Kemas kini dan pembaikan yang didokumenkan dalam log perubahan rasmi projek.",
     "changelog": [
       {
+        "version": "0.7.7",
+        "title": "Penukaran emotikon automatik",
+        "changes": [
+          "Dalam saluran dan mesej peribadi, :) menjadi 🙂 dan :( menjadi 🙁 semasa anda menaip. Pembilang menunjukkan bilangan bait teks yang ditukar."
+        ]
+      },
+      {
         "version": "0.7.6",
         "title": "Bahasa di pengepala dan enam bahasa baharu",
         "changes": [
@@ -749,14 +748,6 @@ window.PT2VHF_MESH_SITE = {
         "changes": [
           "Sokong projek: Pix kini ialah kad dengan jenama, kod QR dan kunci di bawahnya. Halakan kamera aplikasi perbankan anda kepadanya, taip jumlah dan semak nama penerima sebelum mengesahkan.",
           "Medan kunci dan butang salin telah dibuang. Kunci di bawah kod QR masih boleh dipilih."
-        ]
-      },
-      {
-        "version": "0.7.2",
-        "title": "Kemas kini automatik tanpa klik",
-        "changes": [
-          "Windows: dengan kemas kini automatik dihidupkan, aplikasi memuat turun versi baharu sebaik sahaja ia ditemui dan memasangnya sebaik sahaja pakej disahkan. Anda tidak perlu lagi klik \"Nova Versão\" (Versi baharu).",
-          "Butang atas menunjukkan \"Atualizando...\" (Mengemas kini) semasa kemas kini automatik sedang berjalan."
         ]
       }
     ],
@@ -803,6 +794,13 @@ window.PT2VHF_MESH_SITE = {
     "historyIntro": "A projekt hivatalos változásnaplójában dokumentált frissítések és javítások.",
     "changelog": [
       {
+        "version": "0.7.7",
+        "title": "Hangulatjelek automatikus átalakítása",
+        "changes": [
+          "A csatornákban és a privát üzenetekben gépelés közben a :) jelből 🙂, a :( jelből 🙁 lesz. A számláló az átalakított szöveg bájtjait mutatja."
+        ]
+      },
+      {
         "version": "0.7.6",
         "title": "Nyelv a fejlécben és hat új nyelv",
         "changes": [
@@ -835,14 +833,6 @@ window.PT2VHF_MESH_SITE = {
         "changes": [
           "Támogasd a projektet: a Pix mostantól egy kártya a márkajelzéssel, a QR-kóddal és alatta a kulccsal. Irányítsd rá a banki alkalmazásod kameráját, írd be az összeget, és megerősítés előtt ellenőrizd a kedvezményezett nevét.",
           "A kulcsmezőt és a másolás gombot eltávolítottuk. A QR-kód alatti kulcs továbbra is kijelölhető."
-        ]
-      },
-      {
-        "version": "0.7.2",
-        "title": "Automatikus frissítés kattintás nélkül",
-        "changes": [
-          "Windows: bekapcsolt automatikus frissítésnél az alkalmazás az új verziót azonnal letölti, amint megtalálja, és telepíti, amint a csomag ellenőrzése megtörtént. Már nem kell a „Nova Versão” (Új verzió) gombra kattintanod.",
-          "A felső gomb „Atualizando...” (Frissítés folyamatban) feliratot mutat, amíg az automatikus frissítés fut."
         ]
       }
     ],
@@ -889,6 +879,13 @@ window.PT2VHF_MESH_SITE = {
     "historyIntro": "Resmî proje değişiklik günlüğünde belgelenen güncellemeler ve düzeltmeler.",
     "changelog": [
       {
+        "version": "0.7.7",
+        "title": "Metin ifadelerini otomatik dönüştürme",
+        "changes": [
+          "Kanallarda ve özel mesajlarda yazarken :) 🙂, :( ise 🙁 olur. Sayaç dönüştürülen metnin bayt sayısını gösterir."
+        ]
+      },
+      {
         "version": "0.7.6",
         "title": "Başlıkta dil seçimi ve altı yeni dil",
         "changes": [
@@ -921,14 +918,6 @@ window.PT2VHF_MESH_SITE = {
         "changes": [
           "Projeyi destekle: Pix artık marka, QR kodu ve altında anahtar bulunan bir kart. Bankacılık uygulamanızın kamerasını ona tutun, tutarı yazın ve onaylamadan önce alıcının adını kontrol edin.",
           "Anahtar alanı ve kopyala düğmesi kaldırıldı. QR kodunun altındaki anahtar hâlâ seçilebilir."
-        ]
-      },
-      {
-        "version": "0.7.2",
-        "title": "Tıklamadan otomatik güncelleme",
-        "changes": [
-          "Windows: otomatik güncelleme açıkken uygulama yeni sürümü bulur bulmaz indirir ve paket doğrulanır doğrulanmaz kurar. Artık \"Nova Versão\" (Yeni sürüm) düğmesine tıklamanız gerekmiyor.",
-          "Otomatik güncelleme çalışırken üst düğme \"Atualizando...\" (Güncelleniyor) gösterir."
         ]
       }
     ],
@@ -975,6 +964,13 @@ window.PT2VHF_MESH_SITE = {
     "historyIntro": "Aktualizace a opravy zdokumentované v oficiální historii změn projektu.",
     "changelog": [
       {
+        "version": "0.7.7",
+        "title": "Automatický převod emotikonů",
+        "changes": [
+          "V kanálech a soukromých zprávách se při psaní :) změní na 🙂 a :( na 🙁. Počítadlo zobrazuje počet bajtů převedeného textu."
+        ]
+      },
+      {
         "version": "0.7.6",
         "title": "Jazyk v záhlaví a šest nových jazyků",
         "changes": [
@@ -1007,14 +1003,6 @@ window.PT2VHF_MESH_SITE = {
         "changes": [
           "Podpořte projekt: Pix je nyní karta se značkou, QR kódem a klíčem pod ním. Namiřte na něj fotoaparát v bankovní aplikaci, zadejte částku a před potvrzením zkontrolujte jméno příjemce.",
           "Pole s klíčem a tlačítko kopírování byly odstraněny. Klíč pod QR kódem lze stále označit."
-        ]
-      },
-      {
-        "version": "0.7.2",
-        "title": "Automatická aktualizace bez kliknutí",
-        "changes": [
-          "Windows: se zapnutou automatickou aktualizací aplikace stáhne novou verzi, jakmile ji najde, a nainstaluje ji, jakmile je balíček ověřen. Už nemusíte klikat na „Nova Versão“ (Nová verze).",
-          "Horní tlačítko ukazuje „Atualizando...“ (Aktualizuje se), zatímco probíhá automatická aktualizace."
         ]
       }
     ],
@@ -1061,6 +1049,13 @@ window.PT2VHF_MESH_SITE = {
     "historyIntro": "Pembaruan dan perbaikan yang didokumentasikan dalam catatan perubahan resmi proyek.",
     "changelog": [
       {
+        "version": "0.7.7",
+        "title": "Konversi emotikon otomatis",
+        "changes": [
+          "Di kanal dan pesan pribadi, :) menjadi 🙂 dan :( menjadi 🙁 saat diketik. Penghitung menampilkan jumlah byte teks yang sudah dikonversi."
+        ]
+      },
+      {
         "version": "0.7.6",
         "title": "Bahasa di header dan enam bahasa baru",
         "changes": [
@@ -1093,14 +1088,6 @@ window.PT2VHF_MESH_SITE = {
         "changes": [
           "Dukung proyek: Pix kini berupa kartu dengan merek, kode QR, dan kunci di bawahnya. Arahkan kamera aplikasi bank Anda ke kartu itu, ketik jumlahnya, dan periksa nama penerima sebelum mengonfirmasi.",
           "Kolom kunci dan tombol salin telah dihapus. Kunci di bawah kode QR tetap dapat diseleksi."
-        ]
-      },
-      {
-        "version": "0.7.2",
-        "title": "Pembaruan otomatis tanpa klik",
-        "changes": [
-          "Windows: dengan pembaruan otomatis aktif, aplikasi mengunduh versi baru begitu menemukannya dan memasangnya begitu paket terverifikasi. Anda tidak perlu lagi mengklik \"Nova Versão\" (Versi baru).",
-          "Tombol di bagian atas menampilkan \"Atualizando...\" (Memperbarui) selama pembaruan otomatis berjalan."
         ]
       }
     ],
@@ -1147,6 +1134,13 @@ window.PT2VHF_MESH_SITE = {
     "historyIntro": "การอัปเดตและการแก้ไขที่บันทึกไว้ในบันทึกการเปลี่ยนแปลงอย่างเป็นทางการของโปรเจกต์",
     "changelog": [
       {
+        "version": "0.7.7",
+        "title": "แปลงอีโมติคอนโดยอัตโนมัติ",
+        "changes": [
+          "เมื่อพิมพ์ในช่องหรือข้อความส่วนตัว :) จะกลายเป็น 🙂 และ :( จะกลายเป็น 🙁 ตัวนับจะแสดงจำนวนไบต์ของข้อความหลังแปลง"
+        ]
+      },
+      {
         "version": "0.7.6",
         "title": "ภาษาบนแถบหัวและหกภาษาใหม่",
         "changes": [
@@ -1179,14 +1173,6 @@ window.PT2VHF_MESH_SITE = {
         "changes": [
           "สนับสนุนโปรเจกต์: Pix เป็นการ์ดที่มีโลโก้ QR code และคีย์อยู่ด้านล่างแล้ว ส่องกล้องของแอปธนาคารไปที่ QR พิมพ์จำนวนเงิน และตรวจสอบชื่อผู้รับก่อนยืนยัน",
           "ช่องคีย์และปุ่มคัดลอกถูกนำออกแล้ว คีย์ที่อยู่ใต้ QR code ยังสามารถเลือกได้"
-        ]
-      },
-      {
-        "version": "0.7.2",
-        "title": "อัปเดตอัตโนมัติโดยไม่ต้องคลิก",
-        "changes": [
-          "Windows: เมื่อเปิดการอัปเดตอัตโนมัติ แอปจะดาวน์โหลดเวอร์ชันใหม่ทันทีที่พบและติดตั้งทันทีที่ตรวจสอบแพ็กเกจแล้ว คุณไม่ต้องคลิก \"Nova Versão\" (เวอร์ชันใหม่) อีกต่อไป",
-          "ปุ่มด้านบนแสดง \"Atualizando...\" (กำลังอัปเดต) ขณะที่การอัปเดตอัตโนมัติกำลังทำงาน"
         ]
       }
     ],
