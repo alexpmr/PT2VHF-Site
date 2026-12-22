@@ -10,7 +10,7 @@
 declare(strict_types=1);
 
 const PT2VHF_SONDE_APK_ACTIVE = true;
-const PT2VHF_SONDE_APK_URL = 'https://www.pt2vhf.com/downloads/sonde-finder/PT2VHF-Sonde-Finder-v1.12.0.apk';
+const PT2VHF_SONDE_APK_URL = 'https://www.pt2vhf.com/downloads/sonde-finder/PT2VHF-Sonde-Finder-v1.13.2.apk';
 
 /**
  * Passe da página de download (sonde-baixar.php): a página do app não traz o link do APK; quem preenche o

@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "updated": "2026-12-21",
+  "updated": "2026-12-22",
   "products": {
     "prog": {
       "name": "PT2VHF Prog Tool",
@@ -685,19 +685,19 @@
     },
     "sonde": {
       "name": "PT2VHF Sonde Finder",
-      "version": "1.12.0",
-      "date": "2026-11-27",
+      "version": "1.13.2",
+      "date": "2026-12-22",
       "page": "https://www.pt2vhf.com/sonde",
-      "notes": "Versão 1.12.0: campo de pouso corrigido (sonda caindo: \"~12 min\" até o pouso; já no chão: horário estimado em que pousou); local do pouso com rua, bairro e cidade; tipo de mapa (inclusive satélite) nas Configurações; card do mapa recolhível; bússola maior e mais limpa, com balão subindo e paraquedas descendo no centro.",
+      "notes": "Versão 1.13.2: botão \"Ir até o pouso\" (abre o Google Maps, o Waze ou outro app de navegação); compartilhar a sonda; altitude ou altura acima do solo com um toque no cartão; velocidade horizontal em km/h, m/s ou nós; temperatura em °C e °F; alarme de pouso a 5 km e detector de proximidade ligados por padrão; filtro padrão de 25 km e 24 h; rumo pelo GPS em movimento; verificação de versão nova a cad",
       "files": [
         {
           "category": "android-apk",
           "counterKey": "android-apk",
           "label": "Android — APK",
-          "name": "PT2VHF-Sonde-Finder-v1.12.0.apk",
-          "url": "https://www.pt2vhf.com/downloads/sonde-finder/PT2VHF-Sonde-Finder-v1.12.0.apk",
-          "size": 11719017,
-          "sha256": "8b9187277f2dbb55be9468f1f85c2d13a7e37dfc093bbccc6cad4b36c37d02f8",
+          "name": "PT2VHF-Sonde-Finder-v1.13.2.apk",
+          "url": "https://www.pt2vhf.com/downloads/sonde-finder/PT2VHF-Sonde-Finder-v1.13.2.apk",
+          "size": 11751781,
+          "sha256": "fa4926e4c87e052d716ecb52d4c71d57c7a2f4d9446a48a812c66cebdb925f30",
           "platform": "android",
           "detail": "Android 8+; APK provisório enquanto o teste fechado do Google Play não é liberado."
         }
