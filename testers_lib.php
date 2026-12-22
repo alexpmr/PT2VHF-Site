@@ -14,10 +14,9 @@ const PT2VHF_TESTERS_BCC = 'alexpmr@gmail.com';
 // Repetidoras: teste fechado aberto no Google Play desde 14/12/2026. O inscrito recebe só a confirmação; as instruções
 // saem depois que o mantenedor o inclui na Play Console (testers_export.php, POST send=1), pedido do Alex em 15/12/2026.
 const PT2VHF_REPETIDORAS_PLAY_LIVE = true;
-// Sat Tool for Android: o app ainda não está no Google Play. Enquanto for false, o inscrito recebe só a confirmação;
-// ao abrir o teste fechado (pacote com.pt2vhf.sattool), inclua os pendentes na Play Console, mude para true e envie as
-// instruções a eles com testers_export.php?app=sat-android (POST send=1). Daí em diante as instruções saem no cadastro.
-const PT2VHF_SAT_ANDROID_PLAY_LIVE = false;
+// Sat Tool for Android: teste fechado aberto no Google Play (com.pt2vhf.sattool, faixa Alpha) desde 22/12/2026. Com true,
+// as instruções saem no cadastro; o mantenedor ainda inclui o e-mail na lista de testadores da Play Console.
+const PT2VHF_SAT_ANDROID_PLAY_LIVE = true;
 const PT2VHF_TESTERS_APPS = array(
     'aprs-android' => array('name' => 'PT2VHF APRS Client', 'package' => 'com.pt2vhf.aprs', 'csv' => 'testers-aprs-android.csv',
         'page' => '/aprs', 'anchor' => 'google-play', 'apk_over' => true),
