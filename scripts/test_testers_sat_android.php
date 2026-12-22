@@ -4,7 +4,8 @@
  * o mail() do PHP grava cada mensagem num arquivo (sendmail_path falso).
  * - indicativo opcional; e-mail vai para testers-sat-android.csv; volta para /sat#testadores;
  * - antes do teste abrir no Google Play: o inscrito recebe só a confirmação;
- * - com o teste aberto: o e-mail traz "Tornar-se testador" e a loja do pacote com.pt2vhf.sattool.
+ * - com o teste aberto: o inscrito recebe só a confirmação (as instruções saem depois, pela rotina);
+ *   o texto das instruções traz "Tornar-se testador" e a loja do pacote com.pt2vhf.sattool.
  * Uso: php scripts/test_testers_sat_android.php
  */
 declare(strict_types=1);
@@ -60,8 +61,10 @@ try {
     $all = implode("\n----\n", $m);
     $has = static fn(string $x): bool => strpos($all, $x) !== false || strpos($all, base64_encode($x)) !== false;
     if ($live) {
-        check($has('PT2VHF Sat Tool for Android: como testar no Google Play'), 'Instruções do Play na inscrição');
-        check(strpos($all, 'https://play.google.com/apps/testing/com.pt2vhf.sattool?hl=pt-BR') !== false, 'Link Tornar-se testador');
+        // Teste aberto: o inscrito recebe só a confirmação; as instruções saem depois de incluído na Play Console.
+        check($has('PT2VHF Sat Tool for Android: cadastro recebido'), 'Confirmação ao inscrito');
+        check(!$has('PT2VHF Sat Tool for Android: como testar no Google Play'), 'Instruções não saem na inscrição');
+        check(strpos($all, 'Incluir na Play Console: com.pt2vhf.sattool') !== false, 'Aviso ao mantenedor diz para incluir na Play Console');
     } else {
         check($has('PT2VHF Sat Tool for Android: cadastro recebido'), 'Confirmação ao inscrito');
         check(strpos($all, 'PT2VHF_SAT_ANDROID_PLAY_LIVE') !== false, 'Aviso ao mantenedor diz qual chave ligar');

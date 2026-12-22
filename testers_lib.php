@@ -14,8 +14,9 @@ const PT2VHF_TESTERS_BCC = 'alexpmr@gmail.com';
 // Repetidoras: teste fechado aberto no Google Play desde 14/12/2026. O inscrito recebe só a confirmação; as instruções
 // saem depois que o mantenedor o inclui na Play Console (testers_export.php, POST send=1), pedido do Alex em 15/12/2026.
 const PT2VHF_REPETIDORAS_PLAY_LIVE = true;
-// Sat Tool for Android: teste fechado aberto no Google Play (com.pt2vhf.sattool, faixa Alpha) desde 22/12/2026. Com true,
-// as instruções saem no cadastro; o mantenedor ainda inclui o e-mail na lista de testadores da Play Console.
+// Sat Tool for Android: teste fechado aberto no Google Play (com.pt2vhf.sattool, faixa Alpha) desde 22/12/2026. O inscrito
+// recebe só a confirmação; uma rotina do Claude inclui o e-mail na lista de testadores da Play Console e só então manda as
+// instruções pelo Gmail do mantenedor (Alex, 22/12/2026).
 const PT2VHF_SAT_ANDROID_PLAY_LIVE = true;
 const PT2VHF_TESTERS_APPS = array(
     'aprs-android' => array('name' => 'PT2VHF APRS Client', 'package' => 'com.pt2vhf.aprs', 'csv' => 'testers-aprs-android.csv',
@@ -35,7 +36,8 @@ const PT2VHF_TESTERS_APPS = array(
         'instructions' => PT2VHF_REPETIDORAS_PLAY_LIVE, 'instructions_on_signup' => false, 'received_mail' => false, 'gmail_only' => true),
     'sat-android' => array('name' => 'PT2VHF Sat Tool for Android', 'package' => 'com.pt2vhf.sattool', 'csv' => 'testers-sat-android.csv',
         'page' => '/sat', 'anchor' => 'testadores', 'apk_over' => false,
-        'instructions' => PT2VHF_SAT_ANDROID_PLAY_LIVE, 'live_flag' => 'PT2VHF_SAT_ANDROID_PLAY_LIVE'),
+        'instructions' => PT2VHF_SAT_ANDROID_PLAY_LIVE, 'live_flag' => 'PT2VHF_SAT_ANDROID_PLAY_LIVE',
+        'instructions_on_signup' => false),
     // SDR Tool para Android: o inscrito não recebe e-mail automático. Uma rotina do Claude inclui o e-mail na lista de
     // testadores da Play Console e só então responde com as instruções, pelo Gmail do mantenedor (Alex, 22/12/2026).
     'sdr-android' => array('name' => 'PT2VHF SDR Tool for Android', 'package' => 'com.pt2vhf.sdr', 'csv' => 'testers-sdr-android.csv',
