@@ -4,7 +4,7 @@
  * o mail() do PHP grava cada mensagem num arquivo (sendmail_path falso).
  * - indicativo opcional; e-mail vai para testers-sat-android.csv; volta para /sat#testadores;
  * - antes do teste abrir no Google Play: o inscrito recebe só a confirmação;
- * - com o teste aberto: o e-mail traz "Tornar-se testador" e a loja do pacote com.pt2vhf.sattool.
+ * - com o teste aberto: o e-mail traz o Grupo do Google dos testadores, "Tornar-se testador" e a loja do pacote com.pt2vhf.sattool.
  * Uso: php scripts/test_testers_sat_android.php
  */
 declare(strict_types=1);
@@ -82,7 +82,8 @@ try {
     check($rc === 0, "Envio das instruções, código $rc");
     $m = mails($box);
     foreach (array('https://play.google.com/apps/testing/com.pt2vhf.sattool?hl=pt-BR',
-                   'https://play.google.com/store/apps/details?id=com.pt2vhf.sattool', 'https://www.pt2vhf.com/sat') as $x)
+                   'https://play.google.com/store/apps/details?id=com.pt2vhf.sattool', 'https://www.pt2vhf.com/sat',
+                   'https://groups.google.com/g/pt2vhf-sat-testers') as $x)
         check(strpos($m[0] ?? '', $x) !== false, "Instruções sem: $x");
     echo "ok\n";
 } finally {

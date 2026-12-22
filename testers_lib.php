@@ -35,7 +35,10 @@ const PT2VHF_TESTERS_APPS = array(
         'instructions' => PT2VHF_REPETIDORAS_PLAY_LIVE, 'instructions_on_signup' => false, 'received_mail' => false, 'gmail_only' => true),
     'sat-android' => array('name' => 'PT2VHF Sat Tool for Android', 'package' => 'com.pt2vhf.sattool', 'csv' => 'testers-sat-android.csv',
         'page' => '/sat', 'anchor' => 'testadores', 'apk_over' => false,
-        'instructions' => PT2VHF_SAT_ANDROID_PLAY_LIVE, 'live_flag' => 'PT2VHF_SAT_ANDROID_PLAY_LIVE'),
+        'instructions' => PT2VHF_SAT_ANDROID_PLAY_LIVE, 'live_flag' => 'PT2VHF_SAT_ANDROID_PLAY_LIVE',
+        // Grupo do Google ligado ao teste fechado (Alex, 22/12/2026): quem entra no grupo vira testador na hora,
+        // sem o mantenedor incluir o e-mail na Play Console.
+        'group' => 'pt2vhf-sat-testers'),
     // SDR Tool para Android: o inscrito não recebe e-mail automático. Uma rotina do Claude inclui o e-mail na lista de
     // testadores da Play Console e só então responde com as instruções, pelo Gmail do mantenedor (Alex, 22/12/2026).
     'sdr-android' => array('name' => 'PT2VHF SDR Tool for Android', 'package' => 'com.pt2vhf.sdr', 'csv' => 'testers-sdr-android.csv',
@@ -80,16 +83,19 @@ function pt2vhf_testers_mail(array $app, string $email, string $call, string $la
     $optin = 'https://play.google.com/apps/testing/' . $app['package'] . '?hl=' . ($hl[$lang] ?? 'en');
     $store = 'https://play.google.com/store/apps/details?id=' . $app['package'];
     $page = 'https://www.pt2vhf.com' . $app['page'];
+    $group = !empty($app['group']) ? 'https://groups.google.com/g/' . $app['group'] : '';
     if ($lang === 'pt') {
         $subject = "$name: como testar no Google Play";
         $apk = $app['apk_over'] ? "Se você já usa o APK do site, a versão do Google Play instala por cima, sem perder as configurações.\n\n"
                                 : "Se você instalou o APK do site, talvez seja preciso desinstalá-lo antes de instalar pela Play Store.\n\n";
         $body = "Olá$hi,\n\nObrigado por se cadastrar para testar o $name no Google Play.\n\n"
             . "Como participar:\n"
-            . "1. Vamos incluir este e-mail na lista de testadores do Google Play (em até 1 dia).\n"
+            . ($group !== '' ? "1. Entre no grupo de testadores com esta conta Google e toque em \"Participar do grupo\":\n   $group\n"
+                             : "1. Vamos incluir este e-mail na lista de testadores do Google Play (em até 1 dia).\n")
             . "2. No celular Android, abra o link abaixo e toque em \"Become a tester\" (a página do Play aparece em inglês):\n   $optin\n"
             . "3. Instale o app pela página da loja:\n   $store\n\n"
-            . "Os links funcionam assim que o seu e-mail estiver na lista de testadores.\n" . $apk
+            . ($group !== '' ? "Os links funcionam assim que você entrar no grupo (às vezes leva alguns minutos).\n"
+                             : "Os links funcionam assim que o seu e-mail estiver na lista de testadores.\n") . $apk
             . "Para o app ser publicado, o Google pede que os testadores fiquem no teste por pelo menos 14 dias.\n"
             . "Use o app normalmente e mande sugestões ou problemas respondendo a este e-mail.\n\n"
             . "73,\nPT2VHF\n$page\n\n"
@@ -100,10 +106,12 @@ function pt2vhf_testers_mail(array $app, string $email, string $call, string $la
                                 : "Si instalaste el APK del sitio, quizá debas desinstalarlo antes de instalar desde Play Store.\n\n";
         $body = "Hola$hi,\n\nGracias por registrarte para probar $name en Google Play.\n\n"
             . "Cómo participar:\n"
-            . "1. Incluiremos este correo en la lista de testers de Google Play (en hasta 1 día).\n"
+            . ($group !== '' ? "1. Únete al grupo de testers con esta cuenta de Google y toca \"Unirse al grupo\":\n   $group\n"
+                             : "1. Incluiremos este correo en la lista de testers de Google Play (en hasta 1 día).\n")
             . "2. En el teléfono Android, abre el enlace y toca \"Become a tester\" (la página de Play aparece en inglés):\n   $optin\n"
             . "3. Instala la app desde la página de la tienda:\n   $store\n\n"
-            . "Los enlaces funcionan cuando tu correo esté en la lista de testers.\n" . $apk
+            . ($group !== '' ? "Los enlaces funcionan en cuanto te unas al grupo (a veces tarda unos minutos).\n"
+                             : "Los enlaces funcionan cuando tu correo esté en la lista de testers.\n") . $apk
             . "Para publicar la app, Google pide que los testers permanezcan en la prueba al menos 14 días.\n"
             . "Usa la app con normalidad y envía sugerencias o problemas respondiendo a este correo.\n\n"
             . "73,\nPT2VHF\n$page\n\n"
@@ -114,10 +122,12 @@ function pt2vhf_testers_mail(array $app, string $email, string $call, string $la
                                 : "If you installed the APK from the website, you may need to uninstall it before installing from Play Store.\n\n";
         $body = "Hello$hi,\n\nThank you for signing up to test $name on Google Play.\n\n"
             . "How to join:\n"
-            . "1. We will add this e-mail to the Google Play testers list (within 1 day).\n"
+            . ($group !== '' ? "1. Join the testers group with this Google account and tap \"Join group\":\n   $group\n"
+                             : "1. We will add this e-mail to the Google Play testers list (within 1 day).\n")
             . "2. On your Android phone, open the link below and tap \"Become a tester\":\n   $optin\n"
             . "3. Install the app from the store page:\n   $store\n\n"
-            . "The links work once your e-mail is on the testers list.\n" . $apk
+            . ($group !== '' ? "The links work as soon as you join the group (it can take a few minutes).\n"
+                             : "The links work once your e-mail is on the testers list.\n") . $apk
             . "To publish the app, Google asks testers to stay in the test for at least 14 days.\n"
             . "Use the app normally and send suggestions or problems by replying to this e-mail.\n\n"
             . "73,\nPT2VHF\n$page\n\n"
@@ -133,13 +143,16 @@ function pt2vhf_testers_notify_admin(string $product, array $app, string $email,
         . "E-mail: $email\n"
         . 'Indicativo: ' . ($call !== '' ? $call : '(não informado)') . "\n"
         . "Idioma: $lang\n\n"
-        . (($app['instructions'] ?? true)
+        . (($app['instructions'] ?? true) && !empty($app['group'])
+            ? "O inscrito recebeu as instruções e entra sozinho pelo grupo {$app['group']}@googlegroups.com: nada a fazer na Play Console.\n"
+            : '')
+        . (!empty($app['group']) && ($app['instructions'] ?? true) ? '' : (($app['instructions'] ?? true)
             ? "Incluir na Play Console: {$app['package']} → Testes → Teste fechado → Testadores.\n"
               . (($app['instructions_on_signup'] ?? true) ? ''
                   : (($app['received_mail'] ?? true) ? 'O inscrito recebeu só a confirmação' : 'O inscrito ainda não recebeu e-mail')
                     . ": depois de incluí-lo, envie as instruções (testers_export.php, POST send=1).\n")
             : "O app ainda não está no Google Play: o inscrito recebeu só a confirmação. Ao abrir o teste fechado, inclua os pendentes, mude "
-              . ($app['live_flag'] ?? 'PT2VHF_REPETIDORAS_PLAY_LIVE') . " para true e envie as instruções (testers_export.php, POST send=1).\n")
+              . ($app['live_flag'] ?? 'PT2VHF_REPETIDORAS_PLAY_LIVE') . " para true e envie as instruções (testers_export.php, POST send=1).\n"))
         . "Pendentes deste app: www.pt2vhf.com/testers_export.php?app=$product (com a chave).\n";
     return pt2vhf_send_mail(PT2VHF_TESTERS_BCC, $subject, $body, $email);
 }
