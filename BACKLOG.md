@@ -377,6 +377,14 @@ Critérios de aceite:
   dias, no máximo 1 atualização/hora por instalação). Seção "Usuários" no /sonde com `totalUnique` e `active48`,
   em 7 idiomas. Política de privacidade própria em `/privacidade-sonde` (pt + en), usada na Play Console.
 
+### RESOLVIDO (22/12/2026) — /sdr: inscrição de testadores do SDR Tool para Android
+
+- **Pedido do Alex (22/12/2026):** "crie o formulário de cadastro no site" e "quero que você adicione manualmente a cada
+  inscrição e responda com as instruções de ser testador e baixar pelo play".
+- **Feito:** seção `#testadores` em `sdr.html`, nos 14 idiomas (`sdr-android-i18n.js`), com `testers.php`
+  `product=sdr-android` (lista `testers-sdr-android.csv`, aviso `[Testador · SDR Tool for Android]`). O inscrito não
+  recebe e-mail automático: as instruções seguem pelo Gmail depois da inclusão na lista da Play Console.
+
 ### RESOLVIDO (26/11/2026) — Página /sonde e inscrição de testadores do Sonde Finder
 
 - **Pedido do Alex:** página do PT2VHF Sonde Finder com o mesmo formulário de testadores do APRS Android, enviando

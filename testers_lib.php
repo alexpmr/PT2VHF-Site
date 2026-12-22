@@ -37,6 +37,11 @@ const PT2VHF_TESTERS_APPS = array(
     'sat-android' => array('name' => 'PT2VHF Sat Tool for Android', 'package' => 'com.pt2vhf.sattool', 'csv' => 'testers-sat-android.csv',
         'page' => '/sat', 'anchor' => 'testadores', 'apk_over' => false,
         'instructions' => PT2VHF_SAT_ANDROID_PLAY_LIVE, 'live_flag' => 'PT2VHF_SAT_ANDROID_PLAY_LIVE'),
+    // SDR Tool para Android: o inscrito não recebe e-mail automático. Uma rotina do Claude inclui o e-mail na lista de
+    // testadores da Play Console e só então responde com as instruções, pelo Gmail do mantenedor (Alex, 22/12/2026).
+    'sdr-android' => array('name' => 'PT2VHF SDR Tool for Android', 'package' => 'com.pt2vhf.sdr', 'csv' => 'testers-sdr-android.csv',
+        'page' => '/sdr', 'anchor' => 'testadores', 'apk_over' => false,
+        'instructions_on_signup' => false, 'received_mail' => false),
 );
 
 /** Confirmação de recebimento, sem links do Play (teste ainda não liberado); com 'apk', inclui o APK provisório. */
