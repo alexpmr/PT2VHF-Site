@@ -18,6 +18,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/assets/css/style.css?v=20261219-hub2">
   <link rel="stylesheet" href="/assets/css/aprs-language-menu.css?v=20261203-i18n14">
+  <link rel="stylesheet" href="/assets/css/repetidoras-consulta.css?v=20261223">
   <style>
     /* Repetidoras: hero com a arte do app, recursos em cartões e formulário de testadores (indicativo + e-mail). */
     .rp-hero{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:36px;align-items:center}
@@ -276,6 +277,7 @@
           <p class="mono" role="status" style="margin: 0.75rem 0 1rem; color: #f9ce79;">O Repetidoras está em teste fechado no Google Play. Cadastre seu indicativo e e-mail abaixo para testar antes de todos.</p>
           <div class="hero-actions">
             <a class="btn btn-primary btn-lg" href="#testadores">Quero testar</a>
+            <a class="btn btn-ghost btn-lg" href="#consulta">Consultar no navegador</a>
             <a class="btn btn-ghost btn-lg" href="#recursos">Conhecer os recursos</a>
           </div>
         </div>
@@ -292,6 +294,7 @@
       <div class="container">
         <div class="rp-abas" role="tablist" aria-label="Seções da base">
           <button type="button" role="tab" id="aba-recursos" aria-controls="painel-recursos" aria-selected="true">Recursos</button>
+          <button type="button" role="tab" id="aba-consulta" aria-controls="painel-consulta" aria-selected="false" tabindex="-1">Consulta</button>
           <button type="button" role="tab" id="aba-download" aria-controls="painel-download" aria-selected="false" tabindex="-1">Download</button>
           <button type="button" role="tab" id="aba-estatisticas" aria-controls="painel-estatisticas" aria-selected="false" tabindex="-1">Estatísticas</button>
           <button type="button" role="tab" id="aba-administracao" aria-controls="painel-administracao" aria-selected="false" tabindex="-1">Administração</button>
@@ -351,6 +354,34 @@
                 <figure><button type="button" class="rp-shot" data-i="15" aria-label="Ampliar: Incluir: contato e comentário"><img src="/assets/img/repetidoras/tela-incluir-4.webp" width="410" height="910" loading="lazy" alt="Formulário de inclusão: contato do responsável e comentário para quem for confirmar"></button><figcaption>Incluir: contato e comentário</figcaption></figure>
               </div>
           </div>
+        </div>
+        <div role="tabpanel" id="painel-consulta" aria-labelledby="aba-consulta" tabindex="0" hidden>
+          <div class="section-head">
+            <h2>Consulte as repetidoras</h2>
+            <p>A mesma base do app, aberta a todos, direto no navegador. Toque numa repetidora para ver os detalhes.</p>
+          </div>
+          <div class="rc" id="rc" data-vista="lista">
+            <div class="rc-topo">
+              <p class="rc-titulo"><strong>PT2VHF Repetidoras</strong> <span id="rc-total" role="status"></span></p>
+              <form id="rc-form" role="search"><label class="rc-busca"><input type="search" id="rc-texto" maxlength="80" autocomplete="off" spellcheck="false" placeholder="Indicativo, cidade ou frequência" aria-label="Buscar por indicativo, cidade ou frequência"></label></form>
+              <div class="rc-filtros" id="rc-filtros" role="group" aria-label="Filtros"></div>
+            </div>
+            <div class="rc-corpo">
+              <div class="rc-rolagem" id="rc-rolagem">
+                <div class="rc-aviso" id="rc-aviso" hidden><span></span> <button type="button" class="rc-botao">Permitir</button></div>
+                <p class="rc-vazio" id="rc-status" role="status" hidden></p>
+                <ul class="rc-lista" id="rc-lista"></ul>
+                <button type="button" class="rc-botao rc-mais" id="rc-mais" hidden>Carregar mais</button>
+              </div>
+              <div class="rc-mapa-caixa"><div class="rc-mapa" id="rc-mapa" aria-label="Mapa das repetidoras"></div><p class="rc-mapa-nota" id="rc-mapa-nota"></p></div>
+            </div>
+            <div class="rc-vistas" role="group" aria-label="Ver como"><button type="button" data-vista="lista" aria-pressed="true">Lista</button><button type="button" data-vista="mapa" aria-pressed="false">Mapa</button></div>
+          </div>
+          <p class="rc-rodape">✔ confirmada no ar · ? sem confirmação recente · ✖ provavelmente fora. As estrelas vão de 1 a 5 e juntam as aferições dos colegas e a licença na Anatel. A sua localização serve só para calcular a distância e não é guardada.</p>
+          <dialog class="rc-dialogo" id="rc-dialogo" aria-labelledby="rc-det-titulo">
+            <header><h3 id="rc-det-titulo"></h3><button type="button" id="rc-det-fav"></button><button type="button" id="rc-det-fechar" aria-label="Fechar">✕</button></header>
+            <div class="rc-detalhe" id="rc-det"></div>
+          </dialog>
         </div>
         <div role="tabpanel" id="painel-download" aria-labelledby="aba-download" tabindex="0" hidden>
           <div class="rp-bloco google-play" id="google-play" aria-labelledby="play-title">
@@ -1406,6 +1437,7 @@
   <script src="/assets/js/contact-data.js?v=20261207-nowa"></script>
   <script src="/assets/js/main.js?v=20261219-hub2"></script>
   <script src="/assets/js/page-i18n.js?v=20261203-i18n14"></script>
+  <script src="/assets/js/repetidoras-consulta.js?v=20261223" defer></script>
   <script src="/assets/js/visit.js?v=20261123-stats" defer></script>
 </body>
 </html>

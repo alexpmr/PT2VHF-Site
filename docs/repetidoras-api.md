@@ -83,6 +83,14 @@ Itens 18 a 20 do backlog (15/12/2026):
   bloquear alguém: `UPDATE usuarios SET bloqueado = 1 WHERE indicativo = '...'` no phpMyAdmin. Um usuário logado ainda
   consegue copiar a base (o app precisa dela inteira); o limite garante que isso só aconteça com indicativo e e-mail
   confirmados, e registrado.
+- `POST consulta.php` (público, sem login; aba Consulta da página, pedido do Alex de 23/12/2026) → `{total_base, total,
+  pagina, paginas, por_pagina: 50, tem_novas, itens}`. Corpo JSON, tudo opcional: `{texto, bandas: [], modos: [],
+  situacoes: [no_ar|desligada|nao_verificada], tipo: todos|repetidoras|hotspots, uf, lat, lon, raio, novas, favoritas:
+  [num], so_favoritas, pagina}`. Filtro, ordem, selo e estrelas seguem o app (`core/Filtro.kt` e `core/Confianca.kt`):
+  mudou lá, mude aqui. Nunca traz responsável, contato, Fistel nem o indicativo de quem aferiu ou incluiu; hotspot vai
+  com a posição arredondada (cerca de 1 km) e sem endereço. Contra cópia da base: por IP (IPv6 por /64), 300 pedidos por
+  hora e 600 repetidoras diferentes por dia (429 `limite`), contados em `../pt2vhf-private-data/repetidoras-consulta/`
+  (um arquivo por IP e dia, com chave anônima; apagado depois de 2 dias). Não impede quem trocar de IP.
 - `GET estatisticas.php` → só números agregados, para a página do site (sem login e sem as repetidoras):
   `{total, aferidas, nunca_aferidas, atualizado_em, por_banda, por_modo, por_uf: [{rotulo, n}], situacao: {no_ar,
   fora_do_ar, desconhecida}, colaboradores: [{indicativo, verificacoes, contribuicoes, total}], radioamadores: {total,

@@ -482,6 +482,50 @@ try {
     $pdo->exec("DELETE FROM consultas_indicativo WHERE conta LIKE '~%'");
     $pdo->exec('DELETE FROM anatel_radioamador');
 
+    // 7d) consulta pública da aba Consulta: sem login, sem dados pessoais, filtros, hotspot aproximado e limite por IP
+    $nav = static function (array $c) { return api('POST', 'consulta.php', $c, '', 'Mozilla/5.0'); };
+    $nova = $pdo->prepare("INSERT INTO repetidoras (indicativo, rx_estacao, tx_estacao, lat, lon, cidade, uf, modo, tipo, situacao,
+        verificada_em, removida, responsavel, contato, fistel) VALUES (?, ?, ?, ?, ?, ?, 'AC', ?, ?, ?, ?, ?, 'Titular Secreto', 'secreto@example.com', '55544433322')");
+    $nova->execute(array('PT8QAA', 146.35, 146.95, -9.974321, -67.812345, 'Brasiléia', null, 'repetidora', 'no_ar', gmdate('Y-m-d H:i:s'), 0));
+    $nova->execute(array('PT8QBB', 433.5, 433.5, -9.123456, -68.654321, 'Xapuri', 'DSTAR', 'hotspot', 'fora_do_ar', gmdate('Y-m-d H:i:s'), 0));
+    $nova->execute(array('PT8QCC', 146.31, 146.91, -9.9, -67.8, 'Brasiléia', 'FM', 'repetidora', 'desconhecida', null, 1));
+    $inds = static function (array $r) { return array_column($r['itens'] ?? array(), 'indicativo'); };
+    [$s, $r] = $nav(array('uf' => 'AC'));
+    check($s === 200 && $inds($r) === array('PT8QAA', 'PT8QBB') && $r['total'] === 2 && $r['total_base'] > 2, 'Consulta por UF, sem as apagadas: ' . $s . ' ' . json_encode($r));
+    foreach (array('Secreto', 'secreto', '55544433322', 'responsavel', 'fistel', 'contato') as $x) check(strpos(json_encode($r), $x) === false, "Consulta sem dado pessoal: $x");
+    check($r['itens'][0]['confianca']['selo'] === 'confirmada' && $r['itens'][0]['confianca']['estrelas'] === 4 && $r['itens'][0]['km'] === null, 'Selo e estrelas da consulta');
+    check($r['itens'][1]['lat'] === -9.12 && $r['itens'][1]['lon'] === -68.65 && $r['itens'][1]['endereco'] === null, 'Hotspot com posição aproximada');
+    foreach (array(array('bandas' => array('70 cm')), array('modos' => array('D-STAR')), array('situacoes' => array('desligada')), array('tipo' => 'hotspots'),
+        array('texto' => 'xapúri'), array('texto' => '433,5')) as $filtro) {
+        [$s, $r] = $nav($filtro + array('uf' => 'AC'));
+        check($s === 200 && $inds($r) === array('PT8QBB'), 'Filtro da consulta ' . json_encode($filtro) . ': ' . json_encode($inds($r)));
+    }
+    [$s, $r] = $nav(array('uf' => 'AC', 'modos' => array()));
+    check($s === 200 && $r['total'] === 0, 'Nenhum modo marcado = nenhum resultado');
+    [$s, $r] = $nav(array('uf' => 'AC', 'lat' => -9.12, 'lon' => -68.65));
+    check($inds($r) === array('PT8QBB', 'PT8QAA') && $r['itens'][0]['km'] < 0.1 && abs($r['itens'][1]['km'] - 132) < 3 && abs($r['itens'][1]['rumo'] - 136) < 2, 'Consulta por distância: ' . json_encode($r));
+    $fav = $r['itens'][1]['num'];
+    [$s, $r] = $nav(array('uf' => 'AC', 'lat' => -9.12, 'lon' => -68.65, 'raio' => 50));
+    check($inds($r) === array('PT8QBB'), 'Raio da consulta');
+    [$s, $r] = $nav(array('uf' => 'AC', 'lat' => -9.12, 'lon' => -68.65, 'favoritas' => array($fav)));
+    check($inds($r)[0] === 'PT8QAA', 'Favorita primeiro');
+    [$s, $r] = $nav(array('favoritas' => array($fav), 'so_favoritas' => true));
+    check($inds($r) === array('PT8QAA'), 'Só favoritas');
+    foreach (array(array('uf' => 'XX'), array('bandas' => array('3 m')), array('modos' => array(array('FM'))), array('lat' => 'x', 'lon' => 1)) as $ruim) {
+        [$s, $r] = $nav($ruim);
+        check($s === 400, 'Consulta recusa ' . json_encode($ruim) . ": $s");
+    }
+    $arq = glob($private . '/repetidoras-consulta/*.json');
+    check(count($arq) === 1 && strpos(basename($arq[0]), '127') === false, 'Limite por IP, sem o IP em claro');
+    $uso = json_decode((string)file_get_contents($arq[0]), true);
+    file_put_contents($arq[0], json_encode(array('vistas' => range(9000001, 9000600)) + $uso));
+    [$s, $r] = $nav(array('uf' => 'AC'));
+    check($s === 429 && $r['erro'] === 'limite' && !isset($r['itens']), "Limite de repetidoras por dia: $s");
+    file_put_contents($arq[0], json_encode(array('pedidos' => 300) + $uso));
+    [$s, $r] = $nav(array('uf' => 'AC'));
+    check($s === 429, "Limite de pedidos por hora: $s");
+    $pdo->exec("DELETE FROM repetidoras WHERE indicativo IN ('PT8QAA', 'PT8QBB', 'PT8QCC')");
+
     // limpeza dos dados de teste
     $pdo->prepare('DELETE FROM repetidoras WHERE indicativo = ?')->execute(array($A));
     foreach (array($A, $B, $C, $D, $E, $F, 'TEST1', $V) as $call) {
