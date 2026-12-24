@@ -178,7 +178,7 @@
 - Teste em `scripts/test_register_sat_android.php` (no php-lint.yml). Seção de estações na página
   `/sat-tool-android` fica para depois, se o Alex quiser.
 
-### IMPLEMENTADO, AGUARDANDO MERGE (24/12/2026) — Windows 7 fora do site de vez
+### PUBLICADO (24/12/2026, APRS Client 2.0.11) — Windows 7 fora do site de vez
 
 - **Pedido do Alex (24/12/2026):** "inclua remoção da versão win7 no site e na geração. Acho que pode ter só para
   windows 10/11, mac e linux."
