@@ -77,7 +77,7 @@ window.PT2VHF_PRODUCTS = [
       "Mapa OpenStreetMap com estações e enlaces RF comprovados (internet, DMR e D-STAR não contam como RF)",
       "Mensagens: conversas, canal geral (CQ) e boletins, com ACK, novas tentativas e notificações",
       "Botão Enviar beacon e modo tracker com SmartBeaconing em segundo plano",
-      "TNC KISS por Bluetooth (Mobilinkd, BTECH UV-Pro, Radtel RT-950 Pro, ICOM ID-5200 e similares) com monitor ao vivo",
+      "TNC KISS por Bluetooth (Mobilinkd, BTECH UV-Pro, Radtel RT-950 Pro, ICOM ID-5200, Anytone 890 e similares) com monitor ao vivo",
       "Símbolos APRS convencionais nas tabelas primária e alternativa, inclusive overlays; disponíveis offline dentro do app",
       "Restauração da visualização anterior do mapa, preservando centro e zoom, com ação Minha localização",
       "Filtro combinado de estações por indicativo, tipo, fonte APRS-IS/RF, período de recepção e distância",
@@ -95,12 +95,12 @@ window.PT2VHF_PRODUCTS = [
       "Aba Logs com todos os pacotes RX/TX, filtros por tipo, detalhes e exportação TXT/CSV",
       "Objetos e itens APRS criados pelo mapa, posição fixa e rotas GPX com distância restante",
       "Modo carro, widget na tela inicial, economia de bateria e backup das configurações",
-      "Aviso de nova versão com notificação; reenvio de mensagens visível e configurável"
+      "Atualização automática pela Google Play: ao abrir, o app avisa da versão nova, baixa em segundo plano e pede para reiniciar; reenvio de mensagens visível e configurável"
     ],
     supported: [
       {
         "name": "TNC KISS Bluetooth",
-        "detail": "Mobilinkd, BTECH UV-Pro, Radtel RT-950 Pro, ICOM ID-5200 e similares (SPP)"
+        "detail": "Mobilinkd, BTECH UV-Pro, Radtel RT-950 Pro, ICOM ID-5200 e similares (SPP). Anytone 890 (firmware 1.05) em modo TNC, com GPS travado e o mesmo SSID no rádio e no app"
       },
       {
         "name": "APRS-IS",
@@ -112,7 +112,7 @@ window.PT2VHF_PRODUCTS = [
       },
       {
         "name": "Modem de áudio AFSK 1200",
-        "detail": "Celular como TNC, com cabo, placa de som USB ou Bluetooth; PTT por VOX ou interface"
+        "detail": "Celular como TNC, com cabo, placa de som USB ou Bluetooth; PTT por VOX ou interface. Serve para HTs sem TNC"
       },
       {
         "name": "TNC KISS USB-OTG",
