@@ -72,7 +72,7 @@ window.PT2VHF_PRODUCTS = [
       "Ficha da estação em tela cheia: recepção nas últimas 24 h (iGates, último salto, RF × APRS-IS), outros SSIDs, caminho do pacote salto a salto, gráficos de clima e telemetria APRS e pacotes brutos",
       "Lista de estações ordenada em um toque por Tipo, Nome, Distância ou Recentes (tocar de novo inverte); ícones do mapa maiores e nítidos, com tamanho Pequeno/Médio/Grande",
       "Mensagens privadas priorizam APRS-IS verificado, com fallback RF; envio interrompido fica marcado com Reenviar; exclusão segura de mensagens e estações",
-      "APRS-IS com lista de servidores (padrão soam.aprs2.net) ou servidor próprio, passcode automático e filtro editável (padrão r/4000)",
+      "APRS-IS com lista de servidores (padrão soam.aprs2.net) ou servidor próprio, passcode automático e filtro editável (padrão r/4000); as estações do seu indicativo chegam mesmo sem posição",
       "Reconexão automática ao trocar entre Wi-Fi e dados móveis",
       "Mapa OpenStreetMap com estações e enlaces RF comprovados (internet, DMR e D-STAR não contam como RF)",
       "Mensagens: conversas, canal geral (CQ) e boletins, com ACK, novas tentativas e notificações",
@@ -87,7 +87,7 @@ window.PT2VHF_PRODUCTS = [
       "TNC KISS também por TCP na rede local (Dire Wolf e similares), além do Bluetooth",
       "Histórico de mensagens em banco local com retenção configurável; responder com citação, mensagem direta, filtros e busca de indicativo",
       "Meus enlaces RF, recordes de alcance e camada de cobertura no mapa; trilha e painel da estação seguida",
-      "Tracklog com cor, espessura, opacidade e retenção configuráveis, exportável em GPX",
+      "Tracklog com cor, espessura, opacidade e retenção configuráveis, separado em trechos por sessão (sem reta entre um dia e outro) e exportável em GPX",
       "Privacidade com ambiguidade de posição, altitude e frequência de voz opcionais e alertas de estações favoritas",
       "API opcional para integração com outros apps, protegida por permissão",
       "Modem AFSK 1200 pelo áudio do celular (cabo, placa de som USB ou Bluetooth), com PTT por VOX ou interface",
@@ -95,12 +95,13 @@ window.PT2VHF_PRODUCTS = [
       "Aba Logs com todos os pacotes RX/TX, filtros por tipo, detalhes e exportação TXT/CSV",
       "Objetos e itens APRS criados pelo mapa, posição fixa e rotas GPX com distância restante",
       "Modo carro, widget na tela inicial, economia de bateria e backup das configurações",
+      "Apagar dados seletivamente: estações por tipo, tracklog, histórico RF, mensagens, logs, objetos e rotas",
       "Atualização automática pela Google Play: ao abrir, o app avisa da versão nova, baixa em segundo plano e pede para reiniciar; reenvio de mensagens visível e configurável"
     ],
     supported: [
       {
         "name": "TNC KISS Bluetooth",
-        "detail": "Mobilinkd, BTECH UV-Pro, Radtel RT-950 Pro, ICOM ID-5200 e similares (SPP). Anytone 890 (firmware 1.05) em modo TNC, com GPS travado e o mesmo SSID no rádio e no app"
+        "detail": "Mobilinkd, BTECH UV-Pro, Radtel RT-950 Pro, ICOM ID-5200 e similares (SPP). Anytone 890 (firmware 1.05): app em Bluetooth e rádio em \"Bluetooth TNC mode\", com APRS ligado e decodificando, GPS travado e o mesmo SSID no rádio e no app"
       },
       {
         "name": "APRS-IS",
