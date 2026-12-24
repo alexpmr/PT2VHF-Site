@@ -10,9 +10,8 @@ Confere assinatura, tamanho e SHA-256 de cada binário, copia para downloads/apr
 atualiza o produto `aprs` do updates.json (mesmos counterKey de sempre) e mantém só a versão
 anterior além da nova na pasta de downloads. O push na main publica na Hostinger.
 
-Windows 7 Legacy foi descontinuado em 04/12/2026: a 2.0.10 é a última versão para ele. Os dois
-arquivos Win7 da 2.0.10 continuam no manifesto e na pasta de downloads, sempre como 2.0.10
-(conferidos por tamanho e SHA-256), e nunca são apagados pela limpeza de versões antigas.
+Plataformas publicadas: Windows 10/11 (x64 e ARM64), Linux x86_64 e macOS Apple Silicon. O Windows 7
+Legacy saiu de vez do site em 24/12/2026 (a 2.0.10 foi a última versão para ele).
 """
 import argparse
 import hashlib
@@ -27,11 +26,6 @@ DEST = ROOT / "downloads" / "aprs-client"
 URL = "https://www.pt2vhf.com/downloads/aprs-client/"
 
 
-# Windows 7 Legacy descontinuado (04/12/2026): estes counterKey ficam congelados na 2.0.10.
-WIN7_FROZEN = ("win7-setup-x64", "win7-portable-x64")
-WIN7_LAST_VERSION = "2.0.10"
-
-
 def files_for(v: str):
     mac_arm = "Mac Apple Silicon (M1/M2/M3/M4 etc.), macOS 11 ou superior. Não funciona em Macs Intel."
     # Raspberry Pi (Linux ARM64) e Mac Intel saíram dos downloads em 22/11/2026.
@@ -40,7 +34,6 @@ def files_for(v: str):
         ("windows-portable", "win-portable-x64", "x64", "windows-x64", f"PT2VHF_APRS_Client_Portable_x64_v{v}.exe", "PT2VHF APRS Client x64"),
         ("windows-installer", "win-setup-arm64", "ARM64", "windows-arm64", f"PT2VHF_APRS_Client_Setup_ARM64_v{v}.exe", "PT2VHF APRS Client ARM64"),
         ("windows-portable", "win-portable-arm64", "ARM64", "windows-arm64", f"PT2VHF_APRS_Client_Portable_ARM64_v{v}.exe", "PT2VHF APRS Client ARM64"),
-        # Win7 Legacy: só a 2.0.10, mantida por WIN7_FROZEN em main().
         ("linux-appimage", "linux-appimage-x64", "x64", "linux-x64", f"PT2VHF_APRS_Client_x86_64_v{v}.AppImage", "PT2VHF APRS Client x64"),
         ("linux-deb", "linux-deb-x64", "x64", "linux-x64", f"pt2vhf-aprs-client_{v}_amd64.deb", "PT2VHF APRS Client x64"),
         ("linux-targz", "linux-tar-x64", "x64", "linux-x64", f"PT2VHF_APRS_Client_Linux_x86_64_v{v}.tar.gz", "PT2VHF APRS Client x64"),
@@ -112,17 +105,6 @@ def main() -> None:
         found.append((matches[0], dict(category=category, counterKey=counter, architecture=arch, platform=platform,
                                        name=name, url=URL + name, size=size, sha256=digest, detail=detail, version=ver)))
 
-    for counter in WIN7_FROZEN:
-        meta = old_files.get(counter)
-        if not meta:
-            continue  # já saiu do manifesto: nada a manter
-        if meta.get("version", previous) != WIN7_LAST_VERSION or WIN7_LAST_VERSION not in meta["name"]:
-            raise ValueError(f"Arquivo Win7 fora da {WIN7_LAST_VERSION}: {meta['name']}")
-        if inspect(DEST / meta["name"]) != (meta["size"], meta["sha256"]):
-            raise ValueError(f"Arquivo Win7 divergente: {meta['name']}")
-        meta["version"] = WIN7_LAST_VERSION
-        kept.append((None, meta))
-
     DEST.mkdir(parents=True, exist_ok=True)
     for path, meta in found:
         target = DEST / meta["name"]
@@ -136,20 +118,15 @@ def main() -> None:
             raise ValueError(f"Cópia divergente: {target.name}")
 
     # Mantém só a versão anterior além da nova (e as versões dos arquivos mantidos).
-    win7_names = {meta["name"] for _, meta in kept if meta.get("counterKey") in WIN7_FROZEN}
-    keep = {ver, previous} | {meta.get("version") for _, meta in kept if meta.get("counterKey") not in WIN7_FROZEN}
+    keep = {ver, previous} | {meta.get("version") for _, meta in kept}
     removed = []
     for item in DEST.iterdir():
-        if item.name in win7_names:
-            continue
         m = re.search(r"(?:_v|_)(\d+\.\d+\.\d+)(?:_amd64|_arm64)?\.(?:exe|AppImage|deb|tar\.gz|dmg)$", item.name)
         if m and m.group(1) not in keep:
             item.unlink()
             removed.append(item.name)
 
     order = [counter for _, counter, *_ in files_for(ver)]
-    # Win7 congelado logo depois dos pacotes Windows atuais.
-    order[order.index("win-portable-arm64") + 1:order.index("win-portable-arm64") + 1] = list(WIN7_FROZEN)
     metas = sorted([meta for _, meta in found + kept], key=lambda m: order.index(m["counterKey"]))
     entry.update(version=ver, developmentVersion=ver, date=opts.date,
                  releaseStatus="Instaladores oficiais validados e hospedados em pt2vhf.com",

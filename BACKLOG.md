@@ -178,7 +178,20 @@
 - Teste em `scripts/test_register_sat_android.php` (no php-lint.yml). Seção de estações na página
   `/sat-tool-android` fica para depois, se o Alex quiser.
 
-### IMPLEMENTADO, AGUARDANDO MERGE (04/12/2026) — Windows 7 Legacy descontinuado no APRS Client
+### PUBLICADO (24/12/2026, APRS Client 2.0.11) — Windows 7 fora do site de vez
+
+- **Pedido do Alex (24/12/2026):** "inclua remoção da versão win7 no site e na geração. Acho que pode ter só para
+  windows 10/11, mac e linux."
+- **Downloads:** saem de `updates.json` (`files` e `plannedFiles`) as duas linhas Win7 e os dois arquivos
+  `downloads/aprs-client/*Win7_Legacy*_v2.0.10.exe`; sai dos 13 locales o texto "Descontinuado: a 2.0.10…".
+- **Publicação:** `scripts/publish_aprs_release.py` não mantém mais nada do Win7 (sem `WIN7_FROZEN`).
+- **OTA:** desde a v1.14.25 o Win7 Legacy procura só o próprio pacote, pelo nome exato
+  (`…Win7_Legacy…_v<versão>.exe`). Sem esse pacote no manifesto, ele mostra "sem pacote compatível" e nunca
+  baixa o build do Windows 10/11. Quem está no Win7 continua usando a versão que tem.
+- **Contadores:** `win7-setup-x64` e `win7-portable-x64` continuam aceitos no `download.php`, para o histórico
+  não sumir da estatística.
+
+### SUBSTITUÍDO PELO ITEM ACIMA (04/12/2026) — Windows 7 Legacy descontinuado no APRS Client
 
 - **Pedido do Alex (04/12/2026):** descontinuar o Win7 Legacy. A **2.0.10** é a última versão para Windows 7 SP1 x64.
 - **Downloads:** as duas linhas Win7 de /aprs continuam, sempre na 2.0.10, com o texto "Descontinuado: a 2.0.10 é a
