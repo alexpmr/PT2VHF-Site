@@ -24,7 +24,7 @@
       iosP1: 'Versão nativa para iOS 17 ou mais novo, em fase de testes: mapa (padrão, escuro, satélite e híbrido), APRS-IS, estações, mensagens com confirmação, beacon por GPS com rastreador e TNC KISS por <strong>Bluetooth LE</strong>. TNCs Bluetooth clássico (SPP), USB e modem por áudio não funcionam no iPhone.',
       iosP2: 'A Apple não permite instalar aplicativos baixados de sites, como o APK do Android. A versão iOS será distribuída pelo <strong>TestFlight</strong> (beta gratuito da Apple) e o link de instalação aparecerá aqui assim que o teste for liberado.',
       creditsTitle: "Colaboradores e apoiadores",
-      creditsText: "Obrigado a quem testa, sugere melhorias e apoia o PT2VHF APRS Client. Colaboradores: <strong>PU2PYC, PP5AU, PU2MUS, PP5PK e PY6TL</strong>. Apoiador: <strong>PY4XV</strong>."
+      creditsText: "Obrigado a quem testa, sugere melhorias e apoia o PT2VHF APRS Client. Colaboradores: <strong>PP5AU, PY4EI, PU2MUS, PP5PK, PT2YW, PT2PAG, PY2FDG, HA7VDI, EA3HRE, KD4E, PU2PYC, PY6TL, PT2ATC, PY2ARS, OE5REO, KF7TBM, PY2TED e PY2ZOT</strong>. Apoiador: <strong>PY4XV</strong>."
     },
     en: {
       videoTitle: "See the app in action", videoIntro: "A tour of PT2VHF APRS Client for Android: map, stations, messages, beacon and radio connection.", videoLink: "Watch on YouTube", videoFrameTitle: "PT2VHF APRS Client for Android overview video",
@@ -47,7 +47,7 @@
       iosP1: 'Native version for iOS 17 or newer, in testing: map (standard, dark, satellite and hybrid), APRS-IS, stations, messages with acknowledgement, GPS beacon with tracker and KISS TNC over <strong>Bluetooth LE</strong>. Classic Bluetooth (SPP), USB and audio-modem TNCs do not work on the iPhone.',
       iosP2: 'Apple does not allow installing apps downloaded from websites, like the Android APK. The iOS version will be distributed through <strong>TestFlight</strong> (Apple\'s free beta program) and the install link will appear here as soon as the test opens.',
       creditsTitle: "Contributors and supporters",
-      creditsText: "Thanks to everyone who tests, suggests improvements and supports PT2VHF APRS Client. Contributors: <strong>PU2PYC, PP5AU, PU2MUS, PP5PK and PY6TL</strong>. Supporter: <strong>PY4XV</strong>."
+      creditsText: "Thanks to everyone who tests, suggests improvements and supports PT2VHF APRS Client. Contributors: <strong>PP5AU, PY4EI, PU2MUS, PP5PK, PT2YW, PT2PAG, PY2FDG, HA7VDI, EA3HRE, KD4E, PU2PYC, PY6TL, PT2ATC, PY2ARS, OE5REO, KF7TBM, PY2TED and PY2ZOT</strong>. Supporter: <strong>PY4XV</strong>."
     },
     es: {
       videoTitle: "Mira la app en acción", videoIntro: "Un recorrido por PT2VHF APRS Client para Android: mapa, estaciones, mensajes, baliza y conexión con la radio.", videoLink: "Ver en YouTube", videoFrameTitle: "Vídeo de presentación de PT2VHF APRS Client para Android",
@@ -70,7 +70,7 @@
       iosP1: 'Versión nativa para iOS 17 o posterior, en pruebas: mapa (estándar, oscuro, satélite e híbrido), APRS-IS, estaciones, mensajes con confirmación, baliza por GPS con rastreador y TNC KISS por <strong>Bluetooth LE</strong>. Los TNC Bluetooth clásico (SPP), USB y módem de audio no funcionan en el iPhone.',
       iosP2: 'Apple no permite instalar apps descargadas de sitios web, como el APK de Android. La versión iOS se distribuirá por <strong>TestFlight</strong> (beta gratuita de Apple) y el enlace de instalación aparecerá aquí en cuanto se abra la prueba.',
       creditsTitle: "Colaboradores y apoyos",
-      creditsText: "Gracias a quienes prueban, sugieren mejoras y apoyan PT2VHF APRS Client. Colaboradores: <strong>PU2PYC, PP5AU, PU2MUS, PP5PK y PY6TL</strong>. Apoyo: <strong>PY4XV</strong>."
+      creditsText: "Gracias a quienes prueban, sugieren mejoras y apoyan PT2VHF APRS Client. Colaboradores: <strong>PP5AU, PY4EI, PU2MUS, PP5PK, PT2YW, PT2PAG, PY2FDG, HA7VDI, EA3HRE, KD4E, PU2PYC, PY6TL, PT2ATC, PY2ARS, OE5REO, KF7TBM, PY2TED y PY2ZOT</strong>. Apoyo: <strong>PY4XV</strong>."
     },
     fr: {
       videoTitle: "Découvrez l’application en action", videoIntro: "Une visite de PT2VHF APRS Client pour Android : carte, stations, messages, balise et connexion à la radio.", videoLink: "Regarder sur YouTube", videoFrameTitle: "Vidéo de présentation de PT2VHF APRS Client pour Android",
@@ -93,7 +93,7 @@
       iosP1: 'Version native pour iOS 17 ou plus récent, en test : carte (standard, sombre, satellite et hybride), APRS-IS, stations, messages avec accusé de réception, balise GPS avec suivi et TNC KISS en <strong>Bluetooth LE</strong>. Les TNC Bluetooth classique (SPP), USB et modem audio ne fonctionnent pas sur l\'iPhone.',
       iosP2: 'Apple ne permet pas d\'installer des applications téléchargées depuis des sites, comme l\'APK Android. La version iOS sera distribuée via <strong>TestFlight</strong> (bêta gratuite d\'Apple) et le lien d\'installation apparaîtra ici dès l\'ouverture du test.',
       creditsTitle: "Contributeurs et soutiens",
-      creditsText: "Merci à tous ceux qui testent, proposent des améliorations et soutiennent PT2VHF APRS Client. Contributeurs : <strong>PU2PYC, PP5AU, PU2MUS, PP5PK et PY6TL</strong>. Soutien : <strong>PY4XV</strong>."
+      creditsText: "Merci à tous ceux qui testent, proposent des améliorations et soutiennent PT2VHF APRS Client. Contributeurs : <strong>PP5AU, PY4EI, PU2MUS, PP5PK, PT2YW, PT2PAG, PY2FDG, HA7VDI, EA3HRE, KD4E, PU2PYC, PY6TL, PT2ATC, PY2ARS, OE5REO, KF7TBM, PY2TED et PY2ZOT</strong>. Soutien : <strong>PY4XV</strong>."
     },
     de: {
       videoTitle: "Die App in Aktion", videoIntro: "Ein Rundgang durch PT2VHF APRS Client für Android: Karte, Stationen, Nachrichten, Bake und Funkgeräteverbindung.", videoLink: "Auf YouTube ansehen", videoFrameTitle: "Vorstellungsvideo von PT2VHF APRS Client für Android",
@@ -116,7 +116,7 @@
       iosP1: 'Native Version für iOS 17 oder neuer, im Test: Karte (Standard, dunkel, Satellit und Hybrid), APRS-IS, Stationen, Nachrichten mit Bestätigung, GPS-Bake mit Tracker und KISS-TNC über <strong>Bluetooth LE</strong>. TNCs mit klassischem Bluetooth (SPP), USB und Audio-Modem funktionieren auf dem iPhone nicht.',
       iosP2: 'Apple erlaubt keine Installation von Apps, die von Websites geladen werden, wie die Android-APK. Die iOS-Version wird über <strong>TestFlight</strong> (kostenlose Beta von Apple) verteilt; der Installationslink erscheint hier, sobald der Test startet.',
       creditsTitle: "Mitwirkende und Unterstützer",
-      creditsText: "Danke an alle, die PT2VHF APRS Client testen, Verbesserungen vorschlagen und unterstützen. Mitwirkende: <strong>PU2PYC, PP5AU, PU2MUS, PP5PK und PY6TL</strong>. Unterstützer: <strong>PY4XV</strong>."
+      creditsText: "Danke an alle, die PT2VHF APRS Client testen, Verbesserungen vorschlagen und unterstützen. Mitwirkende: <strong>PP5AU, PY4EI, PU2MUS, PP5PK, PT2YW, PT2PAG, PY2FDG, HA7VDI, EA3HRE, KD4E, PU2PYC, PY6TL, PT2ATC, PY2ARS, OE5REO, KF7TBM, PY2TED und PY2ZOT</strong>. Unterstützer: <strong>PY4XV</strong>."
     },
     it: {
       videoTitle: "Guarda l’app in azione", videoIntro: "Un tour di PT2VHF APRS Client per Android: mappa, stazioni, messaggi, beacon e collegamento alla radio.", videoLink: "Guarda su YouTube", videoFrameTitle: "Video di presentazione di PT2VHF APRS Client per Android",
@@ -139,7 +139,7 @@
       iosP1: 'Versione nativa per iOS 17 o successivo, in fase di test: mappa (standard, scura, satellite e ibrida), APRS-IS, stazioni, messaggi con conferma, beacon GPS con tracker e TNC KISS via <strong>Bluetooth LE</strong>. I TNC Bluetooth classico (SPP), USB e modem audio non funzionano su iPhone.',
       iosP2: 'Apple non consente di installare app scaricate da siti web, come l\'APK Android. La versione iOS sarà distribuita tramite <strong>TestFlight</strong> (beta gratuita di Apple) e il link di installazione apparirà qui appena il test sarà aperto.',
       creditsTitle: "Collaboratori e sostenitori",
-      creditsText: "Grazie a chi prova, suggerisce miglioramenti e sostiene PT2VHF APRS Client. Collaboratori: <strong>PU2PYC, PP5AU, PU2MUS, PP5PK e PY6TL</strong>. Sostenitore: <strong>PY4XV</strong>."
+      creditsText: "Grazie a chi prova, suggerisce miglioramenti e sostiene PT2VHF APRS Client. Collaboratori: <strong>PP5AU, PY4EI, PU2MUS, PP5PK, PT2YW, PT2PAG, PY2FDG, HA7VDI, EA3HRE, KD4E, PU2PYC, PY6TL, PT2ATC, PY2ARS, OE5REO, KF7TBM, PY2TED e PY2ZOT</strong>. Sostenitore: <strong>PY4XV</strong>."
     },
     zh: {
       videoTitle: "观看应用演示", videoIntro: "PT2VHF APRS Client Android 版导览：地图、电台、消息、信标以及与电台的连接。", videoLink: "在 YouTube 上观看", videoFrameTitle: "PT2VHF APRS Client Android 版介绍视频",
@@ -162,7 +162,7 @@
       iosP1: '适用于 iOS 17 或更高版本的原生应用，测试中：地图（标准、深色、卫星和混合）、APRS-IS、电台、带确认的消息、带轨迹的 GPS 信标，以及通过 <strong>Bluetooth LE</strong> 连接的 KISS TNC。经典蓝牙（SPP）、USB 和音频调制解调器 TNC 无法在 iPhone 上使用。',
       iosP2: 'Apple 不允许安装从网站下载的应用（例如 Android APK）。iOS 版本将通过 <strong>TestFlight</strong>（Apple 免费测试计划）发布，测试开放后安装链接将显示在这里。',
       creditsTitle: "贡献者与支持者",
-      creditsText: "感谢所有测试、提出改进建议和支持 PT2VHF APRS Client 的朋友。贡献者：<strong>PU2PYC、PP5AU、PU2MUS、PP5PK 和 PY6TL</strong>。支持者：<strong>PY4XV</strong>。"
+      creditsText: "感谢所有测试、提出改进建议和支持 PT2VHF APRS Client 的朋友。贡献者：<strong>PP5AU、PY4EI、PU2MUS、PP5PK、PT2YW、PT2PAG、PY2FDG、HA7VDI、EA3HRE、KD4E、PU2PYC、PY6TL、PT2ATC、PY2ARS、OE5REO、KF7TBM、PY2TED 和 PY2ZOT</strong>。支持者：<strong>PY4XV</strong>。"
     },
     pl: {
       videoTitle: "Zobacz aplikację w działaniu", videoIntro: "Przegląd PT2VHF APRS Client na Androida: mapa, stacje, wiadomości, beacon i połączenie z radiem.", videoLink: "Obejrzyj w YouTube", videoFrameTitle: "Film prezentujący PT2VHF APRS Client na Androida",
@@ -185,7 +185,7 @@
       iosP1: 'Natywna wersja dla iOS 17 lub nowszego, w fazie testów: mapa (standardowa, ciemna, satelitarna i hybrydowa), APRS-IS, stacje, wiadomości z potwierdzeniem, beacon GPS z trackerem i KISS TNC przez <strong>Bluetooth LE</strong>. TNC na klasyczny Bluetooth (SPP), USB i modem audio nie działają na iPhonie.',
       iosP2: 'Apple nie pozwala instalować aplikacji pobranych ze stron internetowych, tak jak APK na Androida. Wersja iOS będzie dystrybuowana przez <strong>TestFlight</strong> (darmowy program beta Apple), a link do instalacji pojawi się tutaj, gdy tylko test się rozpocznie.',
       creditsTitle: "Współtwórcy i wspierający",
-      creditsText: "Dziękuję wszystkim, którzy testują, proponują ulepszenia i wspierają PT2VHF APRS Client. Współtwórcy: <strong>PU2PYC, PP5AU, PU2MUS, PP5PK i PY6TL</strong>. Wspierający: <strong>PY4XV</strong>."
+      creditsText: "Dziękuję wszystkim, którzy testują, proponują ulepszenia i wspierają PT2VHF APRS Client. Współtwórcy: <strong>PP5AU, PY4EI, PU2MUS, PP5PK, PT2YW, PT2PAG, PY2FDG, HA7VDI, EA3HRE, KD4E, PU2PYC, PY6TL, PT2ATC, PY2ARS, OE5REO, KF7TBM, PY2TED i PY2ZOT</strong>. Wspierający: <strong>PY4XV</strong>."
     },
     ms: {
       videoTitle: "Lihat aplikasi beraksi", videoIntro: "Lawatan PT2VHF APRS Client untuk Android: peta, stesen, mesej, beacon dan sambungan radio.", videoLink: "Tonton di YouTube", videoFrameTitle: "Video pengenalan PT2VHF APRS Client untuk Android",
@@ -208,7 +208,7 @@
       iosP1: 'Versi asli untuk iOS 17 atau lebih baharu, dalam ujian: peta (standard, gelap, satelit dan hibrid), APRS-IS, stesen, mesej dengan pengakuan, beacon GPS dengan penjejak dan TNC KISS melalui <strong>Bluetooth LE</strong>. TNC Bluetooth Klasik (SPP), USB dan modem audio tidak berfungsi pada iPhone.',
       iosP2: 'Apple tidak membenarkan pemasangan aplikasi yang dimuat turun dari laman web, seperti APK Android. Versi iOS akan diedarkan melalui <strong>TestFlight</strong> (program beta percuma Apple) dan pautan pemasangan akan muncul di sini sebaik sahaja ujian dibuka.',
       creditsTitle: "Penyumbang dan penyokong",
-      creditsText: "Terima kasih kepada semua yang menguji, mencadangkan penambahbaikan dan menyokong PT2VHF APRS Client. Penyumbang: <strong>PU2PYC, PP5AU, PU2MUS, PP5PK dan PY6TL</strong>. Penyokong: <strong>PY4XV</strong>."
+      creditsText: "Terima kasih kepada semua yang menguji, mencadangkan penambahbaikan dan menyokong PT2VHF APRS Client. Penyumbang: <strong>PP5AU, PY4EI, PU2MUS, PP5PK, PT2YW, PT2PAG, PY2FDG, HA7VDI, EA3HRE, KD4E, PU2PYC, PY6TL, PT2ATC, PY2ARS, OE5REO, KF7TBM, PY2TED dan PY2ZOT</strong>. Penyokong: <strong>PY4XV</strong>."
     },
     hu: {
       videoTitle: "Nézd meg az alkalmazást működés közben", videoIntro: "Bemutató a PT2VHF APRS Client Android-alkalmazásról: térkép, állomások, üzenetek, beacon és rádiókapcsolat.", videoLink: "Megtekintés a YouTube-on", videoFrameTitle: "A PT2VHF APRS Client Android bemutatóvideója",
@@ -231,7 +231,7 @@
       iosP1: 'Natív verzió iOS 17 vagy újabb rendszerre, tesztelés alatt: térkép (normál, sötét, műholdas és hibrid), APRS-IS, állomások, nyugtázott üzenetek, GPS-beacon trackerrel és KISS TNC <strong>Bluetooth LE-n</strong> keresztül. A klasszikus Bluetooth (SPP), az USB és a hangmodemes TNC-k nem működnek iPhone-on.',
       iosP2: 'Az Apple nem engedi weboldalakról letöltött alkalmazások telepítését, mint amilyen az Android APK. Az iOS-verzió a <strong>TestFlighton</strong> (az Apple ingyenes bétaprogramja) keresztül lesz elérhető, és a telepítési link itt jelenik meg, amint a teszt elindul.',
       creditsTitle: "Közreműködők és támogatók",
-      creditsText: "Köszönet mindenkinek, aki teszteli, fejlesztési javaslatokkal segíti és támogatja a PT2VHF APRS Clientet. Közreműködők: <strong>PU2PYC, PP5AU, PU2MUS, PP5PK és PY6TL</strong>. Támogató: <strong>PY4XV</strong>."
+      creditsText: "Köszönet mindenkinek, aki teszteli, fejlesztési javaslatokkal segíti és támogatja a PT2VHF APRS Clientet. Közreműködők: <strong>PP5AU, PY4EI, PU2MUS, PP5PK, PT2YW, PT2PAG, PY2FDG, HA7VDI, EA3HRE, KD4E, PU2PYC, PY6TL, PT2ATC, PY2ARS, OE5REO, KF7TBM, PY2TED és PY2ZOT</strong>. Támogató: <strong>PY4XV</strong>."
     },
     tr: {
       videoTitle: "Uygulamayı iş başında görün", videoIntro: "Android için PT2VHF APRS Client turu: harita, istasyonlar, mesajlar, beacon ve telsiz bağlantısı.", videoLink: "YouTube'da izle", videoFrameTitle: "Android için PT2VHF APRS Client tanıtım videosu",
@@ -254,7 +254,7 @@
       iosP1: 'iOS 17 veya daha yenisi için test aşamasındaki yerel sürüm: harita (standart, koyu, uydu ve karma), APRS-IS, istasyonlar, onaylı mesajlar, izleyicili GPS beacon ve <strong>Bluetooth LE</strong> üzerinden KISS TNC. Klasik Bluetooth (SPP), USB ve ses modemli TNC\'ler iPhone\'da çalışmaz.',
       iosP2: 'Apple, Android APK\'sı gibi web sitelerinden indirilen uygulamaların kurulmasına izin vermiyor. iOS sürümü <strong>TestFlight</strong> (Apple\'ın ücretsiz beta programı) üzerinden dağıtılacak ve kurulum bağlantısı test açılır açılmaz burada görünecek.',
       creditsTitle: "Katkıda bulunanlar ve destekçiler",
-      creditsText: "PT2VHF APRS Client'ı test eden, iyileştirme öneren ve destekleyen herkese teşekkürler. Katkıda bulunanlar: <strong>PU2PYC, PP5AU, PU2MUS, PP5PK ve PY6TL</strong>. Destekçi: <strong>PY4XV</strong>."
+      creditsText: "PT2VHF APRS Client'ı test eden, iyileştirme öneren ve destekleyen herkese teşekkürler. Katkıda bulunanlar: <strong>PP5AU, PY4EI, PU2MUS, PP5PK, PT2YW, PT2PAG, PY2FDG, HA7VDI, EA3HRE, KD4E, PU2PYC, PY6TL, PT2ATC, PY2ARS, OE5REO, KF7TBM, PY2TED ve PY2ZOT</strong>. Destekçi: <strong>PY4XV</strong>."
     },
     cs: {
       videoTitle: "Podívejte se na aplikaci v akci", videoIntro: "Prohlídka PT2VHF APRS Client pro Android: mapa, stanice, zprávy, maják a připojení k rádiu.", videoLink: "Sledovat na YouTube", videoFrameTitle: "Představení PT2VHF APRS Client pro Android",
@@ -277,7 +277,7 @@
       iosP1: 'Nativní verze pro iOS 17 nebo novější, ve fázi testování: mapa (standardní, tmavá, satelitní a hybridní), APRS-IS, stanice, zprávy s potvrzením, GPS beacon s trackerem a KISS TNC přes <strong>Bluetooth LE</strong>. Klasický Bluetooth (SPP), USB a TNC se zvukovým modemem na iPhonu nefungují.',
       iosP2: 'Apple neumožňuje instalovat aplikace stažené z webových stránek, jako je APK pro Android. Verze pro iOS bude distribuována přes <strong>TestFlight</strong> (bezplatný betaprogram Apple) a odkaz k instalaci se zde objeví, jakmile test začne.',
       creditsTitle: "Přispěvatelé a podporovatelé",
-      creditsText: "Díky všem, kdo testují, navrhují vylepšení a podporují PT2VHF APRS Client. Přispěvatelé: <strong>PU2PYC, PP5AU, PU2MUS, PP5PK a PY6TL</strong>. Podporovatel: <strong>PY4XV</strong>."
+      creditsText: "Díky všem, kdo testují, navrhují vylepšení a podporují PT2VHF APRS Client. Přispěvatelé: <strong>PP5AU, PY4EI, PU2MUS, PP5PK, PT2YW, PT2PAG, PY2FDG, HA7VDI, EA3HRE, KD4E, PU2PYC, PY6TL, PT2ATC, PY2ARS, OE5REO, KF7TBM, PY2TED a PY2ZOT</strong>. Podporovatel: <strong>PY4XV</strong>."
     },
     id: {
       videoTitle: "Lihat aplikasi beraksi", videoIntro: "Tur PT2VHF APRS Client untuk Android: peta, stasiun, pesan, beacon, dan koneksi radio.", videoLink: "Tonton di YouTube", videoFrameTitle: "Video pengenalan PT2VHF APRS Client untuk Android",
@@ -300,7 +300,7 @@
       iosP1: 'Versi native untuk iOS 17 atau yang lebih baru, dalam tahap pengujian: peta (standar, gelap, satelit, dan hibrida), APRS-IS, stasiun, pesan dengan konfirmasi, beacon GPS dengan tracker, dan TNC KISS melalui <strong>Bluetooth LE</strong>. TNC Bluetooth Klasik (SPP), USB, dan modem audio tidak berfungsi di iPhone.',
       iosP2: 'Apple tidak mengizinkan pemasangan aplikasi yang diunduh dari situs web, seperti APK Android. Versi iOS akan didistribusikan melalui <strong>TestFlight</strong> (program beta gratis dari Apple) dan tautan instalasi akan muncul di sini segera setelah uji coba dibuka.',
       creditsTitle: "Kontributor dan pendukung",
-      creditsText: "Terima kasih kepada semua yang menguji, menyarankan perbaikan, dan mendukung PT2VHF APRS Client. Kontributor: <strong>PU2PYC, PP5AU, PU2MUS, PP5PK, dan PY6TL</strong>. Pendukung: <strong>PY4XV</strong>."
+      creditsText: "Terima kasih kepada semua yang menguji, menyarankan perbaikan, dan mendukung PT2VHF APRS Client. Kontributor: <strong>PP5AU, PY4EI, PU2MUS, PP5PK, PT2YW, PT2PAG, PY2FDG, HA7VDI, EA3HRE, KD4E, PU2PYC, PY6TL, PT2ATC, PY2ARS, OE5REO, KF7TBM, PY2TED, dan PY2ZOT</strong>. Pendukung: <strong>PY4XV</strong>."
     },
     th: {
       videoTitle: "ชมแอปขณะใช้งานจริง", videoIntro: "พาชม PT2VHF APRS Client สำหรับ Android: แผนที่ สถานี ข้อความ บีคอน และการเชื่อมต่อกับวิทยุ", videoLink: "ดูบน YouTube", videoFrameTitle: "วิดีโอแนะนำ PT2VHF APRS Client สำหรับ Android",
@@ -323,7 +323,7 @@
       iosP1: 'เวอร์ชันเนทีฟสำหรับ iOS 17 ขึ้นไป อยู่ระหว่างทดสอบ: แผนที่ (มาตรฐาน สีเข้ม ดาวเทียม และไฮบริด) APRS-IS สถานี ข้อความพร้อมการตอบรับ GPS beacon พร้อม tracker และ KISS TNC ผ่าน <strong>Bluetooth LE</strong> TNC แบบ Bluetooth Classic (SPP), USB และโมเด็มเสียงใช้ไม่ได้บน iPhone',
       iosP2: 'Apple ไม่อนุญาตให้ติดตั้งแอปที่ดาวน์โหลดจากเว็บไซต์ เช่น APK ของ Android เวอร์ชัน iOS จะเผยแพร่ผ่าน <strong>TestFlight</strong> (โปรแกรมเบต้าฟรีของ Apple) และลิงก์ติดตั้งจะปรากฏที่นี่ทันทีที่เปิดการทดสอบ',
       creditsTitle: "ผู้ร่วมพัฒนาและผู้สนับสนุน",
-      creditsText: "ขอบคุณทุกท่านที่ทดสอบ เสนอแนะการปรับปรุง และสนับสนุน PT2VHF APRS Client ผู้ร่วมพัฒนา: <strong>PU2PYC, PP5AU, PU2MUS, PP5PK และ PY6TL</strong> ผู้สนับสนุน: <strong>PY4XV</strong>"
+      creditsText: "ขอบคุณทุกท่านที่ทดสอบ เสนอแนะการปรับปรุง และสนับสนุน PT2VHF APRS Client ผู้ร่วมพัฒนา: <strong>PP5AU, PY4EI, PU2MUS, PP5PK, PT2YW, PT2PAG, PY2FDG, HA7VDI, EA3HRE, KD4E, PU2PYC, PY6TL, PT2ATC, PY2ARS, OE5REO, KF7TBM, PY2TED และ PY2ZOT</strong> ผู้สนับสนุน: <strong>PY4XV</strong>"
     }
   };
 
