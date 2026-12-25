@@ -32,6 +32,71 @@
     document.addEventListener('meshmapper-lang', confere);
   })();
 
+  // ---- telas do app: visualizador com o mesmo visual das outras páginas (classes pt2vhf-gallery-*). Sem ele, o link abre a imagem.
+  (function () {
+    var links = [].slice.call(document.querySelectorAll('.mm-shots a')), dlg, foto, img, atual = 0;
+    if (!window.HTMLDialogElement) return;
+    function el(tag, cls, pai) {
+      var e = document.createElement(tag);
+      e.className = cls;
+      pai.appendChild(e);
+      return e;
+    }
+    function botao(cls, texto, pai, fn) {
+      var b = el('button', cls, pai);
+      b.type = 'button'; b.textContent = texto;
+      b.addEventListener('click', fn);
+      return b;
+    }
+    function build() {
+      dlg = el('dialog', 'pt2vhf-gallery-dialog mm-viewer', document.body);
+      var quadro = el('div', 'pt2vhf-gallery-frame', dlg), topo = el('header', 'pt2vhf-gallery-toolbar', quadro);
+      dlg.conta = el('span', 'pt2vhf-gallery-count', topo);
+      dlg.fechar = botao('pt2vhf-gallery-close', '×', topo, function () { dlg.close(); });
+      var meio = el('div', 'pt2vhf-gallery-viewer', quadro);
+      dlg.ant = botao('pt2vhf-gallery-prev', '‹', meio, function () { show(atual - 1); });
+      foto = el('div', 'mm-photo', meio);
+      img = el('img', '', foto);
+      dlg.prox = botao('pt2vhf-gallery-next', '›', meio, function () { show(atual + 1); });
+      dlg.legenda = el('p', 'pt2vhf-gallery-caption', quadro);
+      img.addEventListener('click', function (e) { // tamanho real, já no ponto tocado; outro toque volta
+        var r = img.getBoundingClientRect(), x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height;
+        if (!foto.classList.toggle('zoom')) return;
+        foto.scrollLeft = x * foto.scrollWidth - foto.clientWidth / 2;
+        foto.scrollTop = y * foto.scrollHeight - foto.clientHeight / 2;
+      });
+      dlg.addEventListener('click', function (e) { if (e.target === dlg) dlg.close(); });
+      dlg.addEventListener('keydown', function (e) { // Esc já fecha o <dialog>
+        if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') return;
+        e.preventDefault();
+        show(atual + (e.key === 'ArrowLeft' ? -1 : 1));
+      });
+      dlg.addEventListener('close', function () { links[atual].focus(); });
+    }
+    function show(i) {
+      atual = (i + links.length) % links.length;
+      var legenda = links[atual].textContent.trim();
+      foto.classList.remove('zoom');
+      img.src = links[atual].href; img.alt = legenda; img.title = T('vZoom');
+      dlg.legenda.textContent = legenda;
+      dlg.conta.textContent = (atual + 1) + ' / ' + links.length;
+      dlg.setAttribute('aria-label', $('shots-title').textContent);
+      dlg.fechar.setAttribute('aria-label', T('vClose'));
+      dlg.ant.setAttribute('aria-label', T('vPrev'));
+      dlg.prox.setAttribute('aria-label', T('vNext'));
+    }
+    links.forEach(function (a, i) {
+      a.addEventListener('click', function (e) {
+        if (e.ctrlKey || e.metaKey || e.shiftKey) return; // abrir em nova aba continua valendo
+        e.preventDefault();
+        if (!dlg) build();
+        show(i);
+        dlg.showModal();
+        dlg.fechar.focus();
+      });
+    });
+  })();
+
   // ---- mapa
   var VENDOR = '/assets/vendor/leaflet-1.9.4/', AO_VIVO = 15000, SNR_MIN = -20, SNR_MAX = 10;
   var RAMP = [[255, 190, 40], [240, 96, 20], [150, 10, 60]]; // fraco → forte, sempre escurecendo (igual à legenda no CSS)
