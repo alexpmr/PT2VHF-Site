@@ -46,6 +46,7 @@
     .mm-fit{font-family:inherit;font-weight:600;font-size:.95rem;min-height:44px;padding:8px 16px;border:0;border-radius:10px;background:var(--accent);color:#fff;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.35)}.mm-fit:focus-visible{outline:3px solid var(--text);outline-offset:2px}
     .mm-note{margin:0 0 12px;padding:12px 16px;border-radius:10px;background:var(--accent-soft);max-width:760px}
     .mm-legend{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:14px 0 4px;font-size:.92rem;color:var(--muted)}
+    .mm-legend[hidden]{display:none}
     .mm-legend b{display:inline-block;width:14px;height:14px;border-radius:50%;background:rgba(62,84,120,.55);border:1px solid rgb(62,84,120);vertical-align:-2px;margin:0 6px 0 12px}
     .mm-legend i{width:180px;height:12px;border-radius:6px;background:linear-gradient(90deg,rgb(255,190,40),rgb(240,96,20),rgb(150,10,60))}
     .mm-shots{display:flex;flex-wrap:wrap;gap:20px;justify-content:center;margin:0 0 16px}
@@ -198,7 +199,7 @@
         <div id="recursos">
           <h2 data-mm-i18n="features">Recursos</h2>
           <ul class="mm-bullets">
-            <li data-mm-i18n="b1">Só escuta: não transmite nem ocupa o canal</li>
+            <li data-mm-i18n="b1">Por padrão, só escuta: não transmite nem ocupa o canal</li>
             <li data-mm-i18n="b2">Marca o sinal (RSSI e SNR) no lugar em que o celular está</li>
             <li data-mm-i18n="b3">Funciona junto com o app oficial do Meshtastic</li>
             <li data-mm-i18n="b4">Reconecta sozinho ao seu rádio</li>
@@ -236,10 +237,18 @@
               <option value="repeated" data-mm-i18n="fsRepeated">Só repetido</option>
             </select>
           </label>
+          <label hidden><span data-mm-i18n="color">Cor do mapa</span>
+            <select name="view">
+              <option value="" data-mm-i18n="colorSignal">Força do sinal</option>
+              <option value="noise" data-mm-i18n="colorNoise">Ruído de fundo (estimativa)</option>
+            </select>
+          </label>
         </form>
         <p class="mm-note" id="mm-note" role="status" hidden></p>
         <div class="mm-map" id="mm-map" role="region" aria-label="Mapa de calor da cobertura Meshtastic"></div>
-        <div class="mm-legend"><span data-mm-i18n="weak">Sinal fraco</span><i aria-hidden="true"></i><span data-mm-i18n="strong">Sinal forte</span><span data-mm-i18n="scale">(SNR médio, de −20 a +10 dB)</span><span id="mm-silent" hidden><b aria-hidden="true"></b><span data-mm-i18n="silent">Nada ouvido</span></span></div>
+        <div class="mm-legend" id="mm-legend"><span data-mm-i18n="weak">Sinal fraco</span><i aria-hidden="true"></i><span data-mm-i18n="strong">Sinal forte</span><span data-mm-i18n="scale">(SNR médio, de −20 a +10 dB)</span><span id="mm-silent" hidden><b aria-hidden="true"></b><span data-mm-i18n="silent">Nada ouvido</span></span></div>
+        <div class="mm-legend" id="mm-legend-noise" hidden><span data-mm-i18n="colorNoise">Ruído de fundo (estimativa)</span><span><b style="background:rgb(205,90,235)" aria-hidden="true"></b><span data-mm-i18n="nLow">baixo</span> (≤ −100 dBm)</span><span><b style="background:rgb(125,45,200)" aria-hidden="true"></b><span data-mm-i18n="nMid">moderado</span></span><span><b style="background:rgb(45,10,95)" aria-hidden="true"></b><span data-mm-i18n="nHigh">alto</span> (&gt; −90 dBm)</span></div>
+        <p class="mm-small" id="mm-noise-note" data-mm-i18n="noiseNote" hidden>Estimativa tirada do RSSI e do SNR dos pacotes ouvidos, não uma medição do próprio rádio. Com menos ruído, o rádio ouve mais longe. Áreas sem estimativa ficam sem cor.</p>
         <dl class="mm-stats">
           <div><dt data-mm-i18n="people">colaboradores que já enviaram medições</dt><dd id="mm-people">—</dd></div>
           <div><dt data-mm-i18n="cells">áreas com cobertura</dt><dd id="mm-cells">—</dd></div>
@@ -288,8 +297,8 @@
   <script src="/assets/js/products.js?v=20261225-android18"></script>
   <script src="/assets/js/contact-data.js?v=20261207-nowa"></script>
   <script src="/assets/js/main.js?v=20261225-datas2"></script>
-  <script src="/assets/js/meshmapper-i18n.js?v=20261225o"></script>
-  <script src="/assets/js/meshmapper.js?v=20261225o"></script>
+  <script src="/assets/js/meshmapper-i18n.js?v=20261225p"></script>
+  <script src="/assets/js/meshmapper.js?v=20261225p"></script>
   <script src="/assets/js/visit.js?v=20261123-stats" defer></script>
 </body>
 </html>
