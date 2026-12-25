@@ -53,7 +53,7 @@ try {
     $t0 = (intdiv(time(), 86400) - 1) * 86400 + 3 * 3600 + 1800;
     // mapa vazio
     $tot = json_decode(req('/meshmapper_data.php')[2], true);
-    check($tot === array('cells' => 0, 'samples' => 0, 'last' => null, 'bounds' => null), 'Totais vazios');
+    check($tot === array('cells' => 0, 'samples' => 0, 'last' => null, 'bounds' => null, 'silent' => 0, 'presets' => array(), 'hops' => false), 'Totais vazios');
 
     // envio: reenvio e aparelho parado não contam de novo no mesmo dia; outro aparelho, outro dia ou outra célula contam
     check(send(array(sample())) === array(1, 0, 0), 'Primeira amostra');
@@ -88,13 +88,13 @@ try {
     check($tot['last'] === $d($local), 'Último dia é o do lugar');
     check($n('from=' . $d($local) . '&to=' . $d($local))['samples'] === 3, 'Só o dia');
     check($n('to=' . $d($local - 86400))['samples'] === 1, 'Só a véspera');
-    check($n('to=' . $d($local - 2 * 86400)) === array('cells' => 0, 'samples' => 0, 'last' => null, 'bounds' => null), 'Antes do primeiro dia');
+    check($n('to=' . $d($local - 2 * 86400))['bounds'] === null, 'Antes do primeiro dia');
     check($n('from=' . $d($local + 86400))['cells'] === 0, 'Depois do último dia');
     check(send(array(sample(array('t' => $t0 - 5 * 86400, 'snr' => 0)))) === array(1, 0, 0), 'Outro dia');
     $box15 = 'z=15&bbox=-47.8825,-15.795,-47.882,-15.794';
     check($n("$box15&to=" . $d($local - 2 * 86400))['cells'][0][3] == 0 && $n("$box15&from=" . $d($local))['cells'][0][3] == 1, 'Média só do período');
     check($n('')['samples'] === 5 && $n('')['cells'] === 2, 'Sem filtro soma os dias, sem repetir a célula');
-    foreach (array('from=2026-02-30', 'from=ontem', 'to[]=1', 'from=2026-02-02&to=2026-02-01') as $b) check(req("/meshmapper_data.php?$b")[0] === 400, $b);
+    foreach (array('from=2026-02-30', 'from=ontem', 'to[]=1', 'from=2026-02-02&to=2026-02-01', 'preset=x', 'preset[]=LONG_FAST', 'signal=silent', 'signal[]=direct') as $b) check(req("/meshmapper_data.php?$b")[0] === 400, $b);
 
     // lotes simultâneos: nenhum se perde
     $mh = array();
@@ -159,6 +159,17 @@ try {
     check($old->query('SELECT preset, kind, n FROM cover WHERE y = 150000 ORDER BY preset, kind')->fetchAll(PDO::FETCH_NUM)
         == array(array('', 0, 1), array('LONG_FAST', 1, 1), array('LONG_FAST', 2, 1), array('LONG_FAST', 3, 1), array('MEDIUM_FAST', 1, 1), array('OTHER', 0, 1)), 'Combinações gravadas');
     check($n('')['cells'] === $before + 1, 'Uma célula só');
+    $here = 'z=15&bbox=5,60,5.001,60.001';
+    $lone = sample(array('lat' => 61.0005, 'lon' => 5.0005, 'silent' => true, 'preset' => 'LONG_FAST'));
+    unset($lone['rssi'], $lone['snr']);
+    send(array($lone));
+    $q = $n('z=15&bbox=5,60,5.001,61.001');
+    check(count($q['cells']) === 1 && $q['silent'] === array(array(61.0005, 5.0005)), 'Quem ouviu vence o silêncio; sozinho, ele aparece');
+    check($n('')['presets'] === array('LONG_FAST', 'MEDIUM_FAST', 'OTHER') && $n('')['hops'] === true && $n('')['silent'] === 2, 'Filtros com dados');
+    check($n('preset=LONG_FAST')['samples'] === 2 && $n('preset=LONG_FAST&signal=repeated')['samples'] === 1 && $n('signal=direct')['samples'] === 2, 'Filtros nos totais');
+    check(count($n("$here&preset=MEDIUM_FAST&signal=direct")['cells']) === 1, 'Filtros nas células');
+    $q = $n("$here&preset=MEDIUM_FAST&signal=repeated");
+    check($q['cells'] === array() && $q['silent'] === array(), 'Ouvido só direto não vira nada ouvido');
     unset($silent['silent']);
     check(send(array($silent)) === array(0, 0, 1), 'Sem rssi e sem dizer que é silêncio');
 

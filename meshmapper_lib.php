@@ -213,39 +213,67 @@ function meshmapper_step(int $zoom): int {
     return 1 << max(0, 14 - max(3, min(19, $zoom)));
 }
 
+/** Filtro do mapa: [primeiro dia, último dia, configuração do rádio ou null, tipo ou null], ou null se algum valor é inválido. */
+function meshmapper_filter(array $get): ?array {
+    $from = meshmapper_day($get['from'] ?? null, 0);
+    $to = meshmapper_day($get['to'] ?? null, 1 << 30);
+    $preset = $get['preset'] ?? null;
+    $kinds = array('direct' => MESHMAPPER_DIRECT, 'repeated' => MESHMAPPER_REPEATED);
+    $kind = $get['signal'] ?? null;
+    if ($from === null || $to === null || $from > $to || ($preset !== null && $preset !== 'OTHER' && !in_array($preset, MESHMAPPER_PRESETS, true))
+        || ($kind !== null && (!is_string($kind) || !isset($kinds[$kind])))) return null;
+    return array($from, $to, $preset, $kind === null ? null : $kinds[$kind]);
+}
+
+/** Condição SQL do período e da configuração, e a do que conta como recepção no filtro. Só entram números e nomes da lista. */
+function meshmapper_where(array $f): array {
+    return array("day BETWEEN $f[0] AND $f[1]" . ($f[2] === null ? '' : " AND preset = '$f[2]'"),
+        $f[3] === null ? 'kind <> ' . MESHMAPPER_SILENT : "kind = $f[3]");
+}
+
 /**
- * Células da área, dos dias $d0 a $d1: [lat, lon, rssi médio, snr médio]. O mapa mostra só a cobertura da rede: a contagem e a data de cada
- * célula não saem daqui, porque dariam pista de quantos aparelhos passaram ali e quando.
+ * Células da área dentro do filtro: "heard" [lat, lon, rssi médio, snr médio] e "silent" [lat, lon], onde o app ficou sem
+ * ouvir nada e ninguém ouviu a rede no período. O mapa mostra só a cobertura da rede: a contagem e a data de cada célula
+ * não saem daqui, porque dariam pista de quantos aparelhos passaram ali e quando.
  */
-function meshmapper_cells(PDO $db, float $w, float $s, float $e, float $n, int $zoom, int $d0, int $d1): array {
+function meshmapper_cells(PDO $db, float $w, float $s, float $e, float $n, int $zoom, array $filter): array {
     $k = MESHMAPPER_CELLS_PER_DEG;
     $step = meshmapper_step($zoom);
     $lo = static fn(float $v, int $off): int => intdiv((int)floor(($v + $off) * $k), $step) * $step;
     $hi = static fn(float $v, int $off): int => (intdiv((int)floor(($v + $off) * $k), $step) + 1) * $step - 1;
-    $q = $db->prepare("SELECT y / $step AS gy, x / $step AS gx, SUM(rssi_sum) AS r, SUM(snr_sum) AS q, SUM(n) AS n
-        FROM cover WHERE y BETWEEN ? AND ? AND x BETWEEN ? AND ? AND day BETWEEN ? AND ? AND kind <> " . MESHMAPPER_SILENT . " GROUP BY gy, gx ORDER BY n DESC LIMIT " . (MESHMAPPER_MAX_CELLS + 1));
-    foreach (array($lo($s, 90), $hi($n, 90), $lo($w, 180), $hi($e, 180), $d0, $d1) as $i => $v) $q->bindValue($i + 1, $v, PDO::PARAM_INT);
+    [$where, $heard] = meshmapper_where($filter);
+    $silent = MESHMAPPER_SILENT;
+    $q = $db->prepare("SELECT y / $step AS gy, x / $step AS gx, SUM(CASE WHEN $heard THEN rssi_sum ELSE 0 END) AS r,
+            SUM(CASE WHEN $heard THEN snr_sum ELSE 0 END) AS q, SUM(CASE WHEN $heard THEN n ELSE 0 END) AS hits, SUM(CASE WHEN kind <> $silent THEN n ELSE 0 END) AS heard
+        FROM cover WHERE y BETWEEN ? AND ? AND x BETWEEN ? AND ? AND $where GROUP BY gy, gx HAVING hits > 0 OR heard = 0
+        ORDER BY hits DESC LIMIT " . (MESHMAPPER_MAX_CELLS + 1));
+    foreach (array($lo($s, 90), $hi($n, 90), $lo($w, 180), $hi($e, 180)) as $i => $v) $q->bindValue($i + 1, $v, PDO::PARAM_INT);
     $q->execute();
-    $out = array();
+    $out = array('heard' => array(), 'silent' => array());
     foreach ($q as $c) {
-        $out[] = array(round(($c['gy'] + .5) * $step / $k - 90, 5), round(($c['gx'] + .5) * $step / $k - 180, 5),
-            round($c['r'] / $c['n'], 1), round($c['q'] / $c['n'], 1));
+        $at = array(round(($c['gy'] + .5) * $step / $k - 90, 5), round(($c['gx'] + .5) * $step / $k - 180, 5));
+        if ($c['hits'] > 0) $out['heard'][] = array_merge($at, array(round($c['r'] / $c['hits'], 1), round($c['q'] / $c['hits'], 1)));
+        else $out['silent'][] = $at;
     }
     return $out;
 }
 
-/** Totais e a área com dados dos dias $d0 a $d1, para abrir o mapa já enquadrado. */
-function meshmapper_totals(PDO $db, int $d0, int $d1): array {
-    $q = $db->prepare('SELECT COUNT(*) AS cells, SUM(n) AS samples, MAX(day) AS last, MIN(y) AS y0, MAX(y) AS y1, MIN(x) AS x0, MAX(x) AS x1
-        FROM (SELECT y, x, SUM(n) AS n, MAX(day) AS day FROM cover WHERE day BETWEEN ? AND ? AND kind <> ' . MESHMAPPER_SILENT . ' GROUP BY y, x)');
-    $q->bindValue(1, $d0, PDO::PARAM_INT);
-    $q->bindValue(2, $d1, PDO::PARAM_INT);
-    $q->execute();
-    $t = $q->fetch();
+/**
+ * Totais do filtro e a área com cobertura, para abrir o mapa já enquadrado. "silent" soma os registros de nada ouvido;
+ * "presets" e "hops" dizem que filtros têm dados, em qualquer período.
+ */
+function meshmapper_totals(PDO $db, array $filter): array {
+    [$where, $heard] = meshmapper_where($filter);
+    $t = $db->query("SELECT COUNT(*) AS cells, SUM(n) AS samples, MAX(day) AS last, MIN(y) AS y0, MAX(y) AS y1, MIN(x) AS x0, MAX(x) AS x1
+        FROM (SELECT y, x, SUM(n) AS n, MAX(day) AS day FROM cover WHERE $where AND $heard GROUP BY y, x)")->fetch();
+    $silent = (int)$db->query("SELECT SUM(n) FROM cover WHERE $where AND kind = " . MESHMAPPER_SILENT)->fetchColumn();
     $k = MESHMAPPER_CELLS_PER_DEG;
     $some = (int)$t['cells'] > 0;
     return array('cells' => (int)$t['cells'], 'samples' => (int)$t['samples'], 'last' => $some ? gmdate('Y-m-d', (int)$t['last'] * 86400) : null,
-        'bounds' => $some ? array(round($t['x0'] / $k - 180, 3), round($t['y0'] / $k - 90, 3), round(($t['x1'] + 1) / $k - 180, 3), round(($t['y1'] + 1) / $k - 90, 3)) : null);
+        'bounds' => $some ? array(round($t['x0'] / $k - 180, 3), round($t['y0'] / $k - 90, 3), round(($t['x1'] + 1) / $k - 180, 3), round(($t['y1'] + 1) / $k - 90, 3)) : null,
+        'silent' => $silent,
+        'presets' => $db->query("SELECT DISTINCT preset FROM cover WHERE preset <> '' ORDER BY preset")->fetchAll(PDO::FETCH_COLUMN),
+        'hops' => (bool)$db->query('SELECT EXISTS (SELECT 1 FROM cover WHERE kind IN (' . MESHMAPPER_DIRECT . ', ' . MESHMAPPER_REPEATED . '))')->fetchColumn());
 }
 
 /** Dia AAAA-MM-DD como número de dias desde 1970; $default se ausente, null se inválido. */

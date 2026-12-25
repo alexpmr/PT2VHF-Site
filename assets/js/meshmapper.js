@@ -30,7 +30,7 @@
   // ---- mapa
   var VENDOR = '/assets/vendor/leaflet-1.9.4/', AO_VIVO = 15000, SNR_MIN = -20, SNR_MAX = 10;
   var RAMP = [[255, 190, 40], [240, 96, 20], [150, 10, 60]]; // fraco → forte, sempre escurecendo (igual à legenda no CSS)
-  var box = $('mm-map'), nota = $('mm-note'), map, layer, cells = [], pedido = 0, timer, total, enquadrado, filtro = '';
+  var box = $('mm-map'), nota = $('mm-note'), map, layer, cells = [], silent = [], pedido = 0, timer, total, enquadrado, filtro = '';
   var periodo = $('mm-period');
 
   function quality(snr) { return Math.max(0, Math.min(1, (snr - SNR_MIN) / (SNR_MAX - SNR_MIN))); }
@@ -58,6 +58,13 @@
         // raio um pouco maior que a célula, para células vizinhas formarem uma área contínua
         var cell = 256 * Math.pow(2, map.getZoom()) / 360 / 1000 * Math.max(1, Math.pow(2, 14 - map.getZoom()));
         var r = Math.max(16, cell * 1.3);
+        silent.forEach(function (d) { // embaixo da cobertura
+          var p = map.latLngToContainerPoint([d[0], d[1]]);
+          g.beginPath();
+          g.arc(p.x, p.y, Math.max(6, r / 2), 0, 2 * Math.PI);
+          g.fillStyle = 'rgba(62,84,120,.55)'; g.strokeStyle = 'rgb(62,84,120)';
+          g.fill(); g.stroke();
+        });
         cells.forEach(function (d) { // já em ordem crescente de sinal: o melhor fica por cima
           var p = map.latLngToContainerPoint([d[0], d[1]]);
           if (p.x < -r || p.y < -r || p.x > size.x + r || p.y > size.y + r) return;
@@ -81,9 +88,10 @@
       .then(function (d) {
         if (este !== pedido) return; // o mapa já andou: vale só a resposta mais nova
         cells = d.cells.sort(function (x, y) { return x[3] - y[3]; });
+        silent = d.silent;
         layer.draw();
         if (d.truncated) say(nota, 'tooMany');
-        else if (total && total.cells) say(nota, '');
+        else if (total && (total.cells || total.silent)) say(nota, '');
       })
       .catch(function () {
         if (este !== pedido) return;
@@ -93,12 +101,12 @@
 
   function showCell(e) {
     var best = null, dist = 18;
-    cells.forEach(function (d) {
+    cells.concat(silent).forEach(function (d) {
       var k = map.latLngToContainerPoint([d[0], d[1]]).distanceTo(e.containerPoint);
       if (k < dist) { dist = k; best = d; }
     });
     if (!best) return;
-    L.popup().setLatLng([best[0], best[1]]).setContent('<strong>' + T('popSnr') + ' ' + num(best[3], 1) + ' dB</strong><br>' + T('popRssi') + ' ' + num(best[2]) + ' dBm').openOn(map);
+    L.popup().setLatLng([best[0], best[1]]).setContent(best.length === 2 ? T('silentInfo') : '<strong>' + T('popSnr') + ' ' + num(best[3], 1) + ' dB</strong><br>' + T('popRssi') + ' ' + num(best[2]) + ' dBm').openOn(map);
   }
 
   function start(totals) {
@@ -112,7 +120,7 @@
     map.on('focus', function () { map.scrollWheelZoom.enable(); }).on('blur', function () { map.scrollWheelZoom.disable(); });
     map.on('click', showCell);
     map.on('moveend', function () { clearTimeout(timer); timer = setTimeout(load, 200); });
-    if (total && total.cells) load();
+    if (total && (total.cells || total.silent)) load();
     setInterval(refresh, AO_VIVO);
     document.addEventListener('visibilitychange', refresh);
   }
@@ -130,14 +138,16 @@
   function setTotals(t) {
     total = t;
     showTotals();
-    say(nota, t.cells ? '' : filtro ? 'emptyPeriod' : 'empty');
+    showFilters();
+    $('mm-silent').hidden = !t.silent;
+    say(nota, t.cells || t.silent ? '' : filtro ? 'emptyPeriod' : 'empty');
   }
 
   function refresh() {
     if (document.hidden) return;
     var pedido = filtro;
     getTotals().then(function (t) {
-      if (pedido !== filtro || (total && total.samples === t.samples)) return;
+      if (pedido !== filtro || (total && total.samples === t.samples && total.silent === t.silent)) return;
       setTotals(t);
       if (!map) return;
       frame(t.bounds);
@@ -145,6 +155,22 @@
     }).catch(function () { // falha passageira: o que já está no mapa continua valendo
       if (!total) say(nota, 'dataError');
     });
+  }
+
+  // ---- configuração do rádio e sinal: só aparecem quando há medições com esse dado
+  function presetName(p) {
+    if (p === 'CUSTOM') return T('fpCustom');
+    if (p === 'OTHER') return T('fpOther');
+    return p.toLowerCase().replace(/(^|_)([a-z])/g, function (m, a, c) { return c.toUpperCase(); }); // LONG_FAST → LongFast, como no Meshtastic
+  }
+  function showFilters() {
+    if (!total) return;
+    var sel = periodo.preset, atual = sel.value;
+    sel.textContent = '';
+    [''].concat(total.presets).forEach(function (p) { sel.add(new Option(p ? presetName(p) : T('fpAll'), p)); });
+    sel.value = atual;
+    sel.parentNode.hidden = !total.presets.length;
+    periodo.signal.parentNode.hidden = !total.hops;
   }
 
   // ---- período: dias inteiros, contados na data do aparelho de quem vê
@@ -161,7 +187,8 @@
       periodo.from.max = ate; periodo.to.min = de;
       if (de && ate && de > ate) return; // o navegador já mostra o limite; espera uma data válida
     } else if (p !== 'all') de = isoDay(p - 1);
-    var novo = (de ? 'from=' + de + '&' : '') + (ate ? 'to=' + ate + '&' : '');
+    var extra = ['preset', 'signal'].map(function (k) { return periodo[k].value ? k + '=' + periodo[k].value + '&' : ''; }).join('');
+    var novo = extra + (de ? 'from=' + de + '&' : '') + (ate ? 'to=' + ate + '&' : '');
     if (novo === filtro) return;
     filtro = novo;
     total = null;
@@ -180,6 +207,7 @@
   document.addEventListener('meshmapper-lang', function () {
     said.forEach(function (s) { s.el.textContent = T(s.key); });
     showTotals();
+    showFilters();
     if (map) map.closePopup();
   });
 
