@@ -1,7 +1,7 @@
 /* PT2VHF Mesh Mapper — retorno do cadastro de testadores e mapa de calor da cobertura (/meshmapper).
  * Os dados vêm de /meshmapper_data.php: só totais por célula de ~110 m. O Leaflet (local) só é carregado quando o
  * mapa se aproxima da tela. A cor de cada mancha é o SNR médio da célula: onde duas se cruzam, vence o sinal melhor;
- * a quantidade de recepções não muda a cor, só aparece no balão. Com a página à vista, o mapa consulta os totais a cada
+ * nem a página nem os dados dizem quantos aparelhos passaram na célula, quando ou quem. Com a página à vista, o mapa consulta os totais a cada
  * 15 s e, se chegou medição nova, busca as células de novo, sem mexer na posição do mapa. */
 (function () {
   'use strict';
@@ -96,8 +96,7 @@
       if (k < dist) { dist = k; best = d; }
     });
     if (!best) return;
-    L.popup().setLatLng([best[0], best[1]]).setContent('<strong>' + T('popSnr') + ' ' + num(best[3], 1) + ' dB</strong><br>' + T('popRssi') + ' ' + num(best[2]) +
-      ' dBm<br>' + T('popCount') + ': ' + num(best[4]) + '<br>' + T('popLast') + ': ' + dia(best[5])).openOn(map);
+    L.popup().setLatLng([best[0], best[1]]).setContent('<strong>' + T('popSnr') + ' ' + num(best[3], 1) + ' dB</strong><br>' + T('popRssi') + ' ' + num(best[2]) + ' dBm').openOn(map);
   }
 
   function start(totals) {
