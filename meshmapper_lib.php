@@ -6,6 +6,7 @@
  * Privacidade: o banco guarda só totais por célula de 0,001° (~110 m) e dia (hora solar do lugar), sem trajeto, posição exata, identificador do
  * aparelho nem IP. Para o mesmo aparelho não pesar mais por ficar parado (e para um reenvio não contar de novo), cada
  * instalação conta no máximo 1 vez por célula, dia, configuração do rádio e tipo: fica só um HMAC dessa combinação, por 32 dias.
+ * Para o contador de colaboradores da página fica outro HMAC, só do código da instalação e do último dia de envio, por 30 dias.
  * Banco e segredo ficam em ../pt2vhf-private-data (fora do public_html, preservado nos deploys).
  *
  * Abuso: o envio é anônimo e não há segredo no app, porque tudo o que vai no APK pode ser extraído. O que limita dados
@@ -25,6 +26,7 @@ const MESHMAPPER_MAX_AGE = 30 * 86400;   // amostra mais velha que isso é recus
 const MESHMAPPER_MAX_FUTURE = 600;
 const MESHMAPPER_MAX_ACC = 100;          // precisão do GPS, em metros
 const MESHMAPPER_SEEN_DAYS = 32;         // maior que MESHMAPPER_MAX_AGE, senão um reenvio antigo contaria de novo
+const MESHMAPPER_SENDER_DAYS = 30;       // quem enviou nos últimos 30 dias conta como colaborador
 const MESHMAPPER_IP_PER_DAY = 2000;      // pedidos por IP e dia; folgado porque a rede móvel divide o mesmo IP
 const MESHMAPPER_IP_INSTALLS = 100;      // instalações diferentes por IP e dia: trocar o install_id não escapa do limite
 const MESHMAPPER_INSTALL_PER_DAY = 5000; // amostras aceitas por instalação e dia (cerca de 550 km de cobertura contínua)
@@ -70,6 +72,7 @@ function meshmapper_db(): PDO {
     $db->exec('CREATE TABLE IF NOT EXISTS seen (h BLOB PRIMARY KEY, day INTEGER NOT NULL) WITHOUT ROWID');
     $db->exec('CREATE INDEX IF NOT EXISTS seen_day ON seen (day)');
     $db->exec('CREATE TABLE IF NOT EXISTS quota (h BLOB PRIMARY KEY, day INTEGER NOT NULL, n INTEGER NOT NULL) WITHOUT ROWID');
+    $db->exec('CREATE TABLE IF NOT EXISTS sender (h BLOB PRIMARY KEY, day INTEGER NOT NULL) WITHOUT ROWID');
     $db->exec('CREATE TABLE IF NOT EXISTS secret (id INTEGER PRIMARY KEY CHECK (id = 1), k TEXT NOT NULL)');
     meshmapper_migrate($db);
     return $db;
@@ -159,6 +162,7 @@ function meshmapper_store(PDO $db, string $install, string $version, array $samp
         $day = intdiv($now, 86400);
         $db->prepare('DELETE FROM quota WHERE day < ?')->execute(array($day));
         $db->prepare('DELETE FROM seen WHERE day < ?')->execute(array($day - MESHMAPPER_SEEN_DAYS));
+        $db->prepare('DELETE FROM sender WHERE day <= ?')->execute(array($day - MESHMAPPER_SENDER_DAYS));
         $key = static fn(string $what): string => substr(hash_hmac('sha256', $what, $secret), 0, 32);
         $get = $db->prepare('SELECT n FROM quota WHERE h = ?');
         $put = $db->prepare('INSERT OR REPLACE INTO quota (h, day, n) VALUES (?, ?, ?)');
@@ -200,6 +204,7 @@ function meshmapper_store(PDO $db, string $install, string $version, array $samp
             $db->exec('ROLLBACK');
             return null;
         }
+        if ($r['accepted'] > 0) $db->prepare('INSERT OR REPLACE INTO sender (h, day) VALUES (?, ?)')->execute(array($key("colaborador|$install"), $day));
         $db->exec('COMMIT');
     } catch (Throwable $e) {
         try { $db->exec('ROLLBACK'); } catch (Throwable $ignored) {}
@@ -260,7 +265,8 @@ function meshmapper_cells(PDO $db, float $w, float $s, float $e, float $n, int $
 
 /**
  * Totais do filtro e a área com cobertura, para abrir o mapa já enquadrado. "silent" soma os registros de nada ouvido;
- * "presets" e "hops" dizem que filtros têm dados, em qualquer período.
+ * "presets" e "hops" dizem que filtros têm dados, em qualquer período. "contributors" é o total de instalações que enviaram
+ * nos últimos 30 dias, no mapa todo: não muda com o filtro nem com a área, senão apontaria quem mediu cada lugar.
  */
 function meshmapper_totals(PDO $db, array $filter): array {
     [$where, $heard] = meshmapper_where($filter);
@@ -272,6 +278,7 @@ function meshmapper_totals(PDO $db, array $filter): array {
     return array('cells' => (int)$t['cells'], 'samples' => (int)$t['samples'], 'last' => $some ? gmdate('Y-m-d', (int)$t['last'] * 86400) : null,
         'bounds' => $some ? array(round($t['x0'] / $k - 180, 3), round($t['y0'] / $k - 90, 3), round(($t['x1'] + 1) / $k - 180, 3), round(($t['y1'] + 1) / $k - 90, 3)) : null,
         'silent' => $silent,
+        'contributors' => (int)$db->query('SELECT COUNT(*) FROM sender WHERE day > ' . (intdiv(time(), 86400) - MESHMAPPER_SENDER_DAYS))->fetchColumn(),
         'presets' => $db->query("SELECT DISTINCT preset FROM cover WHERE preset <> '' ORDER BY preset")->fetchAll(PDO::FETCH_COLUMN),
         'hops' => (bool)$db->query('SELECT EXISTS (SELECT 1 FROM cover WHERE kind IN (' . MESHMAPPER_DIRECT . ', ' . MESHMAPPER_REPEATED . '))')->fetchColumn());
 }

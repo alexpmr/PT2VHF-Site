@@ -142,6 +142,7 @@
         <ul>
           <li><strong>Mapa:</strong> só totais por área de cerca de 110 metros e dia: quantidade de recepções, soma do sinal, configuração do rádio (como LongFast), se o sinal veio direto ou repetido, e versão do app. Conta também onde o app ficou sem ouvir a rede. O local exato, o trajeto e o código da instalação não são guardados. O mapa público mostra só o sinal médio de cada área, e permite escolher os dias, nunca a hora. Ele não diz quem recebeu, quem transmitiu nem quantos aparelhos passaram ali. Os totais ficam sem prazo para apagar.</li>
           <li><strong>Controle de repetição:</strong> um código cifrado (HMAC) para cada combinação de instalação, área, dia, configuração do rádio e tipo de sinal, para a mesma medição não contar duas vezes. É apagado depois de cerca de 32 dias; pode continuar nas 7 cópias de segurança diárias mais recentes.</li>
+          <li><strong>Contador de colaboradores:</strong> um código cifrado (HMAC) do código da instalação e o último dia em que ela enviou, para mostrar quantos colaboradores enviaram dados. É um número só, do mapa todo. É apagado depois de 30 dias sem envio; pode continuar nas 7 cópias de segurança diárias mais recentes.</li>
           <li><strong>Limite de uso:</strong> um código cifrado do endereço IP, trocado a cada dia. O servidor de hospedagem também pode registrar o endereço IP nos registros de acesso.</li>
         </ul>
         <h2>Aviso de versão nova</h2>
@@ -181,6 +182,7 @@
         <ul>
           <li><strong>Map:</strong> only totals for areas of about 110 meters and for each day: number of receptions, sum of the signal, radio preset (such as LongFast), whether the signal came direct or repeated, and app version. Places where the app heard nothing are counted too. The exact place, your route and the install code are not stored. The public map shows only the average signal of each area, and lets visitors choose the days, never the time. It does not say who received, who transmitted or how many devices passed there. The totals are kept with no set end date.</li>
           <li><strong>Repeat control:</strong> a keyed hash (HMAC) for each combination of install, area, day, radio preset and kind of signal, so that the same reading does not count twice. It is deleted after about 32 days; it can remain in the 7 most recent daily backups.</li>
+          <li><strong>Contributor counter:</strong> a keyed hash (HMAC) of the install code and the last day it sent data, to show how many contributors sent data. It is a single number for the whole map. It is deleted after 30 days without sending; it can remain in the 7 most recent daily backups.</li>
           <li><strong>Usage limit:</strong> a keyed hash of the IP address, changed every day. The hosting server may also record the IP address in its access logs.</li>
         </ul>
         <h3>New version notice</h3>

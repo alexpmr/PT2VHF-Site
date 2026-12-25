@@ -44,13 +44,14 @@ const PT2VHF_TESTERS_APPS = array(
     'sdr-android' => array('name' => 'PT2VHF SDR Tool for Android', 'package' => 'com.pt2vhf.sdr', 'csv' => 'testers-sdr-android.csv',
         'page' => '/sdr', 'anchor' => 'testadores', 'apk_over' => false,
         'instructions_on_signup' => false, 'received_mail' => false),
-    // Mesh Mapper: ainda fora do Google Play. O inscrito recebe só a confirmação; ao abrir o teste fechado, inclua os
-    // pendentes na Play Console, mude PT2VHF_MESHMAPPER_PLAY_LIVE para true e envie as instruções (testers_export.php).
+    // Mesh Mapper: por enquanto só no teste interno do Google Play. O inscrito recebe a confirmação; uma rotina do Claude inclui
+    // o e-mail na lista de testadores da Play Console e só então manda as instruções pelo Gmail do mantenedor (Alex, 25/12/2026).
+    // PT2VHF_MESHMAPPER_PLAY_LIVE fica false até o teste fechado: o link de testers_export.php não serve para o teste interno.
     'meshmapper' => array('name' => 'PT2VHF Mesh Mapper', 'package' => 'com.pt2vhf.meshmapper', 'csv' => 'testers-meshmapper.csv',
         'page' => '/meshmapper', 'anchor' => 'testadores', 'apk_over' => false,
         'person' => true, // pede o nome no lugar do indicativo, para os e-mails chamarem a pessoa pelo nome (Alex, 25/12/2026)
         'instructions' => PT2VHF_MESHMAPPER_PLAY_LIVE, 'live_flag' => 'PT2VHF_MESHMAPPER_PLAY_LIVE',
-        'instructions_on_signup' => false),
+        'instructions_on_signup' => false, 'routine' => true),
 );
 
 /**
@@ -154,13 +155,14 @@ function pt2vhf_testers_notify_admin(string $product, array $app, string $email,
         . "E-mail: $email\n"
         . (!empty($app['person']) ? 'Nome: ' : 'Indicativo: ') . ($call !== '' ? $call : '(não informado)') . "\n"
         . "Idioma: $lang\n\n"
-        . (($app['instructions'] ?? true)
+        . (!empty($app['routine']) ? "Uma rotina do Claude inclui o e-mail na Play Console e envia as instruções, de hora em hora.\n"
+            : (($app['instructions'] ?? true)
             ? "Incluir na Play Console: {$app['package']} → Testes → Teste fechado → Testadores.\n"
               . (($app['instructions_on_signup'] ?? true) ? ''
                   : (($app['received_mail'] ?? true) ? 'O inscrito recebeu só a confirmação' : 'O inscrito ainda não recebeu e-mail')
                     . ": depois de incluí-lo, envie as instruções (testers_export.php, POST send=1).\n")
             : "O app ainda não está no Google Play: o inscrito recebeu só a confirmação. Ao abrir o teste fechado, inclua os pendentes, mude "
-              . ($app['live_flag'] ?? 'PT2VHF_REPETIDORAS_PLAY_LIVE') . " para true e envie as instruções (testers_export.php, POST send=1).\n")
+              . ($app['live_flag'] ?? 'PT2VHF_REPETIDORAS_PLAY_LIVE') . " para true e envie as instruções (testers_export.php, POST send=1).\n"))
         . "Pendentes deste app: www.pt2vhf.com/testers_export.php?app=$product (com a chave).\n";
     return pt2vhf_send_mail(PT2VHF_TESTERS_BCC, $subject, $body, $email);
 }
