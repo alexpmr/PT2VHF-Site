@@ -264,19 +264,20 @@ function meshmapper_cells(PDO $db, float $w, float $s, float $e, float $n, int $
 }
 
 /**
- * Totais do filtro e a área com cobertura, para abrir o mapa já enquadrado. "silent" soma os registros de nada ouvido;
+ * Totais do filtro e a área com medições (cobertura e nada ouvido), para o mapa abrir mostrando todas. "silent" soma os registros de nada ouvido;
  * "presets" e "hops" dizem que filtros têm dados, em qualquer período. "contributors" é o total de instalações que enviaram
  * nos últimos 30 dias, no mapa todo: não muda com o filtro nem com a área, senão apontaria quem mediu cada lugar.
  */
 function meshmapper_totals(PDO $db, array $filter): array {
     [$where, $heard] = meshmapper_where($filter);
-    $t = $db->query("SELECT COUNT(*) AS cells, SUM(n) AS samples, MAX(day) AS last, MIN(y) AS y0, MAX(y) AS y1, MIN(x) AS x0, MAX(x) AS x1
+    $t = $db->query("SELECT COUNT(*) AS cells, SUM(n) AS samples, MAX(day) AS last
         FROM (SELECT y, x, SUM(n) AS n, MAX(day) AS day FROM cover WHERE $where AND $heard GROUP BY y, x)")->fetch();
+    $b = $db->query("SELECT MIN(y) AS y0, MAX(y) AS y1, MIN(x) AS x0, MAX(x) AS x1 FROM cover WHERE $where AND ($heard OR kind = " . MESHMAPPER_SILENT . ')')->fetch();
     $silent = (int)$db->query("SELECT SUM(n) FROM cover WHERE $where AND kind = " . MESHMAPPER_SILENT)->fetchColumn();
     $k = MESHMAPPER_CELLS_PER_DEG;
     $some = (int)$t['cells'] > 0;
     return array('cells' => (int)$t['cells'], 'samples' => (int)$t['samples'], 'last' => $some ? gmdate('Y-m-d', (int)$t['last'] * 86400) : null,
-        'bounds' => $some ? array(round($t['x0'] / $k - 180, 3), round($t['y0'] / $k - 90, 3), round(($t['x1'] + 1) / $k - 180, 3), round(($t['y1'] + 1) / $k - 90, 3)) : null,
+        'bounds' => $b['y0'] !== null ? array(round($b['x0'] / $k - 180, 3), round($b['y0'] / $k - 90, 3), round(($b['x1'] + 1) / $k - 180, 3), round(($b['y1'] + 1) / $k - 90, 3)) : null,
         'silent' => $silent,
         'contributors' => (int)$db->query('SELECT COUNT(*) FROM sender WHERE day > ' . (intdiv(time(), 86400) - MESHMAPPER_SENDER_DAYS))->fetchColumn(),
         'presets' => $db->query("SELECT DISTINCT preset FROM cover WHERE preset <> '' ORDER BY preset")->fetchAll(PDO::FETCH_COLUMN),

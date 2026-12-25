@@ -177,6 +177,7 @@ try {
     send(array($lone));
     $q = $n('z=15&bbox=5,60,5.001,61.001');
     check(count($q['cells']) === 1 && $q['silent'] === array(array(61.0005, 5.0005)), 'Quem ouviu vence o silêncio; sozinho, ele aparece');
+    check($n('')['bounds'][3] === 61.001, 'A área inclui onde nada foi ouvido');
     check($n('')['presets'] === array('LONG_FAST', 'MEDIUM_FAST', 'OTHER') && $n('')['hops'] === true && $n('')['silent'] === 2, 'Filtros com dados');
     check($n('preset=LONG_FAST')['samples'] === 2 && $n('preset=LONG_FAST&signal=repeated')['samples'] === 1 && $n('signal=direct')['samples'] === 2, 'Filtros nos totais');
     check(count($n("$here&preset=MEDIUM_FAST&signal=direct")['cells']) === 1, 'Filtros nas células');
