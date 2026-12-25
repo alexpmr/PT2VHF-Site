@@ -36,6 +36,7 @@
     .cw-stats .stat-number{font-size:2rem;font-weight:800;color:var(--accent)}
     .cw-table{width:100%;border-collapse:collapse;margin-top:8px}.cw-table th,.cw-table td{border-bottom:1px solid var(--border);text-align:left;padding:10px}
     .cw-table th:last-child,.cw-table td:last-child{text-align:right}
+    .cw-signing{margin:14px 0}.cw-signing p{margin-top:8px;font-size:.92rem}
     .cw-note{margin-top:14px;color:var(--muted);font-size:.88rem}
     @media(max-width:900px){.cw-features{grid-template-columns:1fr 1fr}.cw-download,.cw-shots{grid-template-columns:1fr}}
     @media(max-width:600px){.cw-features,.cw-stats{grid-template-columns:1fr}}
@@ -132,6 +133,14 @@
             <a class="btn btn-primary btn-lg" data-ota="link" href="/downloads/cw-decoder/PT2VHF-CW-Setup-0.1.0-beta.6.exe">Baixar instalador (.exe)</a>
           </p>
           <p class="mono cw-hash">SHA-256: <span data-ota="sha256">6fa6870f28a92c6e30acb12d9575ddc86e17a9063a19547c223440876330cced</span></p>
+          <div class="cw-card cw-signing" id="code-signing-policy">
+            <h3>Política de assinatura de código (Code signing policy)</h3>
+            <p>Assinatura de código gratuita fornecida por <a href="https://about.signpath.io/" target="_blank" rel="noopener noreferrer">SignPath.io</a>, certificado da <a href="https://signpath.org/" target="_blank" rel="noopener noreferrer">SignPath Foundation</a>.</p>
+            <p>Situação: o projeto está em processo de adesão ao programa de código aberto da SignPath Foundation. Até a aprovação, o instalador desta página ainda sai sem assinatura digital.</p>
+            <p>Autor, revisor e aprovador das assinaturas: <a href="https://github.com/alexpmr" target="_blank" rel="noopener noreferrer">Alex Rodrigues (PT2VHF)</a>. Cada versão é compilada a partir do código-fonte público no GitHub Actions e só é assinada depois de aprovação manual.</p>
+            <p>Privacidade: este programa não transfere nenhuma informação para outros sistemas em rede, a menos que isso seja especificamente solicitado pelo usuário ou pela pessoa que o instala ou opera. O áudio é processado só no seu computador. A única comunicação pela rede é a consulta de versão nova em www.pt2vhf.com, que não envia dados pessoais.</p>
+            <p><a href="https://github.com/alexpmr/PT2VHF-Decoder-Encoder/blob/main/CODE_SIGNING_POLICY.md" target="_blank" rel="noopener noreferrer">Política de assinatura completa</a> · <a href="https://signpath.org/terms" target="_blank" rel="noopener noreferrer">Condições de assinatura da SignPath Foundation</a></p>
+          </div>
           <h3>Como instalar</h3>
           <ol class="cw-steps">
             <li>Baixe e abra o instalador <code data-ota="name">PT2VHF-CW-Setup-0.1.0-beta.6.exe</code>.</li>
