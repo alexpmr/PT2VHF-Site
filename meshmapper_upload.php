@@ -5,6 +5,7 @@
  *  "samples":[{"t":<época em s, UTC>,"lat":-15.79,"lon":-47.88,"acc":<m>,"rssi":-97,"snr":5.25}]}  (1 a 200 amostras)
  * 200 {"ok":true,"accepted":n,"duplicate":n,"rejected":n}: o app tira o lote da fila.
  * 400 e 413: lote malformado, o app descarta. 429 e 5xx: o app guarda e tenta de novo; reenviar não conta duas vezes.
+ * Limites por dia e o que fazer em caso de abuso: meshmapper_lib.php.
  */
 declare(strict_types=1);
 require_once __DIR__ . '/meshmapper_lib.php';
@@ -13,9 +14,17 @@ if (($_SERVER['REQUEST_METHOD'] ?? '') !== 'POST') {
     header('Allow: POST');
     meshmapper_json(405, array('ok' => false, 'error' => 'method'));
 }
+// Só JSON declarado: assim outro site não consegue fazer o navegador dos visitantes dele enviar para cá.
+if (!preg_match('~^application/json\s*(;|$)~i', (string)($_SERVER['CONTENT_TYPE'] ?? ''))) {
+    meshmapper_json(415, array('ok' => false, 'error' => 'type'));
+}
+if (is_file(pt2vhf_mail_private_dir() . '/meshmapper-parado')) {
+    header('Retry-After: 3600');
+    meshmapper_json(503, array('ok' => false, 'error' => 'paused'));
+}
 $raw = (string)file_get_contents('php://input', false, null, 0, MESHMAPPER_MAX_BODY + 1);
 if (strlen($raw) > MESHMAPPER_MAX_BODY) meshmapper_json(413, array('ok' => false, 'error' => 'size'));
-$in = json_decode($raw, true);
+$in = json_decode($raw, true, 8);
 $install = is_array($in) && is_string($in['install_id'] ?? null) ? strtolower($in['install_id']) : '';
 $samples = is_array($in) ? ($in['samples'] ?? null) : null;
 if (!is_array($in) || ($in['schema'] ?? null) !== 1

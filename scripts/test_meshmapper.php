@@ -1,7 +1,6 @@
 <?php
 /**
- * PT2VHF Mesh Mapper, sem rede e sem SMTP: cadastro de testador (testers.php, com mail() gravando em arquivo),
- * envio da cobertura (meshmapper_upload.php) e leitura do mapa (meshmapper_data.php).
+ * PT2VHF Mesh Mapper: envio da cobertura (meshmapper_upload.php) e leitura do mapa (meshmapper_data.php).
  * Uso: php scripts/test_meshmapper.php
  */
 declare(strict_types=1);
@@ -13,14 +12,11 @@ $root = dirname(__DIR__);
 $tmp = sys_get_temp_dir() . '/pt2vhf-meshmapper-' . getmypid();
 $public = $tmp . '/public_html';
 $private = $tmp . '/pt2vhf-private-data';
-$box = $tmp . '/mails';
-foreach (array($public, $box) as $d) mkdir($d, 0700, true);
-foreach (array('testers.php', 'testers_lib.php', 'mail_lib.php', 'sonde_apk_lib.php', 'meshmapper_lib.php', 'meshmapper_upload.php', 'meshmapper_data.php') as $f) copy("$root/$f", "$public/$f");
-file_put_contents("$tmp/sendmail.sh", "#!/bin/sh\ncat > \"$box/\$(date +%s%N).eml\"\n");
-chmod("$tmp/sendmail.sh", 0700);
+mkdir($public, 0700, true);
+foreach (array('mail_lib.php', 'meshmapper_lib.php', 'meshmapper_upload.php', 'meshmapper_data.php') as $f) copy("$root/$f", "$public/$f");
 $port = random_int(30001, 50000);
 putenv('PHP_CLI_SERVER_WORKERS=6'); // lotes simultâneos de verdade
-$proc = proc_open(array(PHP_BINARY, '-d', "sendmail_path=$tmp/sendmail.sh", '-S', "127.0.0.1:$port", '-t', $public),
+$proc = proc_open(array(PHP_BINARY, '-S', "127.0.0.1:$port", '-t', $public),
     array(0 => array('pipe', 'r'), 1 => array('file', "$tmp/web.log", 'w'), 2 => array('file', "$tmp/web.log", 'a')), $pipes);
 for ($i = 0; $i < 50 && !@fsockopen('127.0.0.1', $port); $i++) usleep(100000);
 
@@ -55,28 +51,15 @@ $fail = null;
 try {
     // ontem às 00:30 UTC: a hora anterior cai em outro dia, e a última recepção tem que ser a mais nova, não a última enviada
     $t0 = (intdiv(time(), 86400) - 1) * 86400 + 1800;
-    // cadastro
-    $form = static fn(array $d) => req('/testers.php', http_build_query($d + array('product' => 'meshmapper', 'lang' => 'pt')), 'application/x-www-form-urlencoded')[1];
-    check($form(array('email' => 'a@yahoo.com')) === '/meshmapper?testers=gmail#testadores', 'Fora do Gmail');
-    check($form(array('email' => 'robo@gmail.com', 'website' => 'x')) === '/meshmapper?testers=ok#testadores', 'Robô');
-    check(!is_file("$private/testers-meshmapper.csv"), 'Recusado e robô não gravam');
-    check($form(array('email' => 'Tester@Gmail.com', 'call' => 'py2abc')) === '/meshmapper?testers=ok#testadores', 'Cadastro');
-    check(strpos((string)file_get_contents("$private/testers-meshmapper.csv"), 'tester@gmail.com,PY2ABC,') === 0, 'Linha no CSV');
-    check($form(array('email' => 'tester@gmail.com')) === '/meshmapper?testers=dup#testadores', 'Repetido');
-    usleep(300000);
-    $mails = implode("\n=====\n", array_map('file_get_contents', glob("$box/*.eml")));
-    check(count(glob("$box/*.eml")) === 2, 'Aviso ao mantenedor e confirmação ao inscrito');
-    check(strpos($mails, 'play.google.com') === false, 'Sem link do Play antes de o teste abrir');
-
     // mapa vazio
     $tot = json_decode(req('/meshmapper_data.php')[2], true);
     check($tot === array('cells' => 0, 'samples' => 0, 'last' => null, 'bounds' => null), 'Totais vazios');
 
-    // envio: reenvio e aparelho parado não contam de novo; outro aparelho, outra hora ou outra célula contam
+    // envio: reenvio e aparelho parado não contam de novo no mesmo dia; outro aparelho, outro dia ou outra célula contam
     check(send(array(sample())) === array(1, 0, 0), 'Primeira amostra');
-    check(send(array(sample(), sample(array('t' => $t0 + 1 - $t0 % 3600 + intdiv($t0 % 3600, 2))))) === array(0, 2, 0), 'Reenvio e mesma hora');
+    check(send(array(sample(), sample(array('t' => $t0 + 1 - $t0 % 3600 + intdiv($t0 % 3600, 2))))) === array(0, 2, 0), 'Reenvio e mesmo dia');
     check(send(array(sample(array('snr' => -4, 'rssi' => -110))), OUTRO) === array(1, 0, 0), 'Outro aparelho');
-    check(send(array(sample(array('t' => $t0 - 3600)), sample(array('lat' => -15.7842)))) === array(2, 0, 0), 'Outra hora e outra célula');
+    check(send(array(sample(array('t' => $t0 - 3600)), sample(array('lat' => -15.7842)))) === array(2, 0, 0), 'Outro dia e outra célula');
     $bad = array(sample(array('t' => time() - 31 * 86400)), sample(array('t' => time() + 3600)), sample(array('acc' => 150)), sample(array('lat' => 0, 'lon' => 0)),
         sample(array('rssi' => 0)), sample(array('snr' => null)), sample(array('lat' => '-15.7')), sample(array('lat' => 95)), 'x');
     check(send($bad) === array(0, 0, count($bad)), 'Amostras inválidas');
@@ -113,10 +96,52 @@ try {
     $raw = (string)file_get_contents("$private/meshmapper.sqlite");
     check(strpos($raw, APP) === false && strpos($raw, '127.0.0.1') === false, 'Identificador ou IP em claro no banco');
 
-    // limite por IP
-    $db = new PDO("sqlite:$private/meshmapper.sqlite");
-    $db->exec('UPDATE ip_day SET n = 2000');
+    // só JSON declarado (outro site não envia pelo navegador do visitante)
+    foreach (array('text/plain', 'application/x-www-form-urlencoded', 'application/jsonx') as $type)
+        check(req('/meshmapper_upload.php', batch(array(sample())), $type)[0] === 415, "Tipo $type");
+    check(req('/meshmapper_upload.php', batch(array(sample())), 'application/json; charset=utf-8')[0] === 200, 'JSON com charset');
+
+    // parada de emergência
+    touch("$private/meshmapper-parado");
+    check(req('/meshmapper_upload.php', batch(array(sample())))[0] === 503, 'Envio parado');
+    unlink("$private/meshmapper-parado");
+
+    // cópia do dia: de antes da primeira gravação, com só as 7 mais novas
+    $today = "$private/meshmapper-" . gmdate('Ymd') . '.sqlite';
+    check(is_file($today) && (fileperms($today) & 0777) === 0600, 'Cópia do dia');
+    check((int)(new PDO("sqlite:$today"))->query('SELECT COUNT(*) FROM cells')->fetchColumn() === 0, 'A cópia é anterior aos envios');
+    unlink($today);
+    for ($i = 1; $i <= 9; $i++) touch("$private/meshmapper-2026010$i.sqlite");
+    send(array(sample()));
+    check(count(glob("$private/meshmapper-*.sqlite")) === 7 && is_file($today) && !is_file("$private/meshmapper-20260103.sqlite"), 'Sete cópias');
+    check((int)(new PDO("sqlite:$today"))->query('SELECT COUNT(*) FROM cells')->fetchColumn() === 26, 'Cópia íntegra');
+
+    // limites do dia: 429 sem gravar nada do lote
+    require_once "$public/meshmapper_lib.php";
+    $db = meshmapper_db();
+    $now = time();
+    $quota = static function (string $what, int $n) use ($db, $now): void {
+        $day = intdiv($now, 86400);
+        $db->prepare('INSERT OR REPLACE INTO quota (h, day, n) VALUES (?, ?, ?)')
+            ->execute(array(substr(hash_hmac('sha256', "$day|$what", meshmapper_secret($db)), 0, 32), $day, $n));
+    };
+    $cells = static fn(): int => (int)$db->query('SELECT COUNT(*) FROM cells')->fetchColumn();
+    $two = array(sample(array('lat' => 30)), sample(array('lat' => 31)));
+    $before = $cells();
+    foreach (array('aceitas|' . APP => MESHMAPPER_INSTALL_PER_DAY, 'aceitas' => MESHMAPPER_TOTAL_PER_DAY) as $what => $max) {
+        $quota($what, $max - 1);
+        check(req('/meshmapper_upload.php', batch($two))[0] === 429 && $cells() === $before, "Limite $what");
+        $quota($what, 0);
+    }
+    check(send($two) === array(2, 0, 0), 'O lote recusado pelo limite entra inteiro depois');
+    $quota('instalacoes|7f000001', MESHMAPPER_IP_INSTALLS);
+    check(req('/meshmapper_upload.php', batch(array(sample()), substr(APP, 0, -2) . 'ff'))[0] === 429, 'Instalações demais no IP');
+    check(send(array(sample())) === array(0, 1, 0), 'Instalação já conhecida continua');
+    $quota('ip|7f000001', MESHMAPPER_IP_PER_DAY);
     check(req('/meshmapper_upload.php', batch(array(sample())))[0] === 429, 'Limite por IP');
+    check(meshmapper_net('2001:db8:1:2::1') === meshmapper_net('2001:db8:1:2:ffff::9'), 'IPv6 no mesmo /64');
+    check(meshmapper_net('2001:db8:1:3::1') !== meshmapper_net('2001:db8:1:2::1'), 'IPv6 em outro /64');
+    check(meshmapper_net('::ffff:10.0.0.1') === meshmapper_net('10.0.0.1'), 'IPv4 mapeado');
     echo "ok\n";
 } catch (Throwable $e) {
     $fail = $e->getMessage();
