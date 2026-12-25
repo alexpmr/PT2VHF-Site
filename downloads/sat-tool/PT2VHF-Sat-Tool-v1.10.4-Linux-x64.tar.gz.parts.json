@@ -1,0 +1,37 @@
+{
+  "name": "PT2VHF-Sat-Tool-v1.10.4-Linux-x64.tar.gz",
+  "size": 268454295,
+  "sha256": "2c95e99c119bb4b0cb49483a1d3a03c141fb9c57c6785c6c6b84b2aa4759ac81",
+  "parts": [
+    {
+      "name": "PT2VHF-Sat-Tool-v1.10.4-Linux-x64.tar.gz.part00",
+      "size": 50331648,
+      "sha256": "49d410e225a1e1640dd13039fb04a72608588482f2adb77ab5d0aab2faf1cdf4"
+    },
+    {
+      "name": "PT2VHF-Sat-Tool-v1.10.4-Linux-x64.tar.gz.part01",
+      "size": 50331648,
+      "sha256": "b872ea72b10e4cb49e19fa1b2e668e612d90d6d361e486e00b04e61318b1b622"
+    },
+    {
+      "name": "PT2VHF-Sat-Tool-v1.10.4-Linux-x64.tar.gz.part02",
+      "size": 50331648,
+      "sha256": "d23c1b26ab48e7f8648ca9fb32b04f78ae0b5e4f8be996062edb28db075122e2"
+    },
+    {
+      "name": "PT2VHF-Sat-Tool-v1.10.4-Linux-x64.tar.gz.part03",
+      "size": 50331648,
+      "sha256": "8c2776b5c10c9a396532cc0144c61bf7abf9d9832747776b97244d4d7b52cbde"
+    },
+    {
+      "name": "PT2VHF-Sat-Tool-v1.10.4-Linux-x64.tar.gz.part04",
+      "size": 50331648,
+      "sha256": "beeeed0eeeed1483ee21b0d459dfa60cf83c920c08c1c5d61469a298df378e58"
+    },
+    {
+      "name": "PT2VHF-Sat-Tool-v1.10.4-Linux-x64.tar.gz.part05",
+      "size": 16796055,
+      "sha256": "795add8e4ba16a509fb07dd880b5aa7bef634348bce975d195bb9ad8ad74f1fe"
+    }
+  ]
+}
