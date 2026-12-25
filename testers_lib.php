@@ -20,6 +20,8 @@ const PT2VHF_REPETIDORAS_PLAY_LIVE = true;
 const PT2VHF_SAT_ANDROID_PLAY_LIVE = true;
 // Mesh Mapper: teste interno aberto a quem se inscreve no site desde 25/12/2026.
 const PT2VHF_MESHMAPPER_PLAY_LIVE = true;
+// Mesh Analyzer para Android: cadastro aberto antes de o app chegar ao Google Play. Mudar para true quando o teste abrir.
+const PT2VHF_MESHANALYZER_PLAY_LIVE = false;
 const PT2VHF_TESTERS_APPS = array(
     'aprs-android' => array('name' => 'PT2VHF APRS Client', 'package' => 'com.pt2vhf.aprs', 'csv' => 'testers-aprs-android.csv',
         'page' => '/aprs', 'anchor' => 'google-play', 'apk_over' => true),
@@ -54,6 +56,12 @@ const PT2VHF_TESTERS_APPS = array(
         'person' => true, // pede o nome no lugar do indicativo, para os e-mails chamarem a pessoa pelo nome (Alex, 25/12/2026)
         'instructions' => PT2VHF_MESHMAPPER_PLAY_LIVE, 'live_flag' => 'PT2VHF_MESHMAPPER_PLAY_LIVE',
         'optin' => 'https://play.google.com/apps/internaltest/4700969407077516790',
+        'instructions_on_signup' => false, 'routine' => true),
+    // Mesh Analyzer para Android: mesmo fluxo do Mesh Mapper (confirmação do site; a rotina do Claude inclui o e-mail na
+    // Play Console e só então manda as instruções). O formulário fica na página do programa de PC, /mesh (Alex, 25/12/2026).
+    'meshanalyzer' => array('name' => 'PT2VHF Mesh Analyzer', 'package' => 'com.pt2vhf.meshanalyzer', 'csv' => 'testers-meshanalyzer.csv',
+        'page' => '/mesh', 'anchor' => 'testadores', 'apk_over' => false, 'person' => true,
+        'instructions' => PT2VHF_MESHANALYZER_PLAY_LIVE, 'live_flag' => 'PT2VHF_MESHANALYZER_PLAY_LIVE',
         'instructions_on_signup' => false, 'routine' => true),
 );
 

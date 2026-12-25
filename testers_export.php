@@ -1,12 +1,12 @@
 <?php
 /**
  * PT2VHF — lista das inscrições do teste fechado dos apps Android (testers.php), em HTML simples.
- * ?app=aprs-android (padrão), ?app=speed, ?app=sonde, ?app=repetidoras, ?app=sat-android, ?app=sdr-android ou ?app=meshmapper escolhe o app; o mesmo vale para as ações por POST.
+ * ?app=aprs-android (padrão), ?app=speed, ?app=sonde, ?app=repetidoras, ?app=sat-android, ?app=sdr-android, ?app=meshmapper ou ?app=meshanalyzer escolhe o app; o mesmo vale para as ações por POST.
  * Substitui o aviso por e-mail (o domínio não entrega e-mail): o mantenedor abre esta página,
  * inclui os inscritos na lista de testadores da Play Console e marca como atendidos.
  * Acesso: ?key=<chave>. Só o SHA-256 da chave fica no repositório; a chave fica com o mantenedor.
  * Lê pt2vhf-private-data/testers-<app>.csv (fora de public_html).
- * Colunas do CSV: e-mail, indicativo (no Mesh Mapper, nome), data UTC e, opcional, data UTC em que foi atendido
+ * Colunas do CSV: e-mail, indicativo (no Mesh Mapper e no Mesh Analyzer, nome), data UTC e, opcional, data UTC em que foi atendido
  * (convite ou aviso enviado). Linhas atendidas aparecem riscadas.
  * Sem botões na página. Ações por POST (mesma chave), usadas pelo Claude: remove=<e-mail> apaga a linha; done=<e-mails separados por vírgula>
  * marca como atendidos; undone=<e-mail> desmarca; send=1 (só apps com teste aberto) envia as
@@ -28,7 +28,8 @@ if ($key === '' || !hash_equals(PT2VHF_TESTERS_EXPORT_SHA256, hash('sha256', $ke
 }
 const PT2VHF_TESTERS_EXPORT_APPS = array('aprs-android' => 'PT2VHF APRS Client', 'speed' => 'PT2VHF Speed Alert', 'sonde' => 'PT2VHF Sonde Finder',
     'repetidoras' => 'PT2VHF Repetidoras', 'sat-android' => 'PT2VHF Sat Tool for Android',
-    'sdr-android' => 'PT2VHF SDR Tool for Android', 'meshmapper' => 'PT2VHF Mesh Mapper');
+    'sdr-android' => 'PT2VHF SDR Tool for Android', 'meshmapper' => 'PT2VHF Mesh Mapper',
+    'meshanalyzer' => 'PT2VHF Mesh Analyzer');
 $appId = (string)($_GET['app'] ?? $_POST['app'] ?? 'aprs-android');
 if (!isset(PT2VHF_TESTERS_EXPORT_APPS[$appId])) $appId = 'aprs-android';
 $appName = PT2VHF_TESTERS_EXPORT_APPS[$appId];
