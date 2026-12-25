@@ -154,9 +154,13 @@ function meshmapper_num($v, float $min, float $max): ?float {
     return is_finite($f) && $f >= $min && $f <= $max ? $f : null;
 }
 
-/** Versão do app só até o segundo número (0.4), ou vazio. */
-function meshmapper_app($version): string {
-    return is_string($version) && preg_match('/^\d{1,3}\.\d{1,3}(?=\.|$)/D', $version, $m) ? $m[0] : '';
+/** Apps que também gravam neste banco, além do Mesh Mapper: o rótulo da versão leva o prefixo (android:0.1). */
+const MESHMAPPER_CLIENTS = array('mesh-android' => 'android:', 'mesh-pc' => 'pc:');
+
+/** Versão do app só até o segundo número (0.4), ou vazio; com o prefixo do app quando não é o Mesh Mapper. */
+function meshmapper_app($version, $client = null): string {
+    if (!is_string($version) || !preg_match('/^\d{1,3}\.\d{1,3}(?=\.|$)/D', $version, $m)) return '';
+    return (is_string($client) ? (MESHMAPPER_CLIENTS[$client] ?? '') : '') . $m[0];
 }
 
 /** Soma ao dia o que aconteceu com um envio: [resultado => quantos]. Versão nova demais para o teto do dia entra sem versão. */
@@ -235,8 +239,8 @@ function meshmapper_backup(int $now): void {
 }
 
 /** Grava o lote inteiro. Devolve accepted/duplicate/rejected, ou null, sem gravar nada, se passou de um limite do dia. */
-function meshmapper_store(PDO $db, string $install, string $version, array $samples, string $ip, int $now): ?array {
-    $app = meshmapper_app($version);
+function meshmapper_store(PDO $db, string $install, string $version, array $samples, string $ip, int $now, ?string $client = null): ?array {
+    $app = meshmapper_app($version, $client);
     $r = array('accepted' => 0, 'duplicate' => 0, 'rejected' => 0);
     $count = array('uploads' => 1);
     $db->exec('BEGIN IMMEDIATE'); // pega a trava de escrita já aqui: lotes simultâneos esperam em vez de falhar
