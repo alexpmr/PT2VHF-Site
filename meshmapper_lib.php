@@ -32,6 +32,7 @@ const MESHMAPPER_IP_INSTALLS = 100;      // instalações diferentes por IP e di
 const MESHMAPPER_INSTALL_PER_DAY = 5000; // amostras aceitas por instalação e dia (cerca de 550 km de cobertura contínua)
 const MESHMAPPER_TOTAL_PER_DAY = 200000; // amostras aceitas de todos por dia: protege o disco
 const MESHMAPPER_BACKUPS = 7;
+const MESHMAPPER_NOISE_MAX_SNR = 5.0;    // acima disso o SNR do rádio satura e diz pouco sobre o ruído (igual ao app)
 const MESHMAPPER_OUTCOME_DAYS = 90;
 const MESHMAPPER_OUTCOME_ROWS = 300;      // linhas da contagem por dia: versão inventada não enche o banco
 // Configurações do rádio (ModemPreset do Meshtastic) aceitas; outro nome vira OTHER, para ninguém escrever no mapa.
@@ -70,7 +71,7 @@ function meshmapper_db(): PDO {
     // app = versão do app que enviou (0.4), porque o que conta como cobertura pode mudar entre versões
     $db->exec('CREATE TABLE IF NOT EXISTS cover (y INTEGER NOT NULL, x INTEGER NOT NULL, day INTEGER NOT NULL, app TEXT NOT NULL,
         preset TEXT NOT NULL, kind INTEGER NOT NULL, n INTEGER NOT NULL, rssi_sum REAL NOT NULL, snr_sum REAL NOT NULL,
-        PRIMARY KEY (y, x, day, app, preset, kind)) WITHOUT ROWID');
+        noise_sum REAL NOT NULL DEFAULT 0, noise_n INTEGER NOT NULL DEFAULT 0, PRIMARY KEY (y, x, day, app, preset, kind)) WITHOUT ROWID');
     $db->exec('CREATE TABLE IF NOT EXISTS seen (h BLOB PRIMARY KEY, day INTEGER NOT NULL) WITHOUT ROWID');
     $db->exec('CREATE INDEX IF NOT EXISTS seen_day ON seen (day)');
     $db->exec('CREATE TABLE IF NOT EXISTS quota (h BLOB PRIMARY KEY, day INTEGER NOT NULL, n INTEGER NOT NULL) WITHOUT ROWID');
@@ -79,6 +80,7 @@ function meshmapper_db(): PDO {
     $db->exec('CREATE TABLE IF NOT EXISTS secret (id INTEGER PRIMARY KEY CHECK (id = 1), k TEXT NOT NULL)');
     meshmapper_migrate($db);
     meshmapper_migrate_sender($db);
+    meshmapper_migrate_noise($db);
     return $db;
 }
 
@@ -97,6 +99,28 @@ function meshmapper_migrate_sender(PDO $db): void {
         try { $db->exec('ROLLBACK'); } catch (Throwable $ignored) {}
         throw $e;
     }
+}
+
+/** O ruído estimado entrou depois: o que já estava no banco fica sem estimativa, porque os totais não permitem calcular. */
+function meshmapper_migrate_noise(PDO $db): void {
+    $has = "SELECT COUNT(*) FROM pragma_table_info('cover') WHERE name = 'noise_n'";
+    if ((int)$db->query($has)->fetchColumn()) return;
+    $db->exec('BEGIN IMMEDIATE');
+    try {
+        if (!(int)$db->query($has)->fetchColumn()) {
+            $db->exec('ALTER TABLE cover ADD COLUMN noise_sum REAL NOT NULL DEFAULT 0');
+            $db->exec('ALTER TABLE cover ADD COLUMN noise_n INTEGER NOT NULL DEFAULT 0');
+        }
+        $db->exec('COMMIT');
+    } catch (Throwable $e) {
+        try { $db->exec('ROLLBACK'); } catch (Throwable $ignored) {}
+        throw $e;
+    }
+}
+
+/** Ruído estimado sob um pacote, em dBm, ou null se ele era forte demais para dizer: o RSSI é o pacote mais o ruído, e o SNR compara os dois. */
+function meshmapper_noise(float $rssi, float $snr): ?float {
+    return $snr > MESHMAPPER_NOISE_MAX_SNR ? null : $rssi - 10 * log10(1 + 10 ** ($snr / 10));
 }
 
 /** Até 25/12/2026 o banco tinha um total por célula, sem o dia (tabela cells): ele vai para o dia da última recepção. */
@@ -247,7 +271,7 @@ function meshmapper_store(PDO $db, string $install, string $version, array $samp
 
         $seen = $db->prepare('INSERT OR IGNORE INTO seen (h, day) VALUES (?, ?)');
         $new = $db->prepare('INSERT OR IGNORE INTO cover (y, x, day, app, preset, kind, n, rssi_sum, snr_sum) VALUES (?, ?, ?, ?, ?, ?, 0, 0, 0)');
-        $add = $db->prepare('UPDATE cover SET n = n + 1, rssi_sum = rssi_sum + ?, snr_sum = snr_sum + ? WHERE y = ? AND x = ? AND day = ? AND app = ? AND preset = ? AND kind = ?');
+        $add = $db->prepare('UPDATE cover SET n = n + 1, rssi_sum = rssi_sum + ?, snr_sum = snr_sum + ?, noise_sum = noise_sum + ?, noise_n = noise_n + ? WHERE y = ? AND x = ? AND day = ? AND app = ? AND preset = ? AND kind = ?');
         foreach ($samples as $raw) {
             $s = meshmapper_sample($raw, $now, $why);
             if ($s === null) { $r['rejected']++; $count["rejected_$why"] = ($count["rejected_$why"] ?? 0) + 1; continue; }
@@ -255,7 +279,8 @@ function meshmapper_store(PDO $db, string $install, string $version, array $samp
             $seen->execute(array($key("seen|$install|$y|$x|$d|$preset|$kind"), $d));
             if ($seen->rowCount() === 0) { $r['duplicate']++; continue; }
             $new->execute(array($y, $x, $d, $app, $preset, $kind));
-            $add->execute(array($rssi, $snr, $y, $x, $d, $app, $preset, $kind));
+            $noise = $kind === MESHMAPPER_SILENT ? null : meshmapper_noise($rssi, $snr);
+            $add->execute(array($rssi, $snr, $noise ?? 0, $noise === null ? 0 : 1, $y, $x, $d, $app, $preset, $kind));
             $r['accepted']++;
         }
         if (!$spend("aceitas|$install", $r['accepted'], MESHMAPPER_INSTALL_PER_DAY)
@@ -298,7 +323,7 @@ function meshmapper_where(array $f): array {
 }
 
 /**
- * Células da área dentro do filtro: "heard" [lat, lon, rssi médio, snr médio] e "silent" [lat, lon], onde o app ficou sem
+ * Células da área dentro do filtro: "heard" [lat, lon, rssi médio, snr médio, ruído estimado médio ou null] e "silent" [lat, lon], onde o app ficou sem
  * ouvir nada e ninguém ouviu a rede no período. O mapa mostra só a cobertura da rede: a contagem e a data de cada célula
  * não saem daqui, porque dariam pista de quantos aparelhos passaram ali e quando.
  */
@@ -310,7 +335,8 @@ function meshmapper_cells(PDO $db, float $w, float $s, float $e, float $n, int $
     [$where, $heard] = meshmapper_where($filter);
     $silent = MESHMAPPER_SILENT;
     $q = $db->prepare("SELECT y / $step AS gy, x / $step AS gx, SUM(CASE WHEN $heard THEN rssi_sum ELSE 0 END) AS r,
-            SUM(CASE WHEN $heard THEN snr_sum ELSE 0 END) AS q, SUM(CASE WHEN $heard THEN n ELSE 0 END) AS hits, SUM(CASE WHEN kind <> $silent THEN n ELSE 0 END) AS heard
+            SUM(CASE WHEN $heard THEN snr_sum ELSE 0 END) AS q, SUM(CASE WHEN $heard THEN n ELSE 0 END) AS hits,
+            SUM(CASE WHEN $heard THEN noise_sum ELSE 0 END) AS ns, SUM(CASE WHEN $heard THEN noise_n ELSE 0 END) AS nn, SUM(CASE WHEN kind <> $silent THEN n ELSE 0 END) AS heard
         FROM cover WHERE y BETWEEN ? AND ? AND x BETWEEN ? AND ? AND $where GROUP BY gy, gx HAVING hits > 0 OR heard = 0
         ORDER BY hits DESC LIMIT " . (MESHMAPPER_MAX_CELLS + 1));
     foreach (array($lo($s, 90), $hi($n, 90), $lo($w, 180), $hi($e, 180)) as $i => $v) $q->bindValue($i + 1, $v, PDO::PARAM_INT);
@@ -318,7 +344,8 @@ function meshmapper_cells(PDO $db, float $w, float $s, float $e, float $n, int $
     $out = array('heard' => array(), 'silent' => array());
     foreach ($q as $c) {
         $at = array(round(($c['gy'] + .5) * $step / $k - 90, 5), round(($c['gx'] + .5) * $step / $k - 180, 5));
-        if ($c['hits'] > 0) $out['heard'][] = array_merge($at, array(round($c['r'] / $c['hits'], 1), round($c['q'] / $c['hits'], 1)));
+        if ($c['hits'] > 0) $out['heard'][] = array_merge($at, array(round($c['r'] / $c['hits'], 1), round($c['q'] / $c['hits'], 1),
+            $c['nn'] > 0 ? round($c['ns'] / $c['nn'], 1) : null));
         else $out['silent'][] = $at;
     }
     return $out;
@@ -326,7 +353,7 @@ function meshmapper_cells(PDO $db, float $w, float $s, float $e, float $n, int $
 
 /**
  * Totais do filtro e a área com medições (cobertura e nada ouvido), para o mapa abrir mostrando todas. "silent" soma os registros de nada ouvido;
- * "presets" e "hops" dizem que filtros têm dados, em qualquer período. "contributors" é o total de instalações que já tiveram
+ * "presets", "hops" e "noise" dizem que filtros têm dados, em qualquer período. "contributors" é o total de instalações que já tiveram
  * alguma medição aceita, no mapa todo (no mínimo 1 se há medições, porque as primeiras chegaram antes de o contador existir): não muda com o filtro nem com a área, senão apontaria quem mediu cada lugar.
  */
 function meshmapper_totals(PDO $db, array $filter): array {
@@ -342,6 +369,7 @@ function meshmapper_totals(PDO $db, array $filter): array {
         'silent' => $silent,
         'contributors' => (int)$db->query('SELECT MAX((SELECT COUNT(*) FROM contributor), EXISTS (SELECT 1 FROM cover))')->fetchColumn(),
         'presets' => $db->query("SELECT DISTINCT preset FROM cover WHERE preset <> '' ORDER BY preset")->fetchAll(PDO::FETCH_COLUMN),
+        'noise' => (bool)$db->query('SELECT EXISTS (SELECT 1 FROM cover WHERE noise_n > 0)')->fetchColumn(),
         'hops' => (bool)$db->query('SELECT EXISTS (SELECT 1 FROM cover WHERE kind IN (' . MESHMAPPER_DIRECT . ', ' . MESHMAPPER_REPEATED . '))')->fetchColumn());
 }
 

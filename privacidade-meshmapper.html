@@ -140,7 +140,7 @@
         <p>Mensagens, nome e identificação dos rádios não são enviados.</p>
         <h2>O que o site guarda</h2>
         <ul>
-          <li><strong>Mapa:</strong> só totais por área de cerca de 110 metros e dia: quantidade de recepções, soma do sinal, configuração do rádio (como LongFast), se o sinal veio direto ou repetido, e versão do app. Conta também onde o app ficou sem ouvir a rede. O local exato, o trajeto e o código da instalação não são guardados. O mapa público mostra só o sinal médio de cada área, e permite escolher os dias, nunca a hora. Ele não diz quem recebeu, quem transmitiu nem quantos aparelhos passaram ali. Os totais ficam sem prazo para apagar.</li>
+          <li><strong>Mapa:</strong> só totais por área de cerca de 110 metros e dia: quantidade de recepções, soma do sinal, soma do ruído de fundo estimado a partir desse sinal, configuração do rádio (como LongFast), se o sinal veio direto ou repetido, e versão do app. Conta também onde o app ficou sem ouvir a rede. O local exato, o trajeto e o código da instalação não são guardados. O mapa público mostra só o sinal e o ruído médios de cada área, e permite escolher os dias, nunca a hora. Ele não diz quem recebeu, quem transmitiu nem quantos aparelhos passaram ali. Os totais ficam sem prazo para apagar.</li>
           <li><strong>Controle de repetição:</strong> um código cifrado (HMAC) para cada combinação de instalação, área, dia, configuração do rádio e tipo de sinal, para a mesma medição não contar duas vezes. É apagado depois de cerca de 32 dias; pode continuar nas 7 cópias de segurança diárias mais recentes.</li>
           <li><strong>Contador de colaboradores:</strong> um código cifrado (HMAC) do código da instalação, sem data nem lugar, para mostrar quantos colaboradores já enviaram medições. É um número só, do mapa todo. Fica sem prazo para apagar, porque é o que evita contar a mesma instalação duas vezes.</li>
           <li><strong>Contagem de envios:</strong> quantos envios e medições chegaram por dia, por versão do app, e quantos foram aceitos ou recusados, com o motivo. Serve para descobrir falhas. É um total público, sem local, IP, código da instalação nem outra identificação. É apagada depois de 90 dias; pode continuar nas 7 cópias de segurança diárias mais recentes.</li>
@@ -150,6 +150,10 @@
         <p>A partir da versão 0.5.0, ao abrir, o app pergunta a pt2vhf.com qual é a versão mais nova, mesmo antes de você aceitar o envio. O pedido não leva localização, medições nem o código da instalação. Como em qualquer acesso, o servidor de hospedagem pode registrar o endereço IP.</p>
         <h2>Cobertura de todos no app</h2>
         <p>A partir da versão 0.8.0, o app também mostra no mapa a cobertura registrada por outros colaboradores. Com o app na tela, e só depois que você aceita o aviso, ele pede a pt2vhf.com, cerca de uma vez por minuto e quando você move o mapa ou muda o zoom, os totais e as áreas do mapa público da região que está na tela, mesmo com o envio desligado. A região vai arredondada para blocos de cerca de 5 km ou mais. O pedido não leva medições, a sua posição exata nem o código da instalação. O servidor de hospedagem pode registrar o endereço IP e a região pedida nos registros de acesso.</p>
+        <h2>Modo ativo, opcional</h2>
+        <p>Por padrão, o app só escuta. A partir da versão 0.10.0 há um modo ativo, desligado de fábrica, que só funciona depois que você o liga e aceita um aviso próprio. Com ele, o rádio também transmite sinais curtos de teste na rede Meshtastic enquanto você se move, no máximo um por minuto, e o app anota se algum vizinho repetiu o sinal. O sinal não leva a sua localização nem mensagens, mas, como qualquer transmissão Meshtastic, leva o número do seu rádio e pode ser ouvido e repetido por outros. Se o sinal foi repetido ou não fica só no celular; não é enviado ao site.</p>
+        <h2>Áreas privadas</h2>
+        <p>A partir da versão 0.10.0, você pode marcar áreas em que o app não registra nem envia nada. O lugar delas fica só no celular.</p>
         <h2>Mapas de fundo</h2>
         <p>O app baixa o mapa do OpenFreeMap, e a página do site usa o OpenStreetMap. Esses serviços recebem o endereço IP e a área vista, e têm regras próprias.</p>
         <h2>Uso junto com o app oficial do Meshtastic</h2>
@@ -158,6 +162,7 @@
         <ul>
           <li><strong>Localização precisa:</strong> para marcar onde houve cobertura. É usada com o app aberto e durante o mapeamento que você iniciou ou deixou começar ao abrir o app. Ele continua com a tela apagada, sempre com uma notificação visível, até você parar.</li>
           <li><strong>Bluetooth:</strong> para encontrar o rádio e falar com ele.</li>
+          <li><strong>USB:</strong> a partir da versão 0.10.0, para falar com o rádio por cabo, se você preferir. O Android pede a sua autorização.</li>
           <li><strong>Notificações:</strong> para mostrar que o mapeamento está em andamento.</li>
           <li><strong>Internet:</strong> para o mapa de fundo, o aviso de versão nova, a cobertura de todos e, se o envio estiver ligado, o envio das medições.</li>
         </ul>
@@ -183,7 +188,7 @@
         <p>Messages, your name and radio identifiers are not sent.</p>
         <h3>What the website stores</h3>
         <ul>
-          <li><strong>Map:</strong> only totals for areas of about 110 meters and for each day: number of receptions, sum of the signal, radio preset (such as LongFast), whether the signal came direct or repeated, and app version. Places where the app heard nothing are counted too. The exact place, your route and the install code are not stored. The public map shows only the average signal of each area, and lets visitors choose the days, never the time. It does not say who received, who transmitted or how many devices passed there. The totals are kept with no set end date.</li>
+          <li><strong>Map:</strong> only totals for areas of about 110 meters and for each day: number of receptions, sum of the signal, sum of the background noise estimated from that signal, radio preset (such as LongFast), whether the signal came direct or repeated, and app version. Places where the app heard nothing are counted too. The exact place, your route and the install code are not stored. The public map shows only the average signal and noise of each area, and lets visitors choose the days, never the time. It does not say who received, who transmitted or how many devices passed there. The totals are kept with no set end date.</li>
           <li><strong>Repeat control:</strong> a keyed hash (HMAC) for each combination of install, area, day, radio preset and kind of signal, so that the same reading does not count twice. It is deleted after about 32 days; it can remain in the 7 most recent daily backups.</li>
           <li><strong>Contributor counter:</strong> a keyed hash (HMAC) of the install code, with no date or place, to show how many contributors have sent readings. It is a single number for the whole map. It is kept with no deletion date, because it is what prevents counting the same install twice.</li>
           <li><strong>Upload count:</strong> how many uploads and readings arrived each day, by app version, and how many were accepted or refused, with the reason. It helps us find failures. It is a public total, with no place, IP address, install code or other identification. It is deleted after 90 days; it can remain in the 7 most recent daily backups.</li>
@@ -193,6 +198,10 @@
         <p>From version 0.5.0 on, when opened, the app asks pt2vhf.com for the latest version, even before you accept sending. The request carries no location, readings or install code. As with any access, the hosting server may record the IP address.</p>
         <h3>Everyone’s coverage in the app</h3>
         <p>From version 0.8.0 on, the app also shows on its map the coverage recorded by other contributors. While the app is on screen, and only after you accept the notice, it asks pt2vhf.com, about once a minute and when you move the map or change the zoom, for the totals and the public map areas of the region on screen, even with sending turned off. The region is rounded to blocks of about 5 km or more. The request carries no readings, exact position or install code. The hosting server may record the IP address and the requested region in its access logs.</p>
+        <h3>Active mode, optional</h3>
+        <p>By default, the app only listens. From version 0.10.0 on there is an active mode, off by default, that works only after you turn it on and accept its own notice. With it, the radio also transmits short test signals on the Meshtastic network while you move, at most one per minute, and the app notes whether a neighbor repeated the signal. The signal carries neither your location nor messages, but, like any Meshtastic transmission, it carries your radio’s number and can be heard and repeated by others. Whether the signal was repeated stays only on the phone; it is not sent to the website.</p>
+        <h3>Private areas</h3>
+        <p>From version 0.10.0 on, you can mark areas where the app records and sends nothing. Their location stays only on the phone.</p>
         <h3>Background maps</h3>
         <p>The app downloads its map from OpenFreeMap, and the website page uses OpenStreetMap. These services receive the IP address and the area viewed, and have their own rules.</p>
         <h3>Use alongside the official Meshtastic app</h3>
@@ -201,6 +210,7 @@
         <ul>
           <li><strong>Precise location:</strong> to mark where there was coverage. It is used with the app open and during mapping that you started or let start when opening the app. Mapping continues with the screen off, always with a visible notification, until you stop it.</li>
           <li><strong>Bluetooth:</strong> to find the radio and talk to it.</li>
+          <li><strong>USB:</strong> from version 0.10.0 on, to talk to the radio over a cable, if you prefer. Android asks for your permission.</li>
           <li><strong>Notifications:</strong> to show that mapping is in progress.</li>
           <li><strong>Internet:</strong> for the background map, the new version notice, everyone’s coverage and, if sending is on, for sending the readings.</li>
         </ul>
