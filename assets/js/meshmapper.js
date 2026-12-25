@@ -35,7 +35,7 @@
   // ---- mapa
   var VENDOR = '/assets/vendor/leaflet-1.9.4/', AO_VIVO = 15000, SNR_MIN = -20, SNR_MAX = 10;
   var RAMP = [[255, 190, 40], [240, 96, 20], [150, 10, 60]]; // fraco → forte, sempre escurecendo (igual à legenda no CSS)
-  var box = $('mm-map'), nota = $('mm-note'), map, layer, cells = [], silent = [], pedido = 0, timer, total, enquadrando = false, mexeu = false, filtro = '';
+  var box = $('mm-map'), nota = $('mm-note'), map, layer, cells = [], silent = [], pedido = 0, timer, total, enquadrando = false, mexeu = false, filtro = '', botao;
   var periodo = $('mm-period');
 
   function quality(snr) { return Math.max(0, Math.min(1, (snr - SNR_MIN) / (SNR_MAX - SNR_MIN))); }
@@ -118,6 +118,7 @@
     map = L.map(box, { center: [-14.5, -51], zoom: 4, minZoom: 0, maxZoom: 17, scrollWheelZoom: false, worldCopyJump: true });
     map.attributionControl.setPrefix(false);
     L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', { maxZoom: 19, attribution: '© <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>' }).addTo(map);
+    addFit();
     frame();
     map.on('movestart zoomstart', function () { if (!enquadrando) mexeu = true; }).on('resize', frame);
     layer = makeLayer().addTo(map);
@@ -130,12 +131,31 @@
     document.addEventListener('visibilitychange', refresh);
   }
 
+  /** Botão sobre o mapa: volta a mostrar 100% da cobertura e a acompanhar as medições novas. */
+  function addFit() {
+    var c = L.control({ position: 'topright' });
+    c.onAdd = function () {
+      botao = L.DomUtil.create('button', 'mm-fit');
+      botao.type = 'button';
+      L.DomEvent.disableClickPropagation(botao);
+      L.DomEvent.on(botao, 'click', function () { map.closePopup(); mexeu = false; frame(); });
+      showFit();
+      return botao;
+    };
+    c.addTo(map);
+  }
+  function showFit() {
+    if (!botao) return;
+    botao.textContent = T('fit');
+    botao.hidden = !(total && total.bounds);
+  }
+
   /** Todas as medições na mesma tela, até a pessoa mover o mapa: daí em diante, ele fica onde ela deixou. */
   function frame() {
     var b = total && total.bounds;
     if (!b || mexeu) return;
     enquadrando = true;
-    map.fitBounds([[b[1], b[0]], [b[3], b[2]]], { maxZoom: 14, padding: [30, 30], animate: false });
+    map.fitBounds([[b[1], b[0]], [b[3], b[2]]], { maxZoom: 14, paddingTopLeft: [30, 64], paddingBottomRight: [30, 30], animate: false });
     enquadrando = false;
   }
 
@@ -147,6 +167,7 @@
     total = t;
     showTotals();
     showFilters();
+    showFit();
     $('mm-silent').hidden = !t.silent;
     say(nota, t.cells || t.silent ? '' : filtro ? 'emptyPeriod' : 'empty');
   }
@@ -218,6 +239,7 @@
     said.forEach(function (s) { s.el.textContent = T(s.key); });
     showTotals();
     showFilters();
+    showFit();
     if (map) map.closePopup();
   });
 
