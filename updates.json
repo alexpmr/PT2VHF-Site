@@ -688,6 +688,19 @@
       ],
       "updateEndpoint": "https://www.pt2vhf.com/update.php?product=cw"
     },
+    "meshmapper": {
+      "name": "PT2VHF Mesh Mapper",
+      "version": null,
+      "page": "https://www.pt2vhf.com/meshmapper",
+      "notes": "Distribuído pelo Google Play. O app compara play.code com o próprio versionCode; mudar só quando a versão nova já puder ser instalada pelo Play.",
+      "files": [],
+      "updateEndpoint": "https://www.pt2vhf.com/update.php?product=meshmapper",
+      "play": {
+        "version": "0.3.0",
+        "code": 3,
+        "url": "https://play.google.com/store/apps/details?id=com.pt2vhf.meshmapper"
+      }
+    },
     "repetidoras": {
       "name": "PT2VHF Repetidoras",
       "version": null,
