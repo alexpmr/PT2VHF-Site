@@ -97,14 +97,20 @@ try {
     check($n('')['samples'] === 5 && $n('')['cells'] === 2, 'Sem filtro soma os dias, sem repetir a célula');
     foreach (array('from=2026-02-30', 'from=ontem', 'to[]=1', 'from=2026-02-02&to=2026-02-01', 'preset=x', 'preset[]=LONG_FAST', 'signal=silent', 'signal[]=direct') as $b) check(req("/meshmapper_data.php?$b")[0] === 400, $b);
 
-    // colaboradores: instalações com dados aceitos nos últimos 30 dias, um número só, igual em qualquer filtro
+    // colaboradores: instalações que já tiveram dados aceitos, um número só, igual em qualquer filtro
     check($n('')['contributors'] === 2 && $n('to=2026-01-01&preset=LONG_FAST')['contributors'] === 2, 'Colaboradores');
     check(send(array(sample(array('acc' => 150))), '3f2b8c1e-7d44-4a5b-9c1d-0123456789ad') === array(0, 0, 1) && $n('')['contributors'] === 2, 'Nada aceito não conta');
     $people = new PDO("sqlite:$private/meshmapper.sqlite");
-    $people->exec('UPDATE sender SET day = day - 30');
-    check($n('')['contributors'] === 0, 'Colaborador antigo sai da conta');
+    // a tabela antiga, com o último dia, é migrada sem perder ninguém
+    $people->exec('CREATE TABLE sender (h BLOB PRIMARY KEY, day INTEGER NOT NULL) WITHOUT ROWID');
+    $people->exec("INSERT INTO sender SELECT h, 1 FROM contributor UNION SELECT 'antigo', 1");
+    check($n('')['contributors'] === 3 && (int)$people->query("SELECT COUNT(*) FROM sqlite_master WHERE name = 'sender'")->fetchColumn() === 0, 'Migração dos colaboradores');
+    // medições de antes do contador: pelo menos uma pessoa enviou; quem repete uma medição já aceita passa a contar
+    $people->exec('DELETE FROM contributor');
+    check($n('')['contributors'] === 1, 'Mínimo de 1 com medições no mapa');
+    check(send(array(sample())) === array(0, 1, 0) && (int)$people->query('SELECT COUNT(*) FROM contributor')->fetchColumn() === 1, 'Repetida conta');
     send(array(sample(array('lat' => -15.7742))));
-    check($n('')['contributors'] === 1 && (int)$people->query('SELECT COUNT(*) FROM sender')->fetchColumn() === 1, 'Volta a contar, e o antigo é apagado');
+    check($n('')['contributors'] === 1, 'A mesma instalação conta uma vez só');
     $people->exec('DELETE FROM cover WHERE y = 74225');
     $people = null;
 
