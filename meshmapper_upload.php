@@ -1,0 +1,37 @@
+<?php
+/**
+ * PT2VHF Meshtastic Mapper — recebe a cobertura do app Android. POST com JSON:
+ * {"schema":1,"install_id":"<UUID v4 aleatório>","app_version":"0.1.0",
+ *  "samples":[{"t":<época em s, UTC>,"lat":-15.79,"lon":-47.88,"acc":<m>,"rssi":-97,"snr":5.25}]}  (1 a 200 amostras)
+ * 200 {"ok":true,"accepted":n,"duplicate":n,"rejected":n}: o app tira o lote da fila.
+ * 400 e 413: lote malformado, o app descarta. 429 e 5xx: o app guarda e tenta de novo; reenviar não conta duas vezes.
+ */
+declare(strict_types=1);
+require_once __DIR__ . '/meshmapper_lib.php';
+
+if (($_SERVER['REQUEST_METHOD'] ?? '') !== 'POST') {
+    header('Allow: POST');
+    meshmapper_json(405, array('ok' => false, 'error' => 'method'));
+}
+$raw = (string)file_get_contents('php://input', false, null, 0, MESHMAPPER_MAX_BODY + 1);
+if (strlen($raw) > MESHMAPPER_MAX_BODY) meshmapper_json(413, array('ok' => false, 'error' => 'size'));
+$in = json_decode($raw, true);
+$install = is_array($in) && is_string($in['install_id'] ?? null) ? strtolower($in['install_id']) : '';
+$samples = is_array($in) ? ($in['samples'] ?? null) : null;
+if (!is_array($in) || ($in['schema'] ?? null) !== 1
+    || !preg_match('/^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/D', $install)
+    || !is_array($samples) || !$samples || count($samples) > MESHMAPPER_MAX_SAMPLES) {
+    meshmapper_json(400, array('ok' => false, 'error' => 'format'));
+}
+try {
+    $r = meshmapper_store(meshmapper_db(), $install, $samples, (string)($_SERVER['REMOTE_ADDR'] ?? ''), time());
+} catch (Throwable $e) {
+    error_log('meshmapper upload: ' . $e->getMessage());
+    header('Retry-After: 300');
+    meshmapper_json(503, array('ok' => false, 'error' => 'unavailable'));
+}
+if ($r === null) {
+    header('Retry-After: 3600');
+    meshmapper_json(429, array('ok' => false, 'error' => 'limit'));
+}
+meshmapper_json(200, array('ok' => true) + $r);
