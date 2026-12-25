@@ -30,7 +30,8 @@
   // ---- mapa
   var VENDOR = '/assets/vendor/leaflet-1.9.4/', AO_VIVO = 15000, SNR_MIN = -20, SNR_MAX = 10;
   var RAMP = [[255, 190, 40], [240, 96, 20], [150, 10, 60]]; // fraco → forte, sempre escurecendo (igual à legenda no CSS)
-  var box = $('mm-map'), nota = $('mm-note'), map, layer, cells = [], pedido = 0, timer, total;
+  var box = $('mm-map'), nota = $('mm-note'), map, layer, cells = [], pedido = 0, timer, total, enquadrado, filtro = '';
+  var periodo = $('mm-period');
 
   function quality(snr) { return Math.max(0, Math.min(1, (snr - SNR_MIN) / (SNR_MAX - SNR_MIN))); }
   function color(q) {
@@ -75,13 +76,14 @@
   function load() {
     var b = map.getBounds(), este = ++pedido;
     var q = [Math.max(-180, b.getWest()), Math.max(-90, b.getSouth()), Math.min(179.999, b.getEast()), Math.min(89.999, b.getNorth())];
-    fetch('/meshmapper_data.php?z=' + map.getZoom() + '&bbox=' + q.map(function (v) { return v.toFixed(3); }).join(','))
+    fetch('/meshmapper_data.php?' + filtro + 'z=' + map.getZoom() + '&bbox=' + q.map(function (v) { return v.toFixed(3); }).join(','))
       .then(function (r) { if (!r.ok) throw Error(r.status); return r.json(); })
       .then(function (d) {
         if (este !== pedido) return; // o mapa já andou: vale só a resposta mais nova
         cells = d.cells.sort(function (x, y) { return x[3] - y[3]; });
         layer.draw();
-        say(nota, d.truncated ? 'tooMany' : '');
+        if (d.truncated) say(nota, 'tooMany');
+        else if (total && total.cells) say(nota, '');
       })
       .catch(function () {
         if (este !== pedido) return;
@@ -104,36 +106,70 @@
     map.attributionControl.setPrefix(false);
     L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', { maxZoom: 19, attribution: '© <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>' }).addTo(map);
     if (totals) frame(totals.bounds);
+    if (total !== totals) frame(total && total.bounds);
     layer = makeLayer().addTo(map);
     // a roda do mouse só dá zoom depois de um clique no mapa, para não prender a rolagem da página
     map.on('focus', function () { map.scrollWheelZoom.enable(); }).on('blur', function () { map.scrollWheelZoom.disable(); });
     map.on('click', showCell);
     map.on('moveend', function () { clearTimeout(timer); timer = setTimeout(load, 200); });
-    if (totals && totals.cells) load();
+    if (total && total.cells) load();
     setInterval(refresh, AO_VIVO);
     document.addEventListener('visibilitychange', refresh);
   }
 
   function frame(b) {
-    if (b) map.fitBounds([[b[1], b[0]], [b[3], b[2]]], { maxZoom: 14, padding: [30, 30], animate: false });
+    if (!b || enquadrado) return; // só na primeira cobertura; depois, o mapa fica onde a pessoa deixou
+    enquadrado = true;
+    map.fitBounds([[b[1], b[0]], [b[3], b[2]]], { maxZoom: 14, padding: [30, 30], animate: false });
   }
 
   function getTotals() {
-    return fetch('/meshmapper_data.php').then(function (r) { if (!r.ok) throw Error(r.status); return r.json(); });
+    return fetch('/meshmapper_data.php?' + filtro).then(function (r) { if (!r.ok) throw Error(r.status); return r.json(); });
+  }
+
+  function setTotals(t) {
+    total = t;
+    showTotals();
+    say(nota, t.cells ? '' : filtro ? 'emptyPeriod' : 'empty');
   }
 
   function refresh() {
     if (document.hidden) return;
+    var pedido = filtro;
     getTotals().then(function (t) {
-      var antes = total;
-      if (antes && antes.samples === t.samples) return;
-      total = t;
-      showTotals();
-      if (!t.cells) { say(nota, 'empty'); return; }
-      if (!antes || !antes.cells) frame(t.bounds); // primeira cobertura: enquadra; depois, o mapa fica onde a pessoa deixou
+      if (pedido !== filtro || (total && total.samples === t.samples)) return;
+      setTotals(t);
+      if (!map) return;
+      frame(t.bounds);
       load();
-    }).catch(function () {}); // falha passageira: o que já está no mapa continua valendo
+    }).catch(function () { // falha passageira: o que já está no mapa continua valendo
+      if (!total) say(nota, 'dataError');
+    });
   }
+
+  // ---- período: dias inteiros, contados na data do aparelho de quem vê
+  function isoDay(ago) {
+    var d = new Date();
+    d.setDate(d.getDate() - ago);
+    return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+  }
+  function setPeriod() {
+    var p = periodo.p.value, datas = p === 'dates', de = '', ate = '';
+    [periodo.from, periodo.to].forEach(function (i) { i.parentNode.hidden = !datas; });
+    if (datas) {
+      de = periodo.from.value; ate = periodo.to.value;
+      periodo.from.max = ate; periodo.to.min = de;
+      if (de && ate && de > ate) return; // o navegador já mostra o limite; espera uma data válida
+    } else if (p !== 'all') de = isoDay(p - 1);
+    var novo = (de ? 'from=' + de + '&' : '') + (ate ? 'to=' + ate + '&' : '');
+    if (novo === filtro) return;
+    filtro = novo;
+    total = null;
+    if (map) map.closePopup();
+    refresh();
+  }
+  periodo.addEventListener('change', setPeriod);
+  periodo.addEventListener('submit', function (e) { e.preventDefault(); });
 
   function showTotals() {
     if (!total) return;
@@ -155,9 +191,7 @@
     var styled = new Promise(function (ok) { css.onload = css.onerror = ok; });
     document.head.appendChild(css); document.head.appendChild(js);
     var totals = getTotals().then(function (t) {
-      total = t;
-      showTotals();
-      say(nota, t.cells ? '' : 'empty');
+      if (!filtro) setTotals(t); // quem já escolheu um período tem o próprio pedido em andamento
       return t;
     }).catch(function () {
       say(nota, 'dataError');

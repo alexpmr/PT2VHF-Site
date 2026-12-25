@@ -33,8 +33,8 @@ function req(string $path, ?string $body = null, string $type = 'application/jso
 }
 const APP = '3f2b8c1e-7d44-4a5b-9c1d-0123456789ab';
 const OUTRO = '3f2b8c1e-7d44-4a5b-9c1d-0123456789ac';
-function batch(array $samples, string $id = APP): string {
-    return json_encode(array('schema' => 1, 'install_id' => $id, 'app_version' => '0.1.0', 'samples' => $samples));
+function batch(array $samples, string $id = APP, string $version = '0.1.0'): string {
+    return json_encode(array('schema' => 1, 'install_id' => $id, 'app_version' => $version, 'samples' => $samples));
 }
 function sample(array $x = array()): array {
     global $t0;
@@ -49,8 +49,8 @@ function send(array $samples, string $id = APP): array {
 
 $fail = null;
 try {
-    // ontem às 00:30 UTC: a hora anterior cai em outro dia, e a última recepção tem que ser a mais nova, não a última enviada
-    $t0 = (intdiv(time(), 86400) - 1) * 86400 + 1800;
+    // ontem às 03:30 UTC, 00:30 no lugar: a hora anterior cai em outro dia, e a última recepção tem que ser a mais nova, não a última enviada
+    $t0 = (intdiv(time(), 86400) - 1) * 86400 + 3 * 3600 + 1800;
     // mapa vazio
     $tot = json_decode(req('/meshmapper_data.php')[2], true);
     check($tot === array('cells' => 0, 'samples' => 0, 'last' => null, 'bounds' => null), 'Totais vazios');
@@ -81,6 +81,21 @@ try {
     $tot = json_decode(req('/meshmapper_data.php')[2], true);
     check($tot['cells'] === 2 && $tot['last'] === gmdate('Y-m-d', $t0) && $tot['samples'] === 4 && $tot['bounds'][0] === -47.883, 'Totais');
 
+    // período: dia do lugar (em -47,9° o dia vira às 03:00 UTC), nunca mais fino que um dia
+    $d = static fn(int $t): string => gmdate('Y-m-d', $t);
+    $n = static fn(string $q): array => json_decode(req("/meshmapper_data.php?$q")[2], true);
+    $local = $t0 - 3 * 3600;
+    check($tot['last'] === $d($local), 'Último dia é o do lugar');
+    check($n('from=' . $d($local) . '&to=' . $d($local))['samples'] === 3, 'Só o dia');
+    check($n('to=' . $d($local - 86400))['samples'] === 1, 'Só a véspera');
+    check($n('to=' . $d($local - 2 * 86400)) === array('cells' => 0, 'samples' => 0, 'last' => null, 'bounds' => null), 'Antes do primeiro dia');
+    check($n('from=' . $d($local + 86400))['cells'] === 0, 'Depois do último dia');
+    check(send(array(sample(array('t' => $t0 - 5 * 86400, 'snr' => 0)))) === array(1, 0, 0), 'Outro dia');
+    $box15 = 'z=15&bbox=-47.8825,-15.795,-47.882,-15.794';
+    check($n("$box15&to=" . $d($local - 2 * 86400))['cells'][0][3] == 0 && $n("$box15&from=" . $d($local))['cells'][0][3] == 1, 'Média só do período');
+    check($n('')['samples'] === 5 && $n('')['cells'] === 2, 'Sem filtro soma os dias, sem repetir a célula');
+    foreach (array('from=2026-02-30', 'from=ontem', 'to[]=1', 'from=2026-02-02&to=2026-02-01') as $b) check(req("/meshmapper_data.php?$b")[0] === 400, $b);
+
     // lotes simultâneos: nenhum se perde
     $mh = array();
     for ($i = 0; $i < 24; $i++) {
@@ -109,12 +124,43 @@ try {
     // cópia do dia: de antes da primeira gravação, com só as 7 mais novas
     $today = "$private/meshmapper-" . gmdate('Ymd') . '.sqlite';
     check(is_file($today) && (fileperms($today) & 0777) === 0600, 'Cópia do dia');
-    check((int)(new PDO("sqlite:$today"))->query('SELECT COUNT(*) FROM cells')->fetchColumn() === 0, 'A cópia é anterior aos envios');
+    check((int)(new PDO("sqlite:$today"))->query('SELECT COUNT(*) FROM cover')->fetchColumn() === 0, 'A cópia é anterior aos envios');
     unlink($today);
     for ($i = 1; $i <= 9; $i++) touch("$private/meshmapper-2026010$i.sqlite");
     send(array(sample()));
     check(count(glob("$private/meshmapper-*.sqlite")) === 7 && is_file($today) && !is_file("$private/meshmapper-20260103.sqlite"), 'Sete cópias');
-    check((int)(new PDO("sqlite:$today"))->query('SELECT COUNT(*) FROM cells')->fetchColumn() === 26, 'Cópia íntegra');
+    check((int)(new PDO("sqlite:$today"))->query('SELECT COUNT(*) FROM (SELECT DISTINCT y, x FROM cover)')->fetchColumn() === 26, 'Cópia íntegra');
+
+    // banco do primeiro dia no ar, com um total por célula sem o dia: passa para a tabela nova sem perder nada
+    $old = new PDO("sqlite:$private/meshmapper.sqlite");
+    $before = $n('')['samples'];
+    $old->exec('CREATE TABLE cells (y INTEGER NOT NULL, x INTEGER NOT NULL, n INTEGER NOT NULL, rssi_sum REAL NOT NULL, snr_sum REAL NOT NULL, last INTEGER NOT NULL, PRIMARY KEY (y, x)) WITHOUT ROWID');
+    $old->exec('INSERT INTO cells VALUES (50000, 132118, 3, -270, 18, ' . gmmktime(1, 0, 0, 3, 10, 2026) . ')');
+    check($n('')['samples'] === $before + 3 && $n('from=2026-03-09&to=2026-03-09')['samples'] === 3, 'Migração');
+    check((int)$old->query("SELECT COUNT(*) FROM sqlite_master WHERE name = 'cells'")->fetchColumn() === 0, 'Tabela antiga removida');
+    $old->exec('DELETE FROM cover WHERE y = 50000');
+
+    // a versão do app fica junto dos totais, para poder separar depois o que cada uma mandou
+    foreach (array('0.3.0' => '0.3', '0.10.1' => '0.10', '' => '', 'x' => '') as $v => $want) {
+        $lat = 40 + strlen($v);
+        check(req('/meshmapper_upload.php', batch(array(sample(array('lat' => $lat))), APP, (string)$v))[0] === 200, "Versão $v");
+        $got = $old->query('SELECT app FROM cover WHERE y = ' . (int)floor(($lat + 90) * 1000))->fetchColumn();
+        check($got === $want, "Versão $v: $got");
+    }
+
+    // configuração do rádio, direto ou repetido e "sem sinal": cada combinação conta uma vez; sem sinal não vira cobertura
+    $at = static fn(array $x): array => sample($x + array('lat' => 60.0005, 'lon' => 5.0005));
+    $silent = $at(array('silent' => true, 'preset' => 'LONG_FAST'));
+    unset($silent['rssi'], $silent['snr']);
+    $before = $n('')['cells'];
+    check(send(array($silent, $silent)) === array(1, 1, 0) && $n('')['cells'] === $before, 'Sem sinal');
+    check(send(array($at(array('preset' => 'LONG_FAST', 'hops' => 0)), $at(array('preset' => 'LONG_FAST', 'hops' => 2)), $at(array('preset' => 'LONG_FAST', 'hops' => 1)),
+        $at(array('preset' => 'MEDIUM_FAST', 'hops' => 0)), $at(array('preset' => '<b>', 'hops' => '0')), $at(array('preset' => 5)))) === array(5, 1, 0), 'Combinações');
+    check($old->query('SELECT preset, kind, n FROM cover WHERE y = 150000 ORDER BY preset, kind')->fetchAll(PDO::FETCH_NUM)
+        == array(array('', 0, 1), array('LONG_FAST', 1, 1), array('LONG_FAST', 2, 1), array('LONG_FAST', 3, 1), array('MEDIUM_FAST', 1, 1), array('OTHER', 0, 1)), 'Combinações gravadas');
+    check($n('')['cells'] === $before + 1, 'Uma célula só');
+    unset($silent['silent']);
+    check(send(array($silent)) === array(0, 0, 1), 'Sem rssi e sem dizer que é silêncio');
 
     // limites do dia: 429 sem gravar nada do lote
     require_once "$public/meshmapper_lib.php";
@@ -125,7 +171,7 @@ try {
         $db->prepare('INSERT OR REPLACE INTO quota (h, day, n) VALUES (?, ?, ?)')
             ->execute(array(substr(hash_hmac('sha256', "$day|$what", meshmapper_secret($db)), 0, 32), $day, $n));
     };
-    $cells = static fn(): int => (int)$db->query('SELECT COUNT(*) FROM cells')->fetchColumn();
+    $cells = static fn(): int => (int)$db->query('SELECT COUNT(*) FROM cover')->fetchColumn();
     $two = array(sample(array('lat' => 30)), sample(array('lat' => 31)));
     $before = $cells();
     foreach (array('aceitas|' . APP => MESHMAPPER_INSTALL_PER_DAY, 'aceitas' => MESHMAPPER_TOTAL_PER_DAY) as $what => $max) {

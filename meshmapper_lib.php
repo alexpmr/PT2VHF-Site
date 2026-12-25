@@ -3,9 +3,9 @@
  * PT2VHF Mesh Mapper — base da cobertura recebida pelo app Android (meshmapper_upload.php e meshmapper_data.php).
  * PHP >= 7.4 com pdo_sqlite. Não é servido diretamente (.htaccess devolve 404).
  *
- * Privacidade: o banco guarda só totais por célula de 0,001° (~110 m), sem trajeto, posição exata, identificador do
+ * Privacidade: o banco guarda só totais por célula de 0,001° (~110 m) e dia (hora solar do lugar), sem trajeto, posição exata, identificador do
  * aparelho nem IP. Para o mesmo aparelho não pesar mais por ficar parado (e para um reenvio não contar de novo), cada
- * instalação conta no máximo 1 vez por célula e dia UTC: fica gravado só um HMAC de instalação+célula+dia, por 32 dias.
+ * instalação conta no máximo 1 vez por célula, dia, configuração do rádio e tipo: fica só um HMAC dessa combinação, por 32 dias.
  * Banco e segredo ficam em ../pt2vhf-private-data (fora do public_html, preservado nos deploys).
  *
  * Abuso: o envio é anônimo e não há segredo no app, porque tudo o que vai no APK pode ser extraído. O que limita dados
@@ -30,6 +30,12 @@ const MESHMAPPER_IP_INSTALLS = 100;      // instalações diferentes por IP e di
 const MESHMAPPER_INSTALL_PER_DAY = 5000; // amostras aceitas por instalação e dia (cerca de 550 km de cobertura contínua)
 const MESHMAPPER_TOTAL_PER_DAY = 200000; // amostras aceitas de todos por dia: protege o disco
 const MESHMAPPER_BACKUPS = 7;
+// Configurações do rádio (ModemPreset do Meshtastic) aceitas; outro nome vira OTHER, para ninguém escrever no mapa.
+const MESHMAPPER_PRESETS = array('LONG_FAST', 'LONG_SLOW', 'VERY_LONG_SLOW', 'MEDIUM_SLOW', 'MEDIUM_FAST', 'SHORT_SLOW', 'SHORT_FAST',
+    'LONG_MODERATE', 'SHORT_TURBO', 'LONG_TURBO', 'LITE_FAST', 'LITE_SLOW', 'NARROW_FAST', 'NARROW_SLOW',
+    'TINY_FAST', 'TINY_SLOW', 'MEDIUM_TURBO', 'CUSTOM');
+// O que a amostra diz: ouviu a rede (não se sabe como, direto de quem transmitiu, repetido por RF) ou não ouviu nada.
+const MESHMAPPER_HEARD = 0, MESHMAPPER_DIRECT = 1, MESHMAPPER_REPEATED = 2, MESHMAPPER_SILENT = 3;
 const MESHMAPPER_MAX_CELLS = 8000;       // células por resposta do mapa
 
 function meshmapper_json(int $code, array $payload, string $cache = 'no-store'): void {
@@ -57,13 +63,35 @@ function meshmapper_db(): PDO {
     ));
     @chmod($file, 0600);
     // y e x são o índice da célula a partir de -90/-180, sempre positivos, para agrupar com divisão inteira.
-    $db->exec('CREATE TABLE IF NOT EXISTS cells (y INTEGER NOT NULL, x INTEGER NOT NULL, n INTEGER NOT NULL,
-        rssi_sum REAL NOT NULL, snr_sum REAL NOT NULL, last INTEGER NOT NULL, PRIMARY KEY (y, x)) WITHOUT ROWID');
+    // app = versão do app que enviou (0.4), porque o que conta como cobertura pode mudar entre versões
+    $db->exec('CREATE TABLE IF NOT EXISTS cover (y INTEGER NOT NULL, x INTEGER NOT NULL, day INTEGER NOT NULL, app TEXT NOT NULL,
+        preset TEXT NOT NULL, kind INTEGER NOT NULL, n INTEGER NOT NULL, rssi_sum REAL NOT NULL, snr_sum REAL NOT NULL,
+        PRIMARY KEY (y, x, day, app, preset, kind)) WITHOUT ROWID');
     $db->exec('CREATE TABLE IF NOT EXISTS seen (h BLOB PRIMARY KEY, day INTEGER NOT NULL) WITHOUT ROWID');
     $db->exec('CREATE INDEX IF NOT EXISTS seen_day ON seen (day)');
     $db->exec('CREATE TABLE IF NOT EXISTS quota (h BLOB PRIMARY KEY, day INTEGER NOT NULL, n INTEGER NOT NULL) WITHOUT ROWID');
     $db->exec('CREATE TABLE IF NOT EXISTS secret (id INTEGER PRIMARY KEY CHECK (id = 1), k TEXT NOT NULL)');
+    meshmapper_migrate($db);
     return $db;
+}
+
+/** Até 25/12/2026 o banco tinha um total por célula, sem o dia (tabela cells): ele vai para o dia da última recepção. */
+function meshmapper_migrate(PDO $db): void {
+    $old = "SELECT COUNT(*) FROM sqlite_master WHERE type = 'table' AND name = 'cells'";
+    if (!(int)$db->query($old)->fetchColumn()) return;
+    $db->exec('BEGIN IMMEDIATE');
+    try {
+        if ((int)$db->query($old)->fetchColumn()) { // outro pedido pode ter migrado enquanto este esperava a trava
+            $db->exec('INSERT INTO cover (y, x, day, app, preset, kind, n, rssi_sum, snr_sum)
+                SELECT y, x, (last + CAST(ROUND((x / ' . MESHMAPPER_CELLS_PER_DEG . '.0 - 180) / 15) AS INTEGER) * 3600) / 86400, \'\', \'\', 0, n, rssi_sum, snr_sum
+                FROM cells WHERE n > 0');
+            $db->exec('DROP TABLE cells');
+        }
+        $db->exec('COMMIT');
+    } catch (Throwable $e) {
+        try { $db->exec('ROLLBACK'); } catch (Throwable $ignored) {}
+        throw $e;
+    }
 }
 
 function meshmapper_secret(PDO $db): string {
@@ -78,19 +106,24 @@ function meshmapper_num($v, float $min, float $max): ?float {
     return is_finite($f) && $f >= $min && $f <= $max ? $f : null;
 }
 
-/** Amostra validada: [dia, y, x, rssi, snr, t], ou null. */
+/** Amostra validada: [dia, y, x, rssi, snr, configuração, tipo], ou null. O dia é o do lugar (hora solar, pela longitude), não o UTC. */
 function meshmapper_sample($s, int $now): ?array {
     if (!is_array($s)) return null;
     $t = meshmapper_num($s['t'] ?? null, $now - MESHMAPPER_MAX_AGE, $now + MESHMAPPER_MAX_FUTURE);
     $lat = meshmapper_num($s['lat'] ?? null, -90, 89.9999);
     $lon = meshmapper_num($s['lon'] ?? null, -180, 179.9999);
     $acc = meshmapper_num($s['acc'] ?? null, 0, MESHMAPPER_MAX_ACC);
-    $rssi = meshmapper_num($s['rssi'] ?? null, -160, -1);
-    $snr = meshmapper_num($s['snr'] ?? null, -40, 40);
+    $silent = ($s['silent'] ?? null) === true;
+    $rssi = $silent ? 0.0 : meshmapper_num($s['rssi'] ?? null, -160, -1);
+    $snr = $silent ? 0.0 : meshmapper_num($s['snr'] ?? null, -40, 40);
+    $preset = is_string($s['preset'] ?? null) ? $s['preset'] : '';
+    if ($preset !== '' && !in_array($preset, MESHMAPPER_PRESETS, true)) $preset = 'OTHER';
+    $hops = $s['hops'] ?? null;
+    $kind = $silent ? MESHMAPPER_SILENT : (!is_int($hops) || $hops < 0 ? MESHMAPPER_HEARD : ($hops === 0 ? MESHMAPPER_DIRECT : MESHMAPPER_REPEATED));
     if ($t === null || $lat === null || $lon === null || $acc === null || $rssi === null || $snr === null) return null;
     if (abs($lat) < 0.01 && abs($lon) < 0.01) return null; // 0,0 = GPS sem posição
-    return array(intdiv((int)$t, 86400), (int)floor(($lat + 90) * MESHMAPPER_CELLS_PER_DEG),
-        (int)floor(($lon + 180) * MESHMAPPER_CELLS_PER_DEG), $rssi, $snr, min((int)$t, $now));
+    return array(intdiv(min((int)$t, $now) + (int)round($lon / 15) * 3600, 86400), (int)floor(($lat + 90) * MESHMAPPER_CELLS_PER_DEG),
+        (int)floor(($lon + 180) * MESHMAPPER_CELLS_PER_DEG), $rssi, $snr, $preset, $kind);
 }
 
 /** Rede de quem envia: em IPv6 vale o /64, porque cada assinante tem endereços de sobra dentro dele. */
@@ -116,7 +149,8 @@ function meshmapper_backup(int $now): void {
 }
 
 /** Grava o lote inteiro. Devolve accepted/duplicate/rejected, ou null, sem gravar nada, se passou de um limite do dia. */
-function meshmapper_store(PDO $db, string $install, array $samples, string $ip, int $now): ?array {
+function meshmapper_store(PDO $db, string $install, string $version, array $samples, string $ip, int $now): ?array {
+    $app = preg_match('/^\d{1,3}\.\d{1,3}(?=\.|$)/D', $version, $m) ? $m[0] : '';
     $r = array('accepted' => 0, 'duplicate' => 0, 'rejected' => 0);
     $db->exec('BEGIN IMMEDIATE'); // pega a trava de escrita já aqui: lotes simultâneos esperam em vez de falhar
     try {
@@ -149,17 +183,16 @@ function meshmapper_store(PDO $db, string $install, array $samples, string $ip, 
         }
 
         $seen = $db->prepare('INSERT OR IGNORE INTO seen (h, day) VALUES (?, ?)');
-        $new = $db->prepare('INSERT OR IGNORE INTO cells (y, x, n, rssi_sum, snr_sum, last) VALUES (?, ?, 0, 0, 0, 0)');
-        // o PDO envia parâmetros como texto, que o MAX() do SQLite sempre considera maior que um número
-        $add = $db->prepare('UPDATE cells SET n = n + 1, rssi_sum = rssi_sum + ?, snr_sum = snr_sum + ?, last = MAX(last, CAST(? AS INTEGER)) WHERE y = ? AND x = ?');
+        $new = $db->prepare('INSERT OR IGNORE INTO cover (y, x, day, app, preset, kind, n, rssi_sum, snr_sum) VALUES (?, ?, ?, ?, ?, ?, 0, 0, 0)');
+        $add = $db->prepare('UPDATE cover SET n = n + 1, rssi_sum = rssi_sum + ?, snr_sum = snr_sum + ? WHERE y = ? AND x = ? AND day = ? AND app = ? AND preset = ? AND kind = ?');
         foreach ($samples as $raw) {
             $s = meshmapper_sample($raw, $now);
             if ($s === null) { $r['rejected']++; continue; }
-            [$d, $y, $x, $rssi, $snr, $t] = $s;
-            $seen->execute(array($key("seen|$install|$y|$x|$d"), $d));
+            [$d, $y, $x, $rssi, $snr, $preset, $kind] = $s;
+            $seen->execute(array($key("seen|$install|$y|$x|$d|$preset|$kind"), $d));
             if ($seen->rowCount() === 0) { $r['duplicate']++; continue; }
-            $new->execute(array($y, $x));
-            $add->execute(array($rssi, $snr, $t, $y, $x));
+            $new->execute(array($y, $x, $d, $app, $preset, $kind));
+            $add->execute(array($rssi, $snr, $y, $x, $d, $app, $preset, $kind));
             $r['accepted']++;
         }
         if (!$spend("aceitas|$install", $r['accepted'], MESHMAPPER_INSTALL_PER_DAY)
@@ -181,17 +214,17 @@ function meshmapper_step(int $zoom): int {
 }
 
 /**
- * Células da área: [lat, lon, rssi médio, snr médio]. O mapa mostra só a cobertura da rede: a contagem e a data de cada
+ * Células da área, dos dias $d0 a $d1: [lat, lon, rssi médio, snr médio]. O mapa mostra só a cobertura da rede: a contagem e a data de cada
  * célula não saem daqui, porque dariam pista de quantos aparelhos passaram ali e quando.
  */
-function meshmapper_cells(PDO $db, float $w, float $s, float $e, float $n, int $zoom): array {
+function meshmapper_cells(PDO $db, float $w, float $s, float $e, float $n, int $zoom, int $d0, int $d1): array {
     $k = MESHMAPPER_CELLS_PER_DEG;
     $step = meshmapper_step($zoom);
     $lo = static fn(float $v, int $off): int => intdiv((int)floor(($v + $off) * $k), $step) * $step;
     $hi = static fn(float $v, int $off): int => (intdiv((int)floor(($v + $off) * $k), $step) + 1) * $step - 1;
     $q = $db->prepare("SELECT y / $step AS gy, x / $step AS gx, SUM(rssi_sum) AS r, SUM(snr_sum) AS q, SUM(n) AS n
-        FROM cells WHERE y BETWEEN ? AND ? AND x BETWEEN ? AND ? GROUP BY gy, gx ORDER BY n DESC LIMIT " . (MESHMAPPER_MAX_CELLS + 1));
-    foreach (array($lo($s, 90), $hi($n, 90), $lo($w, 180), $hi($e, 180)) as $i => $v) $q->bindValue($i + 1, $v, PDO::PARAM_INT);
+        FROM cover WHERE y BETWEEN ? AND ? AND x BETWEEN ? AND ? AND day BETWEEN ? AND ? AND kind <> " . MESHMAPPER_SILENT . " GROUP BY gy, gx ORDER BY n DESC LIMIT " . (MESHMAPPER_MAX_CELLS + 1));
+    foreach (array($lo($s, 90), $hi($n, 90), $lo($w, 180), $hi($e, 180), $d0, $d1) as $i => $v) $q->bindValue($i + 1, $v, PDO::PARAM_INT);
     $q->execute();
     $out = array();
     foreach ($q as $c) {
@@ -201,11 +234,23 @@ function meshmapper_cells(PDO $db, float $w, float $s, float $e, float $n, int $
     return $out;
 }
 
-/** Totais e a área com dados, para abrir o mapa já enquadrado. */
-function meshmapper_totals(PDO $db): array {
-    $t = $db->query('SELECT COUNT(*) AS cells, SUM(n) AS samples, MAX(last) AS last, MIN(y) AS y0, MAX(y) AS y1, MIN(x) AS x0, MAX(x) AS x1 FROM cells')->fetch();
+/** Totais e a área com dados dos dias $d0 a $d1, para abrir o mapa já enquadrado. */
+function meshmapper_totals(PDO $db, int $d0, int $d1): array {
+    $q = $db->prepare('SELECT COUNT(*) AS cells, SUM(n) AS samples, MAX(day) AS last, MIN(y) AS y0, MAX(y) AS y1, MIN(x) AS x0, MAX(x) AS x1
+        FROM (SELECT y, x, SUM(n) AS n, MAX(day) AS day FROM cover WHERE day BETWEEN ? AND ? AND kind <> ' . MESHMAPPER_SILENT . ' GROUP BY y, x)');
+    $q->bindValue(1, $d0, PDO::PARAM_INT);
+    $q->bindValue(2, $d1, PDO::PARAM_INT);
+    $q->execute();
+    $t = $q->fetch();
     $k = MESHMAPPER_CELLS_PER_DEG;
     $some = (int)$t['cells'] > 0;
-    return array('cells' => (int)$t['cells'], 'samples' => (int)$t['samples'], 'last' => $some ? gmdate('Y-m-d', (int)$t['last']) : null,
+    return array('cells' => (int)$t['cells'], 'samples' => (int)$t['samples'], 'last' => $some ? gmdate('Y-m-d', (int)$t['last'] * 86400) : null,
         'bounds' => $some ? array(round($t['x0'] / $k - 180, 3), round($t['y0'] / $k - 90, 3), round(($t['x1'] + 1) / $k - 180, 3), round(($t['y1'] + 1) / $k - 90, 3)) : null);
+}
+
+/** Dia AAAA-MM-DD como número de dias desde 1970; $default se ausente, null se inválido. */
+function meshmapper_day($v, int $default): ?int {
+    if ($v === null || $v === '') return $default;
+    if (!is_string($v) || !preg_match('/^(\d{4})-(\d\d)-(\d\d)$/D', $v, $m) || !checkdate((int)$m[2], (int)$m[3], (int)$m[1])) return null;
+    return (int)floor(gmmktime(0, 0, 0, (int)$m[2], (int)$m[3], (int)$m[1]) / 86400);
 }
