@@ -604,8 +604,8 @@
       "date": "2026-11-18",
       "page": "https://www.pt2vhf.com/aprs#android",
       "play": {
-        "version": "1.7.1",
-        "code": 27,
+        "version": "1.7.2",
+        "code": 28,
         "url": "https://play.google.com/store/apps/details?id=com.pt2vhf.aprs"
       },
       "notes": "v1.4: ACK de mensagens corrigido (mensagem repetida volta a ser confirmada e ACK de INDICATIVO-7 vale para mensagem enviada a INDICATIVO; relatado por PT2ATC). Manter pressionada a mensagem: Desistir do ACK e reenviar. Nova aba Notificações com som próprio por tipo (pessoais, boletins, CQ, ACK, digi, alertas; sugestão de PU2PYC). Tracker com Iniciar/Parar e Modo carro no topo e ◎ Você seguindo a minha estação (sugestões de PU2MUS). Servidor em minúsculo e nome completo do rádio no topo. Ainda não testado em aparelho.",
