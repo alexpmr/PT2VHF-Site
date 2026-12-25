@@ -252,6 +252,8 @@ try {
     check(meshmapper_app('0.1.0') === '0.1' && meshmapper_app('0.1.0', 'meshmapper') === '0.1', 'Mapper sem prefixo');
     check(meshmapper_app('0.1.0', 'mesh-android') === 'android:0.1' && meshmapper_app('0.7.8', 'mesh-pc') === 'pc:0.7', 'Prefixo do Mesh Analyzer');
     check(meshmapper_app('0.1.0', 'outro') === '0.1' && meshmapper_app('0.1.0', array('x')) === '0.1' && meshmapper_app('x', 'mesh-pc') === '', 'Cliente ou versão inválidos');
+    // as versões inventadas do teste do teto lotaram a contagem de hoje, e com ela cheia a versão nova perde o rótulo
+    $db->exec("DELETE FROM outcome WHERE app LIKE '9.%'");
     $mesh = json_encode(array('schema' => 1, 'install_id' => OUTRO, 'app_version' => '0.1.0', 'client' => 'mesh-android', 'samples' => array(sample(array('lat' => 32)))));
     [$c, , $b] = req('/meshmapper_upload.php', $mesh);
     check($c === 200 && json_decode($b, true)['accepted'] === 1, "Envio do Mesh Analyzer Android: $c $b");
