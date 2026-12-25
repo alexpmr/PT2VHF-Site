@@ -18,7 +18,8 @@ const PT2VHF_REPETIDORAS_PLAY_LIVE = true;
 // recebe só a confirmação; uma rotina do Claude inclui o e-mail na lista de testadores da Play Console e só então manda as
 // instruções pelo Gmail do mantenedor (Alex, 22/12/2026).
 const PT2VHF_SAT_ANDROID_PLAY_LIVE = true;
-const PT2VHF_MESHMAPPER_PLAY_LIVE = false;
+// Mesh Mapper: teste interno aberto a quem se inscreve no site desde 25/12/2026.
+const PT2VHF_MESHMAPPER_PLAY_LIVE = true;
 const PT2VHF_TESTERS_APPS = array(
     'aprs-android' => array('name' => 'PT2VHF APRS Client', 'package' => 'com.pt2vhf.aprs', 'csv' => 'testers-aprs-android.csv',
         'page' => '/aprs', 'anchor' => 'google-play', 'apk_over' => true),
@@ -46,11 +47,13 @@ const PT2VHF_TESTERS_APPS = array(
         'instructions_on_signup' => false, 'received_mail' => false),
     // Mesh Mapper: por enquanto só no teste interno do Google Play. O inscrito recebe a confirmação; uma rotina do Claude inclui
     // o e-mail na lista de testadores da Play Console e só então manda as instruções pelo Gmail do mantenedor (Alex, 25/12/2026).
-    // PT2VHF_MESHMAPPER_PLAY_LIVE fica false até o teste fechado: o link de testers_export.php não serve para o teste interno.
+    // 'optin' é o link do teste interno; tirar quando o teste fechado abrir, para voltar ao link comum. O envio manual de
+    // testers_export.php (send=1) não sabe quem a rotina já atendeu: usar só se ela parar, marcando antes os atendidos (done=).
     'meshmapper' => array('name' => 'PT2VHF Mesh Mapper', 'package' => 'com.pt2vhf.meshmapper', 'csv' => 'testers-meshmapper.csv',
         'page' => '/meshmapper', 'anchor' => 'testadores', 'apk_over' => false,
         'person' => true, // pede o nome no lugar do indicativo, para os e-mails chamarem a pessoa pelo nome (Alex, 25/12/2026)
         'instructions' => PT2VHF_MESHMAPPER_PLAY_LIVE, 'live_flag' => 'PT2VHF_MESHMAPPER_PLAY_LIVE',
+        'optin' => 'https://play.google.com/apps/internaltest/4700969407077516790',
         'instructions_on_signup' => false, 'routine' => true),
 );
 
@@ -99,7 +102,7 @@ function pt2vhf_testers_mail(array $app, string $email, string $call, string $la
     $hi = $call !== '' ? ' ' . $call : '';
     $name = $app['name'];
     $hl = ['pt' => 'pt-BR', 'en' => 'en', 'es' => 'es', 'fr' => 'fr', 'de' => 'de', 'it' => 'it', 'zh' => 'zh-CN', 'pl' => 'pl', 'ms' => 'ms', 'hu' => 'hu', 'tr' => 'tr', 'cs' => 'cs', 'id' => 'id', 'th' => 'th'];
-    $optin = 'https://play.google.com/apps/testing/' . $app['package'] . '?hl=' . ($hl[$lang] ?? 'en');
+    $optin = $app['optin'] ?? 'https://play.google.com/apps/testing/' . $app['package'] . '?hl=' . ($hl[$lang] ?? 'en');
     $store = 'https://play.google.com/store/apps/details?id=' . $app['package'];
     $page = 'https://www.pt2vhf.com' . $app['page'];
     if ($lang === 'pt') {

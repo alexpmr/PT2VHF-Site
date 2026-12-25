@@ -53,7 +53,7 @@ try {
     $texts = $mails . implode("\n", array_map(static fn($m) => (string)base64_decode(preg_replace('/\s+/', '', (string)substr($m, (int)strpos($m, "\n\n")))), array_map(static fn($f) => str_replace("\r", '', (string)file_get_contents($f)), glob("$box/*.eml"))));
     check(strpos($texts, "Olá José d'Ávila Jr.,") !== false, 'Confirmação chama pelo nome');
     check(strpos($texts, "Nome: José d'Ávila Jr.") !== false && strpos($texts, 'Indicativo') === false, 'Aviso com o nome');
-    check(strpos($mails, 'play.google.com') === false, 'Sem link do Play antes de o teste abrir');
+    check(strpos($texts, 'play.google.com') === false, 'Sem link do Play antes de a pessoa entrar na lista');
     echo "ok\n";
 } catch (Throwable $e) {
     $fail = $e->getMessage();
