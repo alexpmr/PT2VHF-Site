@@ -13,7 +13,8 @@ $tmp = sys_get_temp_dir() . '/pt2vhf-meshmapper-' . getmypid();
 $public = $tmp . '/public_html';
 $private = $tmp . '/pt2vhf-private-data';
 mkdir($public, 0700, true);
-foreach (array('mail_lib.php', 'meshmapper_lib.php', 'meshmapper_upload.php', 'meshmapper_data.php') as $f) copy("$root/$f", "$public/$f");
+foreach (array('mail_lib.php', 'meshmapper_lib.php', 'meshmapper_upload.php', 'meshmapper_data.php',
+    'update.php', 'prop_parts.php', 'stations_lib.php', 'stations_prefixes.php', 'installs_lib.php', 'updates.json') as $f) copy("$root/$f", "$public/$f");
 $port = random_int(30001, 50000);
 putenv('PHP_CLI_SERVER_WORKERS=6'); // lotes simultâneos de verdade
 $proc = proc_open(array(PHP_BINARY, '-S', "127.0.0.1:$port", '-t', $public),
@@ -199,6 +200,10 @@ try {
     check(meshmapper_net('2001:db8:1:2::1') === meshmapper_net('2001:db8:1:2:ffff::9'), 'IPv6 no mesmo /64');
     check(meshmapper_net('2001:db8:1:3::1') !== meshmapper_net('2001:db8:1:2::1'), 'IPv6 em outro /64');
     check(meshmapper_net('::ffff:10.0.0.1') === meshmapper_net('10.0.0.1'), 'IPv4 mapeado');
+    // aviso de versão nova: o app lê play.code
+    [$c, , $b] = req('/update.php?product=meshmapper');
+    $play = json_decode($b, true)['play'] ?? array();
+    check($c === 200 && is_int($play['code'] ?? null) && ($play['url'] ?? '') === 'https://play.google.com/store/apps/details?id=com.pt2vhf.meshmapper', 'Versão do Play');
     echo "ok\n";
 } catch (Throwable $e) {
     $fail = $e->getMessage();
