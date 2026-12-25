@@ -20,6 +20,8 @@ jobs:
           find . -name '*.php' -not -path './vendor/*' -print0 | xargs -0 -n1 php -l
       - name: CW Decoder (update.php, download.php e partes reais)
         run: php scripts/test_cw_download.php
+      - name: Prop Tool (OTA no padrão do Sat Tool v1.10.2, download segmentado e contagem)
+        run: php scripts/test_prop_ota.php
       - name: QSL Manager (download segmentado)
         run: php scripts/test_qsl_download.php
       - name: Testadores do Repetidoras (indicativo, Google Group, e-mails)

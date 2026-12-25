@@ -2,6 +2,21 @@
 
 ## Pendentes
 
+### IMPLEMENTADO, AGUARDANDO MERGE (25/12/2026) — Prop Tool: atualização automática (OTA) no padrão do Sat Tool v1.10.2
+
+- **Pedido do Alex (25/12/2026):** atualização automática do PT2VHF Prop Tool igual à do PT2VHF SAT Tool for Windows
+  v1.10.2, no app e no site, com testes reais no CI; PRs em rascunho; sem publicar versão nem fazer merge sem pedido.
+- Site: o contrato já atendia o Prop Tool e não precisou mudar. `update.php` tem `prop` em `$names` e
+  `$directories` (`prop-tool`); `prop_parts.php` tem o produto segmentado; `download.php` conta uma vez por GET (site
+  e OTA, com `ota` à parte para User-Agent `PT2VHF…`), HEAD/Range sem contagem e contador histórico 48/23 preservado;
+  `.htaccess` bloqueia `.partNN`/`.parts.json` e reescreve `downloads/prop-tool/<nome>` para `download.php`.
+- Novo `scripts/test_prop_ota.php` (no `php-lint.yml`) trava esse contrato com as partes reais do repositório:
+  instalador e portátil anunciados com User-Agent `PT2VHF-Prop-Tool-updater`, EXEs remontados com o SHA-256 do
+  catálogo, +1 site, +1 OTA, HEAD/Range +0, parte avulsa 404.
+- A publicação de cada versão passa a ser feita pelo job `publish_site` do app (`scripts/publish_prop_to_site.py`),
+  com o secret `SITE_DEPLOY_TOKEN` no repositório do app; commit `release(prop): binários oficiais vX.Y.Z` na `main`
+  daqui, implantado pelo `deploy-hostinger.yml`. Nada foi publicado neste atendimento.
+
 ### BACKLOG (18/12/2026) — /repetidoras, Administração: mais filtros (responsável, tipo etc.)
 
 - **Pedido do Alex (18/12/2026):** "administração de repetidoras, inclua pesquisa pelo nome do responsável, por modo,
