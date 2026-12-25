@@ -1,6 +1,6 @@
 <?php
 /**
- * PT2VHF Meshtastic Mapper — base da cobertura recebida pelo app Android (meshmapper_upload.php e meshmapper_data.php).
+ * PT2VHF Mesh Mapper — base da cobertura recebida pelo app Android (meshmapper_upload.php e meshmapper_data.php).
  * PHP >= 7.4 com pdo_sqlite. Não é servido diretamente (.htaccess devolve 404).
  *
  * Privacidade: o banco guarda só totais por célula de 0,001° (~110 m), sem trajeto, posição exata, identificador do

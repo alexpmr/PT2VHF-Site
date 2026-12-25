@@ -1,6 +1,6 @@
 <?php
 /**
- * PT2VHF Meshtastic Mapper, sem rede e sem SMTP: cadastro de testador (testers.php, com mail() gravando em arquivo),
+ * PT2VHF Mesh Mapper, sem rede e sem SMTP: cadastro de testador (testers.php, com mail() gravando em arquivo),
  * envio da cobertura (meshmapper_upload.php) e leitura do mapa (meshmapper_data.php).
  * Uso: php scripts/test_meshmapper.php
  */

@@ -44,9 +44,9 @@ const PT2VHF_TESTERS_APPS = array(
     'sdr-android' => array('name' => 'PT2VHF SDR Tool for Android', 'package' => 'com.pt2vhf.sdr', 'csv' => 'testers-sdr-android.csv',
         'page' => '/sdr', 'anchor' => 'testadores', 'apk_over' => false,
         'instructions_on_signup' => false, 'received_mail' => false),
-    // Meshtastic Mapper: ainda fora do Google Play. O inscrito recebe só a confirmação; ao abrir o teste fechado, inclua os
+    // Mesh Mapper: ainda fora do Google Play. O inscrito recebe só a confirmação; ao abrir o teste fechado, inclua os
     // pendentes na Play Console, mude PT2VHF_MESHMAPPER_PLAY_LIVE para true e envie as instruções (testers_export.php).
-    'meshmapper' => array('name' => 'PT2VHF Meshtastic Mapper', 'package' => 'com.pt2vhf.meshmapper', 'csv' => 'testers-meshmapper.csv',
+    'meshmapper' => array('name' => 'PT2VHF Mesh Mapper', 'package' => 'com.pt2vhf.meshmapper', 'csv' => 'testers-meshmapper.csv',
         'page' => '/meshmapper', 'anchor' => 'testadores', 'apk_over' => false,
         'instructions' => PT2VHF_MESHMAPPER_PLAY_LIVE, 'live_flag' => 'PT2VHF_MESHMAPPER_PLAY_LIVE',
         'instructions_on_signup' => false),

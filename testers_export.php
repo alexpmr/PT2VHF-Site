@@ -28,7 +28,7 @@ if ($key === '' || !hash_equals(PT2VHF_TESTERS_EXPORT_SHA256, hash('sha256', $ke
 }
 const PT2VHF_TESTERS_EXPORT_APPS = array('aprs-android' => 'PT2VHF APRS Client', 'speed' => 'PT2VHF Speed Alert', 'sonde' => 'PT2VHF Sonde Finder',
     'repetidoras' => 'PT2VHF Repetidoras', 'sat-android' => 'PT2VHF Sat Tool for Android',
-    'sdr-android' => 'PT2VHF SDR Tool for Android', 'meshmapper' => 'PT2VHF Meshtastic Mapper');
+    'sdr-android' => 'PT2VHF SDR Tool for Android', 'meshmapper' => 'PT2VHF Mesh Mapper');
 $appId = (string)($_GET['app'] ?? $_POST['app'] ?? 'aprs-android');
 if (!isset(PT2VHF_TESTERS_EXPORT_APPS[$appId])) $appId = 'aprs-android';
 $appName = PT2VHF_TESTERS_EXPORT_APPS[$appId];

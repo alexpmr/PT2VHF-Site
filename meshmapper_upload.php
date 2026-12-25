@@ -1,6 +1,6 @@
 <?php
 /**
- * PT2VHF Meshtastic Mapper — recebe a cobertura do app Android. POST com JSON:
+ * PT2VHF Mesh Mapper — recebe a cobertura do app Android. POST com JSON:
  * {"schema":1,"install_id":"<UUID v4 aleatório>","app_version":"0.1.0",
  *  "samples":[{"t":<época em s, UTC>,"lat":-15.79,"lon":-47.88,"acc":<m>,"rssi":-97,"snr":5.25}]}  (1 a 200 amostras)
  * 200 {"ok":true,"accepted":n,"duplicate":n,"rejected":n}: o app tira o lote da fila.

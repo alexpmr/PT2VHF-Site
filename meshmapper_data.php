@@ -1,6 +1,6 @@
 <?php
 /**
- * PT2VHF Meshtastic Mapper — células do mapa de cobertura, só totais públicos.
+ * PT2VHF Mesh Mapper — células do mapa de cobertura, só totais públicos.
  * GET ?bbox=<oeste,sul,leste,norte>&z=<zoom> devolve {"cells":[[lat,lon,rssi,snr,contagem,dia]],"truncated":bool}.
  * Sem bbox devolve os totais e a área com dados: {"cells":n,"samples":n,"last":"AAAA-MM-DD","bounds":[o,s,l,n]}.
  */

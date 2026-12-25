@@ -1,4 +1,4 @@
-/* PT2VHF Meshtastic Mapper — retorno do cadastro de testadores e mapa de calor da cobertura (/meshmapper).
+/* PT2VHF Mesh Mapper — retorno do cadastro de testadores e mapa de calor da cobertura (/meshmapper).
  * Os dados vêm de /meshmapper_data.php: só totais por célula de ~110 m. O Leaflet (local) só é carregado quando o
  * mapa se aproxima da tela. A cor de cada mancha é o SNR médio da célula: onde duas se cruzam, vence o sinal melhor;
  * a quantidade de recepções não muda a cor, só aparece no balão. */

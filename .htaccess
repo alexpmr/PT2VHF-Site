@@ -39,7 +39,7 @@ RewriteRule ^speed/?$ speed.html [END,NC]
 RewriteRule ^sonde/?$ sonde.html [END,NC]
 # Página oficial do Repetidoras
 RewriteRule ^repetidoras/?$ repetidoras.html [END,NC]
-# Página oficial do Meshtastic Mapper
+# Página oficial do Mesh Mapper
 RewriteRule ^meshmapper/?$ meshmapper.html [END,NC]
 # Página oficial do CW Decoder
 RewriteRule ^cw/?$ cw.html [END,NC]

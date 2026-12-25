@@ -28,7 +28,7 @@ jobs:
         run: php scripts/test_testers_sat_android.php
       - name: Testadores do SDR Tool for Android (só o aviso ao mantenedor)
         run: php scripts/test_testers_sdr_android.php
-      - name: Meshtastic Mapper (testadores, envio e mapa de cobertura)
+      - name: Mesh Mapper (testadores, envio e mapa de cobertura)
         run: php scripts/test_meshmapper.php
       - name: Sat Tool for Android (indicativo em update.php, e-mail em register.php)
         run: php scripts/test_register_sat_android.php
