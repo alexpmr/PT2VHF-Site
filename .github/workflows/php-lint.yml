@@ -20,6 +20,8 @@ jobs:
           find . -name '*.php' -not -path './vendor/*' -print0 | xargs -0 -n1 php -l
       - name: CW Decoder (update.php, download.php e partes reais)
         run: php scripts/test_cw_download.php
+      - name: Mesh Analyzer (contador e download do atualizador sem redirecionamento)
+        run: php scripts/test_mesh_download_counter.php
       - name: QSL Manager (download segmentado)
         run: php scripts/test_qsl_download.php
       - name: Testadores do Repetidoras (indicativo, Google Group, e-mails)

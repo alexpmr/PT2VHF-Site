@@ -100,6 +100,8 @@ if (!in_array($product, $products, true) ||
 // OTA do APRS dependia só desse POST e deixava de contar quando ele falhava.
 $agent = (string)($_SERVER['HTTP_USER_AGENT'] ?? '');
 $isAprsUpdater = $product === 'aprs' && strncmp($agent, 'PT2VHF-APRS-Client', 18) === 0;
+// Mesh Analyzer #276 (padrão do SAT Tool): o atualizador recusa redirecionamento e baixa direto.
+$isMeshUpdater = $product === 'mesh' && $agent === 'PT2VHF-Mesh-Analyzer-updater';
 $isAppUpdater = strncasecmp($agent, 'PT2VHF', 6) === 0;
 if (!$isFileRequest) {
     fclose($file);
@@ -256,8 +258,8 @@ if (!is_string($output) || ftruncate($file, 0) === false || rewind($file) === fa
 }
 flock($file, LOCK_UN);
 fclose($file);
-if ($isFileRequest && $isAprsUpdater && !$segmented) {
-    // O atualizador do APRS não aceita redirecionamento: entrega o arquivo com HTTP 200 (já contado).
+if ($isFileRequest && ($isAprsUpdater || $isMeshUpdater) && !$segmented) {
+    // Os atualizadores do APRS e do Mesh não aceitam redirecionamento: entrega o arquivo com HTTP 200 (já contado).
     $real = realpath(__DIR__ . $redirectPath);
     $size = $real === false ? false : filesize($real);
     if ($real === false || $size === false) pt2vhf_error(404, 'Arquivo indisponível');

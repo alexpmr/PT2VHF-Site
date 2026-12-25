@@ -22,7 +22,11 @@ MAX=100_000_000
 
 def get(url, limit):
     accept = "application/vnd.github+json" if url.startswith(API + "/releases/") else "application/octet-stream"
-    req=Request(url,headers={"User-Agent":"PT2VHF-ReleaseSync/1.0","Accept":accept})
+    headers={"User-Agent":"PT2VHF-ReleaseSync/1.0","Accept":accept}
+    # CI do Mesh Analyzer (#276): token só para a API do GitHub, contra o limite de 60 consultas/h sem login.
+    token=os.environ.get("GH_TOKEN") or os.environ.get("GITHUB_TOKEN")
+    if token and url.startswith(API+"/"):headers["Authorization"]="Bearer "+token
+    req=Request(url,headers=headers)
     with urlopen(req,timeout=100) as f:
         buf=f.read(limit+1)
     if len(buf)>limit:
