@@ -1,0 +1,37 @@
+{
+  "name": "PT2VHF-Sat-Tool-v1.10.3-Linux-x64.tar.gz",
+  "size": 268455242,
+  "sha256": "9a0bd679621ebe04611dc41f24315e642edd9510f73908c5576bb3c2a91d0dd6",
+  "parts": [
+    {
+      "name": "PT2VHF-Sat-Tool-v1.10.3-Linux-x64.tar.gz.part00",
+      "size": 50331648,
+      "sha256": "cdd54f6d087584a33a3db6e67503b68cfb95b878d9c7db2df1be7436ccc32a42"
+    },
+    {
+      "name": "PT2VHF-Sat-Tool-v1.10.3-Linux-x64.tar.gz.part01",
+      "size": 50331648,
+      "sha256": "3bfd15e34e01f2aca38851bb827bbff489d1fd2eb7489955535a4bf527c8caeb"
+    },
+    {
+      "name": "PT2VHF-Sat-Tool-v1.10.3-Linux-x64.tar.gz.part02",
+      "size": 50331648,
+      "sha256": "6b807eee5883b26b7618c6a741a9fb9c78bdd3ef1829b12805582489c8bd4869"
+    },
+    {
+      "name": "PT2VHF-Sat-Tool-v1.10.3-Linux-x64.tar.gz.part03",
+      "size": 50331648,
+      "sha256": "9b508c6b73bcdd67ac8d620512b3e8514c4f5327c7fc7c51fa52bc386259d6fb"
+    },
+    {
+      "name": "PT2VHF-Sat-Tool-v1.10.3-Linux-x64.tar.gz.part04",
+      "size": 50331648,
+      "sha256": "ec6aaed6df694821705af695baed93691da787018c4cde5043440b62df522982"
+    },
+    {
+      "name": "PT2VHF-Sat-Tool-v1.10.3-Linux-x64.tar.gz.part05",
+      "size": 16797002,
+      "sha256": "0b89aefba18ff50cba973b3b57ebcf1f5875562b22a592b916f4a4be1dfd8967"
+    }
+  ]
+}
