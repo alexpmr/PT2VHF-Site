@@ -390,6 +390,11 @@ Critérios de aceite:
   dias, no máximo 1 atualização/hora por instalação). Seção "Usuários" no /sonde com `totalUnique` e `active48`,
   em 7 idiomas. Política de privacidade própria em `/privacidade-sonde` (pt + en), usada na Play Console.
 
+### RESOLVIDO (25/12/2026) — /sdr: novidades do SDR Tool para Android 0.10.0-alpha
+
+- **Regra do Alex:** cada versão nova do app Android atualiza também as novidades do site.
+- **Feito:** a lista de `#testadores` passou para a 0.10.0-alpha, com a data da versão, nos 14 idiomas. Inclui o scanner da 0.9.0, que não chegou ao Google Play.
+
 ### RESOLVIDO (24/12/2026) — /sdr: novidades do SDR Tool para Android 0.8.0-alpha
 
 - **Regra do Alex:** cada versão nova do app Android atualiza também as novidades do site.
