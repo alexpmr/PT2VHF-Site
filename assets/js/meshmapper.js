@@ -147,7 +147,7 @@
     if (document.hidden) return;
     var pedido = filtro;
     getTotals().then(function (t) {
-      if (pedido !== filtro || (total && total.samples === t.samples && total.silent === t.silent)) return;
+      if (pedido !== filtro || (total && total.samples === t.samples && total.silent === t.silent && total.contributors === t.contributors)) return;
       setTotals(t);
       if (!map) return;
       frame(t.bounds);
@@ -201,6 +201,8 @@
   function showTotals() {
     if (!total) return;
     $('mm-cells').textContent = num(total.cells);
+    $('mm-people').textContent = num(total.contributors);
+    $('mm-people').parentNode.hidden = !total.contributors;
     $('mm-samples').textContent = num(total.samples);
     $('mm-last').textContent = total.last ? dia(total.last) : '—';
   }

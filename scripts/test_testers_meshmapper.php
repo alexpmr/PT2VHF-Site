@@ -36,16 +36,23 @@ function req(string $path, ?string $body = null, string $type = 'application/jso
 
 $fail = null;
 try {
-    $form = static fn(array $d) => req('/testers.php', http_build_query($d + array('product' => 'meshmapper', 'lang' => 'pt')), 'application/x-www-form-urlencoded')[1];
+    $form = static fn(array $d) => req('/testers.php', http_build_query($d + array('name' => 'Ana', 'product' => 'meshmapper', 'lang' => 'pt')), 'application/x-www-form-urlencoded')[1];
     check($form(array('email' => 'a@yahoo.com')) === '/meshmapper?testers=gmail#testadores', 'Fora do Gmail');
     check($form(array('email' => 'robo@gmail.com', 'website' => 'x')) === '/meshmapper?testers=ok#testadores', 'Robô');
     check(!is_file("$private/testers-meshmapper.csv"), 'Recusado e robô não gravam');
-    check($form(array('email' => 'Tester@Gmail.com', 'call' => 'py2abc')) === '/meshmapper?testers=ok#testadores', 'Cadastro');
-    check(strpos((string)file_get_contents("$private/testers-meshmapper.csv"), 'tester@gmail.com,PY2ABC,') === 0, 'Linha no CSV');
+    check($form(array('email' => 'Tester@Gmail.com', 'name' => "  José  d'Ávila Jr. ")) === '/meshmapper?testers=ok#testadores', 'Cadastro');
+    check(strpos((string)file_get_contents("$private/testers-meshmapper.csv"), "tester@gmail.com,José d'Ávila Jr.,") === 0, 'Linha no CSV');
+    foreach (array('', ' ', 'a,b', '=1+1', 'www.golpe.com', 'Ganhe em golpe.com', 'x@y', "Ana\r\nBcc: x", '123', str_repeat('a', 61)) as $bad)
+        check($form(array('email' => 'outro@gmail.com', 'name' => $bad)) === '/meshmapper?testers=erro#testadores', "Nome recusado: $bad");
     check($form(array('email' => 'tester@gmail.com')) === '/meshmapper?testers=dup#testadores', 'Repetido');
+    check(strpos((string)file_get_contents("$private/testers-meshmapper.csv"), 'outro@') === false, 'Nome recusado não grava');
+    check($form(array('email' => 'th@gmail.com', 'name' => 'สมชาย PT2VHF')) === '/meshmapper?testers=ok#testadores', 'Outro alfabeto e indicativo');
     usleep(300000);
     $mails = implode("\n=====\n", array_map('file_get_contents', glob("$box/*.eml")));
-    check(count(glob("$box/*.eml")) === 2, 'Aviso ao mantenedor e confirmação ao inscrito');
+    check(count(glob("$box/*.eml")) === 4, 'Aviso ao mantenedor e confirmação a cada inscrito');
+    $texts = $mails . implode("\n", array_map(static fn($m) => (string)base64_decode(preg_replace('/\s+/', '', (string)substr($m, (int)strpos($m, "\n\n")))), array_map(static fn($f) => str_replace("\r", '', (string)file_get_contents($f)), glob("$box/*.eml"))));
+    check(strpos($texts, "Olá José d'Ávila Jr.,") !== false, 'Confirmação chama pelo nome');
+    check(strpos($texts, "Nome: José d'Ávila Jr.") !== false && strpos($texts, 'Indicativo') === false, 'Aviso com o nome');
     check(strpos($mails, 'play.google.com') === false, 'Sem link do Play antes de o teste abrir');
     echo "ok\n";
 } catch (Throwable $e) {

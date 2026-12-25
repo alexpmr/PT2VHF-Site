@@ -6,7 +6,7 @@
  * inclui os inscritos na lista de testadores da Play Console e marca como atendidos.
  * Acesso: ?key=<chave>. Só o SHA-256 da chave fica no repositório; a chave fica com o mantenedor.
  * Lê pt2vhf-private-data/testers-<app>.csv (fora de public_html).
- * Colunas do CSV: e-mail, indicativo, data UTC e, opcional, data UTC em que foi atendido
+ * Colunas do CSV: e-mail, indicativo (no Mesh Mapper, nome), data UTC e, opcional, data UTC em que foi atendido
  * (convite ou aviso enviado). Linhas atendidas aparecem riscadas.
  * Sem botões na página. Ações por POST (mesma chave), usadas pelo Claude: remove=<e-mail> apaga a linha; done=<e-mails separados por vírgula>
  * marca como atendidos; undone=<e-mail> desmarca; send=1 (só apps com teste aberto) envia as
@@ -129,7 +129,7 @@ $date = static fn(string $s): string => str_replace(array('T', 'Z'), array(' ', 
 <p><?= count($rows) ?> inscrições pelo formulário do site, <?= count($pending) ?> ainda não atendidas.
 Linhas riscadas já foram atendidas (incluídas no Google Play e avisadas por e-mail). Mais recentes primeiro, datas em UTC.</p>
 <table>
-<thead><tr><th>#</th><th>E-mail</th><th>Indicativo</th><th>Inscrição</th><th>Atendido</th></tr></thead>
+<thead><tr><th>#</th><th>E-mail</th><th><?= empty(PT2VHF_TESTERS_APPS[$appId]['person']) ? 'Indicativo' : 'Nome' ?></th><th>Inscrição</th><th>Atendido</th></tr></thead>
 <tbody>
 <?php $n = count($rows); foreach ($rows as $r): $isDone = trim($r[3]) !== ''; ?>
 <tr<?= $isDone ? ' class="done"' : '' ?>><td class="n d"><?= $n-- ?></td><td class="d"><?= $h($r[0]) ?></td><td class="d"><?= $h($r[1]) ?></td><td class="d"><?= $h($date($r[2])) ?></td><td class="d"><?= $h($date($r[3])) ?></td></tr>

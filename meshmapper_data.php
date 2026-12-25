@@ -3,7 +3,7 @@
  * PT2VHF Mesh Mapper — células do mapa de cobertura, só totais públicos.
  * GET ?bbox=<oeste,sul,leste,norte>&z=<zoom> devolve {"cells":[[lat,lon,rssi,snr]],"silent":[[lat,lon]],"truncated":bool}.
  * Sem bbox devolve os totais e a área com dados: {"cells":n,"samples":n,"last":"AAAA-MM-DD","bounds":[o,s,l,n],
- * "silent":n,"presets":[...],"hops":bool}. preset=<LONG_FAST...> e signal=direct|repeated filtram a cobertura.
+ * "silent":n,"contributors":n (o mesmo em qualquer filtro),"presets":[...],"hops":bool}. preset=<LONG_FAST...> e signal=direct|repeated filtram a cobertura.
  * from e to (AAAA-MM-DD, opcionais) limitam o período, inclusive. O menor intervalo é um dia, de propósito: horas
  * mostrariam por onde alguém andou.
  */

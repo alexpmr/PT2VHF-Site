@@ -54,7 +54,7 @@ try {
     $t0 = (intdiv(time(), 86400) - 1) * 86400 + 3 * 3600 + 1800;
     // mapa vazio
     $tot = json_decode(req('/meshmapper_data.php')[2], true);
-    check($tot === array('cells' => 0, 'samples' => 0, 'last' => null, 'bounds' => null, 'silent' => 0, 'presets' => array(), 'hops' => false), 'Totais vazios');
+    check($tot === array('cells' => 0, 'samples' => 0, 'last' => null, 'bounds' => null, 'silent' => 0, 'contributors' => 0, 'presets' => array(), 'hops' => false), 'Totais vazios');
 
     // envio: reenvio e aparelho parado não contam de novo no mesmo dia; outro aparelho, outro dia ou outra célula contam
     check(send(array(sample())) === array(1, 0, 0), 'Primeira amostra');
@@ -96,6 +96,17 @@ try {
     check($n("$box15&to=" . $d($local - 2 * 86400))['cells'][0][3] == 0 && $n("$box15&from=" . $d($local))['cells'][0][3] == 1, 'Média só do período');
     check($n('')['samples'] === 5 && $n('')['cells'] === 2, 'Sem filtro soma os dias, sem repetir a célula');
     foreach (array('from=2026-02-30', 'from=ontem', 'to[]=1', 'from=2026-02-02&to=2026-02-01', 'preset=x', 'preset[]=LONG_FAST', 'signal=silent', 'signal[]=direct') as $b) check(req("/meshmapper_data.php?$b")[0] === 400, $b);
+
+    // colaboradores: instalações com dados aceitos nos últimos 30 dias, um número só, igual em qualquer filtro
+    check($n('')['contributors'] === 2 && $n('to=2026-01-01&preset=LONG_FAST')['contributors'] === 2, 'Colaboradores');
+    check(send(array(sample(array('acc' => 150))), '3f2b8c1e-7d44-4a5b-9c1d-0123456789ad') === array(0, 0, 1) && $n('')['contributors'] === 2, 'Nada aceito não conta');
+    $people = new PDO("sqlite:$private/meshmapper.sqlite");
+    $people->exec('UPDATE sender SET day = day - 30');
+    check($n('')['contributors'] === 0, 'Colaborador antigo sai da conta');
+    send(array(sample(array('lat' => -15.7742))));
+    check($n('')['contributors'] === 1 && (int)$people->query('SELECT COUNT(*) FROM sender')->fetchColumn() === 1, 'Volta a contar, e o antigo é apagado');
+    $people->exec('DELETE FROM cover WHERE y = 74225');
+    $people = null;
 
     // lotes simultâneos: nenhum se perde
     $mh = array();

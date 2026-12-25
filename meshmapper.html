@@ -30,7 +30,6 @@
     .testers-form{margin-top:16px;gap:14px;display:flex;flex-wrap:wrap;align-items:flex-end}
     .testers-form label{display:flex;flex-direction:column;gap:6px}.testers-form label>span{font-weight:600;font-size:1.05rem}
     .testers-form input[type=email],.testers-form input[type=text]{font-size:1.15rem;padding:14px 16px;min-height:54px;border:2px solid var(--accent);border-radius:10px;background:var(--surface);color:var(--text);width:100%;box-sizing:border-box}
-    .testers-form input[name=call]{text-transform:uppercase}
     .testers-form input:focus{outline:3px solid var(--accent-soft);outline-offset:1px}
     .testers-form .btn{font-size:1.1rem;padding:14px 26px;min-height:54px}
     .testers-status{margin-top:12px;padding:12px 16px;border-radius:10px;background:var(--accent-soft);color:var(--text);font-weight:600;max-width:760px}
@@ -39,6 +38,7 @@
     #cobertura{padding-top:40px}#cobertura .section-head{margin-bottom:18px}
     .mm-period{display:flex;flex-wrap:wrap;gap:10px 16px;margin:0 0 14px}.mm-period label{display:flex;align-items:center;gap:8px;font-weight:600}.mm-period label[hidden]{display:none}
     .mm-period select,.mm-period input{font:inherit;font-weight:400;min-height:44px;padding:8px 12px;border:1px solid var(--border);border-radius:10px;background:var(--surface);color:var(--text)}
+    .mm-people{margin:0 0 16px;color:var(--muted)}.mm-people strong{font:700 1.6rem/1.2 "JetBrains Mono",monospace;color:var(--text);margin-right:6px}
     .mm-stats{display:flex;flex-wrap:wrap;gap:8px 40px;margin:18px 0 16px}
     .mm-stats div{display:flex;flex-direction:column-reverse}
     .mm-stats dt{color:var(--muted);font-size:.92rem}.mm-stats dd{margin:0;font:700 1.6rem/1.2 "JetBrains Mono",monospace}
@@ -175,11 +175,11 @@
         <form class="testers-form" action="/testers.php" method="post" aria-labelledby="testers-title">
           <input type="hidden" name="product" value="meshmapper">
           <input type="hidden" name="lang" value="pt">
-          <label style="flex:2 1 200px"><span data-mm-i18n="email">E-mail da conta Google</span>
-            <input type="email" name="email" pattern="[^@\s]+@([gG][mM][aA][iI][lL]|[gG][oO][oO][gG][lL][eE][mM][aA][iI][lL])\.[cC][oO][mM]" required maxlength="254" autocomplete="email" placeholder="seuemail@gmail.com">
+          <label style="flex:1 1 180px"><span data-mm-i18n="name">Nome</span>
+            <input type="text" name="name" required maxlength="60" autocomplete="name">
           </label>
-          <label style="flex:1 1 135px"><span data-mm-i18n="call">Indicativo (opcional)</span>
-            <input type="text" name="call" maxlength="16" autocapitalize="characters" autocomplete="off" placeholder="PY2XYZ">
+          <label style="flex:1 1 220px"><span data-mm-i18n="email">E-mail da conta Google</span>
+            <input type="email" name="email" pattern="[^@\s]+@([gG][mM][aA][iI][lL]|[gG][oO][oO][gG][lL][eE][mM][aA][iI][lL])\.[cC][oO][mM]" required maxlength="254" autocomplete="email" placeholder="seuemail@gmail.com">
           </label>
           <label style="position:absolute;left:-9999px" aria-hidden="true">Não preencha<input type="text" name="website" tabindex="-1" autocomplete="off"></label>
           <button class="btn btn-primary" type="submit" data-mm-i18n="cta">Quero testar</button>
@@ -209,6 +209,7 @@
           <h2 id="map-title" data-mm-i18n="mapTitle">Mapa de cobertura</h2>
           <p data-mm-i18n="mapIntro">Onde os usuários do app receberam a rede Meshtastic. Toque numa mancha para ver o sinal.</p>
         </div>
+        <p class="mm-people" hidden><strong id="mm-people"></strong> <span data-mm-i18n="people">Colaboradores nos últimos 30 dias</span></p>
         <form class="mm-period" id="mm-period">
           <label><span data-mm-i18n="period">Período</span>
             <select name="p">
@@ -268,8 +269,8 @@
   <script src="/assets/js/products.js?v=20261225-android18"></script>
   <script src="/assets/js/contact-data.js?v=20261207-nowa"></script>
   <script src="/assets/js/main.js?v=20261225-datas2"></script>
-  <script src="/assets/js/meshmapper-i18n.js?v=20261225e"></script>
-  <script src="/assets/js/meshmapper.js?v=20261225e"></script>
+  <script src="/assets/js/meshmapper-i18n.js?v=20261225g"></script>
+  <script src="/assets/js/meshmapper.js?v=20261225g"></script>
   <script src="/assets/js/visit.js?v=20261123-stats" defer></script>
 </body>
 </html>
