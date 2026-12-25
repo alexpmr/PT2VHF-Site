@@ -39,10 +39,13 @@ RewriteRule ^speed/?$ speed.html [END,NC]
 RewriteRule ^sonde/?$ sonde.html [END,NC]
 # Página oficial do Repetidoras
 RewriteRule ^repetidoras/?$ repetidoras.html [END,NC]
+# Página oficial do Mesh Mapper
+RewriteRule ^meshmapper/?$ meshmapper.html [END,NC]
 # Página oficial do CW Decoder
 RewriteRule ^cw/?$ cw.html [END,NC]
 RewriteRule ^privacidade-sonde/?$ privacidade-sonde.html [END,NC]
 RewriteRule ^privacidade-repetidoras/?$ privacidade-repetidoras.html [END,NC]
+RewriteRule ^privacidade-meshmapper/?$ privacidade-meshmapper.html [END,NC]
 RewriteRule ^privacidade-sat/?$ privacidade-sat.html [END,NC]
 # A edição iOS ainda não existe: a antiga página /speed-ios leva à seção "em breve" do /speed.
 RewriteRule ^speed-ios(/|\.html)?$ /speed#ios [R=301,L,NC,NE]

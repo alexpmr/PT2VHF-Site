@@ -18,6 +18,7 @@ const PT2VHF_REPETIDORAS_PLAY_LIVE = true;
 // recebe só a confirmação; uma rotina do Claude inclui o e-mail na lista de testadores da Play Console e só então manda as
 // instruções pelo Gmail do mantenedor (Alex, 22/12/2026).
 const PT2VHF_SAT_ANDROID_PLAY_LIVE = true;
+const PT2VHF_MESHMAPPER_PLAY_LIVE = false;
 const PT2VHF_TESTERS_APPS = array(
     'aprs-android' => array('name' => 'PT2VHF APRS Client', 'package' => 'com.pt2vhf.aprs', 'csv' => 'testers-aprs-android.csv',
         'page' => '/aprs', 'anchor' => 'google-play', 'apk_over' => true),
@@ -43,6 +44,12 @@ const PT2VHF_TESTERS_APPS = array(
     'sdr-android' => array('name' => 'PT2VHF SDR Tool for Android', 'package' => 'com.pt2vhf.sdr', 'csv' => 'testers-sdr-android.csv',
         'page' => '/sdr', 'anchor' => 'testadores', 'apk_over' => false,
         'instructions_on_signup' => false, 'received_mail' => false),
+    // Mesh Mapper: ainda fora do Google Play. O inscrito recebe só a confirmação; ao abrir o teste fechado, inclua os
+    // pendentes na Play Console, mude PT2VHF_MESHMAPPER_PLAY_LIVE para true e envie as instruções (testers_export.php).
+    'meshmapper' => array('name' => 'PT2VHF Mesh Mapper', 'package' => 'com.pt2vhf.meshmapper', 'csv' => 'testers-meshmapper.csv',
+        'page' => '/meshmapper', 'anchor' => 'testadores', 'apk_over' => false,
+        'instructions' => PT2VHF_MESHMAPPER_PLAY_LIVE, 'live_flag' => 'PT2VHF_MESHMAPPER_PLAY_LIVE',
+        'instructions_on_signup' => false),
 );
 
 /** Confirmação de recebimento, sem links do Play (teste ainda não liberado); com 'apk', inclui o APK provisório. */

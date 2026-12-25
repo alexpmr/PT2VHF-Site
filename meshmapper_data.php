@@ -30,4 +30,4 @@ try {
     error_log('meshmapper data: ' . $e->getMessage());
     meshmapper_json(503, array('error' => 'unavailable'));
 }
-meshmapper_json(200, $out, 'public, max-age=60');
+meshmapper_json(200, $out, 'public, max-age=10');
