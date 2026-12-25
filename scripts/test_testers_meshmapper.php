@@ -39,8 +39,9 @@ try {
     $form = static fn(array $d) => req('/testers.php', http_build_query($d + array('name' => 'Ana', 'product' => 'meshmapper', 'lang' => 'pt')), 'application/x-www-form-urlencoded')[1];
     check($form(array('email' => 'a@yahoo.com')) === '/meshmapper?testers=gmail#testadores', 'Fora do Gmail');
     check($form(array('email' => 'robo@gmail.com', 'website' => 'x')) === '/meshmapper?testers=ok#testadores', 'Robô');
+    check($form(array('email' => 'ana@gmail.com', 'email2' => 'anna@gmail.com')) === '/meshmapper?testers=erro#testadores', 'E-mails diferentes');
     check(!is_file("$private/testers-meshmapper.csv"), 'Recusado e robô não gravam');
-    check($form(array('email' => 'Tester@Gmail.com', 'name' => "  José  d'Ávila Jr. ")) === '/meshmapper?testers=ok#testadores', 'Cadastro');
+    check($form(array('email' => 'Tester@Gmail.com', 'email2' => ' tester@gmail.com ', 'name' => "  José  d'Ávila Jr. ")) === '/meshmapper?testers=ok#testadores', 'Cadastro');
     check(strpos((string)file_get_contents("$private/testers-meshmapper.csv"), "tester@gmail.com,José d'Ávila Jr.,") === 0, 'Linha no CSV');
     foreach (array('', ' ', 'a,b', '=1+1', 'www.golpe.com', 'Ganhe em golpe.com', 'x@y', "Ana\r\nBcc: x", '123', str_repeat('a', 61)) as $bad)
         check($form(array('email' => 'outro@gmail.com', 'name' => $bad)) === '/meshmapper?testers=erro#testadores', "Nome recusado: $bad");
