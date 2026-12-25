@@ -18,6 +18,7 @@ if (($_SERVER['REQUEST_METHOD'] ?? '') !== 'POST') {
 }
 // Só JSON declarado: assim outro site não consegue fazer o navegador dos visitantes dele enviar para cá.
 if (!preg_match('~^application/json\s*(;|$)~i', (string)($_SERVER['CONTENT_TYPE'] ?? ''))) {
+    meshmapper_refused('type');
     meshmapper_json(415, array('ok' => false, 'error' => 'type'));
 }
 if (is_file(pt2vhf_mail_private_dir() . '/meshmapper-parado')) {
@@ -25,13 +26,18 @@ if (is_file(pt2vhf_mail_private_dir() . '/meshmapper-parado')) {
     meshmapper_json(503, array('ok' => false, 'error' => 'paused'));
 }
 $raw = (string)file_get_contents('php://input', false, null, 0, MESHMAPPER_MAX_BODY + 1);
-if (strlen($raw) > MESHMAPPER_MAX_BODY) meshmapper_json(413, array('ok' => false, 'error' => 'size'));
+if (strlen($raw) > MESHMAPPER_MAX_BODY) {
+    meshmapper_refused('size');
+    meshmapper_json(413, array('ok' => false, 'error' => 'size'));
+}
 $in = json_decode($raw, true, 8);
 $install = is_array($in) && is_string($in['install_id'] ?? null) ? strtolower($in['install_id']) : '';
 $samples = is_array($in) ? ($in['samples'] ?? null) : null;
+$app = meshmapper_app(is_array($in) ? ($in['app_version'] ?? null) : null);
 if (!is_array($in) || ($in['schema'] ?? null) !== 1
     || !preg_match('/^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/D', $install)
     || !is_array($samples) || !$samples || count($samples) > MESHMAPPER_MAX_SAMPLES) {
+    meshmapper_refused('format', $app);
     meshmapper_json(400, array('ok' => false, 'error' => 'format'));
 }
 try {
@@ -42,6 +48,7 @@ try {
     meshmapper_json(503, array('ok' => false, 'error' => 'unavailable'));
 }
 if ($r === null) {
+    meshmapper_refused('limit', $app);
     header('Retry-After: 3600');
     meshmapper_json(429, array('ok' => false, 'error' => 'limit'));
 }

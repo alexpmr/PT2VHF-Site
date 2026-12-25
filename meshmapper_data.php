@@ -4,6 +4,8 @@
  * GET ?bbox=<oeste,sul,leste,norte>&z=<zoom> devolve {"cells":[[lat,lon,rssi,snr]],"silent":[[lat,lon]],"truncated":bool}.
  * Sem bbox devolve os totais e a área com dados: {"cells":n,"samples":n,"last":"AAAA-MM-DD","bounds":[o,s,l,n],
  * "silent":n,"contributors":n (o mesmo em qualquer filtro),"presets":[...],"hops":bool}. preset=<LONG_FAST...> e signal=direct|repeated filtram a cobertura.
+ * outcomes=1 devolve só {"outcomes":[[dia UTC, versão do app, resultado, quantos]]}: "uploads" e "refused_*" contam envios; "accepted",
+ * "duplicate" e "rejected_*" contam medições. Serve para saber se os envios chegam e por que são recusados.
  * from e to (AAAA-MM-DD, opcionais) limitam o período, inclusive. O menor intervalo é um dia, de propósito: horas
  * mostrariam por onde alguém andou.
  */
@@ -26,7 +28,8 @@ $filter = meshmapper_filter($_GET);
 if ($filter === null) meshmapper_json(400, array('error' => 'filter'));
 try {
     $db = meshmapper_db();
-    if ($box === null) $out = meshmapper_totals($db, $filter);
+    if (isset($_GET['outcomes'])) $out = array('outcomes' => meshmapper_outcomes($db));
+    elseif ($box === null) $out = meshmapper_totals($db, $filter);
     else {
         $cells = meshmapper_cells($db, $box[0], $box[1], $box[2], $box[3], (int)($_GET['z'] ?? 4), $filter);
         $over = count($cells['heard']) + count($cells['silent']) > MESHMAPPER_MAX_CELLS;

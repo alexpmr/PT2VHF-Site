@@ -7,6 +7,7 @@
  * aparelho nem IP. Para o mesmo aparelho não pesar mais por ficar parado (e para um reenvio não contar de novo), cada
  * instalação conta no máximo 1 vez por célula, dia, configuração do rádio e tipo: fica só um HMAC dessa combinação, por 32 dias.
  * Para o contador de colaboradores da página fica outro HMAC, só do código da instalação, sem data nem lugar e sem prazo.
+ * Para saber se os envios chegam há uma contagem por dia UTC, versão do app e resultado (tabela outcome), sem lugar, IP nem instalação.
  * Banco e segredo ficam em ../pt2vhf-private-data (fora do public_html, preservado nos deploys).
  *
  * Abuso: o envio é anônimo e não há segredo no app, porque tudo o que vai no APK pode ser extraído. O que limita dados
@@ -31,6 +32,8 @@ const MESHMAPPER_IP_INSTALLS = 100;      // instalações diferentes por IP e di
 const MESHMAPPER_INSTALL_PER_DAY = 5000; // amostras aceitas por instalação e dia (cerca de 550 km de cobertura contínua)
 const MESHMAPPER_TOTAL_PER_DAY = 200000; // amostras aceitas de todos por dia: protege o disco
 const MESHMAPPER_BACKUPS = 7;
+const MESHMAPPER_OUTCOME_DAYS = 90;
+const MESHMAPPER_OUTCOME_ROWS = 300;      // linhas da contagem por dia: versão inventada não enche o banco
 // Configurações do rádio (ModemPreset do Meshtastic) aceitas; outro nome vira OTHER, para ninguém escrever no mapa.
 const MESHMAPPER_PRESETS = array('LONG_FAST', 'LONG_SLOW', 'VERY_LONG_SLOW', 'MEDIUM_SLOW', 'MEDIUM_FAST', 'SHORT_SLOW', 'SHORT_FAST',
     'LONG_MODERATE', 'SHORT_TURBO', 'LONG_TURBO', 'LITE_FAST', 'LITE_SLOW', 'NARROW_FAST', 'NARROW_SLOW',
@@ -72,6 +75,7 @@ function meshmapper_db(): PDO {
     $db->exec('CREATE INDEX IF NOT EXISTS seen_day ON seen (day)');
     $db->exec('CREATE TABLE IF NOT EXISTS quota (h BLOB PRIMARY KEY, day INTEGER NOT NULL, n INTEGER NOT NULL) WITHOUT ROWID');
     $db->exec('CREATE TABLE IF NOT EXISTS contributor (h BLOB PRIMARY KEY) WITHOUT ROWID');
+    $db->exec('CREATE TABLE IF NOT EXISTS outcome (day INTEGER NOT NULL, app TEXT NOT NULL, what TEXT NOT NULL, n INTEGER NOT NULL, PRIMARY KEY (day, app, what)) WITHOUT ROWID');
     $db->exec('CREATE TABLE IF NOT EXISTS secret (id INTEGER PRIMARY KEY CHECK (id = 1), k TEXT NOT NULL)');
     meshmapper_migrate($db);
     meshmapper_migrate_sender($db);
@@ -126,8 +130,45 @@ function meshmapper_num($v, float $min, float $max): ?float {
     return is_finite($f) && $f >= $min && $f <= $max ? $f : null;
 }
 
-/** Amostra validada: [dia, y, x, rssi, snr, configuração, tipo], ou null. O dia é o do lugar (hora solar, pela longitude), não o UTC. */
-function meshmapper_sample($s, int $now): ?array {
+/** Versão do app só até o segundo número (0.4), ou vazio. */
+function meshmapper_app($version): string {
+    return is_string($version) && preg_match('/^\d{1,3}\.\d{1,3}(?=\.|$)/D', $version, $m) ? $m[0] : '';
+}
+
+/** Soma ao dia o que aconteceu com um envio: [resultado => quantos]. Versão nova demais para o teto do dia entra sem versão. */
+function meshmapper_count(PDO $db, string $app, array $what, int $now): void {
+    $day = intdiv($now, 86400);
+    $db->prepare('DELETE FROM outcome WHERE day <= ?')->execute(array($day - MESHMAPPER_OUTCOME_DAYS));
+    $rows = $db->prepare('SELECT COUNT(*) FROM outcome WHERE day = ?');
+    $rows->execute(array($day));
+    if ((int)$rows->fetchColumn() >= MESHMAPPER_OUTCOME_ROWS) $app = '';
+    $rows->closeCursor();
+    $new = $db->prepare('INSERT OR IGNORE INTO outcome (day, app, what, n) VALUES (?, ?, ?, 0)');
+    $add = $db->prepare('UPDATE outcome SET n = n + ? WHERE day = ? AND app = ? AND what = ?');
+    foreach (array_filter($what) as $k => $n) {
+        $new->execute(array($day, $app, $k));
+        $add->execute(array($n, $day, $app, $k));
+    }
+}
+
+/** Conta um envio recusado inteiro. Se não der para contar, a resposta ao app continua a mesma. */
+function meshmapper_refused(string $why, string $app = ''): void {
+    try {
+        meshmapper_count(meshmapper_db(), $app, array("refused_$why" => 1), time());
+    } catch (Throwable $e) {
+        error_log('meshmapper contagem: ' . $e->getMessage());
+    }
+}
+
+/** Contagem dos envios, do dia mais novo para o mais antigo: [[dia, versão, resultado, quantos]]. */
+function meshmapper_outcomes(PDO $db): array {
+    return array_map(static fn(array $r): array => array(gmdate('Y-m-d', $r['day'] * 86400), $r['app'], $r['what'], (int)$r['n']),
+        $db->query('SELECT day, app, what, n FROM outcome ORDER BY day DESC, app, what')->fetchAll());
+}
+
+/** Amostra validada: [dia, y, x, rssi, snr, configuração, tipo], ou null, com o motivo em $why. O dia é o do lugar (hora solar, pela longitude), não o UTC. */
+function meshmapper_sample($s, int $now, ?string &$why = null): ?array {
+    $why = 'format';
     if (!is_array($s)) return null;
     $t = meshmapper_num($s['t'] ?? null, $now - MESHMAPPER_MAX_AGE, $now + MESHMAPPER_MAX_FUTURE);
     $lat = meshmapper_num($s['lat'] ?? null, -90, 89.9999);
@@ -140,8 +181,9 @@ function meshmapper_sample($s, int $now): ?array {
     if ($preset !== '' && !in_array($preset, MESHMAPPER_PRESETS, true)) $preset = 'OTHER';
     $hops = $s['hops'] ?? null;
     $kind = $silent ? MESHMAPPER_SILENT : (!is_int($hops) || $hops < 0 ? MESHMAPPER_HEARD : ($hops === 0 ? MESHMAPPER_DIRECT : MESHMAPPER_REPEATED));
-    if ($t === null || $lat === null || $lon === null || $acc === null || $rssi === null || $snr === null) return null;
-    if (abs($lat) < 0.01 && abs($lon) < 0.01) return null; // 0,0 = GPS sem posição
+    $why = $t === null ? 'time' : ($lat === null || $lon === null || (abs($lat) < 0.01 && abs($lon) < 0.01) ? 'place' // 0,0 = GPS sem posição
+        : ($acc === null ? 'accuracy' : ($rssi === null || $snr === null ? 'signal' : null)));
+    if ($why !== null) return null;
     return array(intdiv(min((int)$t, $now) + (int)round($lon / 15) * 3600, 86400), (int)floor(($lat + 90) * MESHMAPPER_CELLS_PER_DEG),
         (int)floor(($lon + 180) * MESHMAPPER_CELLS_PER_DEG), $rssi, $snr, $preset, $kind);
 }
@@ -170,8 +212,9 @@ function meshmapper_backup(int $now): void {
 
 /** Grava o lote inteiro. Devolve accepted/duplicate/rejected, ou null, sem gravar nada, se passou de um limite do dia. */
 function meshmapper_store(PDO $db, string $install, string $version, array $samples, string $ip, int $now): ?array {
-    $app = preg_match('/^\d{1,3}\.\d{1,3}(?=\.|$)/D', $version, $m) ? $m[0] : '';
+    $app = meshmapper_app($version);
     $r = array('accepted' => 0, 'duplicate' => 0, 'rejected' => 0);
+    $count = array('uploads' => 1);
     $db->exec('BEGIN IMMEDIATE'); // pega a trava de escrita já aqui: lotes simultâneos esperam em vez de falhar
     try {
         meshmapper_backup($now);
@@ -206,8 +249,8 @@ function meshmapper_store(PDO $db, string $install, string $version, array $samp
         $new = $db->prepare('INSERT OR IGNORE INTO cover (y, x, day, app, preset, kind, n, rssi_sum, snr_sum) VALUES (?, ?, ?, ?, ?, ?, 0, 0, 0)');
         $add = $db->prepare('UPDATE cover SET n = n + 1, rssi_sum = rssi_sum + ?, snr_sum = snr_sum + ? WHERE y = ? AND x = ? AND day = ? AND app = ? AND preset = ? AND kind = ?');
         foreach ($samples as $raw) {
-            $s = meshmapper_sample($raw, $now);
-            if ($s === null) { $r['rejected']++; continue; }
+            $s = meshmapper_sample($raw, $now, $why);
+            if ($s === null) { $r['rejected']++; $count["rejected_$why"] = ($count["rejected_$why"] ?? 0) + 1; continue; }
             [$d, $y, $x, $rssi, $snr, $preset, $kind] = $s;
             $seen->execute(array($key("seen|$install|$y|$x|$d|$preset|$kind"), $d));
             if ($seen->rowCount() === 0) { $r['duplicate']++; continue; }
@@ -222,6 +265,7 @@ function meshmapper_store(PDO $db, string $install, string $version, array $samp
         }
         // repetida também vale: só é repetida porque esta mesma instalação já teve essa medição aceita
         if ($r['accepted'] + $r['duplicate'] > 0) $db->prepare('INSERT OR IGNORE INTO contributor (h) VALUES (?)')->execute(array($key("colaborador|$install")));
+        meshmapper_count($db, $app, $count + array('accepted' => $r['accepted'], 'duplicate' => $r['duplicate']), $now);
         $db->exec('COMMIT');
     } catch (Throwable $e) {
         try { $db->exec('ROLLBACK'); } catch (Throwable $ignored) {}
