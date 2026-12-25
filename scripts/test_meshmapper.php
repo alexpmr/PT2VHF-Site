@@ -248,6 +248,15 @@ try {
         $quota($what, 0);
     }
     check(send($two) === array(2, 0, 0), 'O lote recusado pelo limite entra inteiro depois');
+    // Mesh Analyzer (Android e PC) grava no mesmo banco: o rótulo da versão diz qual app enviou; cliente desconhecido conta como o Mapper
+    check(meshmapper_app('0.1.0') === '0.1' && meshmapper_app('0.1.0', 'meshmapper') === '0.1', 'Mapper sem prefixo');
+    check(meshmapper_app('0.1.0', 'mesh-android') === 'android:0.1' && meshmapper_app('0.7.8', 'mesh-pc') === 'pc:0.7', 'Prefixo do Mesh Analyzer');
+    check(meshmapper_app('0.1.0', 'outro') === '0.1' && meshmapper_app('0.1.0', array('x')) === '0.1' && meshmapper_app('x', 'mesh-pc') === '', 'Cliente ou versão inválidos');
+    $mesh = json_encode(array('schema' => 1, 'install_id' => OUTRO, 'app_version' => '0.1.0', 'client' => 'mesh-android', 'samples' => array(sample(array('lat' => 32)))));
+    [$c, , $b] = req('/meshmapper_upload.php', $mesh);
+    check($c === 200 && json_decode($b, true)['accepted'] === 1, "Envio do Mesh Analyzer Android: $c $b");
+    check((int)$db->query("SELECT COUNT(*) FROM cover WHERE app = 'android:0.1'")->fetchColumn() === 1
+        && (int)$db->query("SELECT SUM(n) FROM outcome WHERE app = 'android:0.1' AND what = 'accepted'")->fetchColumn() === 1, 'Rótulo do Mesh Analyzer no banco');
     $quota('instalacoes|7f000001', MESHMAPPER_IP_INSTALLS);
     check(req('/meshmapper_upload.php', batch(array(sample()), substr(APP, 0, -2) . 'ff'))[0] === 429, 'Instalações demais no IP');
     check(send(array(sample())) === array(0, 1, 0), 'Instalação já conhecida continua');
