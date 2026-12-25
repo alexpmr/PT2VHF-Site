@@ -55,8 +55,6 @@ if ($email === '' || strlen($email) > 254 || !filter_var($email, FILTER_VALIDATE
 // Só @gmail.com: o teste do Play precisa da conta Google do celular (pedido do Alex, 15/12, todos os apps).
 // Um app que não use o Play pode desligar com 'gmail_only' => false.
 if (($app['gmail_only'] ?? true) && !preg_match('/@(gmail|googlemail)\.com$/D', $email)) pt2vhf_testers_reply('gmail', $app);
-// Campo repetido (só o Mesh Mapper tem): pega erro de digitação. Ausente = página antiga ainda no cache do visitante.
-if (isset($_POST['email2']) && strtolower(trim((string)$_POST['email2'])) !== $email) pt2vhf_testers_reply('erro', $app);
 $call = strtoupper(trim((string)($_POST['call'] ?? '')));
 if ($call !== '' && !preg_match('~^[A-Z0-9/]{3,16}(-[0-9]{1,2})?$~D', $call)) $call = '';
 if ($call === '' && !empty($app['call_required'])) pt2vhf_testers_reply('erro', $app);
