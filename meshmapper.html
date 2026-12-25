@@ -1,0 +1,258 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>PT2VHF Mesh Mapper — mapa colaborativo de cobertura LoRa</title>
+  <meta name="description" content="App Android que registra onde o seu rádio Meshtastic recebe a rede e monta, com outros usuários, um mapa de calor da cobertura. Cadastre-se para testar.">
+  <link rel="canonical" href="https://www.pt2vhf.com/meshmapper">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="PT2VHF Mesh Mapper">
+  <meta property="og:description" content="Mapa colaborativo da cobertura de redes Meshtastic, com dados do app Android.">
+  <meta property="og:url" content="https://www.pt2vhf.com/meshmapper">
+  <meta property="og:image" content="https://www.pt2vhf.com/assets/img/og-image.svg">
+  <meta name="theme-color" content="#0b1220">
+  <link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/assets/css/style.css?v=20261219-hub2">
+  <link rel="stylesheet" href="/assets/css/aprs-language-menu.css?v=20261203-i18n14">
+  <style>
+    .mm-cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:16px}
+    .mm-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:20px}
+    .mm-card h3{margin:0 0 8px;font-size:1.08rem}.mm-card p{margin:0;color:var(--muted);line-height:1.6}
+    .testers-form{max-width:760px;gap:14px;display:flex;flex-wrap:wrap;align-items:flex-end}
+    .testers-form label{display:flex;flex-direction:column;gap:6px}.testers-form label>span{font-weight:600;font-size:1.05rem}
+    .testers-form input[type=email],.testers-form input[type=text]{font-size:1.15rem;padding:14px 16px;min-height:54px;border:2px solid var(--accent);border-radius:10px;background:var(--surface);color:var(--text);width:100%;box-sizing:border-box}
+    .testers-form input[name=call]{text-transform:uppercase}
+    .testers-form input:focus{outline:3px solid var(--accent-soft);outline-offset:1px}
+    .testers-form .btn{font-size:1.1rem;padding:14px 26px;min-height:54px}
+    .testers-status{margin-top:12px;padding:12px 16px;border-radius:10px;background:var(--accent-soft);color:var(--text);font-weight:600;max-width:760px}
+    .testers-status.err{background:#4a1d1d;color:#ffd9d9}
+    .mm-small{color:var(--muted);font-size:.9rem;max-width:760px}
+    .mm-steps{margin:20px 0 14px;padding-left:1.4rem;line-height:1.7;max-width:760px}
+    .mm-stats{display:flex;flex-wrap:wrap;gap:8px 40px;margin:0 0 16px}
+    .mm-stats div{display:flex;flex-direction:column-reverse}
+    .mm-stats dt{color:var(--muted);font-size:.92rem}.mm-stats dd{margin:0;font:700 1.6rem/1.2 "JetBrains Mono",monospace}
+    .mm-map{height:min(70vh,560px);border:1px solid var(--border);border-radius:var(--radius);background:var(--surface);position:relative;z-index:0;overflow:hidden}
+    .mm-heat{pointer-events:none}
+    .mm-note{margin:0 0 12px;padding:12px 16px;border-radius:10px;background:var(--accent-soft);max-width:760px}
+    .mm-legend{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:14px 0 4px;font-size:.92rem;color:var(--muted)}
+    .mm-legend i{width:180px;height:12px;border-radius:6px;background:linear-gradient(90deg,rgb(255,190,40),rgb(240,96,20),rgb(150,10,60))}
+  </style>
+</head>
+<body class="speed-page meshmapper-page" data-own-title>
+  <a class="skip" href="#conteudo">Pular para o conteúdo</a>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="/" aria-label="PT2VHF, início">
+        <img src="/assets/img/favicon.svg" alt="" width="32" height="32">
+        <span>PT2VHF</span>
+      </a>
+
+      <nav id="site-nav" class="site-nav" aria-label="Principal">
+        <a class="site-nav-home" href="/">Início</a>
+        <details class="site-nav-projects">
+          <summary class="site-nav-projects-label" aria-label="Projetos">Projetos <span class="site-nav-caret" aria-hidden="true">▾</span></summary>
+          <div class="site-nav-dropdown">
+            <a href="/aprs">APRS Client</a>
+            <a href="/sdr">SDR Tool</a>
+            <a href="/sat">SAT Tool</a>
+            <a href="/sonde">Sonde Finder</a>
+            <a href="/mesh">Mesh Analyzer</a>
+            <a href="/meshmapper">Mesh Mapper</a>
+            <a href="/repetidoras">Repetidoras</a>
+            <a href="/prop">Prop Tool</a>
+            <a href="/cw">CW Decoder</a>
+            <a href="/qsl">QSL Manager</a>
+            <a href="/prog">Prog Tool</a>
+          </div>
+        </details>
+        <a class="site-nav-about" href="/sobre">Sobre</a>
+        <a class="site-nav-contact" href="/contato">Contato</a>
+        <a class="site-nav-support" href="/support">Apoie o projeto</a>
+      </nav>
+      <div class="header-controls">
+        <div id="languageQuickSwitch" class="language-quick-switch" aria-label="Idioma / Language">
+          <button id="languageQuickCurrent" type="button" class="language-quick-current" aria-haspopup="menu" aria-controls="languageQuickMenu" aria-expanded="false" title="Trocar idioma">
+            <img id="languageQuickCurrentFlag" class="language-quick-img" src="/assets/img/flags/br.svg" alt="Brasil" width="18" height="12">
+            <span id="languageQuickCurrentLabel">Português (Brasil)</span>
+            <span class="language-quick-caret" aria-hidden="true">▾</span>
+          </button>
+          <div id="languageQuickMenu" class="language-quick-menu" role="menu" aria-label="Idioma / Language" hidden>
+            <button type="button" class="language-quick-option" data-language="pt" role="menuitemradio" aria-checked="true">
+              <img class="language-quick-img" src="/assets/img/flags/br.svg" alt="Brasil" width="18" height="12">
+              <span>Português (Brasil)</span>
+            </button>
+            <button type="button" class="language-quick-option" data-language="en" role="menuitemradio" aria-checked="false">
+              <img class="language-quick-img" src="/assets/img/flags/gb.svg" alt="Reino Unido" width="18" height="12">
+              <span>English</span>
+            </button>
+            <button type="button" class="language-quick-option" data-language="es" role="menuitemradio" aria-checked="false">
+              <img class="language-quick-img" src="/assets/img/flags/es.svg" alt="Espanha" width="18" height="12">
+              <span>Español</span>
+            </button>
+            <button type="button" class="language-quick-option" data-language="fr" role="menuitemradio" aria-checked="false">
+              <img class="language-quick-img" src="/assets/img/flags/fr.svg" alt="França" width="18" height="12">
+              <span>Français</span>
+            </button>
+            <button type="button" class="language-quick-option" data-language="de" role="menuitemradio" aria-checked="false">
+              <img class="language-quick-img" src="/assets/img/flags/de.svg" alt="Alemanha" width="18" height="12">
+              <span>Deutsch</span>
+            </button>
+            <button type="button" class="language-quick-option" data-language="it" role="menuitemradio" aria-checked="false">
+              <img class="language-quick-img" src="/assets/img/flags/it.svg" alt="Itália" width="18" height="12">
+              <span>Italiano</span>
+            </button>
+            <button type="button" class="language-quick-option" data-language="zh" role="menuitemradio" aria-checked="false">
+              <img class="language-quick-img" src="/assets/img/flags/cn.svg" alt="China" width="18" height="12">
+              <span>简体中文</span>
+            </button>
+            <button type="button" class="language-quick-option" data-language="pl" role="menuitemradio" aria-checked="false">
+              <img class="language-quick-img" src="/assets/img/flags/pl.svg" alt="Polônia" width="18" height="12">
+              <span>Polski</span>
+            </button>
+            <button type="button" class="language-quick-option" data-language="ms" role="menuitemradio" aria-checked="false">
+              <img class="language-quick-img" src="/assets/img/flags/my.svg" alt="Malásia" width="18" height="12">
+              <span>Bahasa Melayu</span>
+            </button>
+            <button type="button" class="language-quick-option" data-language="hu" role="menuitemradio" aria-checked="false">
+              <img class="language-quick-img" src="/assets/img/flags/hu.svg" alt="Hungria" width="18" height="12">
+              <span>Magyar</span>
+            </button>
+            <button type="button" class="language-quick-option" data-language="tr" role="menuitemradio" aria-checked="false">
+              <img class="language-quick-img" src="/assets/img/flags/tr.svg" alt="Turquia" width="18" height="12">
+              <span>Türkçe</span>
+            </button>
+            <button type="button" class="language-quick-option" data-language="cs" role="menuitemradio" aria-checked="false">
+              <img class="language-quick-img" src="/assets/img/flags/cz.svg" alt="Tchéquia" width="18" height="12">
+              <span>Čeština</span>
+            </button>
+            <button type="button" class="language-quick-option" data-language="id" role="menuitemradio" aria-checked="false">
+              <img class="language-quick-img" src="/assets/img/flags/id.svg" alt="Indonésia" width="18" height="12">
+              <span>Bahasa Indonesia</span>
+            </button>
+            <button type="button" class="language-quick-option" data-language="th" role="menuitemradio" aria-checked="false">
+              <img class="language-quick-img" src="/assets/img/flags/th.svg" alt="Tailândia" width="18" height="12">
+              <span>ไทย</span>
+            </button>
+          </div>
+        </div>
+      <button class="nav-toggle" aria-expanded="false" aria-controls="site-nav" aria-label="Abrir menu">
+        <span></span><span></span><span></span>
+      </button>
+      </div>
+    </div>
+  </header>
+  <main id="conteudo">
+    <section class="hero program-hero" id="topo">
+      <div class="hero-wave" aria-hidden="true"></div>
+      <div class="container hero-inner">
+        <nav class="breadcrumb" aria-label="Você está aqui">
+          <a href="/" data-mm-i18n="home">Início</a><span aria-hidden="true">/</span><span aria-current="page">Mesh Mapper</span>
+        </nav>
+        <p class="eyebrow mono">ANDROID · MESHTASTIC · LORA</p>
+        <h1>PT2VHF Mesh Mapper</h1>
+        <p class="lead" data-mm-i18n="lead">Descubra onde a rede Meshtastic chega de verdade. O app fica conectado ao seu rádio, anota os lugares em que ele recebeu a rede e monta, com os outros usuários, um mapa de cobertura.</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary btn-lg" href="#testadores" data-mm-i18n="cta">Quero testar</a>
+          <a class="btn btn-ghost btn-lg" href="#cobertura" data-mm-i18n="seeMap">Ver o mapa</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Antes de publicar: incluir aqui, com prints reais, a seção "Telas do aplicativo" (como em /sonde). -->
+    <section class="section" id="recursos" aria-labelledby="features-title">
+      <div class="container">
+        <div class="section-head"><h2 id="features-title" data-mm-i18n="features">Recursos</h2></div>
+        <div class="mm-cards">
+          <article class="mm-card"><h3 data-mm-i18n="f1t">Só escuta</h3><p data-mm-i18n="f1">O app registra os pacotes que o seu rádio já recebe. Ele não transmite nada para medir a cobertura e não ocupa o canal.</p></article>
+          <article class="mm-card"><h3 data-mm-i18n="f2t">Sinal e lugar</h3><p data-mm-i18n="f2">Cada recepção por LoRa é guardada com a posição de GPS do celular e a qualidade do sinal, em RSSI e SNR.</p></article>
+          <article class="mm-card"><h3 data-mm-i18n="f3t">Mapa no celular</h3><p data-mm-i18n="f3">Os lugares por onde você passou ganham a cor do sinal: verde para forte, amarelo para médio e vermelho para fraco.</p></article>
+          <article class="mm-card"><h3 data-mm-i18n="f4t">Junto com o app oficial</h3><p data-mm-i18n="f4">Os dois apps podem usar o mesmo rádio. Para isso, o app liga o log de depuração do rádio, que reinicia uma vez.</p></article>
+          <article class="mm-card"><h3 data-mm-i18n="f5t">Conecta sozinho</h3><p data-mm-i18n="f5">O app lembra os seus rádios. Ao abrir, procura o último usado e, se ele não estiver por perto, tenta os outros.</p></article>
+          <article class="mm-card"><h3 data-mm-i18n="f6t">Com a tela apagada</h3><p data-mm-i18n="f6">O mapeamento continua com o celular no bolso, com uma notificação visível, até você parar ou sair do app.</p></article>
+          <article class="mm-card"><h3 data-mm-i18n="f7t">Mapa de todos</h3><p data-mm-i18n="f7">Se você autorizar, as medições vão para o mapa desta página e se somam às dos outros usuários. Dá para desligar o envio quando quiser.</p></article>
+          <article class="mm-card"><h3 data-mm-i18n="f8t">Funciona sem internet</h3><p data-mm-i18n="f8">As medições feitas sem internet no celular ficam guardadas e são enviadas quando a conexão volta, em até 30 dias.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-alt" id="testadores" aria-labelledby="testers-title">
+      <div class="container">
+        <div class="section-head">
+          <h2 id="testers-title" data-mm-i18n="testTitle">Seja testador</h2>
+          <p data-mm-i18n="testIntro">O app será distribuído pelo <strong>Google Play</strong>, que exige um teste fechado antes de liberar para todos. Deixe o e-mail da conta Google que está no seu celular e eu incluo você na lista.</p>
+        </div>
+        <form class="testers-form" action="/testers.php" method="post" aria-labelledby="testers-title">
+          <input type="hidden" name="product" value="meshmapper">
+          <input type="hidden" name="lang" value="pt">
+          <label style="flex:2 1 280px"><span data-mm-i18n="email">E-mail da conta Google</span>
+            <input type="email" name="email" pattern="[^@\s]+@([gG][mM][aA][iI][lL]|[gG][oO][oO][gG][lL][eE][mM][aA][iI][lL])\.[cC][oO][mM]" required maxlength="254" autocomplete="email" placeholder="seuemail@gmail.com">
+          </label>
+          <label style="flex:1 1 150px"><span data-mm-i18n="call">Indicativo (opcional)</span>
+            <input type="text" name="call" maxlength="16" autocapitalize="characters" autocomplete="off" placeholder="PY2XYZ">
+          </label>
+          <label style="position:absolute;left:-9999px" aria-hidden="true">Não preencha<input type="text" name="website" tabindex="-1" autocomplete="off"></label>
+          <button class="btn btn-primary" type="submit" data-mm-i18n="cta">Quero testar</button>
+        </form>
+        <p id="testers-status" role="status" class="testers-status" hidden></p>
+        <ol class="mm-steps">
+          <li data-mm-i18n="s1">Você recebe um e-mail confirmando o cadastro.</li>
+          <li data-mm-i18n="s2">Quando o teste abrir, eu incluo você na lista e envio o link para instalar.</li>
+          <li data-mm-i18n="s3">Para usar, é preciso um rádio Meshtastic e um celular com Android 8 ou mais novo.</li>
+        </ol>
+        <p class="mm-small" data-mm-i18n="privacy">Seu e-mail é usado só para a lista de testadores e para enviar as instruções. Veja a <a href="/privacidade-meshmapper">política de privacidade</a>.</p>
+      </div>
+    </section>
+
+    <section class="section" id="cobertura" aria-labelledby="map-title">
+      <div class="container">
+        <div class="section-head">
+          <h2 id="map-title" data-mm-i18n="mapTitle">Mapa de cobertura</h2>
+          <p data-mm-i18n="mapIntro">Onde os usuários do app receberam a rede Meshtastic. Toque numa mancha para ver o sinal.</p>
+        </div>
+        <dl class="mm-stats">
+          <div><dt data-mm-i18n="cells">áreas com cobertura</dt><dd id="mm-cells">—</dd></div>
+          <div><dt data-mm-i18n="samples">recepções registradas</dt><dd id="mm-samples">—</dd></div>
+          <div><dt data-mm-i18n="last">última recepção</dt><dd id="mm-last">—</dd></div>
+        </dl>
+        <p class="mm-note" id="mm-note" role="status" hidden></p>
+        <div class="mm-map" id="mm-map" role="region" aria-label="Mapa de calor da cobertura Meshtastic"></div>
+        <div class="mm-legend"><span data-mm-i18n="weak">Sinal fraco</span><i aria-hidden="true"></i><span data-mm-i18n="strong">Sinal forte</span><span data-mm-i18n="scale">(SNR médio, de −20 a +10 dB)</span></div>
+        <p class="mm-small" data-mm-i18n="blank">Área sem cor quer dizer que ninguém mediu ali, e não que falta cobertura.</p>
+        <p class="mm-small" data-mm-i18n="mapPrivacy">O mapa guarda só totais por área de cerca de 110 metros. O site não guarda o seu trajeto, a posição exata, o seu nó nem o conteúdo das mensagens, e mostra os dados sem dizer quem enviou.</p>
+        <p class="mm-small" data-mm-i18n="tm">Meshtastic® é marca registrada da Meshtastic LLC. Este app não é afiliado nem endossado pelo projeto Meshtastic.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>© <span id="year">2026</span> PT2VHF. Todos os direitos reservados.</p>
+      <p class="mono">73 de PT2VHF</p>
+    </div>
+  </footer>
+  <script src="/assets/js/locales/pt.js?v=20261224-aprs2011"></script>
+  <script src="/assets/js/locales/en.js?v=20261224-aprs2011"></script>
+  <script src="/assets/js/locales/es.js?v=20261224-aprs2011"></script>
+  <script src="/assets/js/locales/fr.js?v=20261224-aprs2011"></script>
+  <script src="/assets/js/locales/de.js?v=20261224-aprs2011"></script>
+  <script src="/assets/js/locales/it.js?v=20261224-aprs2011"></script>
+  <script src="/assets/js/locales/zh.js?v=20261224-aprs2011"></script>
+  <script src="/assets/js/locales/pl.js?v=20261224-aprs2011"></script>
+  <script src="/assets/js/locales/ms.js?v=20261224-aprs2011"></script>
+  <script src="/assets/js/locales/hu.js?v=20261224-aprs2011"></script>
+  <script src="/assets/js/locales/tr.js?v=20261224-aprs2011"></script>
+  <script src="/assets/js/locales/cs.js?v=20261224-aprs2011"></script>
+  <script src="/assets/js/locales/id.js?v=20261224-aprs2011"></script>
+  <script src="/assets/js/locales/th.js?v=20261224-aprs2011"></script>
+  <script src="/assets/js/products.js?v=20261225-android18"></script>
+  <script src="/assets/js/contact-data.js?v=20261207-nowa"></script>
+  <script src="/assets/js/main.js?v=20261219-hub2"></script>
+  <script src="/assets/js/meshmapper-i18n.js?v=20261225c"></script>
+  <script src="/assets/js/meshmapper.js?v=20261225c"></script>
+  <script src="/assets/js/visit.js?v=20261123-stats" defer></script>
+</body>
+</html>
