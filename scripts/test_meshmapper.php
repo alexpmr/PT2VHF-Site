@@ -71,6 +71,22 @@ try {
     check(req('/meshmapper_upload.php', str_repeat(' ', 65537))[0] === 413, 'Corpo grande');
     check(req('/meshmapper_upload.php')[0] === 405, 'GET no envio');
 
+    // contagem dos envios: por versão e motivo, sem lugar nem instalação
+    $counts = static function (): array {
+        $o = array();
+        foreach (json_decode(req('/meshmapper_data.php?outcomes=1')[2], true)['outcomes'] as [$day, $app, $what, $k]) {
+            check($day === gmdate('Y-m-d'), "Dia da contagem: $day");
+            $o["$app $what"] = $k;
+        }
+        return $o;
+    };
+    check(req('/meshmapper_upload.php', batch(array(sample())), 'text/plain')[0] === 415, 'Tipo');
+    $got = $counts();
+    $want = array(' refused_format' => 2, ' refused_size' => 1, ' refused_type' => 1, '0.1 refused_format' => 4, '0.1 uploads' => 5, '0.1 accepted' => 4, '0.1 duplicate' => 2,
+        '0.1 rejected_time' => 2, '0.1 rejected_accuracy' => 1, '0.1 rejected_place' => 3, '0.1 rejected_signal' => 2, '0.1 rejected_format' => 1);
+    ksort($got); ksort($want);
+    check($got === $want, 'Contagem dos envios: ' . json_encode($got));
+
     // leitura: médias, limites da área e agrupamento por zoom
     $cells = json_decode(req('/meshmapper_data.php?z=15&bbox=-48,-16,-47.7,-15.5')[2], true)['cells'];
     check(count($cells) === 2, 'Duas células no zoom 15');
@@ -196,6 +212,11 @@ try {
     require_once "$public/meshmapper_lib.php";
     $db = meshmapper_db();
     $now = time();
+    // a contagem não cresce com versões inventadas e apaga o que passou de 90 dias
+    $db->exec('INSERT INTO outcome VALUES (' . (intdiv($now, 86400) - MESHMAPPER_OUTCOME_DAYS) . ", '', 'uploads', 1)");
+    $rows = static fn(): int => (int)$db->query('SELECT COUNT(*) FROM outcome')->fetchColumn();
+    for ($i = 0; $i < MESHMAPPER_OUTCOME_ROWS + 20; $i++) meshmapper_count($db, "9.$i", array('uploads' => 1), $now);
+    check($rows() <= MESHMAPPER_OUTCOME_ROWS + 1 && (int)$db->query('SELECT MIN(day) FROM outcome')->fetchColumn() === intdiv($now, 86400), 'Teto e prazo da contagem');
     $quota = static function (string $what, int $n) use ($db, $now): void {
         $day = intdiv($now, 86400);
         $db->prepare('INSERT OR REPLACE INTO quota (h, day, n) VALUES (?, ?, ?)')
@@ -204,9 +225,11 @@ try {
     $cells = static fn(): int => (int)$db->query('SELECT COUNT(*) FROM cover')->fetchColumn();
     $two = array(sample(array('lat' => 30)), sample(array('lat' => 31)));
     $before = $cells();
+    $limited = 0;
     foreach (array('aceitas|' . APP => MESHMAPPER_INSTALL_PER_DAY, 'aceitas' => MESHMAPPER_TOTAL_PER_DAY) as $what => $max) {
         $quota($what, $max - 1);
         check(req('/meshmapper_upload.php', batch($two))[0] === 429 && $cells() === $before, "Limite $what");
+        check((int)$db->query("SELECT SUM(n) FROM outcome WHERE what = 'refused_limit'")->fetchColumn() === ++$limited, "Contagem do limite $what");
         $quota($what, 0);
     }
     check(send($two) === array(2, 0, 0), 'O lote recusado pelo limite entra inteiro depois');
