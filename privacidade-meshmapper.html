@@ -130,7 +130,7 @@
         <p><em>Última atualização: 25/12/2026 · <a href="#en">English below</a></em></p>
         <p>O PT2VHF Mesh Mapper registra onde o seu rádio Meshtastic recebeu a rede. É desenvolvido por Alex Rodrigues (PT2VHF). O app não tem anúncios, não usa SDKs de análise ou rastreamento, não pede conta e não vende dados.</p>
         <h2>O que fica só no celular</h2>
-        <p>Cada medição tem o local, a hora, a precisão do GPS e a força do sinal (RSSI e SNR). As medições, os rádios já usados e as configurações ficam no celular e não entram no backup em nuvem do Android. Desinstalar o app apaga tudo.</p>
+        <p>Cada medição tem o local, a hora, a precisão do GPS e a força do sinal (RSSI e SNR). As medições, os rádios já usados e as configurações ficam no celular e não entram no backup em nuvem do Android. A partir da versão 0.8.0, para calcular em “Minhas estatísticas” quanto do trajeto teve sinal, o app guarda também os quadrados de cerca de 550 metros por onde você passou com o rádio escutando. Eles nunca são enviados. Desinstalar o app apaga tudo.</p>
         <h2>O que o app envia, depois que você aceita</h2>
         <p>Antes do primeiro envio ao mapa público, o app avisa que coleta a sua localização, inclusive com o app fora da tela durante o mapeamento, e só envia depois que você aceita. Dá para desligar o envio no app quando quiser. Ao desligar, o que ainda não foi enviado sai da fila. Com o envio ligado, o app manda para pt2vhf.com, por conexão segura (HTTPS):</p>
         <ul>
@@ -148,7 +148,7 @@
         <h2>Aviso de versão nova</h2>
         <p>A partir da versão 0.5.0, ao abrir, o app pergunta a pt2vhf.com qual é a versão mais nova, mesmo antes de você aceitar o envio. O pedido não leva localização, medições nem o código da instalação. Como em qualquer acesso, o servidor de hospedagem pode registrar o endereço IP.</p>
         <h2>Cobertura de todos no app</h2>
-        <p>A partir da versão 0.8.0, o app também mostra no mapa a cobertura registrada por outros colaboradores. Com o app na tela, e só depois que você aceita o aviso, ele pede a pt2vhf.com, cerca de uma vez por minuto, os totais e as áreas do mapa público da região que está na tela, mesmo com o envio desligado. A região vai arredondada para blocos de cerca de 5 km ou mais. O pedido não leva medições, a sua posição exata nem o código da instalação. O servidor de hospedagem pode registrar o endereço IP e a região pedida nos registros de acesso.</p>
+        <p>A partir da versão 0.8.0, o app também mostra no mapa a cobertura registrada por outros colaboradores. Com o app na tela, e só depois que você aceita o aviso, ele pede a pt2vhf.com, cerca de uma vez por minuto e quando você move o mapa ou muda o zoom, os totais e as áreas do mapa público da região que está na tela, mesmo com o envio desligado. A região vai arredondada para blocos de cerca de 5 km ou mais. O pedido não leva medições, a sua posição exata nem o código da instalação. O servidor de hospedagem pode registrar o endereço IP e a região pedida nos registros de acesso.</p>
         <h2>Mapas de fundo</h2>
         <p>O app baixa o mapa do OpenFreeMap, e a página do site usa o OpenStreetMap. Esses serviços recebem o endereço IP e a área vista, e têm regras próprias.</p>
         <h2>Uso junto com o app oficial do Meshtastic</h2>
@@ -172,7 +172,7 @@
         <p><em>Last updated: December 25, 2026</em></p>
         <p>PT2VHF Mesh Mapper records where your Meshtastic radio heard the network. It is developed by Alex Rodrigues (PT2VHF). The app has no ads, uses no analytics or tracking SDKs, needs no account and does not sell data.</p>
         <h3>What stays only on the phone</h3>
-        <p>Each reading holds the place, the time, the GPS accuracy and the signal strength (RSSI and SNR). The readings, the radios already used and the settings stay on the phone and are left out of Android cloud backups. Uninstalling the app deletes everything.</p>
+        <p>Each reading holds the place, the time, the GPS accuracy and the signal strength (RSSI and SNR). The readings, the radios already used and the settings stay on the phone and are left out of Android cloud backups. From version 0.8.0 on, to work out in “My statistics” how much of your route had signal, the app also keeps the squares of about 550 meters you passed through while the radio was listening. They are never sent. Uninstalling the app deletes everything.</p>
         <h3>What the app sends, once you accept</h3>
         <p>Before the first upload to the public map, the app tells you that it collects your location, including while the app is off screen during mapping, and it sends only after you accept. You can turn sending off in the app at any time. Turning it off also removes what has not been sent yet from the queue. With sending on, the app sends to pt2vhf.com, over a secure connection (HTTPS):</p>
         <ul>
@@ -190,7 +190,7 @@
         <h3>New version notice</h3>
         <p>From version 0.5.0 on, when opened, the app asks pt2vhf.com for the latest version, even before you accept sending. The request carries no location, readings or install code. As with any access, the hosting server may record the IP address.</p>
         <h3>Everyone’s coverage in the app</h3>
-        <p>From version 0.8.0 on, the app also shows on its map the coverage recorded by other contributors. While the app is on screen, and only after you accept the notice, it asks pt2vhf.com, about once a minute, for the totals and the public map areas of the region on screen, even with sending turned off. The region is rounded to blocks of about 5 km or more. The request carries no readings, exact position or install code. The hosting server may record the IP address and the requested region in its access logs.</p>
+        <p>From version 0.8.0 on, the app also shows on its map the coverage recorded by other contributors. While the app is on screen, and only after you accept the notice, it asks pt2vhf.com, about once a minute and when you move the map or change the zoom, for the totals and the public map areas of the region on screen, even with sending turned off. The region is rounded to blocks of about 5 km or more. The request carries no readings, exact position or install code. The hosting server may record the IP address and the requested region in its access logs.</p>
         <h3>Background maps</h3>
         <p>The app downloads its map from OpenFreeMap, and the website page uses OpenStreetMap. These services receive the IP address and the area viewed, and have their own rules.</p>
         <h3>Use alongside the official Meshtastic app</h3>
