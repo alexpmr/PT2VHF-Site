@@ -397,8 +397,8 @@
     },
     "sat": {
       "name": "PT2VHF Sat Tool",
-      "version": "1.10.2",
-      "developmentVersion": "1.10.2",
+      "version": "1.10.3",
+      "developmentVersion": "1.10.3",
       "page": "https://www.pt2vhf.com/sat",
       "files": [
         {
@@ -408,10 +408,10 @@
           "platform": "windows-x64",
           "architecture": "x64",
           "label": "Windows — Instalador",
-          "name": "PT2VHF-Sat-Tool-v1.10.2-Win11-x64-Setup.exe",
-          "url": "https://www.pt2vhf.com/downloads/sat-tool/PT2VHF-Sat-Tool-v1.10.2-Win11-x64-Setup.exe",
-          "size": 169690863,
-          "sha256": "065dba17c060315c686f721eab07fe44d20e732815ba63337689644e1cf6b5d2",
+          "name": "PT2VHF-Sat-Tool-v1.10.3-Win11-x64-Setup.exe",
+          "url": "https://www.pt2vhf.com/downloads/sat-tool/PT2VHF-Sat-Tool-v1.10.3-Win11-x64-Setup.exe",
+          "size": 169712609,
+          "sha256": "c701b5efd3af8b194f8e9e1b20e4e681c1dc9340949c925d491bde366cbaeae2",
           "detail": "Windows 10 1809+ / 11 64 bits (recomendado)"
         },
         {
@@ -421,10 +421,10 @@
           "platform": "windows-x64",
           "architecture": "x64",
           "label": "Windows — Portátil",
-          "name": "PT2VHF-Sat-Tool-v1.10.2-Win11-x64-Portable.exe",
-          "url": "https://www.pt2vhf.com/downloads/sat-tool/PT2VHF-Sat-Tool-v1.10.2-Win11-x64-Portable.exe",
-          "size": 249056924,
-          "sha256": "f1b24bf53f61d8a974014eeb8a77ad27b7c0b9c9a7dcbd44822006eab4b20f4c",
+          "name": "PT2VHF-Sat-Tool-v1.10.3-Win11-x64-Portable.exe",
+          "url": "https://www.pt2vhf.com/downloads/sat-tool/PT2VHF-Sat-Tool-v1.10.3-Win11-x64-Portable.exe",
+          "size": 249070716,
+          "sha256": "da73655c1a08196e3c8a2a0df01e1b5fd385bad138336ed8cf886c479a06d81d",
           "detail": "Windows 10 1809+ / 11 64 bits, EXE único sem instalar"
         },
         {
@@ -434,10 +434,10 @@
           "platform": "linux-x64",
           "architecture": "x64",
           "label": "Linux — .tar.gz",
-          "name": "PT2VHF-Sat-Tool-v1.10.2-Linux-x64.tar.gz",
-          "url": "https://www.pt2vhf.com/downloads/sat-tool/PT2VHF-Sat-Tool-v1.10.2-Linux-x64.tar.gz",
-          "size": 268448110,
-          "sha256": "539d11f70b0141d4f775b8a2ab85cdfb7dcc4aa28b85a7dbc9dedeb401470ca4",
+          "name": "PT2VHF-Sat-Tool-v1.10.3-Linux-x64.tar.gz",
+          "url": "https://www.pt2vhf.com/downloads/sat-tool/PT2VHF-Sat-Tool-v1.10.3-Linux-x64.tar.gz",
+          "size": 268455242,
+          "sha256": "9a0bd679621ebe04611dc41f24315e642edd9510f73908c5576bb3c2a91d0dd6",
           "detail": "Linux x64 (glibc 2.35+, ex.: Ubuntu 22.04+); extraia e execute o arquivo PT2VHF-Sat-Tool-v<versão> da pasta"
         },
         {
@@ -447,10 +447,10 @@
           "platform": "linux-x64",
           "architecture": "x64",
           "label": "Linux — .deb (Ubuntu/Mint)",
-          "name": "PT2VHF-Sat-Tool-v1.10.2-Linux-x64.deb",
-          "url": "https://www.pt2vhf.com/downloads/sat-tool/PT2VHF-Sat-Tool-v1.10.2-Linux-x64.deb",
-          "size": 191717788,
-          "sha256": "47f3b91609225190c0194bf2b238f37c2ec4d8d8d71abe95908a87793e830430",
+          "name": "PT2VHF-Sat-Tool-v1.10.3-Linux-x64.deb",
+          "url": "https://www.pt2vhf.com/downloads/sat-tool/PT2VHF-Sat-Tool-v1.10.3-Linux-x64.deb",
+          "size": 191730912,
+          "sha256": "19e8acbdbb85ca28f8fcdd9037b355b88948d307e37dab949a87eb505a16a70c",
           "detail": "Ubuntu 22.04+ / Linux Mint 21+ 64 bits; instale com: sudo apt install ./PT2VHF-Sat-Tool-v<versão>-Linux-x64.deb"
         },
         {
@@ -460,25 +460,25 @@
           "platform": "macos-arm64",
           "architecture": "Apple Silicon",
           "label": "macOS — .dmg",
-          "name": "PT2VHF-Sat-Tool-v1.10.2-macOS-arm64.dmg",
-          "url": "https://www.pt2vhf.com/downloads/sat-tool/PT2VHF-Sat-Tool-v1.10.2-macOS-arm64.dmg",
-          "size": 256825053,
-          "sha256": "d6f8fe8ca7c65aa29571fd43c90e667cdb131df14ab3e5a4c47db9686b445d49",
+          "name": "PT2VHF-Sat-Tool-v1.10.3-macOS-arm64.dmg",
+          "url": "https://www.pt2vhf.com/downloads/sat-tool/PT2VHF-Sat-Tool-v1.10.3-macOS-arm64.dmg",
+          "size": 257938923,
+          "sha256": "50e428e6865a257c1d519a7817af33c3eed10689a2214d1c4abf056d8132a21c",
           "detail": "macOS 14+ Apple Silicon (M1 ou superior); arraste para Aplicativos"
         },
         {
           "category": "checksums",
           "label": "Somas de verificação",
-          "name": "PT2VHF-Sat-Tool-v1.10.2-SHA256.txt",
-          "url": "https://www.pt2vhf.com/downloads/sat-tool/PT2VHF-Sat-Tool-v1.10.2-SHA256.txt",
+          "name": "PT2VHF-Sat-Tool-v1.10.3-SHA256.txt",
+          "url": "https://www.pt2vhf.com/downloads/sat-tool/PT2VHF-Sat-Tool-v1.10.3-SHA256.txt",
           "size": 540,
-          "sha256": "a6c5ffba7ddd71c86ae4ceaa4ef096b1be9bd5eaf365eb6f73527aed4e7d612b",
+          "sha256": "890c5f3f9b9dfe8eebd589c71933afec419fd91008fe6d64eec5002c27cdfc8a",
           "detail": "SHA-256 dos arquivos da versão"
         }
       ],
       "releaseStatus": "Pacotes oficiais para Windows 10/11 x64, Linux x64 e macOS Apple Silicon. Confira o SHA-256 antes da instalação.",
       "date": "2026-12-25",
-      "notes": "v1.10.2: corrige a atualização automática que falhava com \"código 1\" quando havia mais de uma cópia do programa aberta (versões até a 1.9.8): o instalador agora fecha as cópias que sobram e só um atualizador roda por vez. Tela Apoie o projeto igual à do APRS Client: QR Code do Pix em cima e Buy Me a Coffee embaixo. Inclui o satélite manual da v1.10.1. Windows 10/11 x64, Linux x64 (.tar.gz e .deb) e macOS ARM64.",
+      "notes": "v1.10.3: marca e filtro \"Em uso (30 d)\" com os satélites de radioamador confirmados em uso nos últimos 30 dias (relatos Heard ou Crew Active à AMSAT, lidos pelo www.pt2vhf.com), na lista da Operação e na aba Satélites. Data em que a versão foi gerada, entre parênteses e em fonte menor, ao lado do número da versão. Inclui as correções da v1.10.2 (atualização automática com várias cópias abertas e tela Apoie o projeto). Windows 10/11 x64, Linux x64 (.tar.gz e .deb) e macOS ARM64.",
       "updateEndpoint": "https://www.pt2vhf.com/update.php?product=sat"
     },
     "sdr": {
@@ -687,6 +687,19 @@
         }
       ],
       "updateEndpoint": "https://www.pt2vhf.com/update.php?product=cw"
+    },
+    "meshmapper": {
+      "name": "PT2VHF Mesh Mapper",
+      "version": null,
+      "page": "https://www.pt2vhf.com/meshmapper",
+      "notes": "Distribuído pelo Google Play. O app compara play.code com o próprio versionCode; mudar só quando a versão nova já puder ser instalada pelo Play.",
+      "files": [],
+      "updateEndpoint": "https://www.pt2vhf.com/update.php?product=meshmapper",
+      "play": {
+        "version": "0.3.0",
+        "code": 3,
+        "url": "https://play.google.com/store/apps/details?id=com.pt2vhf.meshmapper"
+      }
     },
     "repetidoras": {
       "name": "PT2VHF Repetidoras",

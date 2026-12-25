@@ -466,7 +466,8 @@
       if (!entry || !/^\d+\.\d+(?:\.\d+)?$/.test(String(entry.version || ""))) return "";
       var changes=Array.isArray(entry.changes) ? entry.changes : [];
       return '<article class="mesh-history-entry">' +
-        '<h4><span class="mesh-history-version">v' + esc(entry.version) + '</span>' +
+        '<h4><span class="mesh-history-version">v' + esc(entry.version) +
+        (entry.date ? ' <small class="mesh-history-date">(' + esc(formatDate(entry.date)) + ')</small>' : '') + '</span>' +
         '<span>' + esc(entry.title || "") + '</span></h4>' +
         '<ul>' + changes.slice(0,4).map(function (x) { return '<li>' + esc(x) + '</li>'; }).join("") +
         '</ul></article>';
