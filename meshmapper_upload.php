@@ -3,6 +3,8 @@
  * PT2VHF Mesh Mapper — recebe a cobertura do app Android. POST com JSON:
  * {"schema":1,"install_id":"<UUID v4 aleatório>","app_version":"0.1.0",
  *  "samples":[{"t":<época em s, UTC>,"lat":-15.79,"lon":-47.88,"acc":<m>,"rssi":-97,"snr":5.25}]}  (1 a 200 amostras)
+ * Opcionais em cada amostra: "preset" (configuração do rádio, como LONG_FAST) e "hops" (0 = ouvido direto de quem
+ * transmitiu; 1 ou mais = repetido por RF). Sem sinal ouvido no lugar: "silent":true, sem rssi nem snr.
  * 200 {"ok":true,"accepted":n,"duplicate":n,"rejected":n}: o app tira o lote da fila.
  * 400 e 413: lote malformado, o app descarta. 429 e 5xx: o app guarda e tenta de novo; reenviar não conta duas vezes.
  * Limites por dia e o que fazer em caso de abuso: meshmapper_lib.php.
@@ -33,7 +35,7 @@ if (!is_array($in) || ($in['schema'] ?? null) !== 1
     meshmapper_json(400, array('ok' => false, 'error' => 'format'));
 }
 try {
-    $r = meshmapper_store(meshmapper_db(), $install, $samples, (string)($_SERVER['REMOTE_ADDR'] ?? ''), time());
+    $r = meshmapper_store(meshmapper_db(), $install, is_string($in['app_version'] ?? null) ? $in['app_version'] : '', $samples, (string)($_SERVER['REMOTE_ADDR'] ?? ''), time());
 } catch (Throwable $e) {
     error_log('meshmapper upload: ' . $e->getMessage());
     header('Retry-After: 300');
