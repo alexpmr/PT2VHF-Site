@@ -25,11 +25,6 @@
       var v = em.value.trim().toLowerCase();
       em.setCustomValidity(v.indexOf('@') > 0 && !/@(gmail|googlemail)\.com$/.test(v) ? T('gmail') : '');
     });
-    var em2 = document.querySelector('.testers-form input[name=email2]');
-    function confere() { em2.setCustomValidity(em2.value && em2.value.trim().toLowerCase() !== em.value.trim().toLowerCase() ? T('mismatch') : ''); }
-    em.addEventListener('input', confere);
-    em2.addEventListener('input', confere);
-    document.addEventListener('meshmapper-lang', confere);
   })();
 
   // ---- telas do app: visualizador com o mesmo visual das outras páginas (classes pt2vhf-gallery-*). Sem ele, o link abre a imagem.
