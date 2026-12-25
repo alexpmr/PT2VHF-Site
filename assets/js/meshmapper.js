@@ -231,7 +231,6 @@
     if (!total) return;
     $('mm-cells').textContent = num(total.cells);
     $('mm-people').textContent = num(total.contributors);
-    $('mm-people').parentNode.hidden = !total.contributors;
     $('mm-samples').textContent = num(total.samples);
     $('mm-last').textContent = total.last ? dia(total.last) : '—';
   }
