@@ -1,0 +1,56 @@
+name: Indicativos novos da Anatel (Repetidoras)
+# Todo dia às 04:00 de Brasília baixa os dados abertos da Anatel e acrescenta os indicativos novos à lista que libera
+# o cadastro no app (repetidoras-api/indicativos.php, no servidor por SSH). Aqui só aparecem as contagens.
+on:
+  schedule:
+    - cron: '0 7 * * *'
+  workflow_dispatch:
+concurrency:
+  group: indicativos-anatel
+  cancel-in-progress: false
+env:
+  SSH_HOST: 46.202.145.243
+  SSH_PORT: '65002'
+  SSH_USER: u425340634
+  HOST_FP: SHA256:lA3jT54ZUqvR6HXriT8o73Z/bIOsPNIf0vPcWUHuGjE
+jobs:
+  indicativos:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Lista da Anatel
+        # Do arquivo só sai a coluna Indicativo; nome, CPF e Fistel não vão para o servidor nem para o log.
+        run: |
+          set -euo pipefail
+          curl -fsS --retry 3 --retry-delay 20 --max-time 900 -o /tmp/estacoes.zip \
+            https://www.anatel.gov.br/dadosabertos/paineis_de_dados/outorga_e_licenciamento/estacoes_licenciadas.zip
+          unzip -p /tmp/estacoes.zip '*Estacoes_Radioamador.csv' | python3 -c '
+          import csv, io, sys
+          texto = io.TextIOWrapper(sys.stdin.buffer, encoding="utf-8-sig", newline="")
+          for i in sorted({l["Indicativo"].strip().upper() for l in csv.DictReader(texto, delimiter=";")}):
+              print(i)
+          ' > /tmp/indicativos.txt
+          echo "$(wc -l < /tmp/indicativos.txt) indicativos no arquivo"
+      - name: Chave e host conferido
+        env:
+          SSH_KEY: ${{ secrets.HOSTINGER_SSH_KEY }}
+        run: |
+          set -euo pipefail
+          test -n "$SSH_KEY" || { echo "Falta o secret HOSTINGER_SSH_KEY"; exit 1; }
+          install -d -m 700 ~/.ssh
+          printf '%s\n' "$SSH_KEY" > ~/.ssh/id_ed25519
+          chmod 600 ~/.ssh/id_ed25519
+          ok=0
+          for i in 1 2 3; do
+            if ssh-keyscan -T 20 -p "$SSH_PORT" -t ed25519 "$SSH_HOST" > /tmp/kh && [ -s /tmp/kh ]; then ok=1; break; fi
+            echo "Tentativa $i sem resposta"; sleep 10
+          done
+          [ "$ok" = 1 ] || { echo "Servidor SSH não respondeu (porta $SSH_PORT)"; exit 1; }
+          fp=$(ssh-keygen -lf /tmp/kh | awk '{print $2}')
+          [ "$fp" = "$HOST_FP" ] || { echo "Impressão digital do servidor não confere: $fp"; exit 1; }
+          sed "s/^\[\?$SSH_HOST\]\?:\?[0-9]* /[$SSH_HOST]:$SSH_PORT /" /tmp/kh > ~/.ssh/known_hosts
+      - name: Indicativos novos
+        run: |
+          set -euo pipefail
+          ssh -p "$SSH_PORT" -o StrictHostKeyChecking=yes -o BatchMode=yes -o ConnectTimeout=30 -o ServerAliveInterval=60 \
+            "$SSH_USER@$SSH_HOST" 'cd domains/pt2vhf.com && php public_html/repetidoras-api/indicativos.php' < /tmp/indicativos.txt
