@@ -162,6 +162,8 @@ só lê (verificar, sugerir, incluir e confirmar respondem `403 demonstracao`) e
 **Indicativo real (item 16):** um indicativo que ainda não tem conta precisa constar na tabela `indicativos_anatel`
 (radioamadores dos dados abertos da Anatel, carregada pelo `banco/indicativos_anatel.sql` do repo do app); senão
 `pedir_codigo` responde `400 {"erro":"indicativo_invalido"}`. Quem já tem conta (TEST1, aferidores da LABRE) passa.
+Os indicativos novos entram todo dia às 04:00 de Brasília (`repetidoras-api/indicativos.php`, workflow
+`indicativos-anatel.yml`), assim que a Anatel os publica nos dados abertos; as baixas saem na carga completa.
 
 **Visitante, "Não sou radioamador" (item 17):** `pedir_codigo.php {email, visitante: true}` e
 `confirmar_codigo.php {email, codigo, visitante: true}` → `{"token", "papel": "visitante"}`, sem indicativo. A conta

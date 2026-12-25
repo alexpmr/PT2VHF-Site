@@ -387,6 +387,29 @@ try {
     $pdo->prepare('DELETE FROM codigos_email WHERE indicativo IN (?, ?, ?, ?, ?, ?)')->execute(array($A, $B, $C, $D, $E, $F)); // libera o limite por IP
     [$s, $r] = api('POST', 'pedir_codigo.php', array('indicativo' => "PY9Z$sufixo", 'email' => 'z@example.com'));
     check($s === 400 && ($r['erro'] ?? '') === 'indicativo_invalido', 'Indicativo fora da Anatel: ' . json_encode($r));
+    // indicativos.php (linha de comando): acrescenta os novos e recusa lista truncada
+    $carga = function (array $calls) use ($public): int {
+        $p = proc_open(array(PHP_BINARY, $public . '/repetidoras-api/indicativos.php'),
+            array(0 => array('pipe', 'r'), 1 => array('pipe', 'w'), 2 => array('pipe', 'w')), $tubos);
+        fwrite($tubos[0], implode("\n", $calls) . "\n");
+        fclose($tubos[0]);
+        stream_get_contents($tubos[1]);
+        stream_get_contents($tubos[2]);
+        return proc_close($p);
+    };
+    $atuais = $pdo->query('SELECT indicativo FROM indicativos_anatel')->fetchAll(PDO::FETCH_COLUMN);
+    $ficticios = array();
+    for ($i = 0; $i < 2 * count($atuais) + 20; $i++) $ficticios[] = 'ZZ9' . chr(65 + intdiv($i, 676) % 26) . chr(65 + intdiv($i, 26) % 26) . chr(65 + $i % 26);
+    $pdo->exec("DELETE FROM indicativos_anatel WHERE indicativo = 'PU5ALM'");
+    check($carga(array_merge($ficticios, array('pu5alm', 'N/I'))) === 0, 'Carga de indicativos');
+    [$s, $r] = api('POST', 'pedir_codigo.php', array('indicativo' => 'PU5ALM', 'email' => "novo-$sufixo@example.com"));
+    check($s === 200, 'Indicativo recém licenciado entra depois da carga: ' . json_encode($r));
+    check($carga(array('PU5ALM')) === 1, 'Lista truncada é recusada');
+    check((int)$pdo->query("SELECT COUNT(*) FROM indicativos_anatel WHERE indicativo = 'N/I'")->fetchColumn() === 0, 'Lixo não entra');
+    [$s] = api('GET', 'indicativos.php');
+    check($s === 404, 'indicativos.php não responde pela web');
+    $pdo->exec("DELETE FROM indicativos_anatel WHERE indicativo = 'PU5ALM' OR indicativo LIKE 'ZZ9%'");
+    $pdo->exec("DELETE FROM codigos_email WHERE indicativo = 'PU5ALM'");
     $vEmail = "visitante-$sufixo@example.com";
     [$s, $r] = api('POST', 'pedir_codigo.php', array('email' => $vEmail, 'visitante' => true));
     check($s === 200 && ($r['ok'] ?? false) === true, 'Visitante pede código: ' . json_encode($r));
