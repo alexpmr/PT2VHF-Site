@@ -1,0 +1,32 @@
+{
+  "name": "PT2VHF-SDR-Tool-v1.0.20-Win11-x64-Portable.exe",
+  "size": 231803329,
+  "sha256": "77cfd04994c44492c4801444de484b82bef4d2b1d75bddda77bbdf9134a66994",
+  "parts": [
+    {
+      "name": "PT2VHF-SDR-Tool-v1.0.20-Win11-x64-Portable.exe.part00",
+      "size": 50331648,
+      "sha256": "ec63f01b64791a7714611a2ccdf748f85d926013d52026e2877319b82893513d"
+    },
+    {
+      "name": "PT2VHF-SDR-Tool-v1.0.20-Win11-x64-Portable.exe.part01",
+      "size": 50331648,
+      "sha256": "d0141b573522966badde28746f13d8a4f6ea61e1e9113ab3e8bfbc74b85cf8fe"
+    },
+    {
+      "name": "PT2VHF-SDR-Tool-v1.0.20-Win11-x64-Portable.exe.part02",
+      "size": 50331648,
+      "sha256": "0eaf1d8ad3d9c6fd609b186899f40d143a97596809c31e2c65260e18238e688e"
+    },
+    {
+      "name": "PT2VHF-SDR-Tool-v1.0.20-Win11-x64-Portable.exe.part03",
+      "size": 50331648,
+      "sha256": "e2f71caf61aa08a9f4290b6b8895a9ef8c705e0f022e918e8801f47c66480205"
+    },
+    {
+      "name": "PT2VHF-SDR-Tool-v1.0.20-Win11-x64-Portable.exe.part04",
+      "size": 30476737,
+      "sha256": "76cda7fab0a5dd0d6f34b9381e3e69ff0c090ea422ae82d659bc04f499599aeb"
+    }
+  ]
+}

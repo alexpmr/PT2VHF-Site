@@ -1,0 +1,27 @@
+{
+  "name": "PT2VHF-SDR-Tool-v1.0.20-Win11-x64-Setup.exe",
+  "size": 163260831,
+  "sha256": "9305bc16106c342513afc00ccb4c610c5d5510e5c050c3efb2b4a3ecd46df39a",
+  "parts": [
+    {
+      "name": "PT2VHF-SDR-Tool-v1.0.20-Win11-x64-Setup.exe.part00",
+      "size": 50331648,
+      "sha256": "7c91bdb9c2a9acb8273c78f60f64b923717aec115d7f673f1e05bc5812a5a394"
+    },
+    {
+      "name": "PT2VHF-SDR-Tool-v1.0.20-Win11-x64-Setup.exe.part01",
+      "size": 50331648,
+      "sha256": "9d016103da009306f238b0b180c7b5bc3d5a2d437e853aacf394932c39dbc6c9"
+    },
+    {
+      "name": "PT2VHF-SDR-Tool-v1.0.20-Win11-x64-Setup.exe.part02",
+      "size": 50331648,
+      "sha256": "238fba70e61c38a2eaa74cf68880c1e965c1043b6ffebaa5b2519db8b7889e52"
+    },
+    {
+      "name": "PT2VHF-SDR-Tool-v1.0.20-Win11-x64-Setup.exe.part03",
+      "size": 12265887,
+      "sha256": "a870ab81b94a4fafe25a37e3b522084741fe16581b68319f063f0eff7d9ae518"
+    }
+  ]
+}

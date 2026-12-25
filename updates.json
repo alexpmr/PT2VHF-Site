@@ -483,10 +483,10 @@
     },
     "sdr": {
       "name": "PT2VHF SDR Tool",
-      "version": "1.0.19",
+      "version": "1.0.20",
       "date": "2026-12-25",
       "page": "https://www.pt2vhf.com/sdr",
-      "notes": "v1.0.19: atualização automática no mesmo padrão do PT2VHF Sat Tool. O programa procura versão nova ao abrir e a cada 15 minutos (intervalo ajustável), baixa de www.pt2vhf.com, confere tamanho e SHA-256, instala quando estiver livre (sem gravação, varredura ou decodificador em uso) e reabre sozinho. Se algo falhar, a próxima abertura mostra o motivo, e a mesma versão só é tentada de novo depois de 6 horas. A data em que a versão foi gerada aparece ao lado do número. Uma única cópia do programa por vez: abrir de novo traz a janela para a frente. O EXE portátil passa a levar a versão nova no nome. No Linux e no macOS, o botão de versão abre a página de download. Quem está na v1.0.18 recebe esta versão pelo atualizador atual.",
+      "notes": "v1.0.20: grave um período inteiro da faixa recebida e reproduza depois como se fosse ao vivo. Em Arquivo, Abrir gravação IQ, a linha do tempo mostra a hora original e salta para qualquer ponto; sintonia, modos, filtros, waterfall e decodificadores funcionam dentro da faixa gravada. A gravação aceita 16 ou 8 bits, passa de 4 GB, mostra quanto tempo ainda cabe no disco e abre também no app Android. O buffer do Time-shift pode ser salvo em arquivo. Receptores SDRplay RSP agora funcionam direto pela API oficial 3.x da SDRplay, que precisa estar instalada; o Diagnóstico RSP diz o que falta em cada caso. O suporte ao RSP ainda não foi testado com um receptor real: conte para nós como foi.",
       "files": [
         {
           "category": "windows-installer",
@@ -496,10 +496,10 @@
           "detail": "Windows 10/11 x64; instalação por usuário",
           "architecture": "x64",
           "platform": "windows-x64",
-          "name": "PT2VHF-SDR-Tool-v1.0.19-Win11-x64-Setup.exe",
-          "url": "https://www.pt2vhf.com/downloads/sdr-tool/PT2VHF-SDR-Tool-v1.0.19-Win11-x64-Setup.exe",
-          "size": 163211012,
-          "sha256": "d90ecffa22ce61121d1d86225514082b1a603b03c5b14217b957a864e6f4730e"
+          "name": "PT2VHF-SDR-Tool-v1.0.20-Win11-x64-Setup.exe",
+          "url": "https://www.pt2vhf.com/downloads/sdr-tool/PT2VHF-SDR-Tool-v1.0.20-Win11-x64-Setup.exe",
+          "size": 163260831,
+          "sha256": "9305bc16106c342513afc00ccb4c610c5d5510e5c050c3efb2b4a3ecd46df39a"
         },
         {
           "category": "windows-portable",
@@ -509,23 +509,23 @@
           "detail": "Windows 10/11 x64; executável portátil",
           "architecture": "x64",
           "platform": "windows-x64",
-          "name": "PT2VHF-SDR-Tool-v1.0.19-Win11-x64-Portable.exe",
-          "url": "https://www.pt2vhf.com/downloads/sdr-tool/PT2VHF-SDR-Tool-v1.0.19-Win11-x64-Portable.exe",
-          "size": 231754689,
-          "sha256": "d87749e9165bac8400ba0a7c5efc185a872a514e8ff80abe5280383946723257"
+          "name": "PT2VHF-SDR-Tool-v1.0.20-Win11-x64-Portable.exe",
+          "url": "https://www.pt2vhf.com/downloads/sdr-tool/PT2VHF-SDR-Tool-v1.0.20-Win11-x64-Portable.exe",
+          "size": 231803329,
+          "sha256": "77cfd04994c44492c4801444de484b82bef4d2b1d75bddda77bbdf9134a66994"
         },
         {
           "category": "linux-deb",
           "counterKey": "linux-deb-x64",
           "kind": "deb",
           "label": "Linux — .deb (Ubuntu/Mint)",
-          "detail": "Ubuntu 22.04+ / Linux Mint 21+ 64 bits; instale com: sudo apt install ./pt2vhf-sdr-tool_1.0.19_amd64.deb",
+          "detail": "Ubuntu 22.04+ / Linux Mint 21+ 64 bits; instale com: sudo apt install ./pt2vhf-sdr-tool_1.0.20_amd64.deb",
           "architecture": "x64",
           "platform": "linux-x64",
-          "name": "pt2vhf-sdr-tool_1.0.19_amd64.deb",
-          "url": "https://www.pt2vhf.com/downloads/sdr-tool/pt2vhf-sdr-tool_1.0.19_amd64.deb",
-          "size": 231058028,
-          "sha256": "958a2101158eea2cb9061ec5d7fbf7d30b410b7aaa5bd529771e365fbd4b8657",
+          "name": "pt2vhf-sdr-tool_1.0.20_amd64.deb",
+          "url": "https://www.pt2vhf.com/downloads/sdr-tool/pt2vhf-sdr-tool_1.0.20_amd64.deb",
+          "size": 231103760,
+          "sha256": "cf4c7dd99474b10aa876579e7d54df2e1c865e4e29502b64f3cba6cc9f132092",
           "delivery": "github-release"
         },
         {
@@ -536,10 +536,10 @@
           "detail": "Linux x64 (glibc 2.35+, ex.: Ubuntu 22.04+); extraia e execute ./pt2vhf-sdr na pasta PT2VHF-SDR-Tool",
           "architecture": "x64",
           "platform": "linux-x64",
-          "name": "PT2VHF-SDR-Tool-v1.0.19-Linux-x86_64.tgz",
-          "url": "https://www.pt2vhf.com/downloads/sdr-tool/PT2VHF-SDR-Tool-v1.0.19-Linux-x86_64.tgz",
-          "size": 293024600,
-          "sha256": "fd48ea8a1425df9f5f200b0a366fb4171af5ec70fab23edbeaba764a0eebd23b",
+          "name": "PT2VHF-SDR-Tool-v1.0.20-Linux-x86_64.tgz",
+          "url": "https://www.pt2vhf.com/downloads/sdr-tool/PT2VHF-SDR-Tool-v1.0.20-Linux-x86_64.tgz",
+          "size": 293069625,
+          "sha256": "959129c631f7aa82ceb79806da444986ac212a4dbb52d1b1b1c39f1a4b669655",
           "delivery": "github-release"
         },
         {
@@ -550,10 +550,10 @@
           "detail": "macOS 13+ Apple Silicon (M1 ou superior); arraste para Aplicativos. Sem assinatura da Apple: na primeira vez, clique com o botão direito e escolha Abrir",
           "architecture": "Apple Silicon",
           "platform": "macos-arm64",
-          "name": "PT2VHF-SDR-Tool-v1.0.19-macOS-arm64.dmg",
-          "url": "https://www.pt2vhf.com/downloads/sdr-tool/PT2VHF-SDR-Tool-v1.0.19-macOS-arm64.dmg",
-          "size": 185692032,
-          "sha256": "82fe890b76e7a901798569b9e856b86f1cdd6d7aba33a52788109f0022e51dbb",
+          "name": "PT2VHF-SDR-Tool-v1.0.20-macOS-arm64.dmg",
+          "url": "https://www.pt2vhf.com/downloads/sdr-tool/PT2VHF-SDR-Tool-v1.0.20-macOS-arm64.dmg",
+          "size": 183185770,
+          "sha256": "d6ea7411ff483a73d08692d0cbfdcb04c3cc2bcf8936f2edca6002e40f91163b",
           "delivery": "github-release"
         }
       ],
