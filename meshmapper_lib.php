@@ -96,7 +96,8 @@ function meshmapper_store(PDO $db, string $install, array $samples, string $ip, 
 
         $seen = $db->prepare('INSERT OR IGNORE INTO seen (h, hour) VALUES (?, ?)');
         $new = $db->prepare('INSERT OR IGNORE INTO cells (y, x, n, rssi_sum, snr_sum, last) VALUES (?, ?, 0, 0, 0, 0)');
-        $add = $db->prepare('UPDATE cells SET n = n + 1, rssi_sum = rssi_sum + ?, snr_sum = snr_sum + ?, last = MAX(last, ?) WHERE y = ? AND x = ?');
+        // o PDO envia parâmetros como texto, que o MAX() do SQLite sempre considera maior que um número
+        $add = $db->prepare('UPDATE cells SET n = n + 1, rssi_sum = rssi_sum + ?, snr_sum = snr_sum + ?, last = MAX(last, CAST(? AS INTEGER)) WHERE y = ? AND x = ?');
         foreach ($samples as $raw) {
             $s = meshmapper_sample($raw, $now);
             if ($s === null) { $r['rejected']++; continue; }

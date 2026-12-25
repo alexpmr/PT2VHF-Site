@@ -53,7 +53,8 @@ function send(array $samples, string $id = APP): array {
 
 $fail = null;
 try {
-    $t0 = time() - 7200;
+    // ontem às 00:30 UTC: a hora anterior cai em outro dia, e a última recepção tem que ser a mais nova, não a última enviada
+    $t0 = (intdiv(time(), 86400) - 1) * 86400 + 1800;
     // cadastro
     $form = static fn(array $d) => req('/testers.php', http_build_query($d + array('product' => 'meshmapper', 'lang' => 'pt')), 'application/x-www-form-urlencoded')[1];
     check($form(array('email' => 'a@yahoo.com')) === '/meshmapper?testers=gmail#testadores', 'Fora do Gmail');
@@ -121,6 +122,7 @@ try {
     $fail = $e->getMessage();
     fwrite(STDERR, "FALHOU: $fail\n");
 } finally {
+    exec('pkill -P ' . (int)proc_get_status($proc)['pid']); // os workers não caem junto com o processo principal
     proc_terminate($proc);
     exec('rm -rf ' . escapeshellarg($tmp));
 }
