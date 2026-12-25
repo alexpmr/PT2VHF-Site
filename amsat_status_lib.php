@@ -4,9 +4,11 @@
  *
  * A AMSAT pede que apps com muitos usuários consultem a API de um servidor próprio e sirvam
  * os usuários a partir dessa cópia, sem consultar mais que a cada 5 minutos. Este arquivo
- * guarda summary.php (24 h, a cada 10 min) e catalog.php (a cada 6 h) fora do public_html
+ * guarda summary.php (24 h a cada 10 min; 30 dias a cada 1 h) e catalog.php (a cada 6 h) fora do public_html
  * e junta os dois numa lista por satélite/modo com o NORAD, o status do relato mais recente
- * e a hora dele. Usado por amsat-status.php (SAT Tool for Android).
+ * e a hora dele. Usado por amsat-status.php (SAT Tool for Android; o SAT Tool de Windows pode ler o mesmo).
+ * Campos por entrada: name, display, norad, keys, mode, status, last, counts (24 h) e, com hours_long=720,
+ * active30 (último Heard/Crew Active em 30 dias, UTC, ou null) e heard30 (quantos relatos assim).
  *
  * Dados da AMSAT sob CC BY 4.0: "Satellite status data: AMSAT, https://status.amsat.org".
  * Os relatos individuais (indicativo, grid) não são copiados: só as contagens agregadas.
@@ -19,6 +21,8 @@ const PT2VHF_AMSAT_SUMMARY_TTL = 600;      // 10 min (a AMSAT pede no mínimo 5)
 const PT2VHF_AMSAT_CATALOG_TTL = 21600;    // 6 h (o NORAD é sincronizado 1x por dia)
 const PT2VHF_AMSAT_RETRY_AFTER_FAIL = 300; // depois de uma falha, espera 5 min antes de tentar de novo
 const PT2VHF_AMSAT_HOURS = 24;
+const PT2VHF_AMSAT_LONG_HOURS = 720;     // 30 dias: satélites confirmados em uso (Ouvido ou Tripulação ativa)
+const PT2VHF_AMSAT_LONG_TTL = 3600;       // 1 h
 const PT2VHF_AMSAT_USER_AGENT = 'PT2VHF-Site/1.0 (+https://www.pt2vhf.com; cache for PT2VHF SAT Tool)';
 const PT2VHF_AMSAT_ATTRIBUTION = 'Satellite status data: AMSAT, https://status.amsat.org';
 const PT2VHF_AMSAT_STATUSES = array('Heard', 'Telemetry Only', 'Not Heard', 'Crew Active');
@@ -84,7 +88,18 @@ function pt2vhf_amsat_http_get(string $url): ?array {
  * Junta catalog.php e summary.php. Cada satélite/modo do catálogo vira uma entrada; status e last
  * vêm do relato mais recente nas últimas 24 h (null quando não há relato).
  */
-function pt2vhf_amsat_merge(array $catalog, array $summary): array {
+function pt2vhf_amsat_merge(array $catalog, array $summary, ?array $summary30 = null): array {
+    // Último relato "Heard" ou "Crew Active" de cada satélite/modo nos últimos 30 dias.
+    $active = array();
+    foreach (($summary30['data'] ?? array()) as $row) {
+        if (!is_array($row) || !isset($row['name'], $row['report'])) continue;
+        if (!in_array((string)$row['report'], array('Heard', 'Crew Active'), true)) continue;
+        $n = (string)$row['name'];
+        $t = (string)($row['latest_observation_time'] ?? ($row['latest_reported_time'] ?? ''));
+        if ($t === '') continue;
+        if (!isset($active[$n]) || strcmp($t, $active[$n]['t']) > 0) $active[$n]['t'] = $t;
+        $active[$n]['c'] = ($active[$n]['c'] ?? 0) + (int)($row['report_count'] ?? 0);
+    }
     $byName = array();
     foreach ($summary['data'] as $row) {
         if (!is_array($row) || !isset($row['name'], $row['report'])) continue;
@@ -98,7 +113,8 @@ function pt2vhf_amsat_merge(array $catalog, array $summary): array {
     }
     $out = array();
     $seen = array();
-    $add = function (string $name, string $display, $norad) use (&$out, &$seen, $byName) {
+    $has30 = is_array($summary30);
+    $add = function (string $name, string $display, $norad) use (&$out, &$seen, $byName, $active, $has30) {
         if (isset($seen[$name])) return;
         $seen[$name] = true;
         $s = $byName[$name] ?? array();
@@ -116,6 +132,10 @@ function pt2vhf_amsat_merge(array $catalog, array $summary): array {
             'last' => $last,
             'counts' => (object)($s['counts'] ?? array()),
         );
+        if ($has30) {
+            $out[count($out) - 1]['active30'] = $active[$name]['t'] ?? null;
+            $out[count($out) - 1]['heard30'] = $active[$name]['c'] ?? 0;
+        }
     };
     foreach ($catalog['data'] as $c) {
         if (!is_array($c) || !isset($c['name'])) continue;
@@ -123,6 +143,7 @@ function pt2vhf_amsat_merge(array $catalog, array $summary): array {
     }
     // Satélite com relato que ainda não está no catálogo em cache: entra sem NORAD.
     foreach ($byName as $name => $s) $add((string)$name, (string)$s['display'], null);
+    foreach ($active as $name => $a) $add((string)$name, str_replace('_', ' ', (string)$name), null);
     return $out;
 }
 
@@ -163,9 +184,14 @@ function pt2vhf_amsat_status(?callable $fetch = null, ?int $now = null): ?array 
                     $c = $fetch(PT2VHF_AMSAT_API . '/catalog.php');
                     if (is_array($c)) { $catalog = array('data' => $c['data']); $state['catalog'] = $catalog; $state['catalog_fetched'] = $now; }
                 }
+                $summary30 = $state['summary30'] ?? null;
+                if (!is_array($summary30) || $now - (int)($state['summary30_fetched'] ?? 0) >= PT2VHF_AMSAT_LONG_TTL) {
+                    $l = $fetch(PT2VHF_AMSAT_API . '/summary.php?hours=' . PT2VHF_AMSAT_LONG_HOURS);
+                    if (is_array($l)) { $summary30 = array('data' => $l['data']); $state['summary30'] = $summary30; $state['summary30_fetched'] = $now; }
+                }
                 $summary = $fetch(PT2VHF_AMSAT_API . '/summary.php?hours=' . PT2VHF_AMSAT_HOURS);
                 if (is_array($summary) && is_array($catalog)) {
-                    $state['satellites'] = pt2vhf_amsat_merge($catalog, $summary);
+                    $state['satellites'] = pt2vhf_amsat_merge($catalog, $summary, is_array($summary30) ? $summary30 : null);
                     $state['fetched'] = $now;
                     unset($state['failed']);
                 } else {
@@ -185,6 +211,7 @@ function pt2vhf_amsat_status(?callable $fetch = null, ?int $now = null): ?array 
         'attribution' => PT2VHF_AMSAT_ATTRIBUTION,
         'license' => 'CC BY 4.0',
         'hours' => PT2VHF_AMSAT_HOURS,
+        'hours_long' => isset($state['summary30']) ? PT2VHF_AMSAT_LONG_HOURS : null,
         'updated' => gmdate('Y-m-d\TH:i:s\Z', (int)$state['fetched']),
         'stale' => $age > 3 * PT2VHF_AMSAT_SUMMARY_TTL,
         'satellites' => $state['satellites'],
