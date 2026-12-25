@@ -3,7 +3,7 @@
  * PT2VHF — cadastro de testadores dos apps Android no teste fechado do Google Play
  * (PT2VHF APRS Client, PT2VHF Speed Alert, PT2VHF Sonde Finder, PT2VHF Repetidoras, PT2VHF Sat Tool for Android, PT2VHF SDR Tool for Android e PT2VHF Mesh Mapper). Configuração e textos em testers_lib.php.
  *
- * Recebe por POST: email, call (opcional), lang (opcional), product ("aprs-android", "speed", "sonde", "repetidoras", "sat-android", "sdr-android" ou "meshmapper"; sem product =
+ * Recebe por POST: email, call (opcional; nos apps com 'person', o campo é name, obrigatório, e ocupa o lugar do indicativo), lang (opcional), product ("aprs-android", "speed", "sonde", "repetidoras", "sat-android", "sdr-android" ou "meshmapper"; sem product =
  * aprs-android, como nas versões anteriores) e website (armadilha anti-robô).
  * Grava em pt2vhf-private-data/testers-<product>.csv (fora de public_html, preservado em deploys), uma linha por
  * e-mail, no formato que a Play Console aceita para a lista de testadores (primeira coluna = e-mail).
@@ -58,6 +58,10 @@ if (($app['gmail_only'] ?? true) && !preg_match('/@(gmail|googlemail)\.com$/D', 
 $call = strtoupper(trim((string)($_POST['call'] ?? '')));
 if ($call !== '' && !preg_match('~^[A-Z0-9/]{3,16}(-[0-9]{1,2})?$~D', $call)) $call = '';
 if ($call === '' && !empty($app['call_required'])) pt2vhf_testers_reply('erro', $app);
+if (!empty($app['person'])) {
+    $call = pt2vhf_testers_person($_POST['name'] ?? null);
+    if ($call === '') pt2vhf_testers_reply('erro', $app);
+}
 $lang = strtolower(substr(trim((string)($_POST['lang'] ?? 'pt')), 0, 2));
 
 $dir = dirname(__DIR__) . '/pt2vhf-private-data';
@@ -89,7 +93,7 @@ try {
     if (count($rows) >= PT2VHF_TESTERS_MAX) pt2vhf_testers_reply('erro', $app);
 
     fseek($fh, 0, SEEK_END);
-    // Formato aceito pela Play Console: e-mail na primeira coluna. Indicativo e data ajudam o mantenedor.
+    // Formato aceito pela Play Console: e-mail na primeira coluna. Indicativo (ou nome) e data ajudam o mantenedor.
     fwrite($fh, $email . ',' . $call . ',' . gmdate('Y-m-d\TH:i:s\Z') . "\n");
     fflush($fh);
 
@@ -102,6 +106,6 @@ try {
 pt2vhf_testers_notify_admin($product, $app, $email, $call, $lang); // aviso ao mantenedor para incluir na Play Console
 // confirmação ao inscrito; falha de envio não desfaz o cadastro
 if (($app['instructions'] ?? true) && ($app['instructions_on_signup'] ?? true)) pt2vhf_testers_mail($app, $email, $call, $lang);
-elseif ($app['received_mail'] ?? true) pt2vhf_testers_received_mail($app, $email, $lang);
+elseif ($app['received_mail'] ?? true) pt2vhf_testers_received_mail($app, $email, $lang, !empty($app['person']) ? $call : '');
 // 'received_mail' => false: o inscrito só recebe as instruções, depois de incluído na Play Console
 pt2vhf_testers_reply('ok', $app);

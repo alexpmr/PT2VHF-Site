@@ -48,32 +48,44 @@ const PT2VHF_TESTERS_APPS = array(
     // pendentes na Play Console, mude PT2VHF_MESHMAPPER_PLAY_LIVE para true e envie as instruções (testers_export.php).
     'meshmapper' => array('name' => 'PT2VHF Mesh Mapper', 'package' => 'com.pt2vhf.meshmapper', 'csv' => 'testers-meshmapper.csv',
         'page' => '/meshmapper', 'anchor' => 'testadores', 'apk_over' => false,
+        'person' => true, // pede o nome no lugar do indicativo, para os e-mails chamarem a pessoa pelo nome (Alex, 25/12/2026)
         'instructions' => PT2VHF_MESHMAPPER_PLAY_LIVE, 'live_flag' => 'PT2VHF_MESHMAPPER_PLAY_LIVE',
         'instructions_on_signup' => false),
 );
 
+/**
+ * Nome de pessoa limpo, ou '' se inválido. Só palavras que começam com letra (cabe um indicativo), hífen, apóstrofo e ponto de abreviação: o nome vai no
+ * e-mail de confirmação, que não pode servir para mandar links ou recados a terceiros, e no CSV, que usa vírgulas.
+ */
+function pt2vhf_testers_person($raw): string {
+    if (!is_string($raw)) return '';
+    $name = trim((string)preg_replace('/\s+/u', ' ', $raw));
+    return preg_match("/^(?=.{1,60}$)\p{L}[\p{L}\p{M}\p{N}'’-]*\.?(?: \p{L}[\p{L}\p{M}\p{N}'’-]*\.?){0,7}$/uD", $name) ? $name : '';
+}
+
 /** Confirmação de recebimento, sem links do Play (teste ainda não liberado); com 'apk', inclui o APK provisório. */
-function pt2vhf_testers_received_mail(array $app, string $email, string $lang): bool {
+function pt2vhf_testers_received_mail(array $app, string $email, string $lang, string $person = ''): bool {
+    $hi = $person !== '' ? ' ' . $person : '';
     $name = $app['name'];
     $page = 'https://www.pt2vhf.com' . $app['page'];
     $apk = !empty($app['apk']) ? pt2vhf_sonde_apk_text($lang) : '';
     if ($lang === 'pt') {
         $subject = "$name: cadastro recebido";
-        $body = "Olá,\n\nRecebemos o seu cadastro para testar o $name no Google Play.\n\n"
+        $body = "Olá$hi,\n\nRecebemos o seu cadastro para testar o $name no Google Play.\n\n"
             . "Assim que este e-mail for incluído no teste fechado, você recebe outra mensagem com o link e os passos para instalar.\n\n"
             . $apk
             . "73,\nPT2VHF\n$page\n\n"
             . "Você recebeu esta mensagem porque cadastrou este e-mail em www.pt2vhf.com. Para sair da lista, responda pedindo a exclusão.\n";
     } elseif ($lang === 'es') {
         $subject = "$name: registro recibido";
-        $body = "Hola,\n\nRecibimos tu registro para probar $name en Google Play.\n\n"
+        $body = "Hola$hi,\n\nRecibimos tu registro para probar $name en Google Play.\n\n"
             . "Cuando este correo se incluya en la prueba cerrada, recibirás otro mensaje con el enlace y los pasos para instalar.\n\n"
             . $apk
             . "73,\nPT2VHF\n$page\n\n"
             . "Recibiste este mensaje porque registraste este correo en www.pt2vhf.com. Para salir de la lista, responde pidiendo la baja.\n";
     } else {
         $subject = "$name: sign-up received";
-        $body = "Hello,\n\nWe received your sign-up to test $name on Google Play.\n\n"
+        $body = "Hello$hi,\n\nWe received your sign-up to test $name on Google Play.\n\n"
             . "As soon as this e-mail is added to the closed test, you will get another message with the link and the steps to install.\n\n"
             . $apk
             . "73,\nPT2VHF\n$page\n\n"
@@ -140,7 +152,7 @@ function pt2vhf_testers_notify_admin(string $product, array $app, string $email,
     $subject = '[Testador · ' . preg_replace('/^PT2VHF\s+/', '', $app['name']) . '] ' . $email . ($call !== '' ? ' — ' . $call : '');
     $body = "Nova inscrição para o teste fechado do {$app['name']} no Google Play.\n\n"
         . "E-mail: $email\n"
-        . 'Indicativo: ' . ($call !== '' ? $call : '(não informado)') . "\n"
+        . (!empty($app['person']) ? 'Nome: ' : 'Indicativo: ') . ($call !== '' ? $call : '(não informado)') . "\n"
         . "Idioma: $lang\n\n"
         . (($app['instructions'] ?? true)
             ? "Incluir na Play Console: {$app['package']} → Testes → Teste fechado → Testadores.\n"
