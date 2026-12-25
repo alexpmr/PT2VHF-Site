@@ -30,7 +30,7 @@
   // ---- mapa
   var VENDOR = '/assets/vendor/leaflet-1.9.4/', AO_VIVO = 15000, SNR_MIN = -20, SNR_MAX = 10;
   var RAMP = [[255, 190, 40], [240, 96, 20], [150, 10, 60]]; // fraco → forte, sempre escurecendo (igual à legenda no CSS)
-  var box = $('mm-map'), nota = $('mm-note'), map, layer, cells = [], silent = [], pedido = 0, timer, total, enquadrado, filtro = '';
+  var box = $('mm-map'), nota = $('mm-note'), map, layer, cells = [], silent = [], pedido = 0, timer, total, enquadrando = false, mexeu = false, filtro = '';
   var periodo = $('mm-period');
 
   function quality(snr) { return Math.max(0, Math.min(1, (snr - SNR_MIN) / (SNR_MAX - SNR_MIN))); }
@@ -109,12 +109,12 @@
     L.popup().setLatLng([best[0], best[1]]).setContent(best.length === 2 ? T('silentInfo') : '<strong>' + T('popSnr') + ' ' + num(best[3], 1) + ' dB</strong><br>' + T('popRssi') + ' ' + num(best[2]) + ' dBm').openOn(map);
   }
 
-  function start(totals) {
-    map = L.map(box, { center: [-14.5, -51], zoom: 4, minZoom: 3, maxZoom: 17, scrollWheelZoom: false, worldCopyJump: true });
+  function start() {
+    map = L.map(box, { center: [-14.5, -51], zoom: 4, minZoom: 0, maxZoom: 17, scrollWheelZoom: false, worldCopyJump: true });
     map.attributionControl.setPrefix(false);
     L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', { maxZoom: 19, attribution: '© <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>' }).addTo(map);
-    if (totals) frame(totals.bounds);
-    if (total !== totals) frame(total && total.bounds);
+    frame();
+    map.on('movestart zoomstart', function () { if (!enquadrando) mexeu = true; }).on('resize', frame);
     layer = makeLayer().addTo(map);
     // a roda do mouse só dá zoom depois de um clique no mapa, para não prender a rolagem da página
     map.on('focus', function () { map.scrollWheelZoom.enable(); }).on('blur', function () { map.scrollWheelZoom.disable(); });
@@ -125,10 +125,13 @@
     document.addEventListener('visibilitychange', refresh);
   }
 
-  function frame(b) {
-    if (!b || enquadrado) return; // só na primeira cobertura; depois, o mapa fica onde a pessoa deixou
-    enquadrado = true;
+  /** Todas as medições na mesma tela, até a pessoa mover o mapa: daí em diante, ele fica onde ela deixou. */
+  function frame() {
+    var b = total && total.bounds;
+    if (!b || mexeu) return;
+    enquadrando = true;
     map.fitBounds([[b[1], b[0]], [b[3], b[2]]], { maxZoom: 14, padding: [30, 30], animate: false });
+    enquadrando = false;
   }
 
   function getTotals() {
@@ -150,7 +153,7 @@
       if (pedido !== filtro || (total && total.samples === t.samples && total.silent === t.silent && total.contributors === t.contributors)) return;
       setTotals(t);
       if (!map) return;
-      frame(t.bounds);
+      frame();
       load();
     }).catch(function () { // falha passageira: o que já está no mapa continua valendo
       if (!total) say(nota, 'dataError');
@@ -226,7 +229,7 @@
     }).catch(function () {
       say(nota, 'dataError');
     });
-    Promise.all([totals, lib, styled]).then(function (r) { start(r[0]); }, function () {
+    Promise.all([totals, lib, styled]).then(start, function () {
       say(nota, 'mapError');
     });
   }
