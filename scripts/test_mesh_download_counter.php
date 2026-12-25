@@ -42,10 +42,11 @@ $proc = proc_open($cmd, array(
 check(is_resource($proc), 'Servidor PHP não iniciou');
 fclose($pipes[0]);
 
-function request(string $url, string $method = 'GET', string $body = ''): array {
+function request(string $url, string $method = 'GET', string $body = '', string $agent = ''): array {
     $opts = array('http'=>array(
         'method'=>$method, 'content'=>$body, 'ignore_errors'=>true, 'follow_location'=>0,
-        'timeout'=>3, 'header'=>"Content-Type: application/x-www-form-urlencoded\r\n"
+        'timeout'=>3, 'header'=>"Content-Type: application/x-www-form-urlencoded\r\n" .
+            ($agent !== '' ? "User-Agent: " . $agent . "\r\n" : '')
     ));
     $result = @file_get_contents($url, false, stream_context_create($opts));
     $headers = $http_response_header ?? array();
@@ -79,7 +80,14 @@ try {
     check($status === 404 && $getStats() === 1, 'Arquivo inválido não contabilizado');
     [$status] = request($url);
     check($status === 302 && $getStats() === 2, 'Contagem cumulativa');
-    echo "OK: Mesh GET +1, HEAD +0, POST OTA +0, arquivo inexistente +0.\n";
+    // #276 do Mesh Analyzer: o atualizador novo não segue redirecionamento; recebe o arquivo com 200, contado.
+    [$status,$body,$headers] = request($url, 'GET', '', 'PT2VHF-Mesh-Analyzer-updater');
+    check($status === 200 && $body === $contents, 'Atualizador do Mesh recebe o arquivo sem redirecionamento');
+    check(in_array('Content-Length: ' . strlen($contents), $headers, true), 'Content-Length igual ao tamanho do manifesto');
+    check($getStats() === 3, 'Download do atualizador contabilizado uma vez');
+    [$status] = request($url, 'GET', '', 'PT2VHF-Mesh-Analyzer/0.7.7');
+    check($status === 302 && $getStats() === 4, 'Atualizador antigo (0.7.7) segue no redirecionamento');
+    echo "OK: Mesh GET +1, HEAD +0, POST OTA +0, arquivo inexistente +0, atualizador novo 200.\n";
 } finally {
     proc_terminate($proc);
     proc_close($proc);
