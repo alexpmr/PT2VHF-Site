@@ -365,7 +365,7 @@ async function screenshot(page, name, options) {
         return out;
       });
       const portuguese = new Set((await visibleTexts()).filter((t) => /[a-zà-ú]{4}/i.test(t)));
-      const NAMES = new Set(["PT2VHF", "APRS Client", "APRS Android", "Prop Tool", "Mesh Analyzer", "Mesh Mapper", "SAT Tool", "SAT Tool Android", "SDR Tool",
+      const NAMES = new Set(["PT2VHF", "APRS Client", "APRS Android", "Prop Tool", "Mesh Analyzer", "SAT Tool", "SAT Tool Android", "SDR Tool",
         "Prog Tool", "QSL Manager", "Speed Alert", "Sonde Finder", "CW Decoder", "Repetidoras", "buymeacoffee.com", "github.com",
         "www.pt2vhf.com", "73 de PT2VHF"]);
       const navStyle = (selector) => page.evaluate((sel) => {

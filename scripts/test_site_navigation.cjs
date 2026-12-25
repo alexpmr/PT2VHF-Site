@@ -61,7 +61,7 @@ for(const file of fs.readdirSync(root).filter((f)=>f.endsWith(".html"))){
  const dropdown=s.match(/<div class="site-nav-dropdown"[^>]*>([\s\S]*?)<\/div>/);
  assert(dropdown,file+": submenu Projetos ausente");
  const projectLinks=Array.from(dropdown[1].matchAll(/<a\b[^>]*\bhref="([^"]+)"[^>]*>([^<]*)<\/a>/g),m=>[m[1],m[2]]);
- assert.deepEqual(projectLinks,[["/aprs","APRS Client"],["/sdr","SDR Tool"],["/sat","SAT Tool"],["/sonde","Sonde Finder"],["/mesh","Mesh Analyzer"],["/meshmapper","Mesh Mapper"],["/repetidoras","Repetidoras"],["/prop","Prop Tool"],["/cw","CW Decoder"],["/qsl","QSL Manager"],["/prog","Prog Tool"]],file+": lista ou ordem dos Projetos incorreta");
+ assert.deepEqual(projectLinks,[["/aprs","APRS Client"],["/sdr","SDR Tool"],["/sat","SAT Tool"],["/sonde","Sonde Finder"],["/mesh","Mesh Analyzer"],["/repetidoras","Repetidoras"],["/prop","Prop Tool"],["/cw","CW Decoder"],["/qsl","QSL Manager"],["/prog","Prog Tool"]],file+": lista ou ordem dos Projetos incorreta");
  assert(s.includes('<a class="site-nav-support" href="/support"'),file+": item Apoie o projeto ausente no menu");
  // No menu superior, logo depois de Contato e no mesmo nível (filho direto do <nav>, fora do submenu Projetos).
  assert(/<a class="site-nav-contact" href="\/contato"[^>]*>[^<]*<\/a>\s*<a class="site-nav-support" href="\/support"[^>]*>[^<]*<\/a>\s*<\/nav>/.test(s),file+": Apoie o projeto fora do lugar (depois de Contato)");

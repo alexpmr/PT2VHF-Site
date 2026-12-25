@@ -1,7 +1,7 @@
 <?php
 /**
  * PT2VHF — lista das inscrições do teste fechado dos apps Android (testers.php), em HTML simples.
- * ?app=aprs-android (padrão), ?app=speed, ?app=sonde, ?app=repetidoras, ?app=sat-android, ?app=sdr-android ou ?app=meshmapper escolhe o app; o mesmo vale para as ações por POST.
+ * ?app=aprs-android (padrão), ?app=speed, ?app=sonde, ?app=repetidoras, ?app=sat-android ou ?app=sdr-android escolhe o app; o mesmo vale para as ações por POST.
  * Substitui o aviso por e-mail (o domínio não entrega e-mail): o mantenedor abre esta página,
  * inclui os inscritos na lista de testadores da Play Console e marca como atendidos.
  * Acesso: ?key=<chave>. Só o SHA-256 da chave fica no repositório; a chave fica com o mantenedor.
@@ -28,7 +28,7 @@ if ($key === '' || !hash_equals(PT2VHF_TESTERS_EXPORT_SHA256, hash('sha256', $ke
 }
 const PT2VHF_TESTERS_EXPORT_APPS = array('aprs-android' => 'PT2VHF APRS Client', 'speed' => 'PT2VHF Speed Alert', 'sonde' => 'PT2VHF Sonde Finder',
     'repetidoras' => 'PT2VHF Repetidoras', 'sat-android' => 'PT2VHF Sat Tool for Android',
-    'sdr-android' => 'PT2VHF SDR Tool for Android', 'meshmapper' => 'PT2VHF Mesh Mapper');
+    'sdr-android' => 'PT2VHF SDR Tool for Android');
 $appId = (string)($_GET['app'] ?? $_POST['app'] ?? 'aprs-android');
 if (!isset(PT2VHF_TESTERS_EXPORT_APPS[$appId])) $appId = 'aprs-android';
 $appName = PT2VHF_TESTERS_EXPORT_APPS[$appId];
