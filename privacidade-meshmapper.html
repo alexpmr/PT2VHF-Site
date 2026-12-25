@@ -1,0 +1,231 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Política de privacidade — PT2VHF Mesh Mapper</title>
+  <meta name="description" content="Como o PT2VHF Mesh Mapper trata seus dados / How PT2VHF Mesh Mapper handles your data.">
+  <link rel="canonical" href="https://www.pt2vhf.com/privacidade-meshmapper">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="PT2VHF Mesh Mapper">
+  <meta property="og:description" content="Política de privacidade do app de mapeamento de cobertura Meshtastic.">
+  <meta property="og:url" content="https://www.pt2vhf.com/privacidade-meshmapper">
+  <meta property="og:image" content="https://www.pt2vhf.com/assets/img/og-image.svg">
+  <meta name="theme-color" content="#0b1220">
+  <link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/assets/css/style.css?v=20261219-hub2">
+  <link rel="stylesheet" href="/assets/css/aprs-language-menu.css?v=20261203-i18n14">
+</head>
+<body class="speed-page meshmapper-page" data-own-title>
+  <a class="skip" href="#conteudo">Pular para o conteúdo</a>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="/" aria-label="PT2VHF, início">
+        <img src="/assets/img/favicon.svg" alt="" width="32" height="32">
+        <span>PT2VHF</span>
+      </a>
+
+      <nav id="site-nav" class="site-nav" aria-label="Principal">
+        <a class="site-nav-home" href="/">Início</a>
+        <details class="site-nav-projects">
+          <summary class="site-nav-projects-label" aria-label="Projetos">Projetos <span class="site-nav-caret" aria-hidden="true">▾</span></summary>
+          <div class="site-nav-dropdown">
+            <a href="/aprs">APRS Client</a>
+            <a href="/sdr">SDR Tool</a>
+            <a href="/sat">SAT Tool</a>
+            <a href="/sonde">Sonde Finder</a>
+            <a href="/mesh">Mesh Analyzer</a>
+            <a href="/meshmapper">Mesh Mapper</a>
+            <a href="/repetidoras">Repetidoras</a>
+            <a href="/prop">Prop Tool</a>
+            <a href="/cw">CW Decoder</a>
+            <a href="/qsl">QSL Manager</a>
+            <a href="/prog">Prog Tool</a>
+          </div>
+        </details>
+        <a class="site-nav-about" href="/sobre">Sobre</a>
+        <a class="site-nav-contact" href="/contato">Contato</a>
+        <a class="site-nav-support" href="/support">Apoie o projeto</a>
+      </nav>
+      <div class="header-controls">
+        <div id="languageQuickSwitch" class="language-quick-switch" aria-label="Idioma / Language">
+          <button id="languageQuickCurrent" type="button" class="language-quick-current" aria-haspopup="menu" aria-controls="languageQuickMenu" aria-expanded="false" title="Trocar idioma">
+            <img id="languageQuickCurrentFlag" class="language-quick-img" src="/assets/img/flags/br.svg" alt="Brasil" width="18" height="12">
+            <span id="languageQuickCurrentLabel">Português (Brasil)</span>
+            <span class="language-quick-caret" aria-hidden="true">▾</span>
+          </button>
+          <div id="languageQuickMenu" class="language-quick-menu" role="menu" aria-label="Idioma / Language" hidden>
+            <button type="button" class="language-quick-option" data-language="pt" role="menuitemradio" aria-checked="true">
+              <img class="language-quick-img" src="/assets/img/flags/br.svg" alt="Brasil" width="18" height="12">
+              <span>Português (Brasil)</span>
+            </button>
+            <button type="button" class="language-quick-option" data-language="en" role="menuitemradio" aria-checked="false">
+              <img class="language-quick-img" src="/assets/img/flags/gb.svg" alt="Reino Unido" width="18" height="12">
+              <span>English</span>
+            </button>
+            <button type="button" class="language-quick-option" data-language="es" role="menuitemradio" aria-checked="false">
+              <img class="language-quick-img" src="/assets/img/flags/es.svg" alt="Espanha" width="18" height="12">
+              <span>Español</span>
+            </button>
+            <button type="button" class="language-quick-option" data-language="fr" role="menuitemradio" aria-checked="false">
+              <img class="language-quick-img" src="/assets/img/flags/fr.svg" alt="França" width="18" height="12">
+              <span>Français</span>
+            </button>
+            <button type="button" class="language-quick-option" data-language="de" role="menuitemradio" aria-checked="false">
+              <img class="language-quick-img" src="/assets/img/flags/de.svg" alt="Alemanha" width="18" height="12">
+              <span>Deutsch</span>
+            </button>
+            <button type="button" class="language-quick-option" data-language="it" role="menuitemradio" aria-checked="false">
+              <img class="language-quick-img" src="/assets/img/flags/it.svg" alt="Itália" width="18" height="12">
+              <span>Italiano</span>
+            </button>
+            <button type="button" class="language-quick-option" data-language="zh" role="menuitemradio" aria-checked="false">
+              <img class="language-quick-img" src="/assets/img/flags/cn.svg" alt="China" width="18" height="12">
+              <span>简体中文</span>
+            </button>
+            <button type="button" class="language-quick-option" data-language="pl" role="menuitemradio" aria-checked="false">
+              <img class="language-quick-img" src="/assets/img/flags/pl.svg" alt="Polônia" width="18" height="12">
+              <span>Polski</span>
+            </button>
+            <button type="button" class="language-quick-option" data-language="ms" role="menuitemradio" aria-checked="false">
+              <img class="language-quick-img" src="/assets/img/flags/my.svg" alt="Malásia" width="18" height="12">
+              <span>Bahasa Melayu</span>
+            </button>
+            <button type="button" class="language-quick-option" data-language="hu" role="menuitemradio" aria-checked="false">
+              <img class="language-quick-img" src="/assets/img/flags/hu.svg" alt="Hungria" width="18" height="12">
+              <span>Magyar</span>
+            </button>
+            <button type="button" class="language-quick-option" data-language="tr" role="menuitemradio" aria-checked="false">
+              <img class="language-quick-img" src="/assets/img/flags/tr.svg" alt="Turquia" width="18" height="12">
+              <span>Türkçe</span>
+            </button>
+            <button type="button" class="language-quick-option" data-language="cs" role="menuitemradio" aria-checked="false">
+              <img class="language-quick-img" src="/assets/img/flags/cz.svg" alt="Tchéquia" width="18" height="12">
+              <span>Čeština</span>
+            </button>
+            <button type="button" class="language-quick-option" data-language="id" role="menuitemradio" aria-checked="false">
+              <img class="language-quick-img" src="/assets/img/flags/id.svg" alt="Indonésia" width="18" height="12">
+              <span>Bahasa Indonesia</span>
+            </button>
+            <button type="button" class="language-quick-option" data-language="th" role="menuitemradio" aria-checked="false">
+              <img class="language-quick-img" src="/assets/img/flags/th.svg" alt="Tailândia" width="18" height="12">
+              <span>ไทย</span>
+            </button>
+          </div>
+        </div>
+      <button class="nav-toggle" aria-expanded="false" aria-controls="site-nav" aria-label="Abrir menu">
+        <span></span><span></span><span></span>
+      </button>
+      </div>
+    </div>
+  </header>
+  <main id="conteudo">
+    <section class="section">
+      <div class="container" style="max-width: 820px;">
+        <p class="eyebrow mono">PT2VHF MESH MAPPER · PRIVACIDADE</p>
+        <h1>Política de privacidade — PT2VHF Mesh Mapper</h1>
+        <p><em>Última atualização: 25/12/2026 · <a href="#en">English below</a></em></p>
+        <p>O PT2VHF Mesh Mapper registra onde o seu rádio Meshtastic recebeu a rede. É desenvolvido por Alex Rodrigues (PT2VHF). O app não tem anúncios, não usa SDKs de análise ou rastreamento, não pede conta e não vende dados.</p>
+        <h2>O que fica só no celular</h2>
+        <p>Cada medição tem o local, a hora, a precisão do GPS e a força do sinal (RSSI e SNR). As medições, os rádios já usados e as configurações ficam no celular e não entram no backup em nuvem do Android. Desinstalar o app apaga tudo.</p>
+        <h2>O que o app envia, se você autorizar</h2>
+        <p>O app pergunta antes de enviar qualquer medição ao mapa público, e dá para desligar o envio quando quiser. Ao desligar, o que ainda não foi enviado sai da fila. Com o envio ligado, o app manda para pt2vhf.com, por conexão segura (HTTPS):</p>
+        <ul>
+          <li>o local, a hora, a precisão do GPS, o RSSI e o SNR de cada medição;</li>
+          <li>um código aleatório criado na instalação e a versão do app.</li>
+        </ul>
+        <p>Mensagens, nome e identificação dos rádios não são enviados.</p>
+        <h2>O que o site guarda</h2>
+        <ul>
+          <li><strong>Mapa:</strong> só totais por área de cerca de 110 metros: quantidade de recepções, soma do sinal e data da última. O local exato, o trajeto e o código da instalação não são guardados. Esses totais são públicos e ficam sem prazo para apagar.</li>
+          <li><strong>Controle de repetição:</strong> um código cifrado (HMAC) para cada combinação de instalação, área e hora, para a mesma medição não contar duas vezes. É apagado depois de cerca de 32 dias.</li>
+          <li><strong>Limite de uso:</strong> um código cifrado do endereço IP, trocado a cada dia. O servidor de hospedagem também pode registrar o endereço IP nos registros de acesso.</li>
+        </ul>
+        <h2>Mapas de fundo</h2>
+        <p>O app baixa o mapa do OpenFreeMap, e a página do site usa o OpenStreetMap. Esses serviços recebem o endereço IP e a área vista, e têm regras próprias.</p>
+        <h2>Uso junto com o app oficial do Meshtastic</h2>
+        <p>Essa opção é sua escolha. Ela liga no rádio o log de depuração, que o rádio passa a mandar aos apps conectados por Bluetooth e que pode incluir textos de mensagens. O Mesh Mapper usa só a força do sinal de cada pacote e não guarda nem envia o resto. Para desfazer, desligue a opção no app oficial, em Segurança.</p>
+        <h2>Permissões</h2>
+        <ul>
+          <li><strong>Localização precisa:</strong> para marcar onde houve cobertura. É usada com o app aberto e durante o mapeamento que você iniciou ou deixou começar ao abrir o app. Ele continua com a tela apagada, sempre com uma notificação visível, até você parar.</li>
+          <li><strong>Bluetooth:</strong> para encontrar o rádio e falar com ele.</li>
+          <li><strong>Notificações:</strong> para mostrar que o mapeamento está em andamento.</li>
+          <li><strong>Internet:</strong> para o mapa de fundo e, se você autorizar, o envio das medições.</li>
+        </ul>
+        <h2>Cadastro de testadores</h2>
+        <p>Se você se cadastrar para testar pelo Google Play, guardamos o seu e-mail e, se informado, o indicativo, apenas para a lista de testadores e para enviar as instruções. Eles não são publicados nem compartilhados, fora a inclusão do e-mail na lista de testadores do Google Play.</p>
+        <h2>Exclusão dos seus dados</h2>
+        <p>Desligue o envio ou desinstale o app para parar de contribuir. Os totais do mapa não têm ligação com você, por isso não é possível localizar e retirar a sua parte. Para sair da lista de testadores ou tirar dúvidas, escreva para <a href="mailto:alexpmr@gmail.com">alexpmr@gmail.com</a>; atendemos em até 30 dias.</p>
+        <h2>Contato</h2>
+        <p>E-mail: <a href="mailto:alexpmr@gmail.com">alexpmr@gmail.com</a> · <a href="/meshmapper">página do app</a>.</p>
+
+        <div lang="en">
+        <h2 id="en" style="margin-top:48px">Privacy policy — PT2VHF Mesh Mapper (English)</h2>
+        <p><em>Last updated: December 25, 2026</em></p>
+        <p>PT2VHF Mesh Mapper records where your Meshtastic radio heard the network. It is developed by Alex Rodrigues (PT2VHF). The app has no ads, uses no analytics or tracking SDKs, needs no account and does not sell data.</p>
+        <h3>What stays only on the phone</h3>
+        <p>Each reading holds the place, the time, the GPS accuracy and the signal strength (RSSI and SNR). The readings, the radios already used and the settings stay on the phone and are left out of Android cloud backups. Uninstalling the app deletes everything.</p>
+        <h3>What the app sends, if you allow it</h3>
+        <p>The app asks before sending any reading to the public map, and you can turn sending off at any time. Turning it off also removes what has not been sent yet from the queue. With sending on, the app sends to pt2vhf.com, over a secure connection (HTTPS):</p>
+        <ul>
+          <li>the place, time, GPS accuracy, RSSI and SNR of each reading;</li>
+          <li>a random code created at install time and the app version.</li>
+        </ul>
+        <p>Messages, your name and radio identifiers are not sent.</p>
+        <h3>What the website stores</h3>
+        <ul>
+          <li><strong>Map:</strong> only totals for areas of about 110 meters: number of receptions, sum of the signal and date of the latest one. The exact place, your route and the install code are not stored. These totals are public and are kept with no set end date.</li>
+          <li><strong>Repeat control:</strong> a keyed hash (HMAC) for each combination of install, area and hour, so that the same reading does not count twice. It is deleted after about 32 days.</li>
+          <li><strong>Usage limit:</strong> a keyed hash of the IP address, changed every day. The hosting server may also record the IP address in its access logs.</li>
+        </ul>
+        <h3>Background maps</h3>
+        <p>The app downloads its map from OpenFreeMap, and the website page uses OpenStreetMap. These services receive the IP address and the area viewed, and have their own rules.</p>
+        <h3>Use alongside the official Meshtastic app</h3>
+        <p>This option is your choice. It turns on the radio’s debug log, which the radio then sends to the apps connected over Bluetooth and which may include message texts. Mesh Mapper uses only the signal strength of each packet and neither stores nor sends the rest. To undo it, turn the option off in the official app, under Security.</p>
+        <h3>Permissions</h3>
+        <ul>
+          <li><strong>Precise location:</strong> to mark where there was coverage. It is used with the app open and during mapping that you started or let start when opening the app. Mapping continues with the screen off, always with a visible notification, until you stop it.</li>
+          <li><strong>Bluetooth:</strong> to find the radio and talk to it.</li>
+          <li><strong>Notifications:</strong> to show that mapping is in progress.</li>
+          <li><strong>Internet:</strong> for the background map and, if you allow it, for sending the readings.</li>
+        </ul>
+        <h3>Tester sign-up</h3>
+        <p>If you sign up to test on Google Play, we keep your e-mail and, if given, your callsign, only for the tester list and to send the instructions. They are not published or shared, except that the e-mail is added to the Google Play tester list.</p>
+        <h3>Deleting your data</h3>
+        <p>Turn sending off or uninstall the app to stop contributing. The map totals are not linked to you, so your share cannot be found and removed. To leave the tester list or ask questions, write to <a href="mailto:alexpmr@gmail.com">alexpmr@gmail.com</a>; requests are handled within 30 days.</p>
+        <h3>Contact</h3>
+        <p>E-mail: <a href="mailto:alexpmr@gmail.com">alexpmr@gmail.com</a> · <a href="/meshmapper">app page</a>.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>© <span id="year">2026</span> PT2VHF. Todos os direitos reservados.</p>
+      <p class="mono">73 de PT2VHF</p>
+    </div>
+  </footer>
+  <script src="/assets/js/locales/pt.js?v=20261224-aprs2011"></script>
+  <script src="/assets/js/locales/en.js?v=20261224-aprs2011"></script>
+  <script src="/assets/js/locales/es.js?v=20261224-aprs2011"></script>
+  <script src="/assets/js/locales/fr.js?v=20261224-aprs2011"></script>
+  <script src="/assets/js/locales/de.js?v=20261224-aprs2011"></script>
+  <script src="/assets/js/locales/it.js?v=20261224-aprs2011"></script>
+  <script src="/assets/js/locales/zh.js?v=20261224-aprs2011"></script>
+  <script src="/assets/js/locales/pl.js?v=20261224-aprs2011"></script>
+  <script src="/assets/js/locales/ms.js?v=20261224-aprs2011"></script>
+  <script src="/assets/js/locales/hu.js?v=20261224-aprs2011"></script>
+  <script src="/assets/js/locales/tr.js?v=20261224-aprs2011"></script>
+  <script src="/assets/js/locales/cs.js?v=20261224-aprs2011"></script>
+  <script src="/assets/js/locales/id.js?v=20261224-aprs2011"></script>
+  <script src="/assets/js/locales/th.js?v=20261224-aprs2011"></script>
+  <script src="/assets/js/products.js?v=20261225-android18"></script>
+  <script src="/assets/js/contact-data.js?v=20261207-nowa"></script>
+  <script src="/assets/js/main.js?v=20261219-hub2"></script>
+  <script src="/assets/js/visit.js?v=20261123-stats" defer></script>
+</body>
+</html>

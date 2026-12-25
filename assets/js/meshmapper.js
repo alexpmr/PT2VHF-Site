@@ -5,39 +5,39 @@
 (function () {
   'use strict';
   var $ = function (id) { return document.getElementById(id); };
+  var T = window.MESHMAPPER_T, said = []; // textos já mostrados, para acompanhar a troca de idioma
+  function say(el, key) {
+    said = said.filter(function (s) { return s.el !== el; });
+    if (key) { said.push({ el: el, key: key }); el.textContent = T(key); }
+    el.hidden = !key;
+  }
 
   // ---- cadastro (testers.php volta com ?testers=ok|dup|gmail|erro#testadores)
   (function () {
     var st = new URLSearchParams(location.search).get('testers'), el = $('testers-status');
-    var msg = {
-      ok: 'Cadastro recebido! Quando o teste abrir no Google Play, eu incluo você na lista e envio as instruções por e-mail.',
-      dup: 'Este e-mail já está cadastrado.',
-      gmail: 'Use um e-mail @gmail.com: o teste no Google Play só funciona com a conta Google do celular.',
-      erro: 'Não deu para cadastrar. Confira o e-mail e tente de novo; se continuar, fale comigo pelo contato.'
-    };
-    if (Object.prototype.hasOwnProperty.call(msg, st)) {
-      el.textContent = msg[st]; el.hidden = false;
+    if (['ok', 'dup', 'gmail', 'erro'].indexOf(st) !== -1) {
+      say(el, st);
       if (st === 'gmail' || st === 'erro') el.classList.add('err');
     }
     var em = document.querySelector('.testers-form input[name=email]');
     em.addEventListener('input', function () {
       var v = em.value.trim().toLowerCase();
-      em.setCustomValidity(v.indexOf('@') > 0 && !/@(gmail|googlemail)\.com$/.test(v) ? msg.gmail : '');
+      em.setCustomValidity(v.indexOf('@') > 0 && !/@(gmail|googlemail)\.com$/.test(v) ? T('gmail') : '');
     });
   })();
 
   // ---- mapa
   var VENDOR = '/assets/vendor/leaflet-1.9.4/', SNR_MIN = -20, SNR_MAX = 10;
   var RAMP = [[255, 190, 40], [240, 96, 20], [150, 10, 60]]; // fraco → forte, sempre escurecendo (igual à legenda no CSS)
-  var box = $('mm-map'), nota = $('mm-note'), map, layer, cells = [], pedido = 0, timer;
+  var box = $('mm-map'), nota = $('mm-note'), map, layer, cells = [], pedido = 0, timer, total;
 
   function quality(snr) { return Math.max(0, Math.min(1, (snr - SNR_MIN) / (SNR_MAX - SNR_MIN))); }
   function color(q) {
     var i = q < .5 ? 0 : 1, f = q * 2 - i, a = RAMP[i], b = RAMP[i + 1];
     return a.map(function (v, k) { return Math.round(v + (b[k] - v) * f); }).join(',');
   }
-  function num(v, casas) { return v.toLocaleString('pt-BR', { maximumFractionDigits: casas || 0 }); }
-  function dia(s) { return s.split('-').reverse().join('/'); }
+  function num(v, casas) { return v.toLocaleString(document.documentElement.lang, { maximumFractionDigits: casas || 0 }); }
+  function dia(s) { return new Date(s + 'T00:00:00Z').toLocaleDateString(document.documentElement.lang, { timeZone: 'UTC' }); }
 
   function makeLayer() {
     var Heat = L.Layer.extend({
@@ -80,12 +80,11 @@
         if (este !== pedido) return; // o mapa já andou: vale só a resposta mais nova
         cells = d.cells.sort(function (x, y) { return x[3] - y[3]; });
         layer.draw();
-        nota.hidden = !d.truncated;
-        if (d.truncated) nota.textContent = 'Há áreas demais nesta tela. Aproxime o mapa para ver todas.';
+        say(nota, d.truncated ? 'tooMany' : '');
       })
       .catch(function () {
         if (este !== pedido) return;
-        nota.hidden = false; nota.textContent = 'Não deu para carregar a cobertura agora. Tente de novo em instantes.';
+        say(nota, 'dataError');
       });
   }
 
@@ -96,8 +95,8 @@
       if (k < dist) { dist = k; best = d; }
     });
     if (!best) return;
-    L.popup().setLatLng([best[0], best[1]]).setContent('<strong>SNR médio ' + num(best[3], 1) + ' dB</strong><br>RSSI médio ' + num(best[2]) +
-      ' dBm<br>Recepções: ' + num(best[4]) + '<br>Última: ' + dia(best[5])).openOn(map);
+    L.popup().setLatLng([best[0], best[1]]).setContent('<strong>' + T('popSnr') + ' ' + num(best[3], 1) + ' dB</strong><br>' + T('popRssi') + ' ' + num(best[2]) +
+      ' dBm<br>' + T('popCount') + ': ' + num(best[4]) + '<br>' + T('popLast') + ': ' + dia(best[5])).openOn(map);
   }
 
   function start(totals) {
@@ -116,6 +115,18 @@
     if (totals && totals.cells) load();
   }
 
+  function showTotals() {
+    if (!total) return;
+    $('mm-cells').textContent = num(total.cells);
+    $('mm-samples').textContent = num(total.samples);
+    $('mm-last').textContent = total.last ? dia(total.last) : '—';
+  }
+  document.addEventListener('meshmapper-lang', function () {
+    said.forEach(function (s) { s.el.textContent = T(s.key); });
+    showTotals();
+    if (map) map.closePopup();
+  });
+
   function init() {
     var css = document.createElement('link'), js = document.createElement('script');
     css.rel = 'stylesheet'; css.href = VENDOR + 'leaflet.css';
@@ -124,17 +135,15 @@
     var styled = new Promise(function (ok) { css.onload = css.onerror = ok; });
     document.head.appendChild(css); document.head.appendChild(js);
     var totals = fetch('/meshmapper_data.php').then(function (r) { if (!r.ok) throw Error(r.status); return r.json(); }).then(function (t) {
-      $('mm-cells').textContent = num(t.cells);
-      $('mm-samples').textContent = num(t.samples);
-      $('mm-last').textContent = t.last ? dia(t.last) : '—';
-      nota.hidden = t.cells > 0;
-      if (!t.cells) nota.textContent = 'Ainda não há medições. O mapa começa a ser preenchido quando os testadores usarem o app.';
+      total = t;
+      showTotals();
+      say(nota, t.cells ? '' : 'empty');
       return t;
     }).catch(function () {
-      nota.hidden = false; nota.textContent = 'Não deu para carregar a cobertura agora. Tente de novo em instantes.';
+      say(nota, 'dataError');
     });
     Promise.all([totals, lib, styled]).then(function (r) { start(r[0]); }, function () {
-      nota.hidden = false; nota.textContent = 'Não deu para carregar o mapa.';
+      say(nota, 'mapError');
     });
   }
   if ('IntersectionObserver' in window) {

@@ -61,6 +61,7 @@
             <a href="/sat">SAT Tool</a>
             <a href="/sonde">Sonde Finder</a>
             <a href="/mesh">Mesh Analyzer</a>
+            <a href="/meshmapper">Mesh Mapper</a>
             <a href="/repetidoras">Repetidoras</a>
             <a href="/prop">Prop Tool</a>
             <a href="/cw">CW Decoder</a>
@@ -149,27 +150,31 @@
       <div class="hero-wave" aria-hidden="true"></div>
       <div class="container hero-inner">
         <nav class="breadcrumb" aria-label="Você está aqui">
-          <a href="/">Início</a><span aria-hidden="true">/</span><span aria-current="page">Mesh Mapper</span>
+          <a href="/" data-mm-i18n="home">Início</a><span aria-hidden="true">/</span><span aria-current="page">Mesh Mapper</span>
         </nav>
         <p class="eyebrow mono">ANDROID · MESHTASTIC · LORA</p>
         <h1>PT2VHF Mesh Mapper</h1>
-        <p class="lead">Descubra onde a rede Meshtastic chega de verdade. O app fica conectado ao seu rádio, anota os lugares em que ele recebeu a rede e monta, com os outros usuários, um mapa de cobertura.</p>
+        <p class="lead" data-mm-i18n="lead">Descubra onde a rede Meshtastic chega de verdade. O app fica conectado ao seu rádio, anota os lugares em que ele recebeu a rede e monta, com os outros usuários, um mapa de cobertura.</p>
         <div class="hero-actions">
-          <a class="btn btn-primary btn-lg" href="#testadores">Quero testar</a>
-          <a class="btn btn-ghost btn-lg" href="#cobertura">Ver o mapa</a>
+          <a class="btn btn-primary btn-lg" href="#testadores" data-mm-i18n="cta">Quero testar</a>
+          <a class="btn btn-ghost btn-lg" href="#cobertura" data-mm-i18n="seeMap">Ver o mapa</a>
         </div>
       </div>
     </section>
 
-    <!-- Antes de publicar: conferir estes recursos com o app pronto e incluir aqui a seção "Telas do aplicativo" (como em /sonde). -->
+    <!-- Antes de publicar: incluir aqui, com prints reais, a seção "Telas do aplicativo" (como em /sonde). -->
     <section class="section" id="recursos" aria-labelledby="features-title">
       <div class="container">
-        <div class="section-head"><h2 id="features-title">Recursos</h2></div>
+        <div class="section-head"><h2 id="features-title" data-mm-i18n="features">Recursos</h2></div>
         <div class="mm-cards">
-          <article class="mm-card"><h3>Só escuta</h3><p>O app registra os pacotes que o seu rádio já recebe. Ele não transmite nada para medir a cobertura e não ocupa o canal.</p></article>
-          <article class="mm-card"><h3>Sinal e lugar</h3><p>Cada recepção por LoRa é guardada com a posição do celular e a qualidade do sinal, em RSSI e SNR.</p></article>
-          <article class="mm-card"><h3>Mapa de todos</h3><p>Se você autorizar, as medições vão para o mapa desta página e se somam às dos outros usuários.</p></article>
-          <article class="mm-card"><h3>Funciona sem internet</h3><p>As medições feitas sem sinal de celular ficam guardadas e são enviadas quando a conexão volta, em até 30 dias.</p></article>
+          <article class="mm-card"><h3 data-mm-i18n="f1t">Só escuta</h3><p data-mm-i18n="f1">O app registra os pacotes que o seu rádio já recebe. Ele não transmite nada para medir a cobertura e não ocupa o canal.</p></article>
+          <article class="mm-card"><h3 data-mm-i18n="f2t">Sinal e lugar</h3><p data-mm-i18n="f2">Cada recepção por LoRa é guardada com a posição de GPS do celular e a qualidade do sinal, em RSSI e SNR.</p></article>
+          <article class="mm-card"><h3 data-mm-i18n="f3t">Mapa no celular</h3><p data-mm-i18n="f3">Os lugares por onde você passou ganham a cor do sinal: verde para forte, amarelo para médio e vermelho para fraco.</p></article>
+          <article class="mm-card"><h3 data-mm-i18n="f4t">Junto com o app oficial</h3><p data-mm-i18n="f4">Se você ligar esta opção, os dois apps podem usar o mesmo rádio. O app liga o log de depuração do rádio, que reinicia uma vez.</p></article>
+          <article class="mm-card"><h3 data-mm-i18n="f5t">Conecta sozinho</h3><p data-mm-i18n="f5">O app lembra os seus rádios. Ao abrir, procura o último usado e, se ele não estiver por perto, tenta os outros.</p></article>
+          <article class="mm-card"><h3 data-mm-i18n="f6t">Com a tela apagada</h3><p data-mm-i18n="f6">O mapeamento continua com o celular no bolso, com uma notificação visível, até você parar ou sair do app.</p></article>
+          <article class="mm-card"><h3 data-mm-i18n="f7t">Mapa de todos</h3><p data-mm-i18n="f7">Se você autorizar, as medições vão para o mapa desta página e se somam às dos outros usuários. Dá para desligar o envio quando quiser.</p></article>
+          <article class="mm-card"><h3 data-mm-i18n="f8t">Funciona sem internet</h3><p data-mm-i18n="f8">As medições feitas sem internet no celular ficam guardadas e são enviadas quando a conexão volta, em até 30 dias.</p></article>
         </div>
       </div>
     </section>
@@ -177,47 +182,48 @@
     <section class="section section-alt" id="testadores" aria-labelledby="testers-title">
       <div class="container">
         <div class="section-head">
-          <h2 id="testers-title">Seja testador</h2>
-          <p>O app será distribuído pelo <strong>Google Play</strong>, que exige um teste fechado antes de liberar para todos. Deixe o e-mail da conta Google que está no seu celular e eu incluo você na lista.</p>
+          <h2 id="testers-title" data-mm-i18n="testTitle">Seja testador</h2>
+          <p data-mm-i18n="testIntro">O app será distribuído pelo <strong>Google Play</strong>, que exige um teste fechado antes de liberar para todos. Deixe o e-mail da conta Google que está no seu celular e eu incluo você na lista.</p>
         </div>
         <form class="testers-form" action="/testers.php" method="post" aria-labelledby="testers-title">
           <input type="hidden" name="product" value="meshmapper">
           <input type="hidden" name="lang" value="pt">
-          <label style="flex:2 1 280px"><span>E-mail da conta Google</span>
+          <label style="flex:2 1 280px"><span data-mm-i18n="email">E-mail da conta Google</span>
             <input type="email" name="email" pattern="[^@\s]+@([gG][mM][aA][iI][lL]|[gG][oO][oO][gG][lL][eE][mM][aA][iI][lL])\.[cC][oO][mM]" required maxlength="254" autocomplete="email" placeholder="seuemail@gmail.com">
           </label>
-          <label style="flex:1 1 150px"><span>Indicativo (opcional)</span>
+          <label style="flex:1 1 150px"><span data-mm-i18n="call">Indicativo (opcional)</span>
             <input type="text" name="call" maxlength="16" autocapitalize="characters" autocomplete="off" placeholder="PY2XYZ">
           </label>
           <label style="position:absolute;left:-9999px" aria-hidden="true">Não preencha<input type="text" name="website" tabindex="-1" autocomplete="off"></label>
-          <button class="btn btn-primary" type="submit">Quero testar</button>
+          <button class="btn btn-primary" type="submit" data-mm-i18n="cta">Quero testar</button>
         </form>
         <p id="testers-status" role="status" class="testers-status" hidden></p>
         <ol class="mm-steps">
-          <li>Você recebe um e-mail confirmando o cadastro.</li>
-          <li>Quando o teste abrir, eu incluo você na lista e envio o link para instalar.</li>
-          <li>Para usar, é preciso um rádio Meshtastic e um celular com Android 8 ou mais novo.</li>
+          <li data-mm-i18n="s1">Você recebe um e-mail confirmando o cadastro.</li>
+          <li data-mm-i18n="s2">Quando o teste abrir, eu incluo você na lista e envio o link para instalar.</li>
+          <li data-mm-i18n="s3">Para usar, é preciso um rádio Meshtastic e um celular com Android 8 ou mais novo.</li>
         </ol>
-        <p class="mm-small">Seu e-mail é usado só para a lista de testadores e para enviar as instruções. Veja a <a href="/privacidade">política de privacidade</a>.</p>
+        <p class="mm-small" data-mm-i18n="privacy">Seu e-mail é usado só para a lista de testadores e para enviar as instruções. Veja a <a href="/privacidade-meshmapper">política de privacidade</a>.</p>
       </div>
     </section>
 
     <section class="section" id="cobertura" aria-labelledby="map-title">
       <div class="container">
         <div class="section-head">
-          <h2 id="map-title">Mapa de cobertura</h2>
-          <p>Onde os usuários do app receberam a rede Meshtastic. Toque numa mancha para ver o sinal.</p>
+          <h2 id="map-title" data-mm-i18n="mapTitle">Mapa de cobertura</h2>
+          <p data-mm-i18n="mapIntro">Onde os usuários do app receberam a rede Meshtastic. Toque numa mancha para ver o sinal.</p>
         </div>
         <dl class="mm-stats">
-          <div><dt>áreas com cobertura</dt><dd id="mm-cells">—</dd></div>
-          <div><dt>recepções registradas</dt><dd id="mm-samples">—</dd></div>
-          <div><dt>última recepção</dt><dd id="mm-last">—</dd></div>
+          <div><dt data-mm-i18n="cells">áreas com cobertura</dt><dd id="mm-cells">—</dd></div>
+          <div><dt data-mm-i18n="samples">recepções registradas</dt><dd id="mm-samples">—</dd></div>
+          <div><dt data-mm-i18n="last">última recepção</dt><dd id="mm-last">—</dd></div>
         </dl>
         <p class="mm-note" id="mm-note" role="status" hidden></p>
         <div class="mm-map" id="mm-map" role="region" aria-label="Mapa de calor da cobertura Meshtastic"></div>
-        <div class="mm-legend"><span>Sinal fraco</span><i aria-hidden="true"></i><span>Sinal forte</span><span>(SNR médio, de −20 a +10 dB)</span></div>
-        <p class="mm-small">Área sem cor quer dizer que ninguém mediu ali, e não que falta cobertura.</p>
-        <p class="mm-small" id="privacidade">O mapa guarda só totais por área de cerca de 110 metros. O site não guarda o seu trajeto, a posição exata, o seu nó nem o conteúdo das mensagens, e mostra os dados sem dizer quem enviou.</p>
+        <div class="mm-legend"><span data-mm-i18n="weak">Sinal fraco</span><i aria-hidden="true"></i><span data-mm-i18n="strong">Sinal forte</span><span data-mm-i18n="scale">(SNR médio, de −20 a +10 dB)</span></div>
+        <p class="mm-small" data-mm-i18n="blank">Área sem cor quer dizer que ninguém mediu ali, e não que falta cobertura.</p>
+        <p class="mm-small" data-mm-i18n="mapPrivacy">O mapa guarda só totais por área de cerca de 110 metros. O site não guarda o seu trajeto, a posição exata, o seu nó nem o conteúdo das mensagens, e mostra os dados sem dizer quem enviou.</p>
+        <p class="mm-small" data-mm-i18n="tm">Meshtastic® é marca registrada da Meshtastic LLC. Este app não é afiliado nem endossado pelo projeto Meshtastic.</p>
       </div>
     </section>
   </main>
@@ -242,9 +248,10 @@
   <script src="/assets/js/locales/cs.js?v=20261224-aprs2011"></script>
   <script src="/assets/js/locales/id.js?v=20261224-aprs2011"></script>
   <script src="/assets/js/locales/th.js?v=20261224-aprs2011"></script>
-  <script src="/assets/js/products.js?v=20261224-android171"></script>
+  <script src="/assets/js/products.js?v=20261225-android18"></script>
   <script src="/assets/js/contact-data.js?v=20261207-nowa"></script>
   <script src="/assets/js/main.js?v=20261219-hub2"></script>
+  <script src="/assets/js/meshmapper-i18n.js?v=20261225"></script>
   <script src="/assets/js/meshmapper.js?v=20261225"></script>
   <script src="/assets/js/visit.js?v=20261123-stats" defer></script>
 </body>
