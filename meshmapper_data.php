@@ -1,8 +1,11 @@
 <?php
 /**
  * PT2VHF Mesh Mapper — células do mapa de cobertura, só totais públicos.
- * GET ?bbox=<oeste,sul,leste,norte>&z=<zoom> devolve {"cells":[[lat,lon,rssi,snr]],"truncated":bool}.
- * Sem bbox devolve os totais e a área com dados: {"cells":n,"samples":n,"last":"AAAA-MM-DD","bounds":[o,s,l,n]}.
+ * GET ?bbox=<oeste,sul,leste,norte>&z=<zoom> devolve {"cells":[[lat,lon,rssi,snr]],"silent":[[lat,lon]],"truncated":bool}.
+ * Sem bbox devolve os totais e a área com dados: {"cells":n,"samples":n,"last":"AAAA-MM-DD","bounds":[o,s,l,n],
+ * "silent":n,"presets":[...],"hops":bool}. preset=<LONG_FAST...> e signal=direct|repeated filtram a cobertura.
+ * from e to (AAAA-MM-DD, opcionais) limitam o período, inclusive. O menor intervalo é um dia, de propósito: horas
+ * mostrariam por onde alguém andou.
  */
 declare(strict_types=1);
 require_once __DIR__ . '/meshmapper_lib.php';
@@ -19,12 +22,15 @@ if (isset($_GET['bbox'])) {
         max(-180.0, min(179.999, (float)$p[2])), max(-90.0, min(89.999, (float)$p[3])));
     if ($box[0] > $box[2] || $box[1] > $box[3]) meshmapper_json(400, array('error' => 'bbox'));
 }
+$filter = meshmapper_filter($_GET);
+if ($filter === null) meshmapper_json(400, array('error' => 'filter'));
 try {
     $db = meshmapper_db();
-    if ($box === null) $out = meshmapper_totals($db);
+    if ($box === null) $out = meshmapper_totals($db, $filter);
     else {
-        $cells = meshmapper_cells($db, $box[0], $box[1], $box[2], $box[3], (int)($_GET['z'] ?? 4));
-        $out = array('cells' => array_slice($cells, 0, MESHMAPPER_MAX_CELLS), 'truncated' => count($cells) > MESHMAPPER_MAX_CELLS);
+        $cells = meshmapper_cells($db, $box[0], $box[1], $box[2], $box[3], (int)($_GET['z'] ?? 4), $filter);
+        $over = count($cells['heard']) + count($cells['silent']) > MESHMAPPER_MAX_CELLS;
+        $out = array('cells' => $cells['heard'], 'silent' => $cells['silent'], 'truncated' => $over);
     }
 } catch (Throwable $e) {
     error_log('meshmapper data: ' . $e->getMessage());

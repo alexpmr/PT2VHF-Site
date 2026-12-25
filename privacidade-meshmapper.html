@@ -134,14 +134,14 @@
         <h2>O que o app envia, depois que você aceita</h2>
         <p>Antes do primeiro envio ao mapa público, o app avisa que coleta a sua localização, inclusive com o app fora da tela durante o mapeamento, e só envia depois que você aceita. Dá para desligar o envio no app quando quiser. Ao desligar, o que ainda não foi enviado sai da fila. Com o envio ligado, o app manda para pt2vhf.com, por conexão segura (HTTPS):</p>
         <ul>
-          <li>o local, a hora, a precisão do GPS, o RSSI e o SNR de cada medição;</li>
+          <li>o local, a hora, a precisão do GPS, o RSSI e o SNR de cada medição e, nas versões mais novas, a configuração do rádio e se o sinal veio direto ou repetido;</li>
           <li>um código aleatório criado na instalação e a versão do app.</li>
         </ul>
         <p>Mensagens, nome e identificação dos rádios não são enviados.</p>
         <h2>O que o site guarda</h2>
         <ul>
-          <li><strong>Mapa:</strong> só totais por área de cerca de 110 metros: quantidade de recepções, soma do sinal e data da última. O local exato, o trajeto e o código da instalação não são guardados. O mapa público mostra só o sinal médio de cada área, sem dizer quem recebeu, quem transmitiu, quantos aparelhos passaram ali ou quando. Os totais ficam sem prazo para apagar.</li>
-          <li><strong>Controle de repetição:</strong> um código cifrado (HMAC) para cada combinação de instalação, área e dia, para a mesma medição não contar duas vezes. É apagado depois de cerca de 32 dias; pode continuar nas 7 cópias de segurança diárias mais recentes.</li>
+          <li><strong>Mapa:</strong> só totais por área de cerca de 110 metros e dia: quantidade de recepções, soma do sinal, configuração do rádio (como LongFast), se o sinal veio direto ou repetido, e versão do app. Conta também onde o app ficou sem ouvir a rede. O local exato, o trajeto e o código da instalação não são guardados. O mapa público mostra só o sinal médio de cada área, e permite escolher os dias, nunca a hora. Ele não diz quem recebeu, quem transmitiu nem quantos aparelhos passaram ali. Os totais ficam sem prazo para apagar.</li>
+          <li><strong>Controle de repetição:</strong> um código cifrado (HMAC) para cada combinação de instalação, área, dia, configuração do rádio e tipo de sinal, para a mesma medição não contar duas vezes. É apagado depois de cerca de 32 dias; pode continuar nas 7 cópias de segurança diárias mais recentes.</li>
           <li><strong>Limite de uso:</strong> um código cifrado do endereço IP, trocado a cada dia. O servidor de hospedagem também pode registrar o endereço IP nos registros de acesso.</li>
         </ul>
         <h2>Mapas de fundo</h2>
@@ -171,14 +171,14 @@
         <h3>What the app sends, once you accept</h3>
         <p>Before the first upload to the public map, the app tells you that it collects your location, including while the app is off screen during mapping, and it sends only after you accept. You can turn sending off in the app at any time. Turning it off also removes what has not been sent yet from the queue. With sending on, the app sends to pt2vhf.com, over a secure connection (HTTPS):</p>
         <ul>
-          <li>the place, time, GPS accuracy, RSSI and SNR of each reading;</li>
+          <li>the place, time, GPS accuracy, RSSI and SNR of each reading and, in newer versions, the radio preset and whether the signal came direct or repeated;</li>
           <li>a random code created at install time and the app version.</li>
         </ul>
         <p>Messages, your name and radio identifiers are not sent.</p>
         <h3>What the website stores</h3>
         <ul>
-          <li><strong>Map:</strong> only totals for areas of about 110 meters: number of receptions, sum of the signal and date of the latest one. The exact place, your route and the install code are not stored. The public map shows only the average signal of each area, without saying who received, who transmitted, how many devices passed there or when. The totals are kept with no set end date.</li>
-          <li><strong>Repeat control:</strong> a keyed hash (HMAC) for each combination of install, area and day, so that the same reading does not count twice. It is deleted after about 32 days; it can remain in the 7 most recent daily backups.</li>
+          <li><strong>Map:</strong> only totals for areas of about 110 meters and for each day: number of receptions, sum of the signal, radio preset (such as LongFast), whether the signal came direct or repeated, and app version. Places where the app heard nothing are counted too. The exact place, your route and the install code are not stored. The public map shows only the average signal of each area, and lets visitors choose the days, never the time. It does not say who received, who transmitted or how many devices passed there. The totals are kept with no set end date.</li>
+          <li><strong>Repeat control:</strong> a keyed hash (HMAC) for each combination of install, area, day, radio preset and kind of signal, so that the same reading does not count twice. It is deleted after about 32 days; it can remain in the 7 most recent daily backups.</li>
           <li><strong>Usage limit:</strong> a keyed hash of the IP address, changed every day. The hosting server may also record the IP address in its access logs.</li>
         </ul>
         <h3>Background maps</h3>
