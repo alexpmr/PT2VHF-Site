@@ -97,6 +97,11 @@
   var RAMP = [[255, 190, 40], [240, 96, 20], [150, 10, 60]]; // fraco → forte, sempre escurecendo (igual à legenda no CSS)
   var box = $('mm-map'), nota = $('mm-note'), map, layer, cells = [], silent = [], pedido = 0, timer, total, enquadrando = false, mexeu = false, filtro = '', botao;
   var periodo = $('mm-period');
+  // ruído: mesmos limites do app; quanto mais ruído, mais escuro
+  var RUIDO = [[-100, 'nLow', '205,90,235'], [-90, 'nMid', '125,45,200'], [Infinity, 'nHigh', '45,10,95']];
+
+  function verRuido() { return !!(periodo.view && periodo.view.value); }
+  function nivel(dbm) { return RUIDO.filter(function (n) { return dbm <= n[0]; })[0]; }
 
   function quality(snr) { return Math.max(0, Math.min(1, (snr - SNR_MIN) / (SNR_MAX - SNR_MIN))); }
   function color(q) {
@@ -123,17 +128,20 @@
         // raio um pouco maior que a célula, para células vizinhas formarem uma área contínua
         var cell = 256 * Math.pow(2, map.getZoom()) / 360 / 1000 * Math.max(1, Math.pow(2, 14 - map.getZoom()));
         var r = Math.max(16, cell * 1.3);
-        silent.forEach(function (d) { // embaixo da cobertura
+        var ruido = verRuido();
+        if (!ruido) silent.forEach(function (d) { // embaixo da cobertura
           var p = map.latLngToContainerPoint([d[0], d[1]]);
           g.beginPath();
           g.arc(p.x, p.y, Math.max(6, r / 2), 0, 2 * Math.PI);
           g.fillStyle = 'rgba(62,84,120,.55)'; g.strokeStyle = 'rgb(62,84,120)';
           g.fill(); g.stroke();
         });
-        cells.forEach(function (d) { // já em ordem crescente de sinal: o melhor fica por cima
+        // o melhor sinal fica por cima; no ruído, o mais alto
+        var vistas = ruido ? cells.filter(function (d) { return d[4] != null; }).sort(function (x, y) { return x[4] - y[4]; }) : cells;
+        vistas.forEach(function (d) {
           var p = map.latLngToContainerPoint([d[0], d[1]]);
           if (p.x < -r || p.y < -r || p.x > size.x + r || p.y > size.y + r) return;
-          var rgb = color(quality(d[3])), gr = g.createRadialGradient(p.x, p.y, 0, p.x, p.y, r);
+          var rgb = ruido ? nivel(d[4])[2] : color(quality(d[3])), gr = g.createRadialGradient(p.x, p.y, 0, p.x, p.y, r);
           gr.addColorStop(0, 'rgba(' + rgb + ',.75)');
           gr.addColorStop(.5, 'rgba(' + rgb + ',.5)');
           gr.addColorStop(1, 'rgba(' + rgb + ',0)');
@@ -148,7 +156,7 @@
   function load() {
     var b = map.getBounds(), este = ++pedido;
     var q = [Math.max(-180, b.getWest()), Math.max(-90, b.getSouth()), Math.min(179.999, b.getEast()), Math.min(89.999, b.getNorth())];
-    fetch('/meshmapper_data.php?' + filtro + 'z=' + map.getZoom() + '&bbox=' + q.map(function (v) { return v.toFixed(3); }).join(','))
+    fetch('/meshmapper_data.php?' + filtro + 'noise=1&z=' + map.getZoom() + '&bbox=' + q.map(function (v) { return v.toFixed(3); }).join(','))
       .then(function (r) { if (!r.ok) throw Error(r.status); return r.json(); })
       .then(function (d) {
         if (este !== pedido) return; // o mapa já andou: vale só a resposta mais nova
@@ -166,12 +174,13 @@
 
   function showCell(e) {
     var best = null, dist = 18;
-    cells.concat(silent).forEach(function (d) {
+    (verRuido() ? cells.filter(function (d) { return d[4] != null; }) : cells.concat(silent)).forEach(function (d) {
       var k = map.latLngToContainerPoint([d[0], d[1]]).distanceTo(e.containerPoint);
       if (k < dist) { dist = k; best = d; }
     });
     if (!best) return;
-    L.popup().setLatLng([best[0], best[1]]).setContent(best.length === 2 ? T('silentInfo') : '<strong>' + T('popSnr') + ' ' + num(best[3], 1) + ' dB</strong><br>' + T('popRssi') + ' ' + num(best[2]) + ' dBm').openOn(map);
+    L.popup().setLatLng([best[0], best[1]]).setContent(best.length === 2 ? T('silentInfo') : '<strong>' + T('popSnr') + ' ' + num(best[3], 1) + ' dB</strong><br>' + T('popRssi') + ' ' + num(best[2]) + ' dBm' +
+      (best[4] == null ? '' : '<br>' + T('popNoise') + ' ' + num(best[4]) + ' dBm (' + T(nivel(best[4])[1]) + ')')).openOn(map);
   }
 
   function start() {
@@ -260,6 +269,7 @@
     sel.value = atual;
     sel.parentNode.hidden = !total.presets.length;
     periodo.signal.parentNode.hidden = !total.hops;
+    if (periodo.view) periodo.view.parentNode.hidden = !total.noise;
   }
 
   // ---- período: dias inteiros, contados na data do aparelho de quem vê
@@ -268,7 +278,15 @@
     d.setDate(d.getDate() - ago);
     return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
   }
-  function setPeriod() {
+  /** Troca a cor do mapa entre sinal e ruído, sem pedir nada de novo ao site. */
+  function showView() {
+    if (!periodo.view) return;
+    $('mm-legend').hidden = verRuido();
+    $('mm-legend-noise').hidden = $('mm-noise-note').hidden = !verRuido();
+    if (map) { map.closePopup(); layer.draw(); }
+  }
+  function setPeriod(e) {
+    if (e.target.name === 'view') return showView();
     var p = periodo.p.value, datas = p === 'dates', de = '', ate = '';
     [periodo.from, periodo.to].forEach(function (i) { i.parentNode.hidden = !datas; });
     if (datas) {

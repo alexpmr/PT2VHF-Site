@@ -48,13 +48,17 @@ function send(array $samples, string $id = APP): array {
     return array($r['accepted'], $r['duplicate'], $r['rejected']);
 }
 
+require_once "$public/meshmapper_lib.php";
+function meshmapper_close(?float $a, float $b): bool {
+    return $a !== null && abs($a - $b) < 0.01;
+}
 $fail = null;
 try {
     // ontem às 03:30 UTC, 00:30 no lugar: a hora anterior cai em outro dia, e a última recepção tem que ser a mais nova, não a última enviada
     $t0 = (intdiv(time(), 86400) - 1) * 86400 + 3 * 3600 + 1800;
     // mapa vazio
     $tot = json_decode(req('/meshmapper_data.php')[2], true);
-    check($tot === array('cells' => 0, 'samples' => 0, 'last' => null, 'bounds' => null, 'silent' => 0, 'contributors' => 0, 'presets' => array(), 'hops' => false), 'Totais vazios');
+    check($tot === array('cells' => 0, 'samples' => 0, 'last' => null, 'bounds' => null, 'silent' => 0, 'contributors' => 0, 'presets' => array(), 'noise' => false, 'hops' => false), 'Totais vazios');
 
     // envio: reenvio e aparelho parado não contam de novo no mesmo dia; outro aparelho, outro dia ou outra célula contam
     check(send(array(sample())) === array(1, 0, 0), 'Primeira amostra');
@@ -208,8 +212,19 @@ try {
     unset($silent['silent']);
     check(send(array($silent)) === array(0, 0, 1), 'Sem rssi e sem dizer que é silêncio');
 
+    // ruído estimado: só de pacotes fracos o bastante, só com noise=1 e sem mudar as células que o app lê
+    check(meshmapper_close(meshmapper_noise(-100, 0), -103.01) && meshmapper_close(meshmapper_noise(-120, -20), -120.04) && meshmapper_noise(-60, 5.25) === null, 'Conta do ruído');
+    $quiet = static fn(array $x): array => sample($x + array('lat' => 62.0005, 'lon' => 5.0005));
+    send(array($quiet(array('rssi' => -100, 'snr' => 0, 'hops' => 0)), $quiet(array('rssi' => -60, 'snr' => 9, 'hops' => 1))));
+    $q = 'z=15&bbox=5,62,5.001,62.001';
+    check($n("$q&noise=1")['cells'][0][4] === -103 && count($n($q)['cells'][0]) === 4 && $n('')['noise'] === true, 'Ruído na célula');
+    check($n("$q&noise=1&signal=repeated")['cells'][0][4] === null, 'Pacote forte não estima ruído');
+    $old->exec('ALTER TABLE cover DROP COLUMN noise_sum');
+    $old->exec('ALTER TABLE cover DROP COLUMN noise_n');
+    check($n('')['noise'] === false && $n("$q&noise=1")['cells'][0][4] === null && send(array($quiet(array('rssi' => -100, 'snr' => 0, 'preset' => 'LONG_FAST')))) === array(1, 0, 0)
+        && $n('')['noise'] === true, 'Banco de antes do ruído');
+
     // limites do dia: 429 sem gravar nada do lote
-    require_once "$public/meshmapper_lib.php";
     $db = meshmapper_db();
     $now = time();
     // a contagem não cresce com versões inventadas e apaga o que passou de 90 dias
