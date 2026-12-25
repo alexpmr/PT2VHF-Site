@@ -73,13 +73,13 @@ try {
     // leitura: médias, limites da área e agrupamento por zoom
     $cells = json_decode(req('/meshmapper_data.php?z=15&bbox=-48,-16,-47.7,-15.5')[2], true)['cells'];
     check(count($cells) === 2, 'Duas células no zoom 15');
-    check($cells[0] === array(-15.7945, -47.8825, -96.7, 2.7, 3, gmdate('Y-m-d', $t0)), 'Célula: ' . json_encode($cells[0]));
+    check($cells[0] === array(-15.7945, -47.8825, -96.7, 2.7), 'Célula, só com o sinal: ' . json_encode($cells[0]));
     $wide = json_decode(req('/meshmapper_data.php?z=4&bbox=-180,-90,180,90')[2], true)['cells'];
-    check(count($wide) === 1 && $wide[0][4] === 4, 'Agrupado no zoom 4');
+    check(count($wide) === 1 && $wide[0][2] == -95 && $wide[0][3] == 3.5, 'Agrupado no zoom 4');
     check(json_decode(req('/meshmapper_data.php?z=15&bbox=10,10,11,11')[2], true)['cells'] === array(), 'Fora da área');
     foreach (array('1,2,3', 'a,b,c,d', '5,5,1,1') as $b) check(req("/meshmapper_data.php?bbox=$b")[0] === 400, "bbox $b");
     $tot = json_decode(req('/meshmapper_data.php')[2], true);
-    check($tot['cells'] === 2 && $tot['samples'] === 4 && $tot['bounds'][0] === -47.883, 'Totais');
+    check($tot['cells'] === 2 && $tot['last'] === gmdate('Y-m-d', $t0) && $tot['samples'] === 4 && $tot['bounds'][0] === -47.883, 'Totais');
 
     // lotes simultâneos: nenhum se perde
     $mh = array();

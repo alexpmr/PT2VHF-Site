@@ -180,20 +180,23 @@ function meshmapper_step(int $zoom): int {
     return 1 << max(0, 14 - max(3, min(19, $zoom)));
 }
 
-/** Células da área: [lat, lon, rssi médio, snr médio, contagem, dia UTC AAAA-MM-DD da última recepção]. */
+/**
+ * Células da área: [lat, lon, rssi médio, snr médio]. O mapa mostra só a cobertura da rede: a contagem e a data de cada
+ * célula não saem daqui, porque dariam pista de quantos aparelhos passaram ali e quando.
+ */
 function meshmapper_cells(PDO $db, float $w, float $s, float $e, float $n, int $zoom): array {
     $k = MESHMAPPER_CELLS_PER_DEG;
     $step = meshmapper_step($zoom);
     $lo = static fn(float $v, int $off): int => intdiv((int)floor(($v + $off) * $k), $step) * $step;
     $hi = static fn(float $v, int $off): int => (intdiv((int)floor(($v + $off) * $k), $step) + 1) * $step - 1;
-    $q = $db->prepare("SELECT y / $step AS gy, x / $step AS gx, SUM(rssi_sum) AS r, SUM(snr_sum) AS q, SUM(n) AS n, MAX(last) AS last
+    $q = $db->prepare("SELECT y / $step AS gy, x / $step AS gx, SUM(rssi_sum) AS r, SUM(snr_sum) AS q, SUM(n) AS n
         FROM cells WHERE y BETWEEN ? AND ? AND x BETWEEN ? AND ? GROUP BY gy, gx ORDER BY n DESC LIMIT " . (MESHMAPPER_MAX_CELLS + 1));
     foreach (array($lo($s, 90), $hi($n, 90), $lo($w, 180), $hi($e, 180)) as $i => $v) $q->bindValue($i + 1, $v, PDO::PARAM_INT);
     $q->execute();
     $out = array();
     foreach ($q as $c) {
         $out[] = array(round(($c['gy'] + .5) * $step / $k - 90, 5), round(($c['gx'] + .5) * $step / $k - 180, 5),
-            round($c['r'] / $c['n'], 1), round($c['q'] / $c['n'], 1), (int)$c['n'], gmdate('Y-m-d', (int)$c['last']));
+            round($c['r'] / $c['n'], 1), round($c['q'] / $c['n'], 1));
     }
     return $out;
 }

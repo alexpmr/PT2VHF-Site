@@ -12,7 +12,7 @@
     dataError: 'Não deu para carregar a cobertura agora. Tente de novo em instantes.',
     mapError: 'Não deu para carregar o mapa.',
     tooMany: 'Há áreas demais nesta tela. Aproxime o mapa para ver todas.',
-    popSnr: 'SNR médio', popRssi: 'RSSI médio', popCount: 'Recepções', popLast: 'Última'
+    popSnr: 'SNR médio', popRssi: 'RSSI médio'
   };
   var T = {
     en: {
@@ -39,7 +39,7 @@
       ok: 'Sign-up received! When the test opens on Google Play, I will add you to the list and e-mail you the instructions.', dup: 'This e-mail is already registered.',
       gmail: 'Use an @gmail.com address: the Google Play test only works with the phone’s Google account.', erro: 'Sign-up failed. Check the e-mail and try again; if it persists, use the contact page.',
       empty: 'No readings yet. The map will start to fill when testers use the app.', dataError: 'Coverage could not be loaded right now. Try again shortly.', mapError: 'The map could not be loaded.', tooMany: 'Too many areas on this screen. Zoom in to see them all.',
-      popSnr: 'Average SNR', popRssi: 'Average RSSI', popCount: 'Receptions', popLast: 'Latest'
+      popSnr: 'Average SNR', popRssi: 'Average RSSI'
     },
     es: {
       title: 'PT2VHF Mesh Mapper — mapa colaborativo de cobertura LoRa', desc: 'App Android que registra dónde tu radio Meshtastic recibe la red y crea, con otros usuarios, un mapa de calor de la cobertura. Regístrate para probarla.',
@@ -65,7 +65,7 @@
       ok: '¡Registro recibido! Cuando se abra la prueba en Google Play, te incluiré en la lista y te enviaré las instrucciones por correo.', dup: 'Este correo ya está registrado.',
       gmail: 'Usa un correo @gmail.com: la prueba de Google Play solo funciona con la cuenta de Google del teléfono.', erro: 'No se pudo completar el registro. Revisa el correo e inténtalo de nuevo; si continúa, escríbeme desde la página de contacto.',
       empty: 'Todavía no hay mediciones. El mapa empezará a llenarse cuando los testers usen la app.', dataError: 'No se pudo cargar la cobertura ahora. Inténtalo de nuevo en unos instantes.', mapError: 'No se pudo cargar el mapa.', tooMany: 'Hay demasiadas áreas en esta pantalla. Acerca el mapa para verlas todas.',
-      popSnr: 'SNR medio', popRssi: 'RSSI medio', popCount: 'Recepciones', popLast: 'Última'
+      popSnr: 'SNR medio', popRssi: 'RSSI medio'
     },
     fr: {
       title: 'PT2VHF Mesh Mapper — carte collaborative de couverture LoRa', desc: 'Application Android qui note où votre radio Meshtastic reçoit le réseau et construit avec d’autres utilisateurs une carte de chaleur de la couverture. Inscrivez-vous pour la tester.',
@@ -91,7 +91,7 @@
       ok: 'Inscription reçue ! À l’ouverture du test sur Google Play, je vous ajouterai à la liste et vous enverrai les instructions par e-mail.', dup: 'Cet e-mail est déjà inscrit.',
       gmail: 'Utilisez une adresse @gmail.com : le test Google Play ne fonctionne qu’avec le compte Google du téléphone.', erro: 'Inscription impossible. Vérifiez l’e-mail et réessayez ; si cela persiste, passez par la page de contact.',
       empty: 'Aucune mesure pour l’instant. La carte se remplira quand les testeurs utiliseront l’application.', dataError: 'Impossible de charger la couverture pour le moment. Réessayez dans un instant.', mapError: 'Impossible de charger la carte.', tooMany: 'Trop de zones sur cet écran. Zoomez pour toutes les voir.',
-      popSnr: 'SNR moyen', popRssi: 'RSSI moyen', popCount: 'Réceptions', popLast: 'Dernière'
+      popSnr: 'SNR moyen', popRssi: 'RSSI moyen'
     },
     de: {
       title: 'PT2VHF Mesh Mapper — gemeinsame LoRa-Abdeckungskarte', desc: 'Android-App, die aufzeichnet, wo dein Meshtastic-Funkgerät das Netz empfängt, und mit anderen Nutzern eine Heatmap der Abdeckung erstellt. Jetzt als Tester anmelden.',
@@ -117,7 +117,7 @@
       ok: 'Anmeldung erhalten! Wenn der Test bei Google Play startet, nehme ich dich in die Liste auf und schicke dir die Anleitung per E-Mail.', dup: 'Diese E-Mail ist bereits angemeldet.',
       gmail: 'Verwende eine @gmail.com-Adresse: Der Test bei Google Play funktioniert nur mit dem Google-Konto des Handys.', erro: 'Anmeldung fehlgeschlagen. Prüfe die E-Mail und versuche es erneut; hilft das nicht, nutze die Kontaktseite.',
       empty: 'Noch keine Messungen. Die Karte füllt sich, sobald Tester die App nutzen.', dataError: 'Die Abdeckung konnte gerade nicht geladen werden. Versuche es gleich noch einmal.', mapError: 'Die Karte konnte nicht geladen werden.', tooMany: 'Zu viele Gebiete in dieser Ansicht. Zoome hinein, um alle zu sehen.',
-      popSnr: 'Mittleres SNR', popRssi: 'Mittlerer RSSI', popCount: 'Empfänge', popLast: 'Letzter'
+      popSnr: 'Mittleres SNR', popRssi: 'Mittlerer RSSI'
     },
     it: {
       title: 'PT2VHF Mesh Mapper — mappa collaborativa della copertura LoRa', desc: 'App Android che registra dove la tua radio Meshtastic riceve la rete e crea con altri utenti una mappa di calore della copertura. Iscriviti per provarla.',
@@ -143,7 +143,7 @@
       ok: 'Iscrizione ricevuta! Quando il test si aprirà su Google Play, ti aggiungerò alla lista e ti invierò le istruzioni via e-mail.', dup: 'Questa e-mail è già registrata.',
       gmail: 'Usa un indirizzo @gmail.com: il test di Google Play funziona solo con l’account Google del telefono.', erro: 'Iscrizione non riuscita. Controlla l’e-mail e riprova; se continua, scrivimi dalla pagina dei contatti.',
       empty: 'Non ci sono ancora misure. La mappa inizierà a riempirsi quando i tester useranno l’app.', dataError: 'Impossibile caricare la copertura adesso. Riprova tra poco.', mapError: 'Impossibile caricare la mappa.', tooMany: 'Troppe aree in questa schermata. Ingrandisci la mappa per vederle tutte.',
-      popSnr: 'SNR medio', popRssi: 'RSSI medio', popCount: 'Ricezioni', popLast: 'Ultima'
+      popSnr: 'SNR medio', popRssi: 'RSSI medio'
     },
     zh: {
       title: 'PT2VHF Mesh Mapper — 共享 LoRa 覆盖地图', desc: '记录您的 Meshtastic 电台在哪里能收到网络的 Android 应用，并与其他用户一起生成覆盖热力图。欢迎报名测试。',
@@ -169,7 +169,7 @@
       ok: '报名已收到！Google Play 测试开放后，我会把您加入名单，并通过邮件发送说明。', dup: '该邮箱已经报名。',
       gmail: '请使用 @gmail.com 邮箱：Google Play 测试只适用于手机上的 Google 账号。', erro: '报名失败。请检查邮箱后重试；如果仍然不行，请通过联系页面告诉我。',
       empty: '还没有测量数据。测试者开始使用应用后，地图会逐渐填充。', dataError: '暂时无法加载覆盖数据，请稍后再试。', mapError: '无法加载地图。', tooMany: '当前画面中的区域过多，请放大地图查看全部。',
-      popSnr: '平均 SNR', popRssi: '平均 RSSI', popCount: '接收次数', popLast: '最近'
+      popSnr: '平均 SNR', popRssi: '平均 RSSI'
     },
     pl: {
       title: 'PT2VHF Mesh Mapper — wspólna mapa zasięgu LoRa', desc: 'Aplikacja na Androida, która zapisuje, gdzie Twoje radio Meshtastic odbiera sieć, i razem z innymi użytkownikami tworzy mapę cieplną zasięgu. Zgłoś się do testów.',
@@ -195,7 +195,7 @@
       ok: 'Zgłoszenie przyjęte! Gdy test w Google Play się rozpocznie, dodam Cię do listy i wyślę instrukcje e-mailem.', dup: 'Ten e-mail jest już zgłoszony.',
       gmail: 'Użyj adresu @gmail.com: test w Google Play działa tylko z kontem Google z telefonu.', erro: 'Nie udało się zgłosić. Sprawdź e-mail i spróbuj ponownie; jeśli to nie pomoże, napisz przez stronę kontaktową.',
       empty: 'Nie ma jeszcze pomiarów. Mapa zacznie się wypełniać, gdy testerzy użyją aplikacji.', dataError: 'Nie można teraz wczytać zasięgu. Spróbuj ponownie za chwilę.', mapError: 'Nie można wczytać mapy.', tooMany: 'Zbyt wiele obszarów na ekranie. Przybliż mapę, aby zobaczyć wszystkie.',
-      popSnr: 'Średni SNR', popRssi: 'Średni RSSI', popCount: 'Odbiory', popLast: 'Ostatni'
+      popSnr: 'Średni SNR', popRssi: 'Średni RSSI'
     },
     ms: {
       title: 'PT2VHF Mesh Mapper — peta liputan LoRa bersama', desc: 'Aplikasi Android yang merekodkan tempat radio Meshtastic anda menerima rangkaian dan membina peta haba liputan bersama pengguna lain. Daftar untuk mengujinya.',
@@ -221,7 +221,7 @@
       ok: 'Pendaftaran diterima! Apabila ujian dibuka di Google Play, saya akan menambah anda ke dalam senarai dan menghantar arahan melalui e-mel.', dup: 'E-mel ini sudah didaftarkan.',
       gmail: 'Gunakan alamat @gmail.com: ujian Google Play hanya berfungsi dengan akaun Google pada telefon.', erro: 'Pendaftaran gagal. Semak e-mel dan cuba lagi; jika berterusan, gunakan halaman hubungan.',
       empty: 'Belum ada ukuran. Peta akan mula diisi apabila penguji menggunakan aplikasi.', dataError: 'Liputan tidak dapat dimuatkan sekarang. Cuba lagi sebentar lagi.', mapError: 'Peta tidak dapat dimuatkan.', tooMany: 'Terlalu banyak kawasan pada skrin ini. Zum masuk untuk melihat semuanya.',
-      popSnr: 'Purata SNR', popRssi: 'Purata RSSI', popCount: 'Penerimaan', popLast: 'Terkini'
+      popSnr: 'Purata SNR', popRssi: 'Purata RSSI'
     },
     hu: {
       title: 'PT2VHF Mesh Mapper — közös LoRa-lefedettségi térkép', desc: 'Android-alkalmazás, amely rögzíti, hol veszi a Meshtastic rádiód a hálózatot, és más felhasználókkal együtt hőtérképet készít a lefedettségről. Jelentkezz tesztelőnek.',
@@ -247,7 +247,7 @@
       ok: 'Jelentkezés megérkezett! Amikor a teszt megnyílik a Google Playen, felveszlek a listára, és e-mailben elküldöm az útmutatót.', dup: 'Ez az e-mail-cím már regisztrálva van.',
       gmail: '@gmail.com címet használj: a Google Play-teszt csak a telefon Google-fiókjával működik.', erro: 'A jelentkezés nem sikerült. Ellenőrizd az e-mail-címet, és próbáld újra; ha nem megy, írj a kapcsolat oldalon.',
       empty: 'Még nincsenek mérések. A térkép akkor kezd megtelni, amikor a tesztelők használják az alkalmazást.', dataError: 'A lefedettség most nem tölthető be. Próbáld újra kicsit később.', mapError: 'A térkép nem tölthető be.', tooMany: 'Túl sok terület van a képernyőn. Nagyíts rá, hogy mindet lásd.',
-      popSnr: 'Átlagos SNR', popRssi: 'Átlagos RSSI', popCount: 'Vételek', popLast: 'Legutóbbi'
+      popSnr: 'Átlagos SNR', popRssi: 'Átlagos RSSI'
     },
     tr: {
       title: 'PT2VHF Mesh Mapper — ortak LoRa kapsama haritası', desc: 'Meshtastic telsizinizin ağı nerede aldığını kaydeden ve diğer kullanıcılarla birlikte kapsama ısı haritası oluşturan Android uygulaması. Test etmek için kaydolun.',
@@ -273,7 +273,7 @@
       ok: 'Kaydınız alındı! Test Google Play’de açıldığında sizi listeye ekleyip talimatları e-postayla göndereceğim.', dup: 'Bu e-posta zaten kayıtlı.',
       gmail: '@gmail.com adresi kullanın: Google Play testi yalnızca telefonun Google hesabıyla çalışır.', erro: 'Kayıt yapılamadı. E-postayı kontrol edip yeniden deneyin; sürerse iletişim sayfasından yazın.',
       empty: 'Henüz ölçüm yok. Test kullanıcıları uygulamayı kullandıkça harita dolmaya başlayacak.', dataError: 'Kapsama şu anda yüklenemedi. Biraz sonra yeniden deneyin.', mapError: 'Harita yüklenemedi.', tooMany: 'Bu ekranda çok fazla alan var. Hepsini görmek için yakınlaştırın.',
-      popSnr: 'Ortalama SNR', popRssi: 'Ortalama RSSI', popCount: 'Alım', popLast: 'Son'
+      popSnr: 'Ortalama SNR', popRssi: 'Ortalama RSSI'
     },
     cs: {
       title: 'PT2VHF Mesh Mapper — společná mapa pokrytí LoRa', desc: 'Aplikace pro Android, která zaznamenává, kde vaše rádio Meshtastic přijímá síť, a s ostatními uživateli vytváří teplotní mapu pokrytí. Přihlaste se k testování.',
@@ -299,7 +299,7 @@
       ok: 'Přihláška přijata! Až se test na Google Play otevře, přidám vás na seznam a pošlu pokyny e-mailem.', dup: 'Tento e-mail je už přihlášen.',
       gmail: 'Použijte adresu @gmail.com: test na Google Play funguje jen s účtem Google v telefonu.', erro: 'Přihlášení se nezdařilo. Zkontrolujte e-mail a zkuste to znovu; pokud potíže trvají, napište přes stránku kontaktu.',
       empty: 'Zatím tu nejsou žádná měření. Mapa se začne plnit, až testeři použijí aplikaci.', dataError: 'Pokrytí se teď nepodařilo načíst. Zkuste to za chvíli znovu.', mapError: 'Mapu se nepodařilo načíst.', tooMany: 'Na obrazovce je příliš mnoho oblastí. Přibližte mapu, abyste viděli všechny.',
-      popSnr: 'Průměrné SNR', popRssi: 'Průměrné RSSI', popCount: 'Příjmy', popLast: 'Poslední'
+      popSnr: 'Průměrné SNR', popRssi: 'Průměrné RSSI'
     },
     id: {
       title: 'PT2VHF Mesh Mapper — peta cakupan LoRa bersama', desc: 'Aplikasi Android yang mencatat di mana radio Meshtastic Anda menerima jaringan dan membuat peta panas cakupan bersama pengguna lain. Daftar untuk mengujinya.',
@@ -325,7 +325,7 @@
       ok: 'Pendaftaran diterima! Saat pengujian dibuka di Google Play, saya akan memasukkan Anda ke daftar dan mengirim petunjuk lewat email.', dup: 'Email ini sudah terdaftar.',
       gmail: 'Gunakan alamat @gmail.com: pengujian Google Play hanya berfungsi dengan akun Google di ponsel.', erro: 'Pendaftaran gagal. Periksa email dan coba lagi; jika masih gagal, hubungi saya lewat halaman kontak.',
       empty: 'Belum ada pengukuran. Peta akan mulai terisi saat penguji memakai aplikasi.', dataError: 'Cakupan tidak dapat dimuat sekarang. Coba lagi sebentar lagi.', mapError: 'Peta tidak dapat dimuat.', tooMany: 'Terlalu banyak area di layar ini. Perbesar peta untuk melihat semuanya.',
-      popSnr: 'SNR rata-rata', popRssi: 'RSSI rata-rata', popCount: 'Penerimaan', popLast: 'Terakhir'
+      popSnr: 'SNR rata-rata', popRssi: 'RSSI rata-rata'
     },
     th: {
       title: 'PT2VHF Mesh Mapper — แผนที่ความครอบคลุม LoRa ร่วมกัน', desc: 'แอป Android ที่บันทึกจุดที่วิทยุ Meshtastic ของคุณรับเครือข่ายได้ และสร้างแผนที่ความร้อนของความครอบคลุมร่วมกับผู้ใช้คนอื่น สมัครเพื่อทดสอบ',
@@ -351,7 +351,7 @@
       ok: 'ได้รับการสมัครแล้ว! เมื่อการทดสอบเปิดใน Google Play ฉันจะเพิ่มคุณในรายชื่อและส่งคำแนะนำทางอีเมล', dup: 'อีเมลนี้สมัครไว้แล้ว',
       gmail: 'ใช้อีเมล @gmail.com: การทดสอบของ Google Play ใช้ได้เฉพาะกับบัญชี Google ในโทรศัพท์', erro: 'สมัครไม่สำเร็จ ตรวจสอบอีเมลแล้วลองอีกครั้ง หากยังไม่ได้ โปรดติดต่อผ่านหน้าติดต่อ',
       empty: 'ยังไม่มีผลการวัด แผนที่จะเริ่มมีข้อมูลเมื่อผู้ทดสอบใช้แอป', dataError: 'ยังโหลดข้อมูลความครอบคลุมไม่ได้ในขณะนี้ โปรดลองอีกครั้งในอีกสักครู่', mapError: 'โหลดแผนที่ไม่ได้', tooMany: 'มีพื้นที่มากเกินไปในหน้าจอนี้ ซูมเข้าเพื่อดูทั้งหมด',
-      popSnr: 'SNR เฉลี่ย', popRssi: 'RSSI เฉลี่ย', popCount: 'จำนวนการรับ', popLast: 'ล่าสุด'
+      popSnr: 'SNR เฉลี่ย', popRssi: 'RSSI เฉลี่ย'
     }
   };
 
