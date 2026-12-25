@@ -61,6 +61,7 @@ window.PT2VHF_PRODUCTS = [
       "Com um rádio ou TNC KISS pareado por Bluetooth, transmite e recebe por RF. O modo tracker envia a sua posição com SmartBeaconing mesmo com a tela desligada."
     ],
     features: [
+        "Escuta APRS com RTL-SDR (só recepção): dongle no celular por USB-OTG, com o app gratuito \"SDR driver\", ou servidor rtl_tcp na rede; frequência APRS padrão do país onde você está (145,570 no Brasil), com troca manual",
         "Compatível com LoRa APRS: trackers, iGates e digipeaters LoRa APRS com TNC KISS por Bluetooth (LE ou clássico) se conectam ao app para enviar e receber posições e mensagens",
         "Notificações por tipo (mensagens pessoais, boletins, CQ, ACK, digi e alertas), cada uma com som próprio, e \"Desistir do ACK e reenviar\" em um toque",
         "iGate (RF ↔ APRS-IS) e digipeater inteligente no próprio celular, ligados pelo TNC (opcionais, desligados por padrão)",
