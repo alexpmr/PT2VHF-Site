@@ -1,0 +1,269 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Política de privacidade — PT2VHF Mesh Analyzer para Android</title>
+  <meta name="description" content="Como o PT2VHF Mesh Analyzer para Android trata seus dados / How PT2VHF Mesh Analyzer for Android handles your data.">
+  <link rel="canonical" href="https://www.pt2vhf.com/privacidade-meshanalyzer">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="PT2VHF Mesh Analyzer para Android">
+  <meta property="og:description" content="Política de privacidade do app Android de análise de redes Meshtastic.">
+  <meta property="og:url" content="https://www.pt2vhf.com/privacidade-meshanalyzer">
+  <meta property="og:image" content="https://www.pt2vhf.com/assets/img/og-image.svg">
+  <meta name="theme-color" content="#0b1220">
+  <link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/assets/css/style.css?v=20261219-hub2">
+  <link rel="stylesheet" href="/assets/css/aprs-language-menu.css?v=20261203-i18n14">
+</head>
+<body class="speed-page" data-own-title>
+  <a class="skip" href="#conteudo">Pular para o conteúdo</a>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="/" aria-label="PT2VHF, início">
+        <img src="/assets/img/favicon.svg" alt="" width="32" height="32">
+        <span>PT2VHF</span>
+      </a>
+
+      <nav id="site-nav" class="site-nav" aria-label="Principal">
+        <a class="site-nav-home" href="/">Início</a>
+        <details class="site-nav-projects">
+          <summary class="site-nav-projects-label" aria-label="Projetos">Projetos <span class="site-nav-caret" aria-hidden="true">▾</span></summary>
+          <div class="site-nav-dropdown">
+            <a href="/aprs">APRS Client</a>
+            <a href="/sdr">SDR Tool</a>
+            <a href="/sat">SAT Tool</a>
+            <a href="/sonde">Sonde Finder</a>
+            <a href="/mesh">Mesh Analyzer</a>
+            <a href="/meshmapper">Mesh Mapper</a>
+            <a href="/repetidoras">Repetidoras</a>
+            <a href="/prop">Prop Tool</a>
+            <a href="/cw">CW Decoder</a>
+            <a href="/qsl">QSL Manager</a>
+            <a href="/prog">Prog Tool</a>
+          </div>
+        </details>
+        <a class="site-nav-about" href="/sobre">Sobre</a>
+        <a class="site-nav-contact" href="/contato">Contato</a>
+        <a class="site-nav-support" href="/support">Apoie o projeto</a>
+      </nav>
+      <div class="header-controls">
+        <div id="languageQuickSwitch" class="language-quick-switch" aria-label="Idioma / Language">
+          <button id="languageQuickCurrent" type="button" class="language-quick-current" aria-haspopup="menu" aria-controls="languageQuickMenu" aria-expanded="false" title="Trocar idioma">
+            <img id="languageQuickCurrentFlag" class="language-quick-img" src="/assets/img/flags/br.svg" alt="Brasil" width="18" height="12">
+            <span id="languageQuickCurrentLabel">Português (Brasil)</span>
+            <span class="language-quick-caret" aria-hidden="true">▾</span>
+          </button>
+          <div id="languageQuickMenu" class="language-quick-menu" role="menu" aria-label="Idioma / Language" hidden>
+            <button type="button" class="language-quick-option" data-language="pt" role="menuitemradio" aria-checked="true">
+              <img class="language-quick-img" src="/assets/img/flags/br.svg" alt="Brasil" width="18" height="12">
+              <span>Português (Brasil)</span>
+            </button>
+            <button type="button" class="language-quick-option" data-language="en" role="menuitemradio" aria-checked="false">
+              <img class="language-quick-img" src="/assets/img/flags/gb.svg" alt="Reino Unido" width="18" height="12">
+              <span>English</span>
+            </button>
+            <button type="button" class="language-quick-option" data-language="es" role="menuitemradio" aria-checked="false">
+              <img class="language-quick-img" src="/assets/img/flags/es.svg" alt="Espanha" width="18" height="12">
+              <span>Español</span>
+            </button>
+            <button type="button" class="language-quick-option" data-language="fr" role="menuitemradio" aria-checked="false">
+              <img class="language-quick-img" src="/assets/img/flags/fr.svg" alt="França" width="18" height="12">
+              <span>Français</span>
+            </button>
+            <button type="button" class="language-quick-option" data-language="de" role="menuitemradio" aria-checked="false">
+              <img class="language-quick-img" src="/assets/img/flags/de.svg" alt="Alemanha" width="18" height="12">
+              <span>Deutsch</span>
+            </button>
+            <button type="button" class="language-quick-option" data-language="it" role="menuitemradio" aria-checked="false">
+              <img class="language-quick-img" src="/assets/img/flags/it.svg" alt="Itália" width="18" height="12">
+              <span>Italiano</span>
+            </button>
+            <button type="button" class="language-quick-option" data-language="zh" role="menuitemradio" aria-checked="false">
+              <img class="language-quick-img" src="/assets/img/flags/cn.svg" alt="China" width="18" height="12">
+              <span>简体中文</span>
+            </button>
+            <button type="button" class="language-quick-option" data-language="pl" role="menuitemradio" aria-checked="false">
+              <img class="language-quick-img" src="/assets/img/flags/pl.svg" alt="Polônia" width="18" height="12">
+              <span>Polski</span>
+            </button>
+            <button type="button" class="language-quick-option" data-language="ms" role="menuitemradio" aria-checked="false">
+              <img class="language-quick-img" src="/assets/img/flags/my.svg" alt="Malásia" width="18" height="12">
+              <span>Bahasa Melayu</span>
+            </button>
+            <button type="button" class="language-quick-option" data-language="hu" role="menuitemradio" aria-checked="false">
+              <img class="language-quick-img" src="/assets/img/flags/hu.svg" alt="Hungria" width="18" height="12">
+              <span>Magyar</span>
+            </button>
+            <button type="button" class="language-quick-option" data-language="tr" role="menuitemradio" aria-checked="false">
+              <img class="language-quick-img" src="/assets/img/flags/tr.svg" alt="Turquia" width="18" height="12">
+              <span>Türkçe</span>
+            </button>
+            <button type="button" class="language-quick-option" data-language="cs" role="menuitemradio" aria-checked="false">
+              <img class="language-quick-img" src="/assets/img/flags/cz.svg" alt="Tchéquia" width="18" height="12">
+              <span>Čeština</span>
+            </button>
+            <button type="button" class="language-quick-option" data-language="id" role="menuitemradio" aria-checked="false">
+              <img class="language-quick-img" src="/assets/img/flags/id.svg" alt="Indonésia" width="18" height="12">
+              <span>Bahasa Indonesia</span>
+            </button>
+            <button type="button" class="language-quick-option" data-language="th" role="menuitemradio" aria-checked="false">
+              <img class="language-quick-img" src="/assets/img/flags/th.svg" alt="Tailândia" width="18" height="12">
+              <span>ไทย</span>
+            </button>
+          </div>
+        </div>
+      <button class="nav-toggle" aria-expanded="false" aria-controls="site-nav" aria-label="Abrir menu">
+        <span></span><span></span><span></span>
+      </button>
+      </div>
+    </div>
+  </header>
+  <main id="conteudo">
+    <section class="section">
+      <div class="container" style="max-width: 820px;">
+        <p class="eyebrow mono">PT2VHF MESH ANALYZER · ANDROID · PRIVACIDADE</p>
+        <h1>Política de privacidade — PT2VHF Mesh Analyzer para Android</h1>
+        <p><em>Última atualização: 25/12/2026 · <a href="#en">English below</a></em></p>
+        <p>O PT2VHF Mesh Analyzer para Android mostra a rede Meshtastic que o seu rádio ouve e registra onde ela foi ouvida. É desenvolvido por Alex Rodrigues (PT2VHF). O app não tem anúncios, não usa SDKs de análise ou rastreamento, não pede conta e não vende dados. Esta política trata só do app para Android.</p>
+        <h2>O que fica só no celular</h2>
+        <ul>
+          <li><strong>A rede que o rádio ouve:</strong> nós, posições que eles informam, enlaces, tráfego (os 20.000 pacotes mais recentes) e mensagens, de canal e particulares. O app não envia nada disso ao site. Você pode apagar tudo em Configurações, em “Apagar nós, tráfego e mensagens”.</li>
+          <li><strong>As suas medições:</strong> o local, a hora, a precisão do GPS e a força do sinal (RSSI e SNR). Só vão ao mapa público com o envio ligado, como explicado abaixo.</li>
+          <li><strong>O seu trajeto:</strong> os quadrados de cerca de 550 metros por onde você passou com o rádio escutando, para calcular quanto do caminho teve sinal.</li>
+          <li><strong>Rádios já usados, áreas privadas, mapas baixados e configurações.</strong></li>
+        </ul>
+        <p>Nada disso entra no backup em nuvem do Android. O arquivo de “Exportar CSV” é salvo onde você escolher. Desinstalar o app apaga o que ele guardou, menos os arquivos que você exportou.</p>
+        <h2>Mensagens que você escreve</h2>
+        <p>Quando você manda uma mensagem, ela vai para o seu rádio e é transmitida pela rede Meshtastic, onde outros podem recebê-la, conforme o canal e a criptografia configurados. Ela não passa pelo pt2vhf.com.</p>
+        <h2>O que o app envia ao mapa público, depois que você aceita</h2>
+        <p>Antes do primeiro envio, o app avisa que coleta a sua localização precisa enquanto o rádio está conectado, inclusive com o app fora da tela, e só envia depois que você aceita. Dá para desligar o envio em Configurações quando quiser. Ao desligar, o que ainda não foi enviado sai da fila. Com o envio ligado, o app manda para pt2vhf.com, por conexão segura (HTTPS):</p>
+        <ul>
+          <li>o local, a hora, a precisão do GPS, o RSSI e o SNR de cada medição, a configuração do rádio (como LongFast) e se o sinal veio direto ou repetido;</li>
+          <li>os lugares onde você ficou 10 minutos sem ouvir a rede;</li>
+          <li>um código aleatório criado na instalação, a versão e o nome do app.</li>
+        </ul>
+        <p>Mensagens, nós, enlaces e a identificação dos rádios não são enviados. As medições entram no mesmo mapa público do <a href="/meshmapper">PT2VHF Mesh Mapper</a>.</p>
+        <h2>O que o site guarda</h2>
+        <ul>
+          <li><strong>Mapa:</strong> só totais por área de cerca de 110 metros e dia: quantidade de recepções, soma do sinal, soma do ruído de fundo estimado a partir desse sinal, configuração do rádio (como LongFast), se o sinal veio direto ou repetido, e versão do app. Conta também onde o app ficou sem ouvir a rede. O local exato, o trajeto e o código da instalação não são guardados. O mapa público mostra só o sinal e o ruído médios de cada área, e permite escolher os dias, nunca a hora. Ele não diz quem recebeu, quem transmitiu nem quantos aparelhos passaram ali. Os totais ficam sem prazo para apagar.</li>
+          <li><strong>Controle de repetição:</strong> um código cifrado (HMAC) para cada combinação de instalação, área, dia, configuração do rádio e tipo de sinal, para a mesma medição não contar duas vezes. É apagado depois de cerca de 32 dias; pode continuar nas 7 cópias de segurança diárias mais recentes.</li>
+          <li><strong>Contador de colaboradores:</strong> um código cifrado (HMAC) do código da instalação, sem data nem lugar, para mostrar quantos colaboradores já enviaram medições. É um número só, do mapa todo. Fica sem prazo para apagar, porque é o que evita contar a mesma instalação duas vezes.</li>
+          <li><strong>Contagem de envios:</strong> quantos envios e medições chegaram por dia, por versão do app, e quantos foram aceitos ou recusados, com o motivo. Serve para descobrir falhas. É um total público, sem local, IP, código da instalação nem outra identificação. É apagada depois de 90 dias; pode continuar nas 7 cópias de segurança diárias mais recentes.</li>
+          <li><strong>Limite de uso:</strong> um código cifrado do endereço IP, trocado a cada dia. O servidor de hospedagem também pode registrar o endereço IP nos registros de acesso.</li>
+        </ul>
+        <h2>Aviso de versão nova</h2>
+        <p>Ao abrir, o app pergunta a pt2vhf.com qual é a versão mais nova, mesmo antes de você aceitar o envio. O pedido não leva localização, medições nem o código da instalação. Como em qualquer acesso, o servidor de hospedagem pode registrar o endereço IP.</p>
+        <h2>Cobertura de todos no app</h2>
+        <p>Com o app na tela, e só depois que você aceita o aviso, ele pede a pt2vhf.com, cerca de uma vez por minuto e quando você move o mapa ou muda o zoom, as áreas do mapa público da região que está na tela, mesmo com o envio desligado. A região vai arredondada para blocos de cerca de 5 km ou mais. O pedido não leva medições, a sua posição exata nem o código da instalação. O servidor de hospedagem pode registrar o endereço IP e a região pedida nos registros de acesso.</p>
+        <h2>Modo ativo, opcional</h2>
+        <p>Vem desligado e só funciona depois que você o liga e aceita um aviso próprio. Com ele, o rádio transmite sinais curtos de teste enquanto você se move, no máximo um por minuto, e o app anota se algum vizinho repetiu o sinal. O sinal não leva a sua localização nem mensagens, mas, como qualquer transmissão Meshtastic, leva o número do seu rádio e pode ser ouvido por outros. A anotação de que o sinal foi repetido fica só no celular. A força da repetição ouvida conta como qualquer outra recepção e, com o envio ligado, vai para o mapa público.</p>
+        <h2>Áreas privadas</h2>
+        <p>Você pode marcar áreas em que o app não grava nem envia cobertura e não transmite sinais de teste. Nós, tráfego e mensagens continuam chegando. O lugar das áreas fica só no celular. Ao criar uma área, o que ainda esperava envio ali sai da fila. O que já tinha sido enviado continua no mapa.</p>
+        <h2>Mapas de fundo</h2>
+        <p>O app baixa o mapa do OpenFreeMap, e o mapa público do site usa o OpenStreetMap. Esses serviços recebem o endereço IP e a área vista, e têm regras próprias.</p>
+        <h2>O que o app muda no rádio</h2>
+        <p>No primeiro uso com cada rádio, depois de um aviso, o app liga a opção “Debug log API”, e o rádio reinicia uma vez. Com ela ligada, o rádio manda seu registro interno, que pode incluir textos de mensagens, aos apps pareados com ele. O Mesh Analyzer lê esse registro para saber a força do sinal dos pacotes e não o envia. Para desfazer, desligue a opção no app oficial do Meshtastic, em Segurança.</p>
+        <h2>Permissões</h2>
+        <ul>
+          <li><strong>Localização precisa:</strong> para marcar onde houve cobertura. É usada com o app aberto e enquanto o rádio está conectado, também com a tela apagada, sempre com uma notificação visível.</li>
+          <li><strong>Bluetooth e USB:</strong> para encontrar o rádio e falar com ele.</li>
+          <li><strong>Notificações:</strong> para mostrar que o app está conectado e avisar de mensagens novas.</li>
+          <li><strong>Internet:</strong> para o mapa de fundo, o aviso de versão nova, a cobertura de todos e, se o envio estiver ligado, o envio das medições.</li>
+        </ul>
+        <h2>Cadastro de testadores</h2>
+        <p>Se você se cadastrar para testar pelo Google Play, guardamos o seu nome e o seu e-mail, apenas para a lista de testadores, para enviar as instruções e para falar com você sobre o teste. Eles não são publicados nem compartilhados, fora a inclusão do e-mail na lista de testadores do Google Play.</p>
+        <h2>Exclusão dos seus dados</h2>
+        <p>Desligue o envio ou desinstale o app para parar de contribuir. Os totais do mapa não têm ligação com você, por isso não é possível localizar e retirar a sua parte. Para sair da lista de testadores ou tirar dúvidas, escreva para <a href="mailto:alexpmr@gmail.com">alexpmr@gmail.com</a>; atendemos em até 30 dias.</p>
+        <h2>Contato</h2>
+        <p>E-mail: <a href="mailto:alexpmr@gmail.com">alexpmr@gmail.com</a> · <a href="/mesh#android">página do app</a>.</p>
+
+        <div lang="en">
+        <h2 id="en" style="margin-top:48px">Privacy policy — PT2VHF Mesh Analyzer for Android (English)</h2>
+        <p><em>Last updated: December 25, 2026</em></p>
+        <p>PT2VHF Mesh Analyzer for Android shows the Meshtastic network your radio hears and records where it was heard. It is developed by Alex Rodrigues (PT2VHF). The app has no ads, uses no analytics or tracking SDKs, needs no account and does not sell data. This policy covers only the Android app.</p>
+        <h3>What stays only on the phone</h3>
+        <ul>
+          <li><strong>The network your radio hears:</strong> nodes, the positions they report, links, traffic (the 20,000 most recent packets) and messages, both channel and private. The app sends none of this to the website. You can delete it all in Settings, under “Apagar nós, tráfego e mensagens” (erase nodes, traffic and messages).</li>
+          <li><strong>Your readings:</strong> the place, the time, the GPS accuracy and the signal strength (RSSI and SNR). They go to the public map only with sending on, as explained below.</li>
+          <li><strong>Your route:</strong> the squares of about 550 meters you passed through while the radio was listening, to work out how much of the way had signal.</li>
+          <li><strong>Radios already used, private areas, downloaded maps and settings.</strong></li>
+        </ul>
+        <p>All of this is left out of Android cloud backups. The CSV export file is saved where you choose. Uninstalling the app deletes what it stored, except for files you exported.</p>
+        <h3>Messages you write</h3>
+        <p>When you send a message, it goes to your radio and is transmitted over the Meshtastic network, where others may receive it, depending on the channel and encryption configured. It does not pass through pt2vhf.com.</p>
+        <h3>What the app sends to the public map, once you accept</h3>
+        <p>Before the first upload, the app tells you that it collects your precise location while the radio is connected, including while the app is off screen, and it sends only after you accept. You can turn sending off in Settings at any time. Turning it off also removes what has not been sent yet from the queue. With sending on, the app sends to pt2vhf.com, over a secure connection (HTTPS):</p>
+        <ul>
+          <li>the place, time, GPS accuracy, RSSI and SNR of each reading, the radio preset (such as LongFast) and whether the signal came direct or repeated;</li>
+          <li>the places where you stayed 10 minutes without hearing the network;</li>
+          <li>a random code created at install time, and the app’s version and name.</li>
+        </ul>
+        <p>Messages, nodes, links and radio identifiers are not sent. The readings go to the same public map as <a href="/meshmapper">PT2VHF Mesh Mapper</a>.</p>
+        <h3>What the website stores</h3>
+        <ul>
+          <li><strong>Map:</strong> only totals for areas of about 110 meters and for each day: number of receptions, sum of the signal, sum of the background noise estimated from that signal, radio preset (such as LongFast), whether the signal came direct or repeated, and app version. Places where the app heard nothing are counted too. The exact place, your route and the install code are not stored. The public map shows only the average signal and noise of each area, and lets visitors choose the days, never the time. It does not say who received, who transmitted or how many devices passed there. The totals are kept with no set end date.</li>
+          <li><strong>Repeat control:</strong> a keyed hash (HMAC) for each combination of install, area, day, radio preset and kind of signal, so that the same reading does not count twice. It is deleted after about 32 days; it can remain in the 7 most recent daily backups.</li>
+          <li><strong>Contributor counter:</strong> a keyed hash (HMAC) of the install code, with no date or place, to show how many contributors have sent readings. It is a single number for the whole map. It is kept with no deletion date, because it is what prevents counting the same install twice.</li>
+          <li><strong>Upload count:</strong> how many uploads and readings arrived each day, by app version, and how many were accepted or refused, with the reason. It helps us find failures. It is a public total, with no place, IP address, install code or other identification. It is deleted after 90 days; it can remain in the 7 most recent daily backups.</li>
+          <li><strong>Usage limit:</strong> a keyed hash of the IP address, changed every day. The hosting server may also record the IP address in its access logs.</li>
+        </ul>
+        <h3>New version notice</h3>
+        <p>When opened, the app asks pt2vhf.com for the latest version, even before you accept sending. The request carries no location, readings or install code. As with any access, the hosting server may record the IP address.</p>
+        <h3>Everyone’s coverage in the app</h3>
+        <p>While the app is on screen, and only after you accept the notice, it asks pt2vhf.com, about once a minute and when you move the map or change the zoom, for the public map areas of the region on screen, even with sending turned off. The region is rounded to blocks of about 5 km or more. The request carries no readings, exact position or install code. The hosting server may record the IP address and the requested region in its access logs.</p>
+        <h3>Active mode, optional</h3>
+        <p>It is off by default and works only after you turn it on and accept its own notice. With it, the radio transmits short test signals while you move, at most one per minute, and the app notes whether a neighbor repeated the signal. The signal carries neither your location nor messages, but, like any Meshtastic transmission, it carries your radio’s number and can be heard by others. The note that the signal was repeated stays only on the phone. The strength of the repetition heard counts like any other reception and, with sending on, goes to the public map.</p>
+        <h3>Private areas</h3>
+        <p>You can mark areas where the app neither records nor sends coverage and transmits no test signals. Nodes, traffic and messages keep arriving. The location of the areas stays only on the phone. When you create an area, readings from there still waiting to be sent leave the queue. What was already sent stays on the map.</p>
+        <h3>Background maps</h3>
+        <p>The app downloads its map from OpenFreeMap, and the public map on the website uses OpenStreetMap. These services receive the IP address and the area viewed, and have their own rules.</p>
+        <h3>What the app changes on the radio</h3>
+        <p>On first use with each radio, after a notice, the app turns on the “Debug log API” setting, and the radio restarts once. With it on, the radio sends its internal log, which can include message texts, to the apps paired with it. Mesh Analyzer reads this log to learn the signal strength of the packets and does not send it anywhere. To undo it, turn the option off in the official Meshtastic app, under Security.</p>
+        <h3>Permissions</h3>
+        <ul>
+          <li><strong>Precise location:</strong> to mark where there was coverage. It is used with the app open and while the radio is connected, also with the screen off, always with a visible notification.</li>
+          <li><strong>Bluetooth and USB:</strong> to find the radio and talk to it.</li>
+          <li><strong>Notifications:</strong> to show that the app is connected and to announce new messages.</li>
+          <li><strong>Internet:</strong> for the background map, the new version notice, everyone’s coverage and, if sending is on, for sending the readings.</li>
+        </ul>
+        <h3>Tester sign-up</h3>
+        <p>If you sign up to test on Google Play, we keep your name and e-mail, only for the tester list, to send the instructions and to talk to you about the test. They are not published or shared, except that the e-mail is added to the Google Play tester list.</p>
+        <h3>Deleting your data</h3>
+        <p>Turn sending off or uninstall the app to stop contributing. The map totals are not linked to you, so your share cannot be found and removed. To leave the tester list or ask questions, write to <a href="mailto:alexpmr@gmail.com">alexpmr@gmail.com</a>; requests are handled within 30 days.</p>
+        <h3>Contact</h3>
+        <p>E-mail: <a href="mailto:alexpmr@gmail.com">alexpmr@gmail.com</a> · <a href="/mesh#android">app page</a>.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>© <span id="year">2026</span> PT2VHF. Todos os direitos reservados.</p>
+      <p class="mono">73 de PT2VHF</p>
+    </div>
+  </footer>
+  <script src="/assets/js/locales/pt.js?v=20261224-aprs2011"></script>
+  <script src="/assets/js/locales/en.js?v=20261224-aprs2011"></script>
+  <script src="/assets/js/locales/es.js?v=20261224-aprs2011"></script>
+  <script src="/assets/js/locales/fr.js?v=20261224-aprs2011"></script>
+  <script src="/assets/js/locales/de.js?v=20261224-aprs2011"></script>
+  <script src="/assets/js/locales/it.js?v=20261224-aprs2011"></script>
+  <script src="/assets/js/locales/zh.js?v=20261224-aprs2011"></script>
+  <script src="/assets/js/locales/pl.js?v=20261224-aprs2011"></script>
+  <script src="/assets/js/locales/ms.js?v=20261224-aprs2011"></script>
+  <script src="/assets/js/locales/hu.js?v=20261224-aprs2011"></script>
+  <script src="/assets/js/locales/tr.js?v=20261224-aprs2011"></script>
+  <script src="/assets/js/locales/cs.js?v=20261224-aprs2011"></script>
+  <script src="/assets/js/locales/id.js?v=20261224-aprs2011"></script>
+  <script src="/assets/js/locales/th.js?v=20261224-aprs2011"></script>
+  <script src="/assets/js/products.js?v=20261225-android18"></script>
+  <script src="/assets/js/contact-data.js?v=20261207-nowa"></script>
+  <script src="/assets/js/main.js?v=20261225-datas2"></script>
+  <script src="/assets/js/visit.js?v=20261123-stats" defer></script>
+</body>
+</html>

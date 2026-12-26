@@ -34,6 +34,8 @@ jobs:
         run: php scripts/test_meshmapper.php
       - name: Testadores do Mesh Mapper (confirmação e aviso ao mantenedor)
         run: php scripts/test_testers_meshmapper.php
+      - name: Testadores do Mesh Analyzer para Android (página /mesh, confirmação e aviso)
+        run: php scripts/test_testers_meshanalyzer.php
       - name: Sat Tool for Android (indicativo em update.php, e-mail em register.php)
         run: php scripts/test_register_sat_android.php
       - name: Mesh Analyzer para Android (update.php)

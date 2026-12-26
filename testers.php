@@ -1,9 +1,9 @@
 <?php
 /**
  * PT2VHF — cadastro de testadores dos apps Android no teste fechado do Google Play
- * (PT2VHF APRS Client, PT2VHF Speed Alert, PT2VHF Sonde Finder, PT2VHF Repetidoras, PT2VHF Sat Tool for Android, PT2VHF SDR Tool for Android e PT2VHF Mesh Mapper). Configuração e textos em testers_lib.php.
+ * (PT2VHF APRS Client, PT2VHF Speed Alert, PT2VHF Sonde Finder, PT2VHF Repetidoras, PT2VHF Sat Tool for Android, PT2VHF SDR Tool for Android, PT2VHF Mesh Mapper e PT2VHF Mesh Analyzer). Configuração e textos em testers_lib.php.
  *
- * Recebe por POST: email, call (opcional; nos apps com 'person', o campo é name, obrigatório, e ocupa o lugar do indicativo), lang (opcional), product ("aprs-android", "speed", "sonde", "repetidoras", "sat-android", "sdr-android" ou "meshmapper"; sem product =
+ * Recebe por POST: email, call (opcional; nos apps com 'person', o campo é name, obrigatório, e ocupa o lugar do indicativo), lang (opcional), product ("aprs-android", "speed", "sonde", "repetidoras", "sat-android", "sdr-android", "meshmapper" ou "meshanalyzer"; sem product =
  * aprs-android, como nas versões anteriores) e website (armadilha anti-robô).
  * Grava em pt2vhf-private-data/testers-<product>.csv (fora de public_html, preservado em deploys), uma linha por
  * e-mail, no formato que a Play Console aceita para a lista de testadores (primeira coluna = e-mail).
