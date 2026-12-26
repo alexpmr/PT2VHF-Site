@@ -2,6 +2,14 @@
 
 ## Pendentes
 
+### IMPLEMENTADO, AGUARDANDO MERGE (26/12/2026) — /meshmapper: só o mapa e o aviso de migração para o Mesh Analyzer
+
+- **Pedidos do Alex (26/12/2026):** avisar na página que a função migrou para o cliente Android do Mesh Analyzer, com link;
+  "deixe só o mapa para que possa ser consultado, sem as opções de cadastro no antigo app"; incluir no teste do Mesh
+  Analyzer quem se cadastrou no Mesh Mapper e avisar essas pessoas por e-mail.
+- **Só depois** que a próxima versão do Mesh Analyzer para Android (a que vier após a 0.1.1) estiver no Google Play. O merge
+  publica o site.
+
 ### BACKLOG (18/12/2026) — /repetidoras, Administração: mais filtros (responsável, tipo etc.)
 
 - **Pedido do Alex (18/12/2026):** "administração de repetidoras, inclua pesquisa pelo nome do responsável, por modo,
