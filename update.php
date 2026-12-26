@@ -22,7 +22,7 @@ if (($_SERVER['REQUEST_METHOD'] ?? 'GET') !== 'GET') {
     header('Allow: GET');
     reply(405, array('error' => 'Somente GET e permitido'));
 }
-$names = array('mesh','aprs','prop','sat','sdr','prog','qsl','aprs-android','speed','sonde','cw','repetidoras','sat-android','meshmapper');
+$names = array('mesh','aprs','prop','sat','sdr','prog','qsl','aprs-android','speed','sonde','cw','repetidoras','sat-android','meshmapper','meshanalyzer');
 $product = (string)($_GET['product'] ?? 'mesh');
 if (!in_array($product, $names, true)) reply(400, array('error' => 'Produto invalido'));
 // Instalações ativas (aproximado): visitantes únicos por dia, sem guardar IP nem indicativo.
@@ -59,7 +59,8 @@ $directories = array('mesh'=>'mesh-analyzer', 'aprs'=>'aprs-client', 'prop'=>'pr
                      'sat'=>'sat-tool', 'sdr'=>'sdr-tool', 'prog'=>'prog-tool', 'qsl'=>'qsl-analyzer',
                      'aprs-android'=>'aprs-android', 'speed'=>'speed-alert', 'sonde'=>'sonde-finder',
                      'cw'=>'cw-decoder', 'repetidoras'=>'repetidoras',
-                     'sat-android'=>'sat-tool-android', 'meshmapper'=>'mesh-mapper');
+                     'sat-android'=>'sat-tool-android', 'meshmapper'=>'mesh-mapper',
+                     'meshanalyzer'=>'mesh-analyzer-android');
 $prefix = '/downloads/' . $directories[$product] . '/';
 $root = realpath(__DIR__ . '/downloads');
 $assets = array();
