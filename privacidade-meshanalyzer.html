@@ -127,18 +127,19 @@
       <div class="container" style="max-width: 820px;">
         <p class="eyebrow mono">PT2VHF MESH ANALYZER · ANDROID · PRIVACIDADE</p>
         <h1>Política de privacidade — PT2VHF Mesh Analyzer para Android</h1>
-        <p><em>Última atualização: 25/12/2026 · <a href="#en">English below</a></em></p>
+        <p><em>Última atualização: 26/12/2026 · <a href="#en">English below</a></em></p>
         <p>O PT2VHF Mesh Analyzer para Android mostra a rede Meshtastic que o seu rádio ouve e registra onde ela foi ouvida. É desenvolvido por Alex Rodrigues (PT2VHF). O app não tem anúncios, não usa SDKs de análise ou rastreamento, não pede conta e não vende dados. Esta política trata só do app para Android.</p>
         <h2>O que fica só no celular</h2>
         <ul>
-          <li><strong>A rede que o rádio ouve:</strong> nós, posições que eles informam, enlaces, tráfego (os 20.000 pacotes mais recentes) e mensagens, de canal e particulares. O app não envia nada disso ao site. Você pode apagar tudo em Configurações, em “Apagar nós, tráfego e mensagens”.</li>
+          <li><strong>A rede que o rádio ouve:</strong> nós, posições que eles informam, enlaces, tráfego (os 100.000 pacotes mais recentes, ou o limite que você escolher), rotas, pontos marcados na rede e mensagens, de canal e particulares. O app não envia nada disso ao site. Em Configurações, em “Retenções”, você escolhe por quanto tempo guardar cada tipo e pode apagar tudo.</li>
           <li><strong>As suas medições:</strong> o local, a hora, a precisão do GPS e a força do sinal (RSSI e SNR). Só vão ao mapa público com o envio ligado, como explicado abaixo.</li>
           <li><strong>O seu trajeto:</strong> os quadrados de cerca de 550 metros por onde você passou com o rádio escutando, para calcular quanto do caminho teve sinal.</li>
-          <li><strong>Rádios já usados, áreas privadas, mapas baixados e configurações.</strong></li>
+          <li><strong>Rádios já usados, apelidos que você dá aos nós, áreas privadas, mapas baixados e configurações.</strong></li>
         </ul>
         <p>Nada disso entra no backup em nuvem do Android. O arquivo de “Exportar CSV” é salvo onde você escolher. Desinstalar o app apaga o que ele guardou, menos os arquivos que você exportou.</p>
         <h2>Mensagens que você escreve</h2>
-        <p>Quando você manda uma mensagem, ela vai para o seu rádio e é transmitida pela rede Meshtastic, onde outros podem recebê-la, conforme o canal e a criptografia configurados. Ela não passa pelo pt2vhf.com.</p>
+        <p>Quando você manda uma mensagem, ela vai para o seu rádio e é transmitida pela rede Meshtastic, onde outros podem recebê-la, conforme o canal e a criptografia configurados. Ela não passa pelo pt2vhf.com. Uma mensagem particular que não chega fica guardada no celular e é transmitida de novo quando o destinatário é ouvido, por até 24 horas e 5 envios. Dá para cancelar cada uma e para desligar isso em Configurações.</p>
+        <p>Os nós que você marca como favoritos também são marcados na lista do seu rádio, e os marcados no rádio aparecem no app. Isso não é transmitido pela rede.</p>
         <h2>O que o app envia ao mapa público, depois que você aceita</h2>
         <p>Antes do primeiro envio, o app avisa que coleta a sua localização precisa enquanto o rádio está conectado, inclusive com o app fora da tela, e só envia depois que você aceita. Dá para desligar o envio em Configurações quando quiser. Ao desligar, o que ainda não foi enviado sai da fila. Com o envio ligado, o app manda para pt2vhf.com, por conexão segura (HTTPS):</p>
         <ul>
@@ -159,20 +160,22 @@
         <p>Ao abrir, o app pergunta a pt2vhf.com qual é a versão mais nova, mesmo antes de você aceitar o envio. O pedido não leva localização, medições nem o código da instalação. Como em qualquer acesso, o servidor de hospedagem pode registrar o endereço IP.</p>
         <h2>Cobertura de todos no app</h2>
         <p>Com o app na tela, e só depois que você aceita o aviso, ele pede a pt2vhf.com, cerca de uma vez por minuto e quando você move o mapa ou muda o zoom, as áreas do mapa público da região que está na tela, mesmo com o envio desligado. A região vai arredondada para blocos de cerca de 5 km ou mais. O pedido não leva medições, a sua posição exata nem o código da instalação. O servidor de hospedagem pode registrar o endereço IP e a região pedida nos registros de acesso.</p>
-        <h2>Modo ativo, opcional</h2>
-        <p>Vem desligado e só funciona depois que você o liga e aceita um aviso próprio. Com ele, o rádio transmite sinais curtos de teste enquanto você se move, no máximo um por minuto, e o app anota se algum vizinho repetiu o sinal. O sinal não leva a sua localização nem mensagens, mas, como qualquer transmissão Meshtastic, leva o número do seu rádio e pode ser ouvido por outros. A anotação de que o sinal foi repetido fica só no celular. A força da repetição ouvida conta como qualquer outra recepção e, com o envio ligado, vai para o mapa público.</p>
+        <h2>Modo ativo</h2>
+        <p>Só funciona depois que você aceita um aviso próprio, mostrado na primeira abertura. Você pode recusar, e pode ligar ou desligar em Configurações quando quiser. Com ele, o rádio transmite sinais curtos de teste enquanto você se move, no máximo um por minuto, e o app anota se algum vizinho repetiu o sinal. O sinal não leva a sua localização nem mensagens, mas, como qualquer transmissão Meshtastic, leva o número do seu rádio e pode ser ouvido por outros. A anotação de que o sinal foi repetido fica só no celular. A força da repetição ouvida conta como qualquer outra recepção e, com o envio ligado, vai para o mapa público.</p>
+        <h2>Perguntas aos nós</h2>
+        <p>Quando você pede a um nó a rota, a telemetria, a posição ou os dados dele, o seu rádio transmite o pedido pela rede. Se você ligar as perguntas automáticas em Configurações, depois de um aviso, o app faz esses pedidos sozinho, no máximo um por minuto e 24 por hora. O pedido leva o número do seu rádio, e o de dados do nó e o de presença levam também o nome e a identificação que o rádio já anuncia na rede. Nenhum leva a sua localização. As respostas ficam só no celular.</p>
         <h2>Áreas privadas</h2>
-        <p>Você pode marcar áreas em que o app não grava nem envia cobertura e não transmite sinais de teste. Nós, tráfego e mensagens continuam chegando. O lugar das áreas fica só no celular. Ao criar uma área, o que ainda esperava envio ali sai da fila. O que já tinha sido enviado continua no mapa.</p>
+        <p>Você pode marcar áreas em que o app não grava nem envia cobertura e não transmite sinais de teste. Nós, tráfego e mensagens continuam chegando, e as perguntas aos nós continuam funcionando. O lugar das áreas fica só no celular. Ao criar uma área, o que ainda esperava envio ali sai da fila. O que já tinha sido enviado continua no mapa.</p>
         <h2>Mapas de fundo</h2>
-        <p>O app baixa o mapa do OpenFreeMap, e o mapa público do site usa o OpenStreetMap. Esses serviços recebem o endereço IP e a área vista, e têm regras próprias.</p>
+        <p>O app baixa o mapa do OpenFreeMap, e o mapa público do site usa o OpenStreetMap. Esses serviços recebem o endereço IP e a área vista, e têm regras próprias. O radar de chuva vem desligado; se você o ligar, as imagens vêm da RainViewer, que também recebe o endereço IP e a área vista.</p>
         <h2>O que o app muda no rádio</h2>
         <p>No primeiro uso com cada rádio, depois de um aviso, o app liga a opção “Debug log API”, e o rádio reinicia uma vez. Com ela ligada, o rádio manda seu registro interno, que pode incluir textos de mensagens, aos apps pareados com ele. O Mesh Analyzer lê esse registro para saber a força do sinal dos pacotes e não o envia. Para desfazer, desligue a opção no app oficial do Meshtastic, em Segurança.</p>
         <h2>Permissões</h2>
         <ul>
-          <li><strong>Localização precisa:</strong> para marcar onde houve cobertura. É usada com o app aberto e enquanto o rádio está conectado, também com a tela apagada, sempre com uma notificação visível.</li>
+          <li><strong>Localização precisa:</strong> para marcar onde houve cobertura e, só no celular, calcular a distância até os nós. É usada com o app aberto e enquanto o rádio está conectado, também com a tela apagada, sempre com uma notificação visível.</li>
           <li><strong>Bluetooth e USB:</strong> para encontrar o rádio e falar com ele.</li>
           <li><strong>Notificações:</strong> para mostrar que o app está conectado e avisar de mensagens novas.</li>
-          <li><strong>Internet:</strong> para o mapa de fundo, o aviso de versão nova, a cobertura de todos e, se o envio estiver ligado, o envio das medições.</li>
+          <li><strong>Internet:</strong> para o mapa de fundo, o aviso de versão nova, a cobertura de todos, o radar de chuva, se ligado, e, se o envio estiver ligado, o envio das medições.</li>
         </ul>
         <h2>Cadastro de testadores</h2>
         <p>Se você se cadastrar para testar pelo Google Play, guardamos o seu nome e o seu e-mail, apenas para a lista de testadores, para enviar as instruções e para falar com você sobre o teste. Eles não são publicados nem compartilhados, fora a inclusão do e-mail na lista de testadores do Google Play.</p>
@@ -183,18 +186,19 @@
 
         <div lang="en">
         <h2 id="en" style="margin-top:48px">Privacy policy — PT2VHF Mesh Analyzer for Android (English)</h2>
-        <p><em>Last updated: December 25, 2026</em></p>
+        <p><em>Last updated: December 26, 2026</em></p>
         <p>PT2VHF Mesh Analyzer for Android shows the Meshtastic network your radio hears and records where it was heard. It is developed by Alex Rodrigues (PT2VHF). The app has no ads, uses no analytics or tracking SDKs, needs no account and does not sell data. This policy covers only the Android app.</p>
         <h3>What stays only on the phone</h3>
         <ul>
-          <li><strong>The network your radio hears:</strong> nodes, the positions they report, links, traffic (the 20,000 most recent packets) and messages, both channel and private. The app sends none of this to the website. You can delete it all in Settings, under “Apagar nós, tráfego e mensagens” (erase nodes, traffic and messages).</li>
+          <li><strong>The network your radio hears:</strong> nodes, the positions they report, links, traffic (the 100,000 most recent packets, or the limit you choose), routes, places marked on the network and messages, both channel and private. The app sends none of this to the website. In Settings, under “Retenções” (retention), you choose how long to keep each kind and can delete it all.</li>
           <li><strong>Your readings:</strong> the place, the time, the GPS accuracy and the signal strength (RSSI and SNR). They go to the public map only with sending on, as explained below.</li>
           <li><strong>Your route:</strong> the squares of about 550 meters you passed through while the radio was listening, to work out how much of the way had signal.</li>
-          <li><strong>Radios already used, private areas, downloaded maps and settings.</strong></li>
+          <li><strong>Radios already used, nicknames you give to nodes, private areas, downloaded maps and settings.</strong></li>
         </ul>
         <p>All of this is left out of Android cloud backups. The CSV export file is saved where you choose. Uninstalling the app deletes what it stored, except for files you exported.</p>
         <h3>Messages you write</h3>
-        <p>When you send a message, it goes to your radio and is transmitted over the Meshtastic network, where others may receive it, depending on the channel and encryption configured. It does not pass through pt2vhf.com.</p>
+        <p>When you send a message, it goes to your radio and is transmitted over the Meshtastic network, where others may receive it, depending on the channel and encryption configured. It does not pass through pt2vhf.com. A private message that does not arrive is kept on the phone and transmitted again when the recipient is heard, for up to 24 hours and 5 attempts. You can cancel each one, and turn this off in Settings.</p>
+        <p>Nodes you mark as favorites are also marked in your radio’s list, and those marked on the radio appear in the app. This is not transmitted over the network.</p>
         <h3>What the app sends to the public map, once you accept</h3>
         <p>Before the first upload, the app tells you that it collects your precise location while the radio is connected, including while the app is off screen, and it sends only after you accept. You can turn sending off in Settings at any time. Turning it off also removes what has not been sent yet from the queue. With sending on, the app sends to pt2vhf.com, over a secure connection (HTTPS):</p>
         <ul>
@@ -215,20 +219,22 @@
         <p>When opened, the app asks pt2vhf.com for the latest version, even before you accept sending. The request carries no location, readings or install code. As with any access, the hosting server may record the IP address.</p>
         <h3>Everyone’s coverage in the app</h3>
         <p>While the app is on screen, and only after you accept the notice, it asks pt2vhf.com, about once a minute and when you move the map or change the zoom, for the public map areas of the region on screen, even with sending turned off. The region is rounded to blocks of about 5 km or more. The request carries no readings, exact position or install code. The hosting server may record the IP address and the requested region in its access logs.</p>
-        <h3>Active mode, optional</h3>
-        <p>It is off by default and works only after you turn it on and accept its own notice. With it, the radio transmits short test signals while you move, at most one per minute, and the app notes whether a neighbor repeated the signal. The signal carries neither your location nor messages, but, like any Meshtastic transmission, it carries your radio’s number and can be heard by others. The note that the signal was repeated stays only on the phone. The strength of the repetition heard counts like any other reception and, with sending on, goes to the public map.</p>
+        <h3>Active mode</h3>
+        <p>It works only after you accept its own notice, shown the first time you open the app. You can decline, and you can turn it on or off in Settings at any time. With it, the radio transmits short test signals while you move, at most one per minute, and the app notes whether a neighbor repeated the signal. The signal carries neither your location nor messages, but, like any Meshtastic transmission, it carries your radio’s number and can be heard by others. The note that the signal was repeated stays only on the phone. The strength of the repetition heard counts like any other reception and, with sending on, goes to the public map.</p>
+        <h3>Questions to nodes</h3>
+        <p>When you ask a node for its route, telemetry, position or details, your radio transmits the request over the network. If you turn on automatic questions in Settings, after a notice, the app makes these requests by itself, at most one per minute and 24 per hour. The request carries your radio’s number, and those for node details and presence also carry the name and identification the radio already announces on the network. None carries your location. The answers stay only on the phone.</p>
         <h3>Private areas</h3>
-        <p>You can mark areas where the app neither records nor sends coverage and transmits no test signals. Nodes, traffic and messages keep arriving. The location of the areas stays only on the phone. When you create an area, readings from there still waiting to be sent leave the queue. What was already sent stays on the map.</p>
+        <p>You can mark areas where the app neither records nor sends coverage and transmits no test signals. Nodes, traffic and messages keep arriving, and questions to nodes keep working. The location of the areas stays only on the phone. When you create an area, readings from there still waiting to be sent leave the queue. What was already sent stays on the map.</p>
         <h3>Background maps</h3>
-        <p>The app downloads its map from OpenFreeMap, and the public map on the website uses OpenStreetMap. These services receive the IP address and the area viewed, and have their own rules.</p>
+        <p>The app downloads its map from OpenFreeMap, and the public map on the website uses OpenStreetMap. These services receive the IP address and the area viewed, and have their own rules. The rain radar is off by default; if you turn it on, its images come from RainViewer, which also receives the IP address and the area viewed.</p>
         <h3>What the app changes on the radio</h3>
         <p>On first use with each radio, after a notice, the app turns on the “Debug log API” setting, and the radio restarts once. With it on, the radio sends its internal log, which can include message texts, to the apps paired with it. Mesh Analyzer reads this log to learn the signal strength of the packets and does not send it anywhere. To undo it, turn the option off in the official Meshtastic app, under Security.</p>
         <h3>Permissions</h3>
         <ul>
-          <li><strong>Precise location:</strong> to mark where there was coverage. It is used with the app open and while the radio is connected, also with the screen off, always with a visible notification.</li>
+          <li><strong>Precise location:</strong> to mark where there was coverage and, only on the phone, to work out the distance to nodes. It is used with the app open and while the radio is connected, also with the screen off, always with a visible notification.</li>
           <li><strong>Bluetooth and USB:</strong> to find the radio and talk to it.</li>
           <li><strong>Notifications:</strong> to show that the app is connected and to announce new messages.</li>
-          <li><strong>Internet:</strong> for the background map, the new version notice, everyone’s coverage and, if sending is on, for sending the readings.</li>
+          <li><strong>Internet:</strong> for the background map, the new version notice, everyone’s coverage, the rain radar, if on, and, if sending is on, for sending the readings.</li>
         </ul>
         <h3>Tester sign-up</h3>
         <p>If you sign up to test on Google Play, we keep your name and e-mail, only for the tester list, to send the instructions and to talk to you about the test. They are not published or shared, except that the e-mail is added to the Google Play tester list.</p>
