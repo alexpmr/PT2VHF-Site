@@ -2,14 +2,13 @@
 
 ## Pendentes
 
-### IMPLEMENTADO, AGUARDANDO MERGE (26/12/2026) — /meshmapper: aviso de que a função foi para o Mesh Analyzer para Android
+### IMPLEMENTADO, AGUARDANDO MERGE (26/12/2026) — /meshmapper: só o mapa e o aviso de migração para o Mesh Analyzer
 
-- **Pedido do Alex (26/12/2026):** trocar o conteúdo da página do Mesh Mapper por um aviso com link para a página do Mesh
-  Analyzer, incluir no teste do Mesh Analyzer quem se cadastrou no Mesh Mapper e avisar essas pessoas por e-mail.
+- **Pedidos do Alex (26/12/2026):** avisar na página que a função migrou para o cliente Android do Mesh Analyzer, com link;
+  "deixe só o mapa para que possa ser consultado, sem as opções de cadastro no antigo app"; incluir no teste do Mesh
+  Analyzer quem se cadastrou no Mesh Mapper e avisar essas pessoas por e-mail.
 - **Só depois** que a próxima versão do Mesh Analyzer para Android (a que vier após a 0.1.1) estiver no Google Play. O merge
   publica o site.
-- Continuam no ar, porque os apps usam: `meshmapper_upload.php`, `meshmapper_data.php`, `update.php` e
-  `/privacidade-meshmapper`.
 
 ### BACKLOG (18/12/2026) — /repetidoras, Administração: mais filtros (responsável, tipo etc.)
 
