@@ -58,7 +58,7 @@ try {
     $t0 = (intdiv(time(), 86400) - 1) * 86400 + 3 * 3600 + 1800;
     // mapa vazio
     $tot = json_decode(req('/meshmapper_data.php')[2], true);
-    check($tot === array('cells' => 0, 'samples' => 0, 'last' => null, 'bounds' => null, 'silent' => 0, 'contributors' => 0, 'presets' => array(), 'noise' => false, 'hops' => false), 'Totais vazios');
+    check($tot === array('cells' => 0, 'samples' => 0, 'last' => null, 'bounds' => null, 'silent' => 0, 'back' => 0, 'contributors' => 0, 'presets' => array(), 'noise' => false, 'hops' => false), 'Totais vazios');
 
     // envio: reenvio e aparelho parado não contam de novo no mesmo dia; outro aparelho, outro dia ou outra célula contam
     check(send(array(sample())) === array(1, 0, 0), 'Primeira amostra');
@@ -223,6 +223,21 @@ try {
     $old->exec('ALTER TABLE cover DROP COLUMN noise_n');
     check($n('')['noise'] === false && $n("$q&noise=1")['cells'][0][4] === null && send(array($quiet(array('rssi' => -100, 'snr' => 0, 'preset' => 'LONG_FAST')))) === array(1, 0, 0)
         && $n('')['noise'] === true, 'Banco de antes do ruído');
+
+    // a rede ouviu o rádio: marca a área sem contar como outra recepção, e só vale numa recepção repetida
+    $me = static fn(array $x): array => sample($x + array('lat' => 63.0005, 'lon' => 5.0005, 'preset' => 'LONG_FAST', 'hops' => 1));
+    $q = 'z=15&bbox=5,63,5.001,63.001';
+    $before = $n('');
+    check(send(array($me(array()))) === array(1, 0, 0) && $n($q)['back'] === array() && $n('')['back'] === 0, 'Repetida comum não diz que a rede ouviu o rádio');
+    check(send(array($me(array('heard_back' => true)), $me(array('heard_back' => true)))) === array(1, 1, 0), 'Entra mesmo com a repetida já contada, uma vez só');
+    check($n($q)['back'] === array(array(63.0005, 5.0005)) && count($n($q)['cells']) === 1 && $n($q)['silent'] === array(), 'Área em que a rede ouviu o rádio');
+    check($n('')['samples'] === $before['samples'] + 1 && $n('')['cells'] === $before['cells'] + 1 && $n('')['back'] === 1, 'Não soma recepções');
+    check($n("$q&signal=direct")['back'] === array() && $n("$q&signal=direct")['silent'] === array() && $n("$q&preset=SHORT_FAST")['back'] === array(), 'Filtros');
+    check(count($n('z=4&bbox=-180,-90,180,90')['back']) === 1, 'Agrupada no zoom 4');
+    foreach (array(array('hops' => 0), array('hops' => null), array('heard_back' => 1), array('heard_back' => 'true'), array('silent' => true)) as $i => $x)
+        send(array($me($x + array('lat' => 64 + $i, 'heard_back' => true))));
+    check($n('')['back'] === 1, 'Só vale verdadeiro numa recepção repetida');
+    check(send(array($me(array('lat' => 63.0105, 'heard_back' => true)))) === array(1, 0, 0) && $n('')['back'] === 2, 'As duas de uma vez contam uma medição');
 
     // limites do dia: 429 sem gravar nada do lote
     $db = meshmapper_db();

@@ -16,7 +16,7 @@
   // ---- mapa
   var VENDOR = '/assets/vendor/leaflet-1.9.4/', AO_VIVO = 15000, SNR_MIN = -20, SNR_MAX = 10;
   var RAMP = [[255, 190, 40], [240, 96, 20], [150, 10, 60]]; // fraco → forte, sempre escurecendo (igual à legenda no CSS)
-  var box = $('mm-map'), nota = $('mm-note'), map, layer, cells = [], silent = [], pedido = 0, timer, total, enquadrando = false, mexeu = false, filtro = '', botao;
+  var box = $('mm-map'), nota = $('mm-note'), map, layer, cells = [], silent = [], back = {}, pedido = 0, timer, total, enquadrando = false, mexeu = false, filtro = '', botao;
   var periodo = $('mm-period');
   // ruído: mesmos limites do app; quanto mais ruído, mais escuro
   var RUIDO = [[-100, 'nLow', '205,90,235'], [-90, 'nMid', '125,45,200'], [Infinity, 'nHigh', '45,10,95']];
@@ -29,6 +29,7 @@
     var i = q < .5 ? 0 : 1, f = q * 2 - i, a = RAMP[i], b = RAMP[i + 1];
     return a.map(function (v, k) { return Math.round(v + (b[k] - v) * f); }).join(',');
   }
+  function ouvido(d) { return !!back[d[0] + ',' + d[1]]; } // a rede também ouviu o rádio de quem passou ali
   function num(v, casas) { return v.toLocaleString(document.documentElement.lang, { maximumFractionDigits: casas || 0 }); }
   function dia(s) { return new Date(s + 'T00:00:00Z').toLocaleDateString(document.documentElement.lang, { timeZone: 'UTC' }); }
 
@@ -69,6 +70,13 @@
           g.fillStyle = gr;
           g.fillRect(p.x - r, p.y - r, 2 * r, 2 * r);
         });
+        if (!ruido) cells.filter(ouvido).forEach(function (d) { // ponto branco, como no app
+          var p = map.latLngToContainerPoint([d[0], d[1]]);
+          g.beginPath();
+          g.arc(p.x, p.y, 3.5, 0, 2 * Math.PI);
+          g.fillStyle = '#fff'; g.strokeStyle = '#000'; g.lineWidth = 1.5;
+          g.fill(); g.stroke();
+        });
       }
     });
     return new Heat();
@@ -83,6 +91,8 @@
         if (este !== pedido) return; // o mapa já andou: vale só a resposta mais nova
         cells = d.cells.sort(function (x, y) { return x[3] - y[3]; });
         silent = d.silent;
+        back = {};
+        (d.back || []).forEach(function (c) { back[c[0] + ',' + c[1]] = true; });
         layer.draw();
         if (d.truncated) say(nota, 'tooMany');
         else if (total && (total.cells || total.silent)) say(nota, '');
@@ -101,7 +111,7 @@
     });
     if (!best) return;
     L.popup().setLatLng([best[0], best[1]]).setContent(best.length === 2 ? T('silentInfo') : '<strong>' + T('popSnr') + ' ' + num(best[3], 1) + ' dB</strong><br>' + T('popRssi') + ' ' + num(best[2]) + ' dBm' +
-      (best[4] == null ? '' : '<br>' + T('popNoise') + ' ' + num(best[4]) + ' dBm (' + T(nivel(best[4])[1]) + ')')).openOn(map);
+      (best[4] == null ? '' : '<br>' + T('popNoise') + ' ' + num(best[4]) + ' dBm (' + T(nivel(best[4])[1]) + ')') + (ouvido(best) ? '<br>' + T('back') : '')).openOn(map);
   }
 
   function start() {
@@ -159,6 +169,7 @@
     showFilters();
     showFit();
     $('mm-silent').hidden = !t.silent;
+    $('mm-back').hidden = !t.back;
     say(nota, t.cells || t.silent ? '' : filtro ? 'emptyPeriod' : 'empty');
   }
 
@@ -166,7 +177,7 @@
     if (document.hidden) return;
     var pedido = filtro;
     getTotals().then(function (t) {
-      if (pedido !== filtro || (total && total.samples === t.samples && total.silent === t.silent && total.contributors === t.contributors)) return;
+      if (pedido !== filtro || (total && total.samples === t.samples && total.silent === t.silent && total.back === t.back && total.contributors === t.contributors)) return;
       setTotals(t);
       if (!map) return;
       frame();

@@ -4,7 +4,8 @@
  * {"schema":1,"install_id":"<UUID v4 aleatório>","app_version":"0.1.0",
  *  "samples":[{"t":<época em s, UTC>,"lat":-15.79,"lon":-47.88,"acc":<m>,"rssi":-97,"snr":5.25}]}  (1 a 200 amostras)
  * Opcionais em cada amostra: "preset" (configuração do rádio, como LONG_FAST) e "hops" (0 = ouvido direto de quem
- * transmitiu; 1 ou mais = repetido por RF). Sem sinal ouvido no lugar: "silent":true, sem rssi nem snr.
+ * transmitiu; 1 ou mais = repetido por RF). "heard_back":true, só com hops de 1 em diante: o pacote ouvido era o sinal de
+ * teste do próprio rádio, repetido por alguém, ou seja, a rede ouviu o rádio ali. Sem sinal ouvido no lugar: "silent":true, sem rssi nem snr.
  * 200 {"ok":true,"accepted":n,"duplicate":n,"rejected":n}: o app tira o lote da fila.
  * 400 e 413: lote malformado, o app descarta. 429 e 5xx: o app guarda e tenta de novo; reenviar não conta duas vezes.
  * Limites por dia e o que fazer em caso de abuso: meshmapper_lib.php.

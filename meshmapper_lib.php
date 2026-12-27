@@ -40,7 +40,9 @@ const MESHMAPPER_PRESETS = array('LONG_FAST', 'LONG_SLOW', 'VERY_LONG_SLOW', 'ME
     'LONG_MODERATE', 'SHORT_TURBO', 'LONG_TURBO', 'LITE_FAST', 'LITE_SLOW', 'NARROW_FAST', 'NARROW_SLOW',
     'TINY_FAST', 'TINY_SLOW', 'MEDIUM_TURBO', 'CUSTOM');
 // O que a amostra diz: ouviu a rede (não se sabe como, direto de quem transmitiu, repetido por RF) ou não ouviu nada.
-const MESHMAPPER_HEARD = 0, MESHMAPPER_DIRECT = 1, MESHMAPPER_REPEATED = 2, MESHMAPPER_SILENT = 3;
+// BACK: a rede ouviu o rádio ali, porque alguém repetiu o sinal de teste dele. É uma linha a mais, ao lado da recepção dessa
+// repetição, que já conta como REPEATED: por isso BACK fica fora de tudo o que soma recepções.
+const MESHMAPPER_HEARD = 0, MESHMAPPER_DIRECT = 1, MESHMAPPER_REPEATED = 2, MESHMAPPER_SILENT = 3, MESHMAPPER_BACK = 4;
 const MESHMAPPER_MAX_CELLS = 8000;       // células por resposta do mapa
 
 function meshmapper_json(int $code, array $payload, string $cache = 'no-store'): void {
@@ -276,12 +278,17 @@ function meshmapper_store(PDO $db, string $install, string $version, array $samp
             $s = meshmapper_sample($raw, $now, $why);
             if ($s === null) { $r['rejected']++; $count["rejected_$why"] = ($count["rejected_$why"] ?? 0) + 1; continue; }
             [$d, $y, $x, $rssi, $snr, $preset, $kind] = $s;
-            $seen->execute(array($key("seen|$install|$y|$x|$d|$preset|$kind"), $d));
-            if ($seen->rowCount() === 0) { $r['duplicate']++; continue; }
-            $new->execute(array($y, $x, $d, $app, $preset, $kind));
             $noise = $kind === MESHMAPPER_SILENT ? null : meshmapper_noise($rssi, $snr);
-            $add->execute(array($rssi, $snr, $noise ?? 0, $noise === null ? 0 : 1, $y, $x, $d, $app, $preset, $kind));
-            $r['accepted']++;
+            $fresh = false;
+            // "a rede me ouviu" conta à parte: vale mesmo se a recepção repetida dessa área já tinha entrado no dia
+            foreach ($kind === MESHMAPPER_REPEATED && ($raw['heard_back'] ?? null) === true ? array($kind, MESHMAPPER_BACK) : array($kind) as $k) {
+                $seen->execute(array($key("seen|$install|$y|$x|$d|$preset|$k"), $d));
+                if ($seen->rowCount() === 0) continue;
+                $new->execute(array($y, $x, $d, $app, $preset, $k));
+                $add->execute(array($rssi, $snr, $noise ?? 0, $noise === null ? 0 : 1, $y, $x, $d, $app, $preset, $k));
+                $fresh = true;
+            }
+            $r[$fresh ? 'accepted' : 'duplicate']++;
         }
         if (!$spend("aceitas|$install", $r['accepted'], MESHMAPPER_INSTALL_PER_DAY)
             || !$spend('aceitas', $r['accepted'], MESHMAPPER_TOTAL_PER_DAY)) {
@@ -319,12 +326,12 @@ function meshmapper_filter(array $get): ?array {
 /** Condição SQL do período e da configuração, e a do que conta como recepção no filtro. Só entram números e nomes da lista. */
 function meshmapper_where(array $f): array {
     return array("day BETWEEN $f[0] AND $f[1]" . ($f[2] === null ? '' : " AND preset = '$f[2]'"),
-        $f[3] === null ? 'kind <> ' . MESHMAPPER_SILENT : "kind = $f[3]");
+        $f[3] === null ? 'kind < ' . MESHMAPPER_SILENT : "kind = $f[3]");
 }
 
 /**
  * Células da área dentro do filtro: "heard" [lat, lon, rssi médio, snr médio, ruído estimado médio ou null] e "silent" [lat, lon], onde o app ficou sem
- * ouvir nada e ninguém ouviu a rede no período. O mapa mostra só a cobertura da rede: a contagem e a data de cada célula
+ * ouvir nada e ninguém ouviu a rede no período; "back" [lat, lon] repete as de "heard" em que a rede também ouviu o rádio. O mapa mostra só a cobertura da rede: a contagem e a data de cada célula
  * não saem daqui, porque dariam pista de quantos aparelhos passaram ali e quando.
  */
 function meshmapper_cells(PDO $db, float $w, float $s, float $e, float $n, int $zoom, array $filter): array {
@@ -334,26 +341,30 @@ function meshmapper_cells(PDO $db, float $w, float $s, float $e, float $n, int $
     $hi = static fn(float $v, int $off): int => (intdiv((int)floor(($v + $off) * $k), $step) + 1) * $step - 1;
     [$where, $heard] = meshmapper_where($filter);
     $silent = MESHMAPPER_SILENT;
+    $back = MESHMAPPER_BACK;
     $q = $db->prepare("SELECT y / $step AS gy, x / $step AS gx, SUM(CASE WHEN $heard THEN rssi_sum ELSE 0 END) AS r,
             SUM(CASE WHEN $heard THEN snr_sum ELSE 0 END) AS q, SUM(CASE WHEN $heard THEN n ELSE 0 END) AS hits,
-            SUM(CASE WHEN $heard THEN noise_sum ELSE 0 END) AS ns, SUM(CASE WHEN $heard THEN noise_n ELSE 0 END) AS nn, SUM(CASE WHEN kind <> $silent THEN n ELSE 0 END) AS heard
+            SUM(CASE WHEN $heard THEN noise_sum ELSE 0 END) AS ns, SUM(CASE WHEN $heard THEN noise_n ELSE 0 END) AS nn, SUM(CASE WHEN kind < $silent THEN n ELSE 0 END) AS heard,
+            MAX(kind = $back) AS back
         FROM cover WHERE y BETWEEN ? AND ? AND x BETWEEN ? AND ? AND $where GROUP BY gy, gx HAVING hits > 0 OR heard = 0
         ORDER BY hits DESC LIMIT " . (MESHMAPPER_MAX_CELLS + 1));
     foreach (array($lo($s, 90), $hi($n, 90), $lo($w, 180), $hi($e, 180)) as $i => $v) $q->bindValue($i + 1, $v, PDO::PARAM_INT);
     $q->execute();
-    $out = array('heard' => array(), 'silent' => array());
+    $out = array('heard' => array(), 'silent' => array(), 'back' => array());
     foreach ($q as $c) {
         $at = array(round(($c['gy'] + .5) * $step / $k - 90, 5), round(($c['gx'] + .5) * $step / $k - 180, 5));
-        if ($c['hits'] > 0) $out['heard'][] = array_merge($at, array(round($c['r'] / $c['hits'], 1), round($c['q'] / $c['hits'], 1),
-            $c['nn'] > 0 ? round($c['ns'] / $c['nn'], 1) : null));
-        else $out['silent'][] = $at;
+        if ($c['hits'] > 0) {
+            $out['heard'][] = array_merge($at, array(round($c['r'] / $c['hits'], 1), round($c['q'] / $c['hits'], 1),
+                $c['nn'] > 0 ? round($c['ns'] / $c['nn'], 1) : null));
+            if ($c['back']) $out['back'][] = $at;
+        } else $out['silent'][] = $at;
     }
     return $out;
 }
 
 /**
  * Totais do filtro e a área com medições (cobertura e nada ouvido), para o mapa abrir mostrando todas. "silent" soma os registros de nada ouvido;
- * "presets", "hops" e "noise" dizem que filtros têm dados, em qualquer período. "contributors" é o total de instalações que já tiveram
+ * "back" soma os de "a rede ouviu o rádio"; "presets", "hops" e "noise" dizem que filtros têm dados, em qualquer período. "contributors" é o total de instalações que já tiveram
  * alguma medição aceita, no mapa todo (no mínimo 1 se há medições, porque as primeiras chegaram antes de o contador existir): não muda com o filtro nem com a área, senão apontaria quem mediu cada lugar.
  */
 function meshmapper_totals(PDO $db, array $filter): array {
@@ -367,6 +378,7 @@ function meshmapper_totals(PDO $db, array $filter): array {
     return array('cells' => (int)$t['cells'], 'samples' => (int)$t['samples'], 'last' => $some ? gmdate('Y-m-d', (int)$t['last'] * 86400) : null,
         'bounds' => $b['y0'] !== null ? array(round($b['x0'] / $k - 180, 3), round($b['y0'] / $k - 90, 3), round(($b['x1'] + 1) / $k - 180, 3), round(($b['y1'] + 1) / $k - 90, 3)) : null,
         'silent' => $silent,
+        'back' => (int)$db->query("SELECT SUM(n) FROM cover WHERE $where AND kind = " . MESHMAPPER_BACK)->fetchColumn(),
         'contributors' => (int)$db->query('SELECT MAX((SELECT COUNT(*) FROM contributor), EXISTS (SELECT 1 FROM cover))')->fetchColumn(),
         'presets' => $db->query("SELECT DISTINCT preset FROM cover WHERE preset <> '' ORDER BY preset")->fetchAll(PDO::FETCH_COLUMN),
         'noise' => (bool)$db->query('SELECT EXISTS (SELECT 1 FROM cover WHERE noise_n > 0)')->fetchColumn(),
