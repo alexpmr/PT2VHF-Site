@@ -2,6 +2,25 @@
 
 ## Pendentes
 
+### BACKLOG (27/12/2026) — /meshmapper: mapa de calor pela cobertura confirmada
+
+- **Pedido do Alex (27/12/2026):** "O mapa no mesh mapper também poderia ter este tipo de mapa de calor. Acho que o vermelho
+  seria mais cobertura, mais casos onde foi confirmado, e verde menos. Vermelho mais denso de cobertura com bom sinal."
+  O modelo é o mapa do cliente APRS para PC: manchas largas e contínuas.
+- Mesma escala do Mesh Analyzer para Android (`BACKLOG.md` de lá): verde, amarelo, laranja e vermelho, conforme as
+  passagens confirmadas e a qualidade média do sinal. "Nada ouvido" continua cinza. Hoje a cor é só o SNR médio, de amarelo
+  a vinho.
+- **Os dados já bastam, o envio do app não muda.** A tabela `cover` guarda `n` por área, dia, versão, configuração e tipo, e
+  cada instalação conta uma vez por dia em cada combinação: o carro parado não soma. Ao calcular, a mesma passagem ouvida
+  direto e repetida não pode contar duas vezes; "a rede ouviu o rádio" (BACK) também não soma.
+- **O que muda é a resposta do servidor.** `meshmapper_data.php` não devolve a contagem de propósito, porque daria pista de
+  quantos aparelhos passaram ali e quando. Proposta: devolver só uma faixa de 1 a 4, nunca o número, calculada sobre todo o
+  período, mesmo com filtro de dias. Campo novo, à parte de `cells`, para as versões antigas do app continuarem lendo.
+- **Política de privacidade:** nenhum dado novo é coletado, mas os textos dizem que o mapa mostra só o sinal e o ruído
+  médios e se a rede ouviu algum rádio. Acrescentar a faixa em `privacidade-meshanalyzer.html` e em
+  `privacidade-meshmapper.html`, antes ou junto da mudança do mapa.
+- Rever também a legenda, os textos em todos os idiomas e a visão de ruído, que mantém as cores próprias.
+
 ### IMPLEMENTADO, AGUARDANDO MERGE (26/12/2026) — /meshmapper: só o mapa e o aviso de migração para o Mesh Analyzer
 
 - **Pedidos do Alex (26/12/2026):** avisar na página que a função migrou para o cliente Android do Mesh Analyzer, com link;
