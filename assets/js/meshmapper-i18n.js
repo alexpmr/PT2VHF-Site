@@ -28,7 +28,7 @@
       empty: 'No readings yet. The map will start to fill when testers use the app.', dataError: 'Coverage could not be loaded right now. Try again shortly.', mapError: 'The map could not be loaded.', tooMany: 'Too many areas on this screen. Zoom in to see them all.',
       popSnr: 'Average SNR', popRssi: 'Average RSSI',
       period: 'Period', pAll: 'All time', pToday: 'Today', p7: 'Last 7 days', p30: 'Last 30 days', pDates: 'Choose dates', pFrom: 'From', pTo: 'To', emptyPeriod: 'No coverage recorded in this period.',
-      fPreset: 'Radio preset', fpAll: 'All', fpCustom: 'Custom', fpOther: 'Other', fSignal: 'Signal', fsAll: 'Direct and repeated', fsDirect: 'Direct only', fsRepeated: 'Repeated only', silent: 'Nothing heard', silentInfo: 'Nothing heard here for at least 10 minutes. This suggests a lack of coverage but does not prove it.',
+      fPreset: 'Radio preset', fpAll: 'All', fpCustom: 'Custom', fpOther: 'Other', fSignal: 'Signal', fsAll: 'Direct and repeated', fsDirect: 'Direct only', fsRepeated: 'Repeated only', silent: 'Nothing heard', back: 'The network heard the radio too', silentInfo: 'Nothing heard here for at least 10 minutes. This suggests a lack of coverage but does not prove it.',
       color: 'Map color', colorSignal: 'Signal strength', colorNoise: 'Background noise (estimate)', nLow: 'low', nMid: 'moderate', nHigh: 'high', popNoise: 'Estimated noise', noiseNote: 'Estimated from the RSSI and SNR of the packets heard, not measured by the radio itself. With less noise, the radio hears farther. Areas with no estimate have no color.'
     },
     es: {
@@ -44,7 +44,7 @@
       empty: 'Todavía no hay mediciones. El mapa empezará a llenarse cuando los testers usen la app.', dataError: 'No se pudo cargar la cobertura ahora. Inténtalo de nuevo en unos instantes.', mapError: 'No se pudo cargar el mapa.', tooMany: 'Hay demasiadas áreas en esta pantalla. Acerca el mapa para verlas todas.',
       popSnr: 'SNR medio', popRssi: 'RSSI medio',
       period: 'Período', pAll: 'Todo el período', pToday: 'Hoy', p7: 'Últimos 7 días', p30: 'Últimos 30 días', pDates: 'Elegir fechas', pFrom: 'Desde', pTo: 'Hasta', emptyPeriod: 'No hay cobertura registrada en este período.',
-      fPreset: 'Configuración de la radio', fpAll: 'Todas', fpCustom: 'Personalizada', fpOther: 'Otra', fSignal: 'Señal', fsAll: 'Directa y repetida', fsDirect: 'Solo directa', fsRepeated: 'Solo repetida', silent: 'Nada escuchado', silentInfo: 'No se escuchó nada aquí durante al menos 10 minutos. Sugiere falta de cobertura, pero no lo demuestra.',
+      fPreset: 'Configuración de la radio', fpAll: 'Todas', fpCustom: 'Personalizada', fpOther: 'Otra', fSignal: 'Señal', fsAll: 'Directa y repetida', fsDirect: 'Solo directa', fsRepeated: 'Solo repetida', silent: 'Nada escuchado', back: 'La red también oyó a la radio', silentInfo: 'No se escuchó nada aquí durante al menos 10 minutos. Sugiere falta de cobertura, pero no lo demuestra.',
       color: 'Color del mapa', colorSignal: 'Intensidad de la señal', colorNoise: 'Ruido de fondo (estimación)', nLow: 'bajo', nMid: 'moderado', nHigh: 'alto', popNoise: 'Ruido estimado', noiseNote: 'Estimación a partir del RSSI y el SNR de los paquetes recibidos, no una medición de la propia radio. Con menos ruido, la radio recibe desde más lejos. Las áreas sin estimación quedan sin color.'
     },
     fr: {
@@ -60,7 +60,7 @@
       empty: 'Aucune mesure pour l’instant. La carte se remplira quand les testeurs utiliseront l’application.', dataError: 'Impossible de charger la couverture pour le moment. Réessayez dans un instant.', mapError: 'Impossible de charger la carte.', tooMany: 'Trop de zones sur cet écran. Zoomez pour toutes les voir.',
       popSnr: 'SNR moyen', popRssi: 'RSSI moyen',
       period: 'Période', pAll: 'Toute la période', pToday: 'Aujourd’hui', p7: '7 derniers jours', p30: '30 derniers jours', pDates: 'Choisir les dates', pFrom: 'Du', pTo: 'Au', emptyPeriod: 'Aucune couverture enregistrée sur cette période.',
-      fPreset: 'Réglage de la radio', fpAll: 'Tous', fpCustom: 'Personnalisé', fpOther: 'Autre', fSignal: 'Signal', fsAll: 'Direct et répété', fsDirect: 'Direct seulement', fsRepeated: 'Répété seulement', silent: 'Rien entendu', silentInfo: 'Rien entendu ici pendant au moins 10 minutes. Cela suggère une absence de couverture, sans la prouver.',
+      fPreset: 'Réglage de la radio', fpAll: 'Tous', fpCustom: 'Personnalisé', fpOther: 'Autre', fSignal: 'Signal', fsAll: 'Direct et répété', fsDirect: 'Direct seulement', fsRepeated: 'Répété seulement', silent: 'Rien entendu', back: 'Le réseau a aussi entendu la radio', silentInfo: 'Rien entendu ici pendant au moins 10 minutes. Cela suggère une absence de couverture, sans la prouver.',
       color: 'Couleur de la carte', colorSignal: 'Force du signal', colorNoise: 'Bruit de fond (estimation)', nLow: 'faible', nMid: 'modéré', nHigh: 'élevé', popNoise: 'Bruit estimé', noiseNote: 'Estimation tirée du RSSI et du SNR des paquets reçus, et non une mesure de la radio elle-même. Avec moins de bruit, la radio entend plus loin. Les zones sans estimation restent sans couleur.'
     },
     de: {
@@ -76,7 +76,7 @@
       empty: 'Noch keine Messungen. Die Karte füllt sich, sobald Tester die App nutzen.', dataError: 'Die Abdeckung konnte gerade nicht geladen werden. Versuche es gleich noch einmal.', mapError: 'Die Karte konnte nicht geladen werden.', tooMany: 'Zu viele Gebiete in dieser Ansicht. Zoome hinein, um alle zu sehen.',
       popSnr: 'Mittleres SNR', popRssi: 'Mittlerer RSSI',
       period: 'Zeitraum', pAll: 'Gesamter Zeitraum', pToday: 'Heute', p7: 'Letzte 7 Tage', p30: 'Letzte 30 Tage', pDates: 'Daten wählen', pFrom: 'Von', pTo: 'Bis', emptyPeriod: 'Keine Abdeckung in diesem Zeitraum.',
-      fPreset: 'Funkeinstellung', fpAll: 'Alle', fpCustom: 'Benutzerdefiniert', fpOther: 'Andere', fSignal: 'Signal', fsAll: 'Direkt und weitergeleitet', fsDirect: 'Nur direkt', fsRepeated: 'Nur weitergeleitet', silent: 'Nichts gehört', silentInfo: 'Hier wurde mindestens 10 Minuten lang nichts gehört. Das deutet auf fehlende Abdeckung hin, beweist sie aber nicht.',
+      fPreset: 'Funkeinstellung', fpAll: 'Alle', fpCustom: 'Benutzerdefiniert', fpOther: 'Andere', fSignal: 'Signal', fsAll: 'Direkt und weitergeleitet', fsDirect: 'Nur direkt', fsRepeated: 'Nur weitergeleitet', silent: 'Nichts gehört', back: 'Das Netz hat auch das Funkgerät gehört', silentInfo: 'Hier wurde mindestens 10 Minuten lang nichts gehört. Das deutet auf fehlende Abdeckung hin, beweist sie aber nicht.',
       color: 'Kartenfarbe', colorSignal: 'Signalstärke', colorNoise: 'Grundrauschen (Schätzung)', nLow: 'niedrig', nMid: 'mäßig', nHigh: 'hoch', popNoise: 'Geschätztes Rauschen', noiseNote: 'Aus RSSI und SNR der empfangenen Pakete geschätzt, nicht vom Funkgerät selbst gemessen. Bei weniger Rauschen hört das Funkgerät weiter. Gebiete ohne Schätzung bleiben ohne Farbe.'
     },
     it: {
@@ -92,7 +92,7 @@
       empty: 'Non ci sono ancora misure. La mappa inizierà a riempirsi quando i tester useranno l’app.', dataError: 'Impossibile caricare la copertura adesso. Riprova tra poco.', mapError: 'Impossibile caricare la mappa.', tooMany: 'Troppe aree in questa schermata. Ingrandisci la mappa per vederle tutte.',
       popSnr: 'SNR medio', popRssi: 'RSSI medio',
       period: 'Periodo', pAll: 'Tutto il periodo', pToday: 'Oggi', p7: 'Ultimi 7 giorni', p30: 'Ultimi 30 giorni', pDates: 'Scegli le date', pFrom: 'Dal', pTo: 'Al', emptyPeriod: 'Nessuna copertura registrata in questo periodo.',
-      fPreset: 'Impostazione della radio', fpAll: 'Tutte', fpCustom: 'Personalizzata', fpOther: 'Altra', fSignal: 'Segnale', fsAll: 'Diretto e ripetuto', fsDirect: 'Solo diretto', fsRepeated: 'Solo ripetuto', silent: 'Nulla ascoltato', silentInfo: 'Qui non si è sentito nulla per almeno 10 minuti. Fa pensare a una mancanza di copertura, ma non la dimostra.',
+      fPreset: 'Impostazione della radio', fpAll: 'Tutte', fpCustom: 'Personalizzata', fpOther: 'Altra', fSignal: 'Segnale', fsAll: 'Diretto e ripetuto', fsDirect: 'Solo diretto', fsRepeated: 'Solo ripetuto', silent: 'Nulla ascoltato', back: 'Anche la rete ha sentito la radio', silentInfo: 'Qui non si è sentito nulla per almeno 10 minuti. Fa pensare a una mancanza di copertura, ma non la dimostra.',
       color: 'Colore della mappa', colorSignal: 'Intensità del segnale', colorNoise: 'Rumore di fondo (stima)', nLow: 'basso', nMid: 'moderato', nHigh: 'alto', popNoise: 'Rumore stimato', noiseNote: 'Stima ricavata da RSSI e SNR dei pacchetti ricevuti, non una misura della radio stessa. Con meno rumore, la radio riceve da più lontano. Le aree senza stima restano senza colore.'
     },
     zh: {
@@ -108,7 +108,7 @@
       empty: '还没有测量数据。测试者开始使用应用后，地图会逐渐填充。', dataError: '暂时无法加载覆盖数据，请稍后再试。', mapError: '无法加载地图。', tooMany: '当前画面中的区域过多，请放大地图查看全部。',
       popSnr: '平均 SNR', popRssi: '平均 RSSI',
       period: '时间段', pAll: '全部时间', pToday: '今天', p7: '最近 7 天', p30: '最近 30 天', pDates: '选择日期', pFrom: '从', pTo: '到', emptyPeriod: '该时间段内没有覆盖记录。',
-      fPreset: '电台预设', fpAll: '全部', fpCustom: '自定义', fpOther: '其他', fSignal: '信号', fsAll: '直接和转发', fsDirect: '仅直接', fsRepeated: '仅转发', silent: '未听到信号', silentInfo: '此处至少 10 分钟未听到任何信号。这可能表示没有覆盖，但不能证明。',
+      fPreset: '电台预设', fpAll: '全部', fpCustom: '自定义', fpOther: '其他', fSignal: '信号', fsAll: '直接和转发', fsDirect: '仅直接', fsRepeated: '仅转发', silent: '未听到信号', back: '网络也听到了该电台', silentInfo: '此处至少 10 分钟未听到任何信号。这可能表示没有覆盖，但不能证明。',
       color: '地图颜色', colorSignal: '信号强度', colorNoise: '背景噪声（估算）', nLow: '低', nMid: '中', nHigh: '高', popNoise: '估算噪声', noiseNote: '根据收到的数据包的 RSSI 和 SNR 估算，并非电台自身的测量值。噪声越低，电台能听到的距离越远。没有估算值的区域不显示颜色。'
     },
     pl: {
@@ -124,7 +124,7 @@
       empty: 'Nie ma jeszcze pomiarów. Mapa zacznie się wypełniać, gdy testerzy użyją aplikacji.', dataError: 'Nie można teraz wczytać zasięgu. Spróbuj ponownie za chwilę.', mapError: 'Nie można wczytać mapy.', tooMany: 'Zbyt wiele obszarów na ekranie. Przybliż mapę, aby zobaczyć wszystkie.',
       popSnr: 'Średni SNR', popRssi: 'Średni RSSI',
       period: 'Okres', pAll: 'Cały okres', pToday: 'Dzisiaj', p7: 'Ostatnie 7 dni', p30: 'Ostatnie 30 dni', pDates: 'Wybierz daty', pFrom: 'Od', pTo: 'Do', emptyPeriod: 'Brak zapisanego zasięgu w tym okresie.',
-      fPreset: 'Ustawienie radia', fpAll: 'Wszystkie', fpCustom: 'Własne', fpOther: 'Inne', fSignal: 'Sygnał', fsAll: 'Bezpośredni i powtórzony', fsDirect: 'Tylko bezpośredni', fsRepeated: 'Tylko powtórzony', silent: 'Nic nie usłyszano', silentInfo: 'Przez co najmniej 10 minut nic tu nie usłyszano. To sugeruje brak zasięgu, ale go nie dowodzi.',
+      fPreset: 'Ustawienie radia', fpAll: 'Wszystkie', fpCustom: 'Własne', fpOther: 'Inne', fSignal: 'Sygnał', fsAll: 'Bezpośredni i powtórzony', fsDirect: 'Tylko bezpośredni', fsRepeated: 'Tylko powtórzony', silent: 'Nic nie usłyszano', back: 'Sieć też usłyszała radio', silentInfo: 'Przez co najmniej 10 minut nic tu nie usłyszano. To sugeruje brak zasięgu, ale go nie dowodzi.',
       color: 'Kolor mapy', colorSignal: 'Siła sygnału', colorNoise: 'Szum tła (szacunek)', nLow: 'niski', nMid: 'umiarkowany', nHigh: 'wysoki', popNoise: 'Szacowany szum', noiseNote: 'Szacunek na podstawie RSSI i SNR odebranych pakietów, a nie pomiar samego radia. Przy mniejszym szumie radio słyszy dalej. Obszary bez szacunku pozostają bez koloru.'
     },
     ms: {
@@ -140,7 +140,7 @@
       empty: 'Belum ada ukuran. Peta akan mula diisi apabila penguji menggunakan aplikasi.', dataError: 'Liputan tidak dapat dimuatkan sekarang. Cuba lagi sebentar lagi.', mapError: 'Peta tidak dapat dimuatkan.', tooMany: 'Terlalu banyak kawasan pada skrin ini. Zum masuk untuk melihat semuanya.',
       popSnr: 'Purata SNR', popRssi: 'Purata RSSI',
       period: 'Tempoh', pAll: 'Sepanjang masa', pToday: 'Hari ini', p7: '7 hari lepas', p30: '30 hari lepas', pDates: 'Pilih tarikh', pFrom: 'Dari', pTo: 'Hingga', emptyPeriod: 'Tiada liputan direkodkan dalam tempoh ini.',
-      fPreset: 'Tetapan radio', fpAll: 'Semua', fpCustom: 'Tersuai', fpOther: 'Lain-lain', fSignal: 'Isyarat', fsAll: 'Terus dan diulang', fsDirect: 'Terus sahaja', fsRepeated: 'Diulang sahaja', silent: 'Tiada didengar', silentInfo: 'Tiada apa-apa didengar di sini selama sekurang-kurangnya 10 minit. Ini mungkin bermaksud tiada liputan, tetapi tidak membuktikannya.',
+      fPreset: 'Tetapan radio', fpAll: 'Semua', fpCustom: 'Tersuai', fpOther: 'Lain-lain', fSignal: 'Isyarat', fsAll: 'Terus dan diulang', fsDirect: 'Terus sahaja', fsRepeated: 'Diulang sahaja', silent: 'Tiada didengar', back: 'Rangkaian juga mendengar radio itu', silentInfo: 'Tiada apa-apa didengar di sini selama sekurang-kurangnya 10 minit. Ini mungkin bermaksud tiada liputan, tetapi tidak membuktikannya.',
       color: 'Warna peta', colorSignal: 'Kekuatan isyarat', colorNoise: 'Hingar latar (anggaran)', nLow: 'rendah', nMid: 'sederhana', nHigh: 'tinggi', popNoise: 'Anggaran hingar', noiseNote: 'Anggaran daripada RSSI dan SNR paket yang didengar, bukan ukuran oleh radio itu sendiri. Dengan kurang hingar, radio mendengar lebih jauh. Kawasan tanpa anggaran tidak berwarna.'
     },
     hu: {
@@ -156,7 +156,7 @@
       empty: 'Még nincsenek mérések. A térkép akkor kezd megtelni, amikor a tesztelők használják az alkalmazást.', dataError: 'A lefedettség most nem tölthető be. Próbáld újra kicsit később.', mapError: 'A térkép nem tölthető be.', tooMany: 'Túl sok terület van a képernyőn. Nagyíts rá, hogy mindet lásd.',
       popSnr: 'Átlagos SNR', popRssi: 'Átlagos RSSI',
       period: 'Időszak', pAll: 'Teljes időszak', pToday: 'Ma', p7: 'Elmúlt 7 nap', p30: 'Elmúlt 30 nap', pDates: 'Dátumok kiválasztása', pFrom: 'Ettől', pTo: 'Eddig', emptyPeriod: 'Ebben az időszakban nincs rögzített lefedettség.',
-      fPreset: 'Rádióbeállítás', fpAll: 'Mind', fpCustom: 'Egyéni', fpOther: 'Egyéb', fSignal: 'Jel', fsAll: 'Közvetlen és ismételt', fsDirect: 'Csak közvetlen', fsRepeated: 'Csak ismételt', silent: 'Semmi sem hallatszott', silentInfo: 'Itt legalább 10 percig semmi sem hallatszott. Ez a lefedettség hiányára utal, de nem bizonyítja.',
+      fPreset: 'Rádióbeállítás', fpAll: 'Mind', fpCustom: 'Egyéni', fpOther: 'Egyéb', fSignal: 'Jel', fsAll: 'Közvetlen és ismételt', fsDirect: 'Csak közvetlen', fsRepeated: 'Csak ismételt', silent: 'Semmi sem hallatszott', back: 'A hálózat is hallotta a rádiót', silentInfo: 'Itt legalább 10 percig semmi sem hallatszott. Ez a lefedettség hiányára utal, de nem bizonyítja.',
       color: 'Térkép színe', colorSignal: 'Jelerősség', colorNoise: 'Háttérzaj (becslés)', nLow: 'alacsony', nMid: 'közepes', nHigh: 'magas', popNoise: 'Becsült zaj', noiseNote: 'A vett csomagok RSSI és SNR értékéből becsülve, nem a rádió saját mérése. Kisebb zajban a rádió messzebbről is hall. A becslés nélküli területek színtelenek.'
     },
     tr: {
@@ -172,7 +172,7 @@
       empty: 'Henüz ölçüm yok. Test kullanıcıları uygulamayı kullandıkça harita dolmaya başlayacak.', dataError: 'Kapsama şu anda yüklenemedi. Biraz sonra yeniden deneyin.', mapError: 'Harita yüklenemedi.', tooMany: 'Bu ekranda çok fazla alan var. Hepsini görmek için yakınlaştırın.',
       popSnr: 'Ortalama SNR', popRssi: 'Ortalama RSSI',
       period: 'Dönem', pAll: 'Tüm zamanlar', pToday: 'Bugün', p7: 'Son 7 gün', p30: 'Son 30 gün', pDates: 'Tarih seç', pFrom: 'Başlangıç', pTo: 'Bitiş', emptyPeriod: 'Bu dönemde kayıtlı kapsama yok.',
-      fPreset: 'Telsiz ayarı', fpAll: 'Tümü', fpCustom: 'Özel', fpOther: 'Diğer', fSignal: 'Sinyal', fsAll: 'Doğrudan ve tekrarlanan', fsDirect: 'Yalnızca doğrudan', fsRepeated: 'Yalnızca tekrarlanan', silent: 'Hiçbir şey duyulmadı', silentInfo: 'Burada en az 10 dakika boyunca hiçbir şey duyulmadı. Bu, kapsama olmadığını düşündürür ama kanıtlamaz.',
+      fPreset: 'Telsiz ayarı', fpAll: 'Tümü', fpCustom: 'Özel', fpOther: 'Diğer', fSignal: 'Sinyal', fsAll: 'Doğrudan ve tekrarlanan', fsDirect: 'Yalnızca doğrudan', fsRepeated: 'Yalnızca tekrarlanan', silent: 'Hiçbir şey duyulmadı', back: 'Ağ da telsizi duydu', silentInfo: 'Burada en az 10 dakika boyunca hiçbir şey duyulmadı. Bu, kapsama olmadığını düşündürür ama kanıtlamaz.',
       color: 'Harita rengi', colorSignal: 'Sinyal gücü', colorNoise: 'Arka plan gürültüsü (tahmin)', nLow: 'düşük', nMid: 'orta', nHigh: 'yüksek', popNoise: 'Tahmini gürültü', noiseNote: 'Duyulan paketlerin RSSI ve SNR değerlerinden tahmin edilir, telsizin kendi ölçümü değildir. Gürültü azaldıkça telsiz daha uzağı duyar. Tahmini olmayan alanlar renksizdir.'
     },
     cs: {
@@ -188,7 +188,7 @@
       empty: 'Zatím tu nejsou žádná měření. Mapa se začne plnit, až testeři použijí aplikaci.', dataError: 'Pokrytí se teď nepodařilo načíst. Zkuste to za chvíli znovu.', mapError: 'Mapu se nepodařilo načíst.', tooMany: 'Na obrazovce je příliš mnoho oblastí. Přibližte mapu, abyste viděli všechny.',
       popSnr: 'Průměrné SNR', popRssi: 'Průměrné RSSI',
       period: 'Období', pAll: 'Celé období', pToday: 'Dnes', p7: 'Posledních 7 dní', p30: 'Posledních 30 dní', pDates: 'Vybrat data', pFrom: 'Od', pTo: 'Do', emptyPeriod: 'V tomto období není zaznamenáno žádné pokrytí.',
-      fPreset: 'Nastavení rádia', fpAll: 'Všechna', fpCustom: 'Vlastní', fpOther: 'Jiné', fSignal: 'Signál', fsAll: 'Přímý a opakovaný', fsDirect: 'Jen přímý', fsRepeated: 'Jen opakovaný', silent: 'Nic neslyšeno', silentInfo: 'Nejméně 10 minut zde nebylo nic slyšet. Naznačuje to chybějící pokrytí, ale nedokazuje ho.',
+      fPreset: 'Nastavení rádia', fpAll: 'Všechna', fpCustom: 'Vlastní', fpOther: 'Jiné', fSignal: 'Signál', fsAll: 'Přímý a opakovaný', fsDirect: 'Jen přímý', fsRepeated: 'Jen opakovaný', silent: 'Nic neslyšeno', back: 'Síť také slyšela rádio', silentInfo: 'Nejméně 10 minut zde nebylo nic slyšet. Naznačuje to chybějící pokrytí, ale nedokazuje ho.',
       color: 'Barva mapy', colorSignal: 'Síla signálu', colorNoise: 'Šum pozadí (odhad)', nLow: 'nízký', nMid: 'střední', nHigh: 'vysoký', popNoise: 'Odhadovaný šum', noiseNote: 'Odhad z RSSI a SNR přijatých paketů, ne měření samotného rádia. Při menším šumu rádio slyší dál. Oblasti bez odhadu zůstávají bez barvy.'
     },
     id: {
@@ -204,7 +204,7 @@
       empty: 'Belum ada pengukuran. Peta akan mulai terisi saat penguji memakai aplikasi.', dataError: 'Cakupan tidak dapat dimuat sekarang. Coba lagi sebentar lagi.', mapError: 'Peta tidak dapat dimuat.', tooMany: 'Terlalu banyak area di layar ini. Perbesar peta untuk melihat semuanya.',
       popSnr: 'SNR rata-rata', popRssi: 'RSSI rata-rata',
       period: 'Periode', pAll: 'Semua waktu', pToday: 'Hari ini', p7: '7 hari terakhir', p30: '30 hari terakhir', pDates: 'Pilih tanggal', pFrom: 'Dari', pTo: 'Sampai', emptyPeriod: 'Tidak ada cakupan tercatat pada periode ini.',
-      fPreset: 'Pengaturan radio', fpAll: 'Semua', fpCustom: 'Kustom', fpOther: 'Lainnya', fSignal: 'Sinyal', fsAll: 'Langsung dan diulang', fsDirect: 'Hanya langsung', fsRepeated: 'Hanya diulang', silent: 'Tidak terdengar apa pun', silentInfo: 'Tidak terdengar apa pun di sini selama sedikitnya 10 menit. Ini menandakan mungkin tidak ada cakupan, tetapi tidak membuktikannya.',
+      fPreset: 'Pengaturan radio', fpAll: 'Semua', fpCustom: 'Kustom', fpOther: 'Lainnya', fSignal: 'Sinyal', fsAll: 'Langsung dan diulang', fsDirect: 'Hanya langsung', fsRepeated: 'Hanya diulang', silent: 'Tidak terdengar apa pun', back: 'Jaringan juga mendengar radionya', silentInfo: 'Tidak terdengar apa pun di sini selama sedikitnya 10 menit. Ini menandakan mungkin tidak ada cakupan, tetapi tidak membuktikannya.',
       color: 'Warna peta', colorSignal: 'Kekuatan sinyal', colorNoise: 'Derau latar (perkiraan)', nLow: 'rendah', nMid: 'sedang', nHigh: 'tinggi', popNoise: 'Perkiraan derau', noiseNote: 'Perkiraan dari RSSI dan SNR paket yang didengar, bukan pengukuran radio itu sendiri. Dengan derau lebih rendah, radio mendengar lebih jauh. Area tanpa perkiraan tidak berwarna.'
     },
     th: {
@@ -220,7 +220,7 @@
       empty: 'ยังไม่มีผลการวัด แผนที่จะเริ่มมีข้อมูลเมื่อผู้ทดสอบใช้แอป', dataError: 'ยังโหลดข้อมูลความครอบคลุมไม่ได้ในขณะนี้ โปรดลองอีกครั้งในอีกสักครู่', mapError: 'โหลดแผนที่ไม่ได้', tooMany: 'มีพื้นที่มากเกินไปในหน้าจอนี้ ซูมเข้าเพื่อดูทั้งหมด',
       popSnr: 'SNR เฉลี่ย', popRssi: 'RSSI เฉลี่ย',
       period: 'ช่วงเวลา', pAll: 'ทั้งหมด', pToday: 'วันนี้', p7: '7 วันล่าสุด', p30: '30 วันล่าสุด', pDates: 'เลือกวันที่', pFrom: 'ตั้งแต่', pTo: 'ถึง', emptyPeriod: 'ไม่มีความครอบคลุมที่บันทึกในช่วงเวลานี้',
-      fPreset: 'การตั้งค่าวิทยุ', fpAll: 'ทั้งหมด', fpCustom: 'กำหนดเอง', fpOther: 'อื่น ๆ', fSignal: 'สัญญาณ', fsAll: 'โดยตรงและทวนซ้ำ', fsDirect: 'เฉพาะโดยตรง', fsRepeated: 'เฉพาะทวนซ้ำ', silent: 'ไม่ได้ยินสัญญาณ', silentInfo: 'ไม่ได้ยินสัญญาณใดที่นี่อย่างน้อย 10 นาที อาจหมายถึงไม่มีความครอบคลุม แต่ไม่ได้เป็นการพิสูจน์',
+      fPreset: 'การตั้งค่าวิทยุ', fpAll: 'ทั้งหมด', fpCustom: 'กำหนดเอง', fpOther: 'อื่น ๆ', fSignal: 'สัญญาณ', fsAll: 'โดยตรงและทวนซ้ำ', fsDirect: 'เฉพาะโดยตรง', fsRepeated: 'เฉพาะทวนซ้ำ', silent: 'ไม่ได้ยินสัญญาณ', back: 'เครือข่ายได้ยินวิทยุด้วย', silentInfo: 'ไม่ได้ยินสัญญาณใดที่นี่อย่างน้อย 10 นาที อาจหมายถึงไม่มีความครอบคลุม แต่ไม่ได้เป็นการพิสูจน์',
       color: 'สีของแผนที่', colorSignal: 'ความแรงของสัญญาณ', colorNoise: 'สัญญาณรบกวนพื้นหลัง (ค่าประมาณ)', nLow: 'ต่ำ', nMid: 'ปานกลาง', nHigh: 'สูง', popNoise: 'สัญญาณรบกวนโดยประมาณ', noiseNote: 'ประมาณจาก RSSI และ SNR ของแพ็กเก็ตที่ได้ยิน ไม่ใช่ค่าที่วิทยุวัดเอง เมื่อสัญญาณรบกวนน้อยลง วิทยุจะรับฟังได้ไกลขึ้น พื้นที่ที่ไม่มีค่าประมาณจะไม่มีสี'
     }
   };
