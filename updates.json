@@ -709,8 +709,8 @@
       "files": [],
       "updateEndpoint": "https://www.pt2vhf.com/update.php?product=meshanalyzer",
       "play": {
-        "version": "0.2.0",
-        "code": 5,
+        "version": "0.3.0",
+        "code": 6,
         "url": "https://play.google.com/store/apps/details?id=com.pt2vhf.meshanalyzer"
       }
     },
