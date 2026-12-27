@@ -1,10 +1,11 @@
 <?php
 /**
  * PT2VHF Mesh Mapper — células do mapa de cobertura, só totais públicos.
- * GET ?bbox=<oeste,sul,leste,norte>&z=<zoom> devolve {"cells":[[lat,lon,rssi,snr]],"silent":[[lat,lon]],"truncated":bool}.
+ * GET ?bbox=<oeste,sul,leste,norte>&z=<zoom> devolve {"cells":[[lat,lon,rssi,snr]],"silent":[[lat,lon]],"back":[[lat,lon]],"truncated":bool}.
+ * "back" repete as células em que a rede também ouviu o rádio de quem passou.
  * Com noise=1 cada célula ganha um 5º valor, o ruído de fundo estimado em dBm (ou null); sem isso não, porque o app instalado espera 4 números.
  * Sem bbox devolve os totais e a área com dados: {"cells":n,"samples":n,"last":"AAAA-MM-DD","bounds":[o,s,l,n],
- * "silent":n,"contributors":n (o mesmo em qualquer filtro),"presets":[...],"hops":bool,"noise":bool}. preset=<LONG_FAST...> e signal=direct|repeated filtram a cobertura.
+ * "silent":n,"back":n,"contributors":n (o mesmo em qualquer filtro),"presets":[...],"hops":bool,"noise":bool}. preset=<LONG_FAST...> e signal=direct|repeated filtram a cobertura.
  * outcomes=1 devolve só {"outcomes":[[dia UTC, versão do app, resultado, quantos]]}: "uploads" e "refused_*" contam envios; "accepted",
  * "duplicate" e "rejected_*" contam medições. Serve para saber se os envios chegam e por que são recusados.
  * from e to (AAAA-MM-DD, opcionais) limitam o período, inclusive. O menor intervalo é um dia, de propósito: horas
@@ -35,7 +36,7 @@ try {
         $cells = meshmapper_cells($db, $box[0], $box[1], $box[2], $box[3], (int)($_GET['z'] ?? 4), $filter);
         if (!isset($_GET['noise'])) $cells['heard'] = array_map(static fn(array $c): array => array_slice($c, 0, 4), $cells['heard']);
         $over = count($cells['heard']) + count($cells['silent']) > MESHMAPPER_MAX_CELLS;
-        $out = array('cells' => $cells['heard'], 'silent' => $cells['silent'], 'truncated' => $over);
+        $out = array('cells' => $cells['heard'], 'silent' => $cells['silent'], 'back' => $cells['back'], 'truncated' => $over);
     }
 } catch (Throwable $e) {
     error_log('meshmapper data: ' . $e->getMessage());
