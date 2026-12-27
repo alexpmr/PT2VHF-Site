@@ -8,7 +8,8 @@
   seria mais cobertura, mais casos onde foi confirmado, e verde menos. Vermelho mais denso de cobertura com bom sinal."
   O modelo é o mapa do cliente APRS para PC: manchas largas e contínuas.
 - Mesma escala do Mesh Analyzer para Android (`BACKLOG.md` de lá): verde, amarelo, laranja e vermelho, conforme as
-  passagens confirmadas e a qualidade média do sinal. "Nada ouvido" continua cinza. Hoje a cor é só o SNR médio, de amarelo
+  passagens confirmadas e a qualidade média do sinal. "Nada ouvido" sai do
+  mapa e da legenda (Alex, 27/12/2026: "essa cinza não precisa ser mostrado"); o servidor continua recebendo. Hoje a cor é só o SNR médio, de amarelo
   a vinho.
 - **Os dados já bastam, o envio do app não muda.** A tabela `cover` guarda `n` por área, dia, versão, configuração e tipo, e
   cada instalação conta uma vez por dia em cada combinação: o carro parado não soma. Ao calcular, a mesma passagem ouvida
