@@ -2,8 +2,10 @@
 
 ## Pendentes
 
-### BACKLOG (27/12/2026) — /meshmapper: mapa de calor pela cobertura confirmada
+### IMPLEMENTADO, AGUARDANDO MERGE (28/12/2026) — /meshmapper: mapa de calor pela cobertura confirmada
 
+- **Feito:** `heat` em `meshmapper_data.php` (faixas em `meshmapper_heat`), cores, legenda e textos nos 14 idiomas, e as duas
+  políticas. O servidor ainda devolve `silent`, para as versões do app até a 0.4.0; a página não mostra mais.
 - **Pedido do Alex (27/12/2026):** "O mapa no mesh mapper também poderia ter este tipo de mapa de calor. Acho que o vermelho
   seria mais cobertura, mais casos onde foi confirmado, e verde menos. Vermelho mais denso de cobertura com bom sinal."
   O modelo é o mapa do cliente APRS para PC: manchas largas e contínuas.
