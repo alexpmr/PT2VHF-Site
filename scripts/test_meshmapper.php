@@ -203,7 +203,7 @@ try {
     send(array($lone));
     $q = $n('z=15&bbox=5,60,5.001,61.001');
     check(count($q['cells']) === 1 && $q['silent'] === array(array(61.0005, 5.0005)), 'Quem ouviu vence o silêncio; sozinho, ele aparece');
-    check($n('')['bounds'][3] === 61.001, 'A área inclui onde nada foi ouvido');
+    check($n('')['bounds'][3] === 60.001, 'A área não inclui onde nada foi ouvido');
     check($n('')['presets'] === array('LONG_FAST', 'MEDIUM_FAST', 'OTHER') && $n('')['hops'] === true && $n('')['silent'] === 2, 'Filtros com dados');
     check($n('preset=LONG_FAST')['samples'] === 2 && $n('preset=LONG_FAST&signal=repeated')['samples'] === 1 && $n('signal=direct')['samples'] === 2, 'Filtros nos totais');
     check(count($n("$here&preset=MEDIUM_FAST&signal=direct")['cells']) === 1, 'Filtros nas células');
@@ -238,6 +238,35 @@ try {
         send(array($me($x + array('lat' => 64 + $i, 'heard_back' => true))));
     check($n('')['back'] === 1, 'Só vale verdadeiro numa recepção repetida');
     check(send(array($me(array('lat' => 63.0105, 'heard_back' => true)))) === array(1, 0, 0) && $n('')['back'] === 2, 'As duas de uma vez contam uma medição');
+
+    // mapa de calor: só a faixa, pela quantidade de passagens e pelo sinal, em todo o período
+    $db = meshmapper_db();
+    $put = $db->prepare("INSERT INTO cover (y, x, day, app, preset, kind, n, rssi_sum, snr_sum) VALUES (?, 185000, ?, '0.5.0', ?, ?, ?, ?, ?)");
+    $day = intdiv(time(), 86400);
+    foreach (array(
+        array(165000, $day, 'LONG_FAST', 1, 1, 0), array(165000, $day, 'LONG_FAST', 2, 1, -15), // a mesma passagem, direto e repetido: 1
+        array(165010, $day, 'LONG_FAST', 1, 1, 0), array(165010, $day - 1, 'LONG_FAST', 2, 1, 0), // duas passagens fortes: 2
+        array(165020, $day, 'LONG_FAST', 1, 4, 0), // quatro: 3
+        array(165030, $day, 'LONG_FAST', 1, 5, 0), // cinco: 4
+        array(165040, $day, 'LONG_FAST', 1, 9, -16), // muitas, com sinal fraco: 2
+        array(165050, $day, 'SHORT_FAST', 1, 5, -4), // o mesmo SNR vale menos onde o rádio precisa de mais: 2
+        array(165050, $day, 'SHORT_FAST', 4, 5, 0), // a rede ouviu o rádio não soma
+    ) as [$y, $d1, $preset, $kind, $times, $snr]) $put->execute(array($y, $d1, $preset, $kind, $times, -100 * $times, $snr * $times));
+    $heat = static function (string $q) use ($n): array {
+        $r = $n($q);
+        check(count($r['heat']) === count($r['cells']), 'Uma faixa por célula');
+        $by = array();
+        foreach ($r['cells'] as $i => $c) $by[(string)round($c[0], 2)] = $r['heat'][$i];
+        ksort($by);
+        return array_values($by);
+    };
+    $q = 'z=15&bbox=5,75,5.0005,75.0505';
+    check($heat($q) === array(1, 2, 3, 4, 2, 2), 'Faixas: ' . json_encode($heat($q)));
+    $one = 'z=15&bbox=5,75.01,5.0005,75.0105';
+    check($heat($one) === array(2) && $heat("$one&from=" . gmdate('Y-m-d', $day * 86400)) === array(2), 'O período não muda a faixa');
+    check($heat("$one&signal=direct") === array(1), 'O tipo de sinal muda');
+    check($heat('z=6&bbox=5,75,5.0005,75.0505') === array(4), 'Agrupada, vale a melhor célula');
+    $db->exec('DELETE FROM cover WHERE y BETWEEN 165000 AND 165050');
 
     // limites do dia: 429 sem gravar nada do lote
     $db = meshmapper_db();
