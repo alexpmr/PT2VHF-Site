@@ -43,6 +43,13 @@ const MESHMAPPER_PRESETS = array('LONG_FAST', 'LONG_SLOW', 'VERY_LONG_SLOW', 'ME
 // BACK: a rede ouviu o rádio ali, porque alguém repetiu o sinal de teste dele. É uma linha a mais, ao lado da recepção dessa
 // repetição, que já conta como REPEATED: por isso BACK fica fora de tudo o que soma recepções.
 const MESHMAPPER_HEARD = 0, MESHMAPPER_DIRECT = 1, MESHMAPPER_REPEATED = 2, MESHMAPPER_SILENT = 3, MESHMAPPER_BACK = 4;
+// Faixas do mapa de calor, na mesma escala do app: até 5 passagens confirmadas, cada uma pesando pela margem do SNR médio sobre o
+// menor que o LoRa decodifica (-7,5 dB no SF7, 2,5 dB a menos a cada passo).
+const MESHMAPPER_HEAT_PASSES = 5;
+const MESHMAPPER_HEAT_BANDS = array(.25, .55, .85); // onde começam as faixas 2, 3 e 4
+const MESHMAPPER_SF = array('LONG_SLOW' => 12, 'VERY_LONG_SLOW' => 12, 'MEDIUM_SLOW' => 10, 'LITE_SLOW' => 10, 'MEDIUM_FAST' => 9,
+    'MEDIUM_TURBO' => 9, 'LITE_FAST' => 9, 'SHORT_SLOW' => 8, 'NARROW_SLOW' => 8, 'TINY_SLOW' => 8, 'SHORT_FAST' => 7, 'SHORT_TURBO' => 7,
+    'NARROW_FAST' => 7, 'TINY_FAST' => 7); // as outras usam SF11
 const MESHMAPPER_MAX_CELLS = 8000;       // células por resposta do mapa
 
 function meshmapper_json(int $code, array $payload, string $cache = 'no-store'): void {
@@ -332,7 +339,7 @@ function meshmapper_where(array $f): array {
 /**
  * Células da área dentro do filtro: "heard" [lat, lon, rssi médio, snr médio, ruído estimado médio ou null] e "silent" [lat, lon], onde o app ficou sem
  * ouvir nada e ninguém ouviu a rede no período; "back" [lat, lon] repete as de "heard" em que a rede também ouviu o rádio. O mapa mostra só a cobertura da rede: a contagem e a data de cada célula
- * não saem daqui, porque dariam pista de quantos aparelhos passaram ali e quando.
+ * não saem daqui, porque dariam pista de quantos aparelhos passaram ali e quando. "heat", na ordem de "heard", diz só a faixa: ver meshmapper_heat.
  */
 function meshmapper_cells(PDO $db, float $w, float $s, float $e, float $n, int $zoom, array $filter): array {
     $k = MESHMAPPER_CELLS_PER_DEG;
@@ -348,14 +355,17 @@ function meshmapper_cells(PDO $db, float $w, float $s, float $e, float $n, int $
             MAX(kind = $back) AS back
         FROM cover WHERE y BETWEEN ? AND ? AND x BETWEEN ? AND ? AND $where GROUP BY gy, gx HAVING hits > 0 OR heard = 0
         ORDER BY hits DESC LIMIT " . (MESHMAPPER_MAX_CELLS + 1));
-    foreach (array($lo($s, 90), $hi($n, 90), $lo($w, 180), $hi($e, 180)) as $i => $v) $q->bindValue($i + 1, $v, PDO::PARAM_INT);
+    $box = array($lo($s, 90), $hi($n, 90), $lo($w, 180), $hi($e, 180));
+    foreach ($box as $i => $v) $q->bindValue($i + 1, $v, PDO::PARAM_INT);
     $q->execute();
-    $out = array('heard' => array(), 'silent' => array(), 'back' => array());
+    $heat = meshmapper_heat($db, $box, $step, $filter);
+    $out = array('heard' => array(), 'heat' => array(), 'silent' => array(), 'back' => array());
     foreach ($q as $c) {
         $at = array(round(($c['gy'] + .5) * $step / $k - 90, 5), round(($c['gx'] + .5) * $step / $k - 180, 5));
         if ($c['hits'] > 0) {
             $out['heard'][] = array_merge($at, array(round($c['r'] / $c['hits'], 1), round($c['q'] / $c['hits'], 1),
                 $c['nn'] > 0 ? round($c['ns'] / $c['nn'], 1) : null));
+            $out['heat'][] = $heat[$c['gy'] . ',' . $c['gx']] ?? 1;
             if ($c['back']) $out['back'][] = $at;
         } else $out['silent'][] = $at;
     }
@@ -363,7 +373,33 @@ function meshmapper_cells(PDO $db, float $w, float $s, float $e, float $n, int $
 }
 
 /**
- * Totais do filtro e a área com medições (cobertura e nada ouvido), para o mapa abrir mostrando todas. "silent" soma os registros de nada ouvido;
+ * Faixa de 1 a 4 de cada grupo de células, por "gy,gx": quantas vezes a cobertura foi confirmada e com que sinal. Vale a melhor célula do grupo.
+ * Cada instalação conta uma vez por dia em cada tipo de sinal, e ouvir a mesma passagem direto e repetido é uma vez só. Ignora os dias
+ * do filtro de propósito: comparar a faixa de um dia com a de outro diria quando passaram ali.
+ */
+function meshmapper_heat(PDO $db, array $box, int $step, array $filter): array {
+    [$where, $heard] = meshmapper_where(array(0, 99999, $filter[2], $filter[3]));
+    $limit = 'CASE preset';
+    foreach (MESHMAPPER_SF as $preset => $sf) $limit .= " WHEN '$preset' THEN " . (-7.5 - 2.5 * ($sf - 7));
+    $limit .= ' ELSE -17.5 END';
+    $most = MESHMAPPER_HEAT_PASSES;
+    $q = $db->prepare("SELECT gy, gx, MAX(heat) AS heat FROM (
+            SELECT y / $step AS gy, x / $step AS gx, SUM(n * good) / SUM(n) * MIN(SUM(n), $most) / $most AS heat FROM (
+                SELECT y, x, MAX(n) AS n, CASE WHEN MAX(margin) >= 12 THEN 1.0 WHEN MAX(margin) >= 5 THEN .65 ELSE .3 END AS good FROM (
+                    SELECT y, x, day, app, preset, n, snr_sum / n - ($limit) AS margin FROM cover
+                    WHERE y BETWEEN ? AND ? AND x BETWEEN ? AND ? AND $where AND $heard)
+                GROUP BY y, x, day, app, preset)
+            GROUP BY y, x)
+        GROUP BY gy, gx");
+    foreach ($box as $i => $v) $q->bindValue($i + 1, $v, PDO::PARAM_INT);
+    $q->execute();
+    $out = array();
+    foreach ($q as $c) $out[$c['gy'] . ',' . $c['gx']] = 1 + count(array_filter(MESHMAPPER_HEAT_BANDS, static fn(float $from): bool => $c['heat'] >= $from));
+    return $out;
+}
+
+/**
+ * Totais do filtro e a área com cobertura, para o mapa abrir mostrando toda ela. "silent" soma os registros de nada ouvido;
  * "back" soma os de "a rede ouviu o rádio"; "presets", "hops" e "noise" dizem que filtros têm dados, em qualquer período. "contributors" é o total de instalações que já tiveram
  * alguma medição aceita, no mapa todo (no mínimo 1 se há medições, porque as primeiras chegaram antes de o contador existir): não muda com o filtro nem com a área, senão apontaria quem mediu cada lugar.
  */
@@ -371,7 +407,7 @@ function meshmapper_totals(PDO $db, array $filter): array {
     [$where, $heard] = meshmapper_where($filter);
     $t = $db->query("SELECT COUNT(*) AS cells, SUM(n) AS samples, MAX(day) AS last
         FROM (SELECT y, x, SUM(n) AS n, MAX(day) AS day FROM cover WHERE $where AND $heard GROUP BY y, x)")->fetch();
-    $b = $db->query("SELECT MIN(y) AS y0, MAX(y) AS y1, MIN(x) AS x0, MAX(x) AS x1 FROM cover WHERE $where AND ($heard OR kind = " . MESHMAPPER_SILENT . ')')->fetch();
+    $b = $db->query("SELECT MIN(y) AS y0, MAX(y) AS y1, MIN(x) AS x0, MAX(x) AS x1 FROM cover WHERE $where AND $heard")->fetch();
     $silent = (int)$db->query("SELECT SUM(n) FROM cover WHERE $where AND kind = " . MESHMAPPER_SILENT)->fetchColumn();
     $k = MESHMAPPER_CELLS_PER_DEG;
     $some = (int)$t['cells'] > 0;

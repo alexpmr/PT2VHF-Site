@@ -1,6 +1,7 @@
 /* PT2VHF Mesh Mapper — mapa de calor da cobertura (/meshmapper).
  * Os dados vêm de /meshmapper_data.php: só totais por célula de ~110 m. O Leaflet (local) só é carregado quando o
- * mapa se aproxima da tela. A cor de cada mancha é o SNR médio da célula: onde duas se cruzam, vence o sinal melhor;
+ * mapa se aproxima da tela. A cor vai do verde ao vermelho como em um radar de chuva, pela faixa que o site dá a cada
+ * célula: quantas vezes a cobertura foi confirmada ali e com que sinal. Onde duas se cruzam, vence a mais alta;
  * nem a página nem os dados dizem quantos aparelhos passaram na célula, quando ou quem. Com a página à vista, o mapa consulta os totais a cada
  * 15 s e, se chegou medição nova, busca as células de novo, sem mexer na posição do mapa. */
 (function () {
@@ -14,9 +15,11 @@
   }
 
   // ---- mapa
-  var VENDOR = '/assets/vendor/leaflet-1.9.4/', AO_VIVO = 15000, SNR_MIN = -20, SNR_MAX = 10;
-  var RAMP = [[255, 190, 40], [240, 96, 20], [150, 10, 60]]; // fraco → forte, sempre escurecendo (igual à legenda no CSS)
-  var box = $('mm-map'), nota = $('mm-note'), map, layer, cells = [], silent = [], back = {}, pedido = 0, timer, total, enquadrando = false, mexeu = false, filtro = '', botao;
+  var VENDOR = '/assets/vendor/leaflet-1.9.4/', AO_VIVO = 15000;
+  // intensidade de cada faixa e as cores, as mesmas do app (igual à legenda no CSS)
+  var FAIXA = [.15, .4, .7, 1], RAMP = [[0, 74, 222, 128], [.2, 34, 197, 94], [.4, 250, 204, 21], [.7, 249, 115, 22], [1, 220, 38, 38]];
+  var ESCALA = 2; // o calor é pintado com metade da resolução e ampliado: é mais rápido e já sai suave
+  var box = $('mm-map'), nota = $('mm-note'), map, layer, cells = [], back = {}, pedido = 0, timer, total, enquadrando = false, mexeu = false, filtro = '', botao;
   var periodo = $('mm-period');
   // ruído: mesmos limites do app; quanto mais ruído, mais escuro
   var RUIDO = [[-100, 'nLow', '205,90,235'], [-90, 'nMid', '125,45,200'], [Infinity, 'nHigh', '45,10,95']];
@@ -24,10 +27,43 @@
   function verRuido() { return !!(periodo.view && periodo.view.value); }
   function nivel(dbm) { return RUIDO.filter(function (n) { return dbm <= n[0]; })[0]; }
 
-  function quality(snr) { return Math.max(0, Math.min(1, (snr - SNR_MIN) / (SNR_MAX - SNR_MIN))); }
-  function color(q) {
-    var i = q < .5 ? 0 : 1, f = q * 2 - i, a = RAMP[i], b = RAMP[i + 1];
-    return a.map(function (v, k) { return Math.round(v + (b[k] - v) * f); }).join(',');
+  /** Cor e opacidade de cada intensidade de 0 a 255, uma vez só. */
+  var cores = (function () {
+    var out = new Uint8ClampedArray(1024);
+    for (var v = 0; v < 256; v++) {
+      var q = v / 255, i = 1;
+      while (RAMP[i][0] < q) i++;
+      var a = RAMP[i - 1], b = RAMP[i], f = (q - a[0]) / (b[0] - a[0]);
+      for (var k = 0; k < 3; k++) out[v * 4 + k] = a[k + 1] + (b[k + 1] - a[k + 1]) * f;
+      out[v * 4 + 3] = 190 * Math.min(1, q / FAIXA[0]);
+    }
+    return out;
+  })();
+  /** Pinta a intensidade em tons de cinza, em que o mais claro vence, e só depois troca o cinza pela cor. */
+  function pintaCalor(g, size, r) {
+    var c = document.createElement('canvas'), h = c.getContext('2d', { willReadFrequently: true });
+    c.width = Math.ceil(size.x / ESCALA); c.height = Math.ceil(size.y / ESCALA);
+    h.fillStyle = '#000';
+    h.fillRect(0, 0, c.width, c.height);
+    h.scale(1 / ESCALA, 1 / ESCALA);
+    h.globalCompositeOperation = 'lighten';
+    cells.forEach(function (d) {
+      var p = map.latLngToContainerPoint([d[0], d[1]]);
+      if (p.x < -r || p.y < -r || p.x > size.x + r || p.y > size.y + r) return;
+      var v = Math.round(FAIXA[d.faixa - 1] * 255), gr = h.createRadialGradient(p.x, p.y, 0, p.x, p.y, r);
+      gr.addColorStop(0, 'rgb(' + v + ',' + v + ',' + v + ')');
+      gr.addColorStop(.45, 'rgb(' + v + ',' + v + ',' + v + ')');
+      gr.addColorStop(1, '#000');
+      h.fillStyle = gr;
+      h.fillRect(p.x - r, p.y - r, 2 * r, 2 * r);
+    });
+    var img = h.getImageData(0, 0, c.width, c.height), px = img.data;
+    for (var i = 0; i < px.length; i += 4) {
+      var v = px[i] * 4;
+      px[i] = cores[v]; px[i + 1] = cores[v + 1]; px[i + 2] = cores[v + 2]; px[i + 3] = cores[v + 3];
+    }
+    h.putImageData(img, 0, 0);
+    g.drawImage(c, 0, 0, c.width * ESCALA, c.height * ESCALA);
   }
   function ouvido(d) { return !!back[d[0] + ',' + d[1]]; } // a rede também ouviu o rádio de quem passou ali
   function num(v, casas) { return v.toLocaleString(document.documentElement.lang, { maximumFractionDigits: casas || 0 }); }
@@ -51,19 +87,12 @@
         var cell = 256 * Math.pow(2, map.getZoom()) / 360 / 1000 * Math.max(1, Math.pow(2, 14 - map.getZoom()));
         var r = Math.max(16, cell * 1.3);
         var ruido = verRuido();
-        if (!ruido) silent.forEach(function (d) { // embaixo da cobertura
-          var p = map.latLngToContainerPoint([d[0], d[1]]);
-          g.beginPath();
-          g.arc(p.x, p.y, Math.max(6, r / 2), 0, 2 * Math.PI);
-          g.fillStyle = 'rgba(62,84,120,.55)'; g.strokeStyle = 'rgb(62,84,120)';
-          g.fill(); g.stroke();
-        });
-        // o melhor sinal fica por cima; no ruído, o mais alto
-        var vistas = ruido ? cells.filter(function (d) { return d[4] != null; }).sort(function (x, y) { return x[4] - y[4]; }) : cells;
-        vistas.forEach(function (d) {
+        if (!ruido) pintaCalor(g, size, Math.max(24, cell * 1.8));
+        // o ruído mais alto fica por cima
+        else cells.filter(function (d) { return d[4] != null; }).sort(function (x, y) { return x[4] - y[4]; }).forEach(function (d) {
           var p = map.latLngToContainerPoint([d[0], d[1]]);
           if (p.x < -r || p.y < -r || p.x > size.x + r || p.y > size.y + r) return;
-          var rgb = ruido ? nivel(d[4])[2] : color(quality(d[3])), gr = g.createRadialGradient(p.x, p.y, 0, p.x, p.y, r);
+          var rgb = nivel(d[4])[2], gr = g.createRadialGradient(p.x, p.y, 0, p.x, p.y, r);
           gr.addColorStop(0, 'rgba(' + rgb + ',.75)');
           gr.addColorStop(.5, 'rgba(' + rgb + ',.5)');
           gr.addColorStop(1, 'rgba(' + rgb + ',0)');
@@ -89,13 +118,13 @@
       .then(function (r) { if (!r.ok) throw Error(r.status); return r.json(); })
       .then(function (d) {
         if (este !== pedido) return; // o mapa já andou: vale só a resposta mais nova
-        cells = d.cells.sort(function (x, y) { return x[3] - y[3]; });
-        silent = d.silent;
+        cells = d.cells;
+        cells.forEach(function (c, i) { c.faixa = d.heat[i]; });
         back = {};
         (d.back || []).forEach(function (c) { back[c[0] + ',' + c[1]] = true; });
         layer.draw();
         if (d.truncated) say(nota, 'tooMany');
-        else if (total && (total.cells || total.silent)) say(nota, '');
+        else if (total && total.cells) say(nota, '');
       })
       .catch(function () {
         if (este !== pedido) return;
@@ -105,12 +134,12 @@
 
   function showCell(e) {
     var best = null, dist = 18;
-    (verRuido() ? cells.filter(function (d) { return d[4] != null; }) : cells.concat(silent)).forEach(function (d) {
+    (verRuido() ? cells.filter(function (d) { return d[4] != null; }) : cells).forEach(function (d) {
       var k = map.latLngToContainerPoint([d[0], d[1]]).distanceTo(e.containerPoint);
       if (k < dist) { dist = k; best = d; }
     });
     if (!best) return;
-    L.popup().setLatLng([best[0], best[1]]).setContent(best.length === 2 ? T('silentInfo') : '<strong>' + T('popSnr') + ' ' + num(best[3], 1) + ' dB</strong><br>' + T('popRssi') + ' ' + num(best[2]) + ' dBm' +
+    L.popup().setLatLng([best[0], best[1]]).setContent('<strong>' + T('heat' + best.faixa) + '</strong><br>' + T('popSnr') + ' ' + num(best[3], 1) + ' dB<br>' + T('popRssi') + ' ' + num(best[2]) + ' dBm' +
       (best[4] == null ? '' : '<br>' + T('popNoise') + ' ' + num(best[4]) + ' dBm (' + T(nivel(best[4])[1]) + ')') + (ouvido(best) ? '<br>' + T('back') : '')).openOn(map);
   }
 
@@ -126,7 +155,7 @@
     map.on('focus', function () { map.scrollWheelZoom.enable(); }).on('blur', function () { map.scrollWheelZoom.disable(); });
     map.on('click', showCell);
     map.on('moveend', function () { clearTimeout(timer); timer = setTimeout(load, 200); });
-    if (total && (total.cells || total.silent)) load();
+    if (total && total.cells) load();
     setInterval(refresh, AO_VIVO);
     document.addEventListener('visibilitychange', refresh);
   }
@@ -168,16 +197,15 @@
     showTotals();
     showFilters();
     showFit();
-    $('mm-silent').hidden = !t.silent;
     $('mm-back').hidden = !t.back;
-    say(nota, t.cells || t.silent ? '' : filtro ? 'emptyPeriod' : 'empty');
+    say(nota, t.cells ? '' : filtro ? 'emptyPeriod' : 'empty');
   }
 
   function refresh() {
     if (document.hidden) return;
     var pedido = filtro;
     getTotals().then(function (t) {
-      if (pedido !== filtro || (total && total.samples === t.samples && total.silent === t.silent && total.back === t.back && total.contributors === t.contributors)) return;
+      if (pedido !== filtro || (total && total.samples === t.samples && total.back === t.back && total.contributors === t.contributors)) return;
       setTotals(t);
       if (!map) return;
       frame();
@@ -210,7 +238,7 @@
     d.setDate(d.getDate() - ago);
     return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
   }
-  /** Troca a cor do mapa entre sinal e ruído, sem pedir nada de novo ao site. */
+  /** Troca a cor do mapa entre cobertura e ruído, sem pedir nada de novo ao site. */
   function showView() {
     if (!periodo.view) return;
     $('mm-legend').hidden = verRuido();
