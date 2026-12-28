@@ -451,6 +451,14 @@ Critérios de aceite:
   (`sdr-android-i18n.js`). O texto diz que a versão chega pelo Google Play assim que for liberada; tirar essa frase
   (`newsWhen`) quando ela estiver ativa no teste fechado.
 
+### RESOLVIDO (28/12/2026) — /sdr: testador e download no Play, como no /sat
+
+- **Pedido do Alex (28/12/2026):** "coloque na página o formulário para ser testador e baixar no play, como fizemos no
+  sat."
+- **Feito:** barra de seções logo abaixo do topo (Computador, Downloads, Android: seja testador), Passo 1 (formulário,
+  já existente) e Passo 2 (entrar no teste e instalar) com botão para o teste no Google Play, nos 14 idiomas
+  (`sdr-android-i18n.js`). O botão só funciona para quem já está na lista de testadores; a página avisa isso.
+
 ### RESOLVIDO (22/12/2026) — /sdr: inscrição de testadores do SDR Tool para Android
 
 - **Pedido do Alex (22/12/2026):** "crie o formulário de cadastro no site" e "quero que você adicione manualmente a cada
