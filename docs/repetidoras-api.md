@@ -131,6 +131,11 @@ Itens 18 a 20 do backlog (15/12/2026):
   pessoais) que entraram ou saíram dos dados abertos da Anatel entre uma carga semanal e a seguinte (tabela
   `radioamadores_eventos`, gravada pelo `scripts/anatel_navegador.js` do alexpmr/repetidoras), com o nome do titular.
   Fora do changelog público; nunca CPF, Fistel ou e-mail. `no-store`, `noindex`.
+- `GET novatos.php` (User-Agent do app + Bearer; visitante também lê) → `{mes, rodada, total, indicativos: [...], fonte}`:
+  boas-vindas do app aos novos radioamadores do mês (29/12/2026, item 63 do backlog do app). Indicativos que apareceram
+  na Anatel nas cargas do mês corrente (`radioamadores_eventos`), acumulados a cada carga; `rodada` é a data da última
+  carga com novatos (`null` sem nenhum). Fora quem só trocou ou acrescentou indicativo e pessoa jurídica. Só o
+  indicativo: nome, cidade e classe continuam só no `log_admin.php`. Cache de 10 minutos.
 - `GET pendentes.php[?num=123]` → `{"pendentes": [{historico_id, num, acao, campo, valor_antigo, valor_novo,
   indicativo, comentario, criado_em, sim, nao, repetidora}]}`: sugestões aguardando decisão. Só os gestores (`moderador`, `admin`) veem todas;
   com login, cada um vê só as suas; sem login, lista vazia (Alex, 17/12/2026). Em
