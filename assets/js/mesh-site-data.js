@@ -33,6 +33,25 @@ window.PT2VHF_MESH_SITE = {
     "historyIntro": "Novidades e correções documentadas no changelog oficial do projeto.",
     "changelog": [
       {
+        "version": "0.8.0",
+        "title": "Mensagens que não se perdem e planejamento conferido pela malha",
+        "changes": [
+          "A mensagem fica gravada ao enviar, espera o rádio conectar e continua sendo reenviada por até 72 horas, mesmo que você feche o programa. As que o rádio guardou são recebidas ao conectar.",
+          "Texto longo sai dividido em blocos numerados. Dá para reagir com emoji também no MeshCore.",
+          "Configurações prontas para o rádio, precisão da posição por canal, ping, Guardar e encaminhar, room servers e administração de repetidores MeshCore.",
+          "No mapa, pacotes andando pelas linhas, todo o período por padrão e um desenho do rádio junto ao modelo do nó.",
+          "No planejamento, a previsão é comparada com os enlaces que a sua rede já ouviu, o melhor ponto é escolhido pela cobertura e os PDFs mostram as ruas."
+        ]
+      },
+      {
+        "version": "0.7.8",
+        "title": "Atualização automática mais confiável no Windows",
+        "changes": [
+          "O botão do cabeçalho mostra cada etapa, e um atualizador separado confere o pacote antes de instalar. Se falhar, a próxima abertura mostra o motivo.",
+          "Abrir o programa de novo traz para a frente a janela já aberta."
+        ]
+      },
+      {
         "version": "0.7.7",
         "title": "Conversão automática de emoticons",
         "changes": [
@@ -55,23 +74,6 @@ window.PT2VHF_MESH_SITE = {
           "Corrigido o erro \"Token de segurança inválido\" ao dar um apelido quando a página tinha ficado aberta enquanto o aplicativo reiniciava.",
           "Windows: só a gravação de firmware adia a atualização automática. Consultas ao rádio, Mesh Gateway e análise de cobertura não seguram mais a instalação.",
           "O botão Apoie o projeto aparece também no acesso pela rede, mesmo sem senha, e abre a página oficial de apoio."
-        ]
-      },
-      {
-        "version": "0.7.4",
-        "title": "Enlaces RF e MQTT separados no mapa",
-        "changes": [
-          "Mapa: o menu Ver agora separa Enlaces RF e Enlaces MQTT, cada um com o próprio contador. A legenda mostra a linha contínua (RF) e a tracejada (MQTT).",
-          "Windows: a versão nova é instalada assim que o rádio fica livre. Antes, se o aplicativo estivesse enviando uma consulta a um nó, a instalação só era tentada de novo 30 segundos depois.",
-          "O arquivo update.log passa a registrar cada busca por versão nova e cada etapa da atualização automática."
-        ]
-      },
-      {
-        "version": "0.7.3",
-        "title": "Apoie o projeto com QR Code do Pix",
-        "changes": [
-          "Apoie o projeto: o Pix agora é um cartão com a marca, o QR Code e a chave embaixo. Aponte a câmera do aplicativo do seu banco, digite o valor e confira o nome do beneficiário antes de confirmar.",
-          "Saíram o campo com a chave e o botão de copiar. A chave embaixo do QR Code continua selecionável."
         ]
       }
     ],
@@ -118,6 +120,25 @@ window.PT2VHF_MESH_SITE = {
     "historyIntro": "Updates and fixes documented in the official project changelog.",
     "changelog": [
       {
+        "version": "0.8.0",
+        "title": "Messages that do not get lost, and planning checked against the mesh",
+        "changes": [
+          "A message is saved when you send it, waits for the radio to connect and keeps being resent for up to 72 hours, even if you close the program. Messages held by the radio are received on connection.",
+          "Long text is split into numbered parts. Emoji reactions now work on MeshCore too.",
+          "Ready-made radio setups, position precision per channel, ping, Store & Forward, room servers and MeshCore repeater administration.",
+          "On the map, packets move along the lines, the whole period is shown by default and a drawing of the radio appears next to the node model.",
+          "In planning, the forecast is compared with links your network has already heard, the best site is chosen by coverage and the PDFs show streets."
+        ]
+      },
+      {
+        "version": "0.7.8",
+        "title": "More reliable automatic updates on Windows",
+        "changes": [
+          "The header button shows each step, and a separate updater checks the package before installing. If it fails, the next start shows why.",
+          "Opening the program again brings the existing window to the front."
+        ]
+      },
+      {
         "version": "0.7.7",
         "title": "Automatic emoticon conversion",
         "changes": [
@@ -140,23 +161,6 @@ window.PT2VHF_MESH_SITE = {
           "Fixed the \"Token de segurança inválido\" (invalid security token) error when setting a nickname on a page left open while the app restarted.",
           "Windows: only firmware flashing delays the automatic update. Radio queries, the Mesh Gateway and coverage analysis no longer hold the installation.",
           "The Support the project button now also appears over network access, even without the password, and opens the official support page."
-        ]
-      },
-      {
-        "version": "0.7.4",
-        "title": "RF and MQTT links separated on the map",
-        "changes": [
-          "Map: the View menu now separates RF links and MQTT links, each with its own counter. The legend shows the solid line (RF) and the dashed line (MQTT).",
-          "Windows: the new version is installed as soon as the radio is free. Before, if the app was sending a query to a node, the installation was only retried 30 seconds later.",
-          "The update.log file now records every check for a new version and every step of the automatic update."
-        ]
-      },
-      {
-        "version": "0.7.3",
-        "title": "Support the project with a Pix QR code",
-        "changes": [
-          "Support the project: Pix is now a card with the brand, the QR code and the key below it. Point your banking app’s camera at it, type the amount and check the recipient’s name before confirming.",
-          "The key field and the copy button were removed. The key below the QR code can still be selected."
         ]
       }
     ],
@@ -203,6 +207,25 @@ window.PT2VHF_MESH_SITE = {
     "historyIntro": "Novedades y correcciones del registro oficial del proyecto.",
     "changelog": [
       {
+        "version": "0.8.0",
+        "title": "Mensajes que no se pierden y planificación comprobada con la malla",
+        "changes": [
+          "El mensaje se guarda al enviarlo, espera a que la radio se conecte y se sigue reenviando hasta 72 horas, aunque cierre el programa. Los que guardó la radio se reciben al conectar.",
+          "El texto largo se divide en partes numeradas. También se puede reaccionar con emoji en MeshCore.",
+          "Configuraciones listas para la radio, precisión de la posición por canal, ping, Store & Forward, room servers y administración de repetidores MeshCore.",
+          "En el mapa, los paquetes se mueven por las líneas, se muestra todo el período por defecto y aparece un dibujo de la radio junto al modelo del nodo.",
+          "En la planificación, la previsión se compara con los enlaces que su red ya escuchó, el mejor punto se elige por la cobertura y los PDF muestran las calles."
+        ]
+      },
+      {
+        "version": "0.7.8",
+        "title": "Actualización automática más fiable en Windows",
+        "changes": [
+          "El botón del encabezado muestra cada etapa y un actualizador separado comprueba el paquete antes de instalar. Si falla, el siguiente inicio muestra el motivo.",
+          "Abrir el programa de nuevo trae al frente la ventana ya abierta."
+        ]
+      },
+      {
         "version": "0.7.7",
         "title": "Conversión automática de emoticonos",
         "changes": [
@@ -225,23 +248,6 @@ window.PT2VHF_MESH_SITE = {
           "Corregido el error \"Token de segurança inválido\" (token de seguridad no válido) al poner un apodo cuando la página había quedado abierta mientras la aplicación se reiniciaba.",
           "Windows: solo la grabación de firmware aplaza la actualización automática. Las consultas a la radio, el Mesh Gateway y el análisis de cobertura ya no retienen la instalación.",
           "El botón Apoya el proyecto aparece también en el acceso por la red, incluso sin contraseña, y abre la página oficial de apoyo."
-        ]
-      },
-      {
-        "version": "0.7.4",
-        "title": "Enlaces RF y MQTT separados en el mapa",
-        "changes": [
-          "Mapa: el menú Ver ahora separa Enlaces RF y Enlaces MQTT, cada uno con su propio contador. La leyenda muestra la línea continua (RF) y la discontinua (MQTT).",
-          "Windows: la nueva versión se instala en cuanto la radio queda libre. Antes, si la aplicación estaba enviando una consulta a un nodo, la instalación solo se reintentaba 30 segundos después.",
-          "El archivo update.log ahora registra cada búsqueda de versión nueva y cada etapa de la actualización automática."
-        ]
-      },
-      {
-        "version": "0.7.3",
-        "title": "Apoye el proyecto con código QR de Pix",
-        "changes": [
-          "Apoye el proyecto: el Pix ahora es una tarjeta con la marca, el código QR y la clave debajo. Apunte la cámara de la aplicación de su banco, escriba el valor y verifique el nombre del beneficiario antes de confirmar.",
-          "Se quitaron el campo con la clave y el botón de copiar. La clave debajo del código QR sigue siendo seleccionable."
         ]
       }
     ],
@@ -288,6 +294,25 @@ window.PT2VHF_MESH_SITE = {
     "historyIntro": "Améliorations et correctifs consignés dans le changelog officiel.",
     "changelog": [
       {
+        "version": "0.8.0",
+        "title": "Des messages qui ne se perdent plus et une planification vérifiée par le réseau",
+        "changes": [
+          "Le message est enregistré à l'envoi, attend la connexion de la radio et continue d'être renvoyé pendant 72 heures au plus, même si vous fermez le programme. Ceux que la radio a gardés sont reçus à la connexion.",
+          "Un texte long est découpé en parties numérotées. Les réactions par emoji fonctionnent aussi sur MeshCore.",
+          "Réglages radio prêts à l'emploi, précision de la position par canal, ping, Store & Forward, room servers et administration des répéteurs MeshCore.",
+          "Sur la carte, les paquets se déplacent le long des lignes, toute la période est affichée par défaut et un dessin de la radio accompagne le modèle du nœud.",
+          "En planification, la prévision est comparée aux liaisons déjà entendues par votre réseau, le meilleur site est choisi selon la couverture et les PDF montrent les rues."
+        ]
+      },
+      {
+        "version": "0.7.8",
+        "title": "Mise à jour automatique plus fiable sous Windows",
+        "changes": [
+          "Le bouton de l'en-tête montre chaque étape et un programme séparé vérifie le paquet avant l'installation. En cas d'échec, le démarrage suivant en indique la raison.",
+          "Rouvrir le programme ramène au premier plan la fenêtre déjà ouverte."
+        ]
+      },
+      {
         "version": "0.7.7",
         "title": "Conversion automatique des émoticônes",
         "changes": [
@@ -310,23 +335,6 @@ window.PT2VHF_MESH_SITE = {
           "Correction de l’erreur « Token de segurança inválido » (jeton de sécurité non valide) lors de l’attribution d’un surnom quand la page était restée ouverte pendant le redémarrage de l’application.",
           "Windows : seule l’écriture du firmware reporte la mise à jour automatique. Les requêtes radio, le Mesh Gateway et l’analyse de couverture ne retiennent plus l’installation.",
           "Le bouton Soutenir le projet apparaît aussi dans l’accès par le réseau, même sans mot de passe, et ouvre la page officielle de soutien."
-        ]
-      },
-      {
-        "version": "0.7.4",
-        "title": "Liaisons RF et MQTT séparées sur la carte",
-        "changes": [
-          "Carte : le menu Voir sépare désormais les liaisons RF et les liaisons MQTT, chacune avec son compteur. La légende montre la ligne continue (RF) et la ligne en tirets (MQTT).",
-          "Windows : la nouvelle version est installée dès que la radio est libre. Auparavant, si l’application envoyait une requête à un nœud, l’installation n’était retentée que 30 secondes plus tard.",
-          "Le fichier update.log enregistre désormais chaque recherche de nouvelle version et chaque étape de la mise à jour automatique."
-        ]
-      },
-      {
-        "version": "0.7.3",
-        "title": "Soutenez le projet avec le code QR Pix",
-        "changes": [
-          "Soutenez le projet : le Pix est maintenant une carte avec la marque, le code QR et la clé en dessous. Pointez la caméra de l’application de votre banque, saisissez le montant et vérifiez le nom du bénéficiaire avant de confirmer.",
-          "Le champ de la clé et le bouton de copie ont été retirés. La clé sous le code QR reste sélectionnable."
         ]
       }
     ],
@@ -372,6 +380,25 @@ window.PT2VHF_MESH_SITE = {
     "historyIntro": "Änderungen und Fehlerbehebungen aus dem offiziellen Changelog.",
     "changelog": [
       {
+        "version": "0.8.0",
+        "title": "Nachrichten gehen nicht verloren, Planung am Netz überprüft",
+        "changes": [
+          "Eine Nachricht wird beim Senden gespeichert, wartet auf die Verbindung zum Funkgerät und wird bis zu 72 Stunden erneut gesendet, auch wenn Sie das Programm schließen. Vom Funkgerät gespeicherte Nachrichten werden beim Verbinden empfangen.",
+          "Lange Texte werden in nummerierte Teile aufgeteilt. Emoji-Reaktionen funktionieren jetzt auch mit MeshCore.",
+          "Fertige Funkgeräte-Einstellungen, Positionsgenauigkeit je Kanal, Ping, Store & Forward, Room-Server und Verwaltung von MeshCore-Repeatern.",
+          "Auf der Karte bewegen sich Pakete entlang der Linien, standardmäßig wird der gesamte Zeitraum gezeigt, und neben dem Knotenmodell erscheint eine Zeichnung des Geräts.",
+          "Bei der Planung wird die Vorhersage mit bereits gehörten Verbindungen Ihres Netzes verglichen, der beste Standort nach Abdeckung gewählt, und die PDFs zeigen Straßen."
+        ]
+      },
+      {
+        "version": "0.7.8",
+        "title": "Zuverlässigere automatische Updates unter Windows",
+        "changes": [
+          "Die Schaltfläche in der Kopfzeile zeigt jeden Schritt, und ein separates Programm prüft das Paket vor der Installation. Schlägt sie fehl, nennt der nächste Start den Grund.",
+          "Erneutes Öffnen holt das bereits geöffnete Fenster nach vorn."
+        ]
+      },
+      {
         "version": "0.7.7",
         "title": "Automatische Umwandlung von Emoticons",
         "changes": [
@@ -394,23 +421,6 @@ window.PT2VHF_MESH_SITE = {
           "Behoben: Fehler „Token de segurança inválido“ (ungültiges Sicherheitstoken) beim Vergeben eines Spitznamens, wenn die Seite während eines Neustarts der App geöffnet geblieben war.",
           "Windows: Nur das Flashen der Firmware verschiebt das automatische Update. Funkabfragen, das Mesh Gateway und die Abdeckungsanalyse halten die Installation nicht mehr auf.",
           "Die Schaltfläche „Projekt unterstützen“ erscheint jetzt auch beim Zugriff über das Netzwerk, auch ohne Passwort, und öffnet die offizielle Unterstützungsseite."
-        ]
-      },
-      {
-        "version": "0.7.4",
-        "title": "RF- und MQTT-Verbindungen auf der Karte getrennt",
-        "changes": [
-          "Karte: Das Menü „Ansicht“ trennt jetzt RF-Verbindungen und MQTT-Verbindungen, jeweils mit eigenem Zähler. Die Legende zeigt die durchgezogene Linie (RF) und die gestrichelte Linie (MQTT).",
-          "Windows: Die neue Version wird installiert, sobald das Funkgerät frei ist. Bisher wurde die Installation erst 30 Sekunden später erneut versucht, wenn die App gerade eine Abfrage an einen Knoten sendete.",
-          "Die Datei update.log protokolliert jetzt jede Suche nach einer neuen Version und jeden Schritt des automatischen Updates."
-        ]
-      },
-      {
-        "version": "0.7.3",
-        "title": "Projekt unterstützen mit Pix-QR-Code",
-        "changes": [
-          "Projekt unterstützen: Pix ist jetzt eine Karte mit der Marke, dem QR-Code und dem Schlüssel darunter. Richten Sie die Kamera Ihrer Banking-App darauf, geben Sie den Betrag ein und prüfen Sie den Namen des Empfängers, bevor Sie bestätigen.",
-          "Das Feld mit dem Schlüssel und die Schaltfläche zum Kopieren wurden entfernt. Der Schlüssel unter dem QR-Code bleibt markierbar."
         ]
       }
     ],
@@ -456,6 +466,25 @@ window.PT2VHF_MESH_SITE = {
     "historyIntro": "Novità e correzioni del changelog ufficiale.",
     "changelog": [
       {
+        "version": "0.8.0",
+        "title": "Messaggi che non si perdono e pianificazione verificata dalla rete",
+        "changes": [
+          "Il messaggio viene salvato all'invio, attende la connessione della radio e continua a essere rinviato per un massimo di 72 ore, anche se chiudi il programma. Quelli conservati dalla radio arrivano alla connessione.",
+          "Il testo lungo viene diviso in parti numerate. Le reazioni con emoji funzionano anche su MeshCore.",
+          "Configurazioni radio pronte, precisione della posizione per canale, ping, Store & Forward, room server e amministrazione dei ripetitori MeshCore.",
+          "Sulla mappa i pacchetti si muovono lungo le linee, l'intero periodo è mostrato per impostazione predefinita e un disegno della radio accompagna il modello del nodo.",
+          "Nella pianificazione la previsione è confrontata con i collegamenti già ascoltati dalla rete, il punto migliore è scelto in base alla copertura e i PDF mostrano le strade."
+        ]
+      },
+      {
+        "version": "0.7.8",
+        "title": "Aggiornamento automatico più affidabile su Windows",
+        "changes": [
+          "Il pulsante nell'intestazione mostra ogni fase e un programma separato verifica il pacchetto prima di installarlo. In caso di errore, l'avvio successivo ne mostra il motivo.",
+          "Riaprire il programma porta in primo piano la finestra già aperta."
+        ]
+      },
+      {
         "version": "0.7.7",
         "title": "Conversione automatica delle emoticon",
         "changes": [
@@ -478,23 +507,6 @@ window.PT2VHF_MESH_SITE = {
           "Corretto l’errore \"Token de segurança inválido\" (token di sicurezza non valido) quando si assegnava un soprannome con la pagina rimasta aperta durante il riavvio dell’app.",
           "Windows: solo la scrittura del firmware rinvia l’aggiornamento automatico. Le richieste alla radio, il Mesh Gateway e l’analisi di copertura non trattengono più l’installazione.",
           "Il pulsante Sostieni il progetto compare anche nell’accesso dalla rete, anche senza password, e apre la pagina ufficiale di sostegno."
-        ]
-      },
-      {
-        "version": "0.7.4",
-        "title": "Collegamenti RF e MQTT separati sulla mappa",
-        "changes": [
-          "Mappa: il menu Vedi ora separa i collegamenti RF e i collegamenti MQTT, ciascuno con il proprio contatore. La legenda mostra la linea continua (RF) e quella tratteggiata (MQTT).",
-          "Windows: la nuova versione viene installata appena la radio è libera. Prima, se l’app stava inviando una richiesta a un nodo, l’installazione veniva ritentata solo 30 secondi dopo.",
-          "Il file update.log ora registra ogni ricerca di una nuova versione e ogni fase dell’aggiornamento automatico."
-        ]
-      },
-      {
-        "version": "0.7.3",
-        "title": "Sostieni il progetto con il codice QR Pix",
-        "changes": [
-          "Sostieni il progetto: il Pix ora è una scheda con il marchio, il codice QR e la chiave sotto. Inquadra con la fotocamera dell’app della tua banca, inserisci l’importo e controlla il nome del beneficiario prima di confermare.",
-          "Sono stati rimossi il campo con la chiave e il pulsante per copiarla. La chiave sotto il codice QR resta selezionabile."
         ]
       }
     ],
@@ -540,6 +552,25 @@ window.PT2VHF_MESH_SITE = {
     "historyIntro": "根据项目官方更新日志整理的功能与修复。",
     "changelog": [
       {
+        "version": "0.8.0",
+        "title": "消息不再丢失，规划结果与实际网络对照",
+        "changes": [
+          "消息在发送时即被保存，会等待电台连接，并在最长 72 小时内持续重发，即使关闭程序也不受影响。电台中保存的消息会在连接时接收。",
+          "长文本会拆分为带编号的多段。MeshCore 也支持表情回应。",
+          "提供现成的电台配置、按信道设置位置精度、Ping、存储转发、room server 以及 MeshCore 中继管理。",
+          "地图上数据包沿线路移动，默认显示全部时段，节点型号旁显示电台图示。",
+          "规划时将预测与网络实际收到的链路进行对比，按覆盖范围选择最佳地点，PDF 中显示街道。"
+        ]
+      },
+      {
+        "version": "0.7.8",
+        "title": "Windows 自动更新更可靠",
+        "changes": [
+          "标题栏按钮显示每个步骤，独立的更新程序会在安装前校验安装包。如果失败，下次启动时会显示原因。",
+          "再次打开程序时，会将已打开的窗口置于最前。"
+        ]
+      },
+      {
         "version": "0.7.7",
         "title": "自动将表情符号转换为 emoji",
         "changes": [
@@ -562,23 +593,6 @@ window.PT2VHF_MESH_SITE = {
           "修复：应用重启期间页面一直开着时，设置昵称会出现“Token de segurança inválido”（安全令牌无效）错误。",
           "Windows：只有固件写入会推迟自动更新。电台查询、Mesh Gateway 和覆盖分析不再阻止安装。",
           "“支持本项目”按钮现在在通过网络访问时也会显示（无需密码），并打开官方支持页面。"
-        ]
-      },
-      {
-        "version": "0.7.4",
-        "title": "地图上分开显示 RF 链路和 MQTT 链路",
-        "changes": [
-          "地图：“查看”菜单现在把 RF 链路和 MQTT 链路分开，各有自己的计数。图例显示实线（RF）和虚线（MQTT）。",
-          "Windows：电台一空闲就安装新版本。此前，如果应用正在向节点发送查询，要等 30 秒后才会再次尝试安装。",
-          "update.log 文件现在会记录每次新版本检查和自动更新的每个步骤。"
-        ]
-      },
-      {
-        "version": "0.7.3",
-        "title": "使用 Pix 二维码支持本项目",
-        "changes": [
-          "支持本项目：Pix 现在是一张卡片，包含标志、二维码和下方的密钥。用银行应用的摄像头扫描，输入金额，并在确认前核对收款人姓名。",
-          "密钥输入框和复制按钮已移除。二维码下方的密钥仍可选中。"
         ]
       }
     ],
@@ -624,6 +638,25 @@ window.PT2VHF_MESH_SITE = {
     "historyIntro": "Aktualizacje i poprawki opisane w oficjalnej historii zmian projektu.",
     "changelog": [
       {
+        "version": "0.8.0",
+        "title": "Wiadomości, które nie giną, i planowanie sprawdzone w sieci",
+        "changes": [
+          "Wiadomość jest zapisywana przy wysyłaniu, czeka na połączenie z radiem i jest ponawiana do 72 godzin, nawet po zamknięciu programu. Wiadomości przechowane w radiu są odbierane po połączeniu.",
+          "Długi tekst jest dzielony na numerowane części. Reakcje emoji działają także w MeshCore.",
+          "Gotowe ustawienia radia, dokładność pozycji dla kanału, ping, Store & Forward, serwery room i administracja przemiennikami MeshCore.",
+          "Na mapie pakiety poruszają się wzdłuż linii, domyślnie widoczny jest cały okres, a obok modelu węzła pojawia się rysunek radia.",
+          "W planowaniu prognoza jest porównywana z łączami już usłyszanymi przez sieć, najlepsze miejsce wybiera się według zasięgu, a pliki PDF pokazują ulice."
+        ]
+      },
+      {
+        "version": "0.7.8",
+        "title": "Pewniejsze automatyczne aktualizacje w Windows",
+        "changes": [
+          "Przycisk w nagłówku pokazuje każdy etap, a osobny program sprawdza pakiet przed instalacją. W razie błędu następne uruchomienie poda przyczynę.",
+          "Ponowne otwarcie programu przywołuje już otwarte okno."
+        ]
+      },
+      {
         "version": "0.7.7",
         "title": "Automatyczna zamiana emotikonów",
         "changes": [
@@ -646,23 +679,6 @@ window.PT2VHF_MESH_SITE = {
           "Naprawiono błąd „Token de segurança inválido” (nieprawidłowy token bezpieczeństwa) przy nadawaniu pseudonimu, gdy strona pozostała otwarta podczas ponownego uruchamiania aplikacji.",
           "Windows: tylko wgrywanie firmware’u odracza automatyczną aktualizację. Zapytania do radia, Mesh Gateway i analiza zasięgu nie wstrzymują już instalacji.",
           "Przycisk Wesprzyj projekt jest widoczny także przy dostępie przez sieć, nawet bez hasła, i otwiera oficjalną stronę wsparcia."
-        ]
-      },
-      {
-        "version": "0.7.4",
-        "title": "Łącza RF i MQTT rozdzielone na mapie",
-        "changes": [
-          "Mapa: menu Widok rozdziela teraz łącza RF i łącza MQTT, każde z własnym licznikiem. Legenda pokazuje linię ciągłą (RF) i przerywaną (MQTT).",
-          "Windows: nowa wersja jest instalowana, gdy tylko radio jest wolne. Wcześniej, jeśli aplikacja wysyłała zapytanie do węzła, instalacja była ponawiana dopiero po 30 sekundach.",
-          "Plik update.log zapisuje teraz każde sprawdzenie nowej wersji i każdy etap automatycznej aktualizacji."
-        ]
-      },
-      {
-        "version": "0.7.3",
-        "title": "Wesprzyj projekt kodem QR Pix",
-        "changes": [
-          "Wesprzyj projekt: Pix to teraz karta z logo, kodem QR i kluczem pod spodem. Skieruj na nią aparat aplikacji bankowej, wpisz kwotę i sprawdź nazwę odbiorcy przed potwierdzeniem.",
-          "Usunięto pole klucza i przycisk kopiowania. Klucz pod kodem QR nadal można zaznaczyć."
         ]
       }
     ],
@@ -709,6 +725,25 @@ window.PT2VHF_MESH_SITE = {
     "historyIntro": "Kemas kini dan pembaikan yang didokumenkan dalam log perubahan rasmi projek.",
     "changelog": [
       {
+        "version": "0.8.0",
+        "title": "Mesej tidak hilang dan perancangan disemak dengan rangkaian",
+        "changes": [
+          "Mesej disimpan semasa dihantar, menunggu radio disambungkan dan terus dihantar semula sehingga 72 jam, walaupun program ditutup. Mesej yang disimpan oleh radio diterima apabila disambungkan.",
+          "Teks panjang dibahagikan kepada bahagian bernombor. Reaksi emoji juga berfungsi pada MeshCore.",
+          "Tetapan radio sedia guna, ketepatan kedudukan bagi setiap saluran, ping, Store & Forward, room server dan pentadbiran pengulang MeshCore.",
+          "Pada peta, paket bergerak di sepanjang garisan, seluruh tempoh dipaparkan secara lalai dan lukisan radio muncul di sebelah model nod.",
+          "Dalam perancangan, ramalan dibandingkan dengan pautan yang telah didengar rangkaian anda, lokasi terbaik dipilih mengikut liputan dan PDF memaparkan jalan."
+        ]
+      },
+      {
+        "version": "0.7.8",
+        "title": "Kemas kini automatik lebih boleh dipercayai pada Windows",
+        "changes": [
+          "Butang pengepala menunjukkan setiap langkah, dan pengemas kini berasingan menyemak pakej sebelum pemasangan. Jika gagal, sebabnya dipaparkan apabila program dibuka semula.",
+          "Membuka program sekali lagi membawa tetingkap sedia ada ke hadapan."
+        ]
+      },
+      {
         "version": "0.7.7",
         "title": "Penukaran emotikon automatik",
         "changes": [
@@ -731,23 +766,6 @@ window.PT2VHF_MESH_SITE = {
           "Dibetulkan: ralat \"Token de segurança inválido\" (token keselamatan tidak sah) semasa memberi nama panggilan apabila halaman dibiarkan terbuka ketika aplikasi dimulakan semula.",
           "Windows: hanya penulisan perisian tegar yang menangguhkan kemas kini automatik. Pertanyaan radio, Mesh Gateway dan analisis liputan tidak lagi menahan pemasangan.",
           "Butang Sokong projek kini turut dipaparkan pada akses melalui rangkaian, walaupun tanpa kata laluan, dan membuka halaman sokongan rasmi."
-        ]
-      },
-      {
-        "version": "0.7.4",
-        "title": "Pautan RF dan MQTT diasingkan pada peta",
-        "changes": [
-          "Peta: menu Lihat kini mengasingkan pautan RF dan pautan MQTT, masing-masing dengan pembilang sendiri. Petunjuk memaparkan garisan padu (RF) dan garisan putus-putus (MQTT).",
-          "Windows: versi baharu dipasang sebaik sahaja radio lapang. Sebelum ini, jika aplikasi sedang menghantar pertanyaan kepada nod, pemasangan hanya dicuba semula 30 saat kemudian.",
-          "Fail update.log kini merekodkan setiap semakan versi baharu dan setiap langkah kemas kini automatik."
-        ]
-      },
-      {
-        "version": "0.7.3",
-        "title": "Sokong projek dengan kod QR Pix",
-        "changes": [
-          "Sokong projek: Pix kini ialah kad dengan jenama, kod QR dan kunci di bawahnya. Halakan kamera aplikasi perbankan anda kepadanya, taip jumlah dan semak nama penerima sebelum mengesahkan.",
-          "Medan kunci dan butang salin telah dibuang. Kunci di bawah kod QR masih boleh dipilih."
         ]
       }
     ],
@@ -794,6 +812,25 @@ window.PT2VHF_MESH_SITE = {
     "historyIntro": "A projekt hivatalos változásnaplójában dokumentált frissítések és javítások.",
     "changelog": [
       {
+        "version": "0.8.0",
+        "title": "Nem vesznek el az üzenetek, a tervezés a hálózattal összevetve",
+        "changes": [
+          "Az üzenet küldéskor mentésre kerül, megvárja a rádió csatlakozását, és legfeljebb 72 órán át újraküldi a program, akkor is, ha közben bezárja. A rádióban tárolt üzenetek csatlakozáskor érkeznek meg.",
+          "A hosszú szöveg számozott részekre oszlik. Az emojis reakciók már MeshCore alatt is működnek.",
+          "Kész rádióbeállítások, csatornánkénti pozíciópontosság, ping, Store & Forward, room szerverek és MeshCore átjátszók kezelése.",
+          "A térképen a csomagok a vonalak mentén mozognak, alapértelmezés szerint a teljes időszak látszik, a csomópont típusa mellett pedig a rádió rajza is.",
+          "Tervezéskor az előrejelzést összeveti a hálózat által már hallott kapcsolatokkal, a legjobb helyet a lefedettség alapján választja, a PDF-ek pedig az utcákat is mutatják."
+        ]
+      },
+      {
+        "version": "0.7.8",
+        "title": "Megbízhatóbb automatikus frissítés Windowson",
+        "changes": [
+          "A fejléc gombja minden lépést mutat, és egy külön frissítő telepítés előtt ellenőrzi a csomagot. Hiba esetén a következő indítás kiírja az okát.",
+          "A program újbóli megnyitása a már nyitott ablakot hozza előtérbe."
+        ]
+      },
+      {
         "version": "0.7.7",
         "title": "Hangulatjelek automatikus átalakítása",
         "changes": [
@@ -816,23 +853,6 @@ window.PT2VHF_MESH_SITE = {
           "Javítva: „Token de segurança inválido” (érvénytelen biztonsági token) hiba becenév megadásakor, ha az oldal nyitva maradt, miközben az alkalmazás újraindult.",
           "Windows: csak a firmware írása halasztja el az automatikus frissítést. A rádiólekérdezések, a Mesh Gateway és a lefedettségelemzés már nem tartják vissza a telepítést.",
           "A Támogasd a projektet gomb a hálózati hozzáférésnél is megjelenik, jelszó nélkül is, és a hivatalos támogatási oldalt nyitja meg."
-        ]
-      },
-      {
-        "version": "0.7.4",
-        "title": "RF- és MQTT-kapcsolatok külön a térképen",
-        "changes": [
-          "Térkép: a Nézet menü mostantól külön kezeli az RF- és az MQTT-kapcsolatokat, mindkettőt saját számlálóval. A jelmagyarázat a folytonos (RF) és a szaggatott (MQTT) vonalat mutatja.",
-          "Windows: az új verzió azonnal települ, amint a rádió szabad. Korábban, ha az alkalmazás éppen lekérdezést küldött egy csomópontnak, a telepítést csak 30 másodperc múlva próbálta újra.",
-          "Az update.log fájl mostantól rögzíti az új verzió minden keresését és az automatikus frissítés minden lépését."
-        ]
-      },
-      {
-        "version": "0.7.3",
-        "title": "Támogasd a projektet Pix QR-kóddal",
-        "changes": [
-          "Támogasd a projektet: a Pix mostantól egy kártya a márkajelzéssel, a QR-kóddal és alatta a kulccsal. Irányítsd rá a banki alkalmazásod kameráját, írd be az összeget, és megerősítés előtt ellenőrizd a kedvezményezett nevét.",
-          "A kulcsmezőt és a másolás gombot eltávolítottuk. A QR-kód alatti kulcs továbbra is kijelölhető."
         ]
       }
     ],
@@ -879,6 +899,25 @@ window.PT2VHF_MESH_SITE = {
     "historyIntro": "Resmî proje değişiklik günlüğünde belgelenen güncellemeler ve düzeltmeler.",
     "changelog": [
       {
+        "version": "0.8.0",
+        "title": "Kaybolmayan mesajlar ve ağla karşılaştırılan planlama",
+        "changes": [
+          "Mesaj gönderilirken kaydedilir, telsizin bağlanmasını bekler ve programı kapatsanız bile 72 saate kadar yeniden gönderilir. Telsizin sakladığı mesajlar bağlanınca alınır.",
+          "Uzun metin numaralı parçalara bölünür. Emoji tepkileri artık MeshCore'da da çalışır.",
+          "Hazır telsiz ayarları, kanal başına konum hassasiyeti, ping, Store & Forward, room server ve MeshCore tekrarlayıcı yönetimi.",
+          "Haritada paketler çizgiler boyunca ilerler, varsayılan olarak tüm dönem gösterilir ve düğüm modelinin yanında telsizin çizimi yer alır.",
+          "Planlamada tahmin, ağınızın daha önce duyduğu bağlantılarla karşılaştırılır, en iyi yer kapsamaya göre seçilir ve PDF'ler sokakları gösterir."
+        ]
+      },
+      {
+        "version": "0.7.8",
+        "title": "Windows'ta daha güvenilir otomatik güncelleme",
+        "changes": [
+          "Üst bilgideki düğme her adımı gösterir ve ayrı bir güncelleyici paketi kurmadan önce doğrular. Başarısız olursa sonraki açılışta nedeni gösterilir.",
+          "Programı yeniden açmak, zaten açık olan pencereyi öne getirir."
+        ]
+      },
+      {
         "version": "0.7.7",
         "title": "Metin ifadelerini otomatik dönüştürme",
         "changes": [
@@ -901,23 +940,6 @@ window.PT2VHF_MESH_SITE = {
           "Düzeltildi: Uygulama yeniden başlarken sayfa açık kaldıysa takma ad verirken çıkan \"Token de segurança inválido\" (geçersiz güvenlik belirteci) hatası.",
           "Windows: otomatik güncellemeyi yalnızca aygıt yazılımı yazma işlemi erteler. Telsiz sorguları, Mesh Gateway ve kapsama analizi artık kurulumu bekletmez.",
           "Projeyi destekle düğmesi artık ağ üzerinden erişimde de, parola olmadan bile görünür ve resmi destek sayfasını açar."
-        ]
-      },
-      {
-        "version": "0.7.4",
-        "title": "Haritada RF ve MQTT bağlantıları ayrıldı",
-        "changes": [
-          "Harita: Görünüm menüsü artık RF bağlantılarını ve MQTT bağlantılarını ayırıyor; her birinin kendi sayacı var. Gösterge düz çizgiyi (RF) ve kesikli çizgiyi (MQTT) gösteriyor.",
-          "Windows: yeni sürüm, telsiz boşalır boşalmaz kurulur. Önceden uygulama bir düğüme sorgu gönderiyorsa kurulum ancak 30 saniye sonra yeniden deneniyordu.",
-          "update.log dosyası artık her yeni sürüm denetimini ve otomatik güncellemenin her adımını kaydediyor."
-        ]
-      },
-      {
-        "version": "0.7.3",
-        "title": "Pix QR koduyla projeyi destekleyin",
-        "changes": [
-          "Projeyi destekle: Pix artık marka, QR kodu ve altında anahtar bulunan bir kart. Bankacılık uygulamanızın kamerasını ona tutun, tutarı yazın ve onaylamadan önce alıcının adını kontrol edin.",
-          "Anahtar alanı ve kopyala düğmesi kaldırıldı. QR kodunun altındaki anahtar hâlâ seçilebilir."
         ]
       }
     ],
@@ -964,6 +986,25 @@ window.PT2VHF_MESH_SITE = {
     "historyIntro": "Aktualizace a opravy zdokumentované v oficiální historii změn projektu.",
     "changelog": [
       {
+        "version": "0.8.0",
+        "title": "Zprávy, které se neztratí, a plánování ověřené sítí",
+        "changes": [
+          "Zpráva se při odeslání uloží, počká na připojení rádia a opakuje se až 72 hodin, i když program zavřete. Zprávy uložené v rádiu se přijmou po připojení.",
+          "Dlouhý text se rozdělí na číslované části. Reakce pomocí emoji fungují i v MeshCore.",
+          "Hotová nastavení rádia, přesnost polohy pro každý kanál, ping, Store & Forward, room servery a správa převaděčů MeshCore.",
+          "Na mapě se pakety pohybují po čarách, ve výchozím stavu je vidět celé období a u modelu uzlu je kresba rádia.",
+          "Při plánování se předpověď porovnává se spoji, které už síť slyšela, nejlepší místo se vybírá podle pokrytí a soubory PDF ukazují ulice."
+        ]
+      },
+      {
+        "version": "0.7.8",
+        "title": "Spolehlivější automatické aktualizace ve Windows",
+        "changes": [
+          "Tlačítko v záhlaví ukazuje každý krok a samostatný program před instalací ověří balíček. Při chybě se důvod zobrazí po dalším spuštění.",
+          "Opětovné otevření programu přenese do popředí již otevřené okno."
+        ]
+      },
+      {
         "version": "0.7.7",
         "title": "Automatický převod emotikonů",
         "changes": [
@@ -986,23 +1027,6 @@ window.PT2VHF_MESH_SITE = {
           "Opraveno: chyba „Token de segurança inválido“ (neplatný bezpečnostní token) při zadávání přezdívky, pokud stránka zůstala otevřená během restartu aplikace.",
           "Windows: automatickou aktualizaci odkládá jen zápis firmwaru. Dotazy na rádio, Mesh Gateway a analýza pokrytí už instalaci nezdržují.",
           "Tlačítko Podpořte projekt se nyní zobrazuje i při přístupu přes síť, i bez hesla, a otevírá oficiální stránku podpory."
-        ]
-      },
-      {
-        "version": "0.7.4",
-        "title": "Spoje RF a MQTT na mapě odděleně",
-        "changes": [
-          "Mapa: nabídka Zobrazit nyní odděluje spoje RF a spoje MQTT, každý s vlastním počitadlem. Legenda ukazuje plnou čáru (RF) a přerušovanou čáru (MQTT).",
-          "Windows: nová verze se nainstaluje, jakmile je rádio volné. Dříve, pokud aplikace právě odesílala dotaz uzlu, se instalace zkusila znovu až za 30 sekund.",
-          "Soubor update.log nyní zaznamenává každou kontrolu nové verze a každý krok automatické aktualizace."
-        ]
-      },
-      {
-        "version": "0.7.3",
-        "title": "Podpořte projekt pomocí QR kódu Pix",
-        "changes": [
-          "Podpořte projekt: Pix je nyní karta se značkou, QR kódem a klíčem pod ním. Namiřte na něj fotoaparát v bankovní aplikaci, zadejte částku a před potvrzením zkontrolujte jméno příjemce.",
-          "Pole s klíčem a tlačítko kopírování byly odstraněny. Klíč pod QR kódem lze stále označit."
         ]
       }
     ],
@@ -1049,6 +1073,25 @@ window.PT2VHF_MESH_SITE = {
     "historyIntro": "Pembaruan dan perbaikan yang didokumentasikan dalam catatan perubahan resmi proyek.",
     "changelog": [
       {
+        "version": "0.8.0",
+        "title": "Pesan tidak hilang dan perencanaan diperiksa dengan jaringan",
+        "changes": [
+          "Pesan disimpan saat dikirim, menunggu radio tersambung, dan terus dikirim ulang hingga 72 jam, bahkan jika program ditutup. Pesan yang disimpan radio diterima saat tersambung.",
+          "Teks panjang dibagi menjadi bagian bernomor. Reaksi emoji kini juga berfungsi di MeshCore.",
+          "Pengaturan radio siap pakai, presisi posisi per kanal, ping, Store & Forward, room server, dan administrasi repeater MeshCore.",
+          "Di peta, paket bergerak di sepanjang garis, seluruh periode ditampilkan secara bawaan, dan gambar radio muncul di samping model node.",
+          "Dalam perencanaan, prediksi dibandingkan dengan tautan yang sudah didengar jaringan Anda, lokasi terbaik dipilih menurut cakupan, dan PDF menampilkan jalan."
+        ]
+      },
+      {
+        "version": "0.7.8",
+        "title": "Pembaruan otomatis lebih andal di Windows",
+        "changes": [
+          "Tombol di bagian atas menampilkan setiap langkah, dan pembaru terpisah memeriksa paket sebelum memasang. Jika gagal, alasannya ditampilkan saat program dibuka lagi.",
+          "Membuka program lagi akan menampilkan jendela yang sudah terbuka."
+        ]
+      },
+      {
         "version": "0.7.7",
         "title": "Konversi emotikon otomatis",
         "changes": [
@@ -1071,23 +1114,6 @@ window.PT2VHF_MESH_SITE = {
           "Diperbaiki: galat \"Token de segurança inválido\" (token keamanan tidak valid) saat memberi nama panggilan ketika halaman dibiarkan terbuka selama aplikasi dimulai ulang.",
           "Windows: hanya penulisan firmware yang menunda pembaruan otomatis. Kueri radio, Mesh Gateway, dan analisis cakupan tidak lagi menahan pemasangan.",
           "Tombol Dukung proyek kini juga muncul pada akses lewat jaringan, bahkan tanpa kata sandi, dan membuka halaman dukungan resmi."
-        ]
-      },
-      {
-        "version": "0.7.4",
-        "title": "Tautan RF dan MQTT dipisah di peta",
-        "changes": [
-          "Peta: menu Lihat kini memisahkan tautan RF dan tautan MQTT, masing-masing dengan penghitungnya sendiri. Legenda menampilkan garis utuh (RF) dan garis putus-putus (MQTT).",
-          "Windows: versi baru dipasang begitu radio bebas. Sebelumnya, jika aplikasi sedang mengirim kueri ke sebuah node, pemasangan baru dicoba lagi 30 detik kemudian.",
-          "Berkas update.log kini mencatat setiap pemeriksaan versi baru dan setiap langkah pembaruan otomatis."
-        ]
-      },
-      {
-        "version": "0.7.3",
-        "title": "Dukung proyek dengan kode QR Pix",
-        "changes": [
-          "Dukung proyek: Pix kini berupa kartu dengan merek, kode QR, dan kunci di bawahnya. Arahkan kamera aplikasi bank Anda ke kartu itu, ketik jumlahnya, dan periksa nama penerima sebelum mengonfirmasi.",
-          "Kolom kunci dan tombol salin telah dihapus. Kunci di bawah kode QR tetap dapat diseleksi."
         ]
       }
     ],
@@ -1134,6 +1160,25 @@ window.PT2VHF_MESH_SITE = {
     "historyIntro": "การอัปเดตและการแก้ไขที่บันทึกไว้ในบันทึกการเปลี่ยนแปลงอย่างเป็นทางการของโปรเจกต์",
     "changelog": [
       {
+        "version": "0.8.0",
+        "title": "ข้อความไม่สูญหาย และการวางแผนที่ตรวจสอบกับเครือข่ายจริง",
+        "changes": [
+          "ข้อความจะถูกบันทึกเมื่อส่ง รอให้วิทยุเชื่อมต่อ และส่งซ้ำต่อเนื่องได้นานถึง 72 ชั่วโมง แม้ปิดโปรแกรมไปแล้ว ข้อความที่วิทยุเก็บไว้จะได้รับเมื่อเชื่อมต่อ",
+          "ข้อความยาวจะแบ่งเป็นส่วนที่มีหมายเลขกำกับ และตอบกลับด้วยอีโมจิบน MeshCore ได้แล้ว",
+          "การตั้งค่าวิทยุสำเร็จรูป ความแม่นยำของตำแหน่งแยกตามช่อง ping, Store & Forward, room server และการจัดการรีพีตเตอร์ MeshCore",
+          "บนแผนที่ แพ็กเก็ตจะเคลื่อนที่ไปตามเส้น แสดงช่วงเวลาทั้งหมดเป็นค่าเริ่มต้น และมีภาพวาดวิทยุข้างรุ่นของโหนด",
+          "ในการวางแผน ผลคาดการณ์จะเทียบกับลิงก์ที่เครือข่ายเคยรับได้จริง เลือกจุดที่ดีที่สุดตามพื้นที่ครอบคลุม และ PDF แสดงถนน"
+        ]
+      },
+      {
+        "version": "0.7.8",
+        "title": "อัปเดตอัตโนมัติบน Windows เชื่อถือได้มากขึ้น",
+        "changes": [
+          "ปุ่มด้านบนแสดงทุกขั้นตอน และตัวอัปเดตแยกต่างหากจะตรวจสอบแพ็กเกจก่อนติดตั้ง หากล้มเหลว จะแสดงสาเหตุเมื่อเปิดโปรแกรมครั้งถัดไป",
+          "การเปิดโปรแกรมซ้ำจะนำหน้าต่างที่เปิดอยู่แล้วขึ้นมาด้านหน้า"
+        ]
+      },
+      {
         "version": "0.7.7",
         "title": "แปลงอีโมติคอนโดยอัตโนมัติ",
         "changes": [
@@ -1156,23 +1201,6 @@ window.PT2VHF_MESH_SITE = {
           "แก้ไขข้อผิดพลาด \"Token de segurança inválido\" (โทเค็นความปลอดภัยไม่ถูกต้อง) เมื่อตั้งชื่อเล่นในหน้าที่เปิดค้างไว้ระหว่างที่แอปเริ่มใหม่",
           "Windows: มีเพียงการเขียนเฟิร์มแวร์เท่านั้นที่เลื่อนการอัปเดตอัตโนมัติ การสอบถามวิทยุ Mesh Gateway และการวิเคราะห์พื้นที่ครอบคลุมจะไม่หน่วงการติดตั้งอีกต่อไป",
           "ปุ่มสนับสนุนโครงการจะแสดงเมื่อเข้าผ่านเครือข่ายด้วย แม้ไม่มีรหัสผ่าน และเปิดหน้าสนับสนุนอย่างเป็นทางการ"
-        ]
-      },
-      {
-        "version": "0.7.4",
-        "title": "แยกลิงก์ RF และลิงก์ MQTT บนแผนที่",
-        "changes": [
-          "แผนที่: เมนูมุมมองแยกลิงก์ RF และลิงก์ MQTT ออกจากกัน แต่ละแบบมีตัวนับของตัวเอง คำอธิบายสัญลักษณ์แสดงเส้นทึบ (RF) และเส้นประ (MQTT)",
-          "Windows: ติดตั้งเวอร์ชันใหม่ทันทีที่วิทยุว่าง ก่อนหน้านี้ หากแอปกำลังส่งคำขอไปยังโหนด จะลองติดตั้งอีกครั้งหลังจาก 30 วินาที",
-          "ไฟล์ update.log จะบันทึกการตรวจหาเวอร์ชันใหม่ทุกครั้งและทุกขั้นตอนของการอัปเดตอัตโนมัติ"
-        ]
-      },
-      {
-        "version": "0.7.3",
-        "title": "สนับสนุนโปรเจกต์ด้วย QR code ของ Pix",
-        "changes": [
-          "สนับสนุนโปรเจกต์: Pix เป็นการ์ดที่มีโลโก้ QR code และคีย์อยู่ด้านล่างแล้ว ส่องกล้องของแอปธนาคารไปที่ QR พิมพ์จำนวนเงิน และตรวจสอบชื่อผู้รับก่อนยืนยัน",
-          "ช่องคีย์และปุ่มคัดลอกถูกนำออกแล้ว คีย์ที่อยู่ใต้ QR code ยังสามารถเลือกได้"
         ]
       }
     ],
