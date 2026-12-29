@@ -221,6 +221,29 @@ try {
     check($s === 400 && $rv['erro'] === 'tipo', 'Tipo inválido');
     [$s, $rv] = api('GET', 'log_admin.php');
     check($s === 401, 'Log reservado sem token');
+    // boas-vindas aos novos radioamadores do mês (item 63 do app): só indicativo, sem quem trocou de indicativo
+    [$s, $rv] = api('GET', 'novatos.php');
+    check($s === 401, 'Novatos sem token');
+    [$s, $rv] = api('GET', 'novatos.php', null, $tA, 'Mozilla/5.0');
+    check($s === 403 && $rv['erro'] === 'app', 'Novatos só pelo app');
+    $hojeBr = (new DateTime('now', new DateTimeZone('America/Sao_Paulo')))->format('Y-m-d');
+    $mesPassado = (new DateTime(substr($hojeBr, 0, 7) . '-01'))->modify('-1 day')->format('Y-m-d');
+    $pdo->exec('DELETE FROM radioamadores_eventos');
+    $ev = $pdo->prepare('INSERT INTO radioamadores_eventos (tipo, indicativo, nome, carga) VALUES (?, ?, ?, ?)');
+    $an = $pdo->prepare("INSERT INTO anatel_radioamador (tipo_identificacao, cpf_cnpj_mascarado, nome_entidade, indicativo, atualizado_em) VALUES (?, ?, ?, ?, CURDATE())");
+    foreach (array(
+        array('PU9NVB', 'Novata Um', 'CPF', '***.111.***-**', $hojeBr), array('PU9NVA', 'Novato Dois', 'CPF', '***.222.***-**', $hojeBr),
+        array('PU9NVC', 'Trocou Indicativo', 'CPF', '***.333.***-**', $hojeBr), array('PU9NVD', 'Ja Era', 'CPF', '***.444.***-**', $hojeBr),
+        array('PU9NVE', 'Clube Novo', 'CNPJ', '**.555.***/****-**', $hojeBr), array('PU9NVF', 'Do Mes Passado', 'CPF', '***.666.***-**', $mesPassado),
+    ) as $n) { $ev->execute(array('novo', $n[0], $n[1], $n[4])); $an->execute(array($n[2], $n[3], $n[1], $n[0])); }
+    $ev->execute(array('novo', 'PU9NVG', 'Saiu Depois', $hojeBr)); // não está mais na Anatel
+    $ev->execute(array('baixa', 'PY9OLD', 'Trocou Indicativo', $hojeBr));
+    $an->execute(array('CPF', '***.444.***-**', 'Ja Era', 'PY9OLE'));
+    $an->execute(array('CPF', '***.999.***-**', 'Novata Um', 'PY9OLF')); // homônima, com outro CPF: não tira a novata
+    [$s, $rv] = api('GET', 'novatos.php', null, $tA);
+    check($s === 200 && $rv === array('mes' => substr($hojeBr, 0, 7), 'rodada' => $hojeBr, 'total' => 2,
+        'indicativos' => array('PU9NVA', 'PU9NVB'), 'fonte' => 'Anatel'), 'Novatos do mês: ' . json_encode($rv));
+    $pdo->exec("DELETE FROM anatel_radioamador WHERE indicativo LIKE 'PU9NV_' OR indicativo LIKE 'PY9OL_'");
     // aba Administração (pedido do Alex, 17/12/2026): base com filtros para gestores e cadastro de gestores pelo admin
     [$s, $rv] = api('GET', 'admin_lista.php', null, $tA, 'Mozilla/5.0');
     check($s === 403 && $rv['erro'] === 'gestor', 'Base completa recusada a quem não é gestor');
