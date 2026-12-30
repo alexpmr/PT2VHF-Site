@@ -33,8 +33,10 @@ RewriteRule ^aprs-pc/?$ /aprs#pc [R=301,L,NC,NE]
 # /sat-tool-android (link nos e-mails de testadores e no app) vai para a seção Android; sem #fragmento no destino,
 # para o navegador manter o original (ex.: /sat-tool-android#testadores → /sat?de=android#testadores).
 RewriteRule ^sat-tool-android(/|\.html)?$ /sat?de=android [R=301,L,NC]
-# Página oficial do Speed Alert
-RewriteRule ^speed/?$ speed.html [END,NC]
+# Página oficial do Speed Alert: /speedalert (29/12/2026). O endereço antigo /speed continua valendo por
+# redirecionamento; sem #fragmento no destino, para o navegador manter o original (ex.: /speed#ios).
+RewriteRule ^speed(?:-alert)?/?$ /speedalert [R=301,L,NC]
+RewriteRule ^speedalert/?$ speed.html [END,NC]
 # Página oficial do Sonde Finder
 RewriteRule ^sonde/?$ sonde.html [END,NC]
 # Página oficial do Repetidoras
@@ -48,8 +50,8 @@ RewriteRule ^privacidade-repetidoras/?$ privacidade-repetidoras.html [END,NC]
 RewriteRule ^privacidade-meshmapper/?$ privacidade-meshmapper.html [END,NC]
 RewriteRule ^privacidade-meshanalyzer/?$ privacidade-meshanalyzer.html [END,NC]
 RewriteRule ^privacidade-sat/?$ privacidade-sat.html [END,NC]
-# A edição iOS ainda não existe: a antiga página /speed-ios leva à seção "em breve" do /speed.
-RewriteRule ^speed-ios(/|\.html)?$ /speed#ios [R=301,L,NC,NE]
+# A edição iOS ainda não existe: a antiga página /speed-ios leva à seção "em breve" do /speedalert.
+RewriteRule ^speed-ios(/|\.html)?$ /speedalert#ios [R=301,L,NC,NE]
 
 # Painel de estatísticas do mantenedor (sem link no site, sem senha, noindex)
 RewriteRule ^stats/?$ stats.php [END,NC]
