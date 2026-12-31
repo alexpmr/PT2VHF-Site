@@ -30,7 +30,7 @@ function sync() {
   });
   document.querySelectorAll('#panel [data-now]').forEach(s => { const f = CATALOG.flatMap(c => c.fields).find(x => x.id === s.dataset.now); s.textContent = describe(f, config[f.id]); });
   document.querySelectorAll('#panel [data-preset]').forEach(b => b.setAttribute('aria-pressed', JSON.stringify(sanitize({ ...PRESETS[b.dataset.preset].set, plate: config.plate })) === JSON.stringify(config)));
-  $('undo').disabled = !history.length;
+  $('undo').disabled = !history.length; $('reset').disabled = JSON.stringify(config) === JSON.stringify(DEFAULTS);
 }
 
 function field(f) {
@@ -96,6 +96,19 @@ const toggle = (id, f) => { $(id).onclick = () => { const on = $(id).getAttribut
 toggle('lights', on => viewer?.lights(on)); toggle('spin', on => viewer?.spin(on));
 $('home').onclick = () => viewer?.go(config.rack === 'bicicleta' ? 'bagagem' : 'frente34');
 $('undo').onclick = () => { config = history.pop() ?? config; viewer?.apply(config); save(); sync(); };
+$('reset').onclick = () => {
+  set(DEFAULTS); say('Carro como no primeiro acesso. Use Desfazer para voltar atrás.');
+  for (const id of ['lights', 'spin']) if ($(id).getAttribute('aria-pressed') === 'true') $(id).click();
+  viewer?.go('frente34');
+};
+$('photo').onclick = async () => {
+  const b = $('photo'); if (!viewer || b.disabled) return; b.disabled = true; say('Preparando a imagem…');
+  try {
+    const url = URL.createObjectURL(await viewer.photo(matchMedia('(max-width: 820px)').matches ? 1800 : 2400));
+    const a = el('a', { href: url, download: 'meu-bugre.jpg' }); document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(url), 60000); say('Imagem salva: meu-bugre.jpg');
+  } catch (e) { console.error(e); say('Não deu para salvar a imagem.'); }
+  b.disabled = false;
+};
 let timer; const say = t => { $('msg').textContent = t; clearTimeout(timer); timer = setTimeout(() => { $('msg').textContent = ''; }, 4000); };
 $('copy').onclick = async () => { try { await navigator.clipboard.writeText(summary(config)); say('Ficha copiada.'); } catch { say('O navegador não deixou copiar.'); } };
 

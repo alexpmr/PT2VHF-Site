@@ -1,4 +1,4 @@
-// Texturas desenhadas em tempo de execução (placa, relógios e granulado).
+// Texturas desenhadas em tempo de execução (placa, relógios, couro, lona e borracha).
 import * as THREE from 'three';
 const canvas = (w, h) => { if (typeof document === 'undefined') return null; const c = document.createElement('canvas'); c.width = w; c.height = h; return c; };
 const wrap = c => { const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; return t; };
@@ -30,3 +30,29 @@ export function speckle() {
   let s = 7; for (let i = 0; i < d.data.length; i += 4) { s = (s * 16807) % 2147483647; d.data[i] = d.data[i + 1] = d.data[i + 2] = 110 + s % 80; d.data[i + 3] = 255; }
   g.putImageData(d, 0, 0); const t = new THREE.CanvasTexture(c); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(8, 8); return t;
 }
+
+const relief = (w, h, f) => { // relevo em cinza que se repete sem emenda
+  const c = canvas(w, h); if (!c) return null; const g = c.getContext('2d'), d = g.createImageData(w, h);
+  for (let y = 0, i = 0; y < h; y++) for (let x = 0; x < w; x++, i += 4) { d.data[i] = d.data[i + 1] = d.data[i + 2] = 255 * Math.min(1, Math.max(0, f(x, y))); d.data[i + 3] = 255; }
+  g.putImageData(d, 0, 0); const t = new THREE.CanvasTexture(c); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.anisotropy = 8; return t;
+};
+const rand = (x, y, k) => { const v = Math.sin(x * 127.1 + y * 311.7 + k * 74.7) * 43758.5453; return v - Math.floor(v); };
+/** Grão de couro: gomos irregulares separados por sulcos finos. */
+export function leather() {
+  const n = 22, S = 256, q = S / n;
+  return relief(S, S, (x, y) => {
+    const cx = Math.floor(x / q), cy = Math.floor(y / q); let a = 9, b = 9;
+    for (let j = -1; j <= 1; j++) for (let i = -1; i <= 1; i++) { const u = (cx + i + n) % n, v = (cy + j + n) % n, d = Math.hypot(cx + i + .15 + .7 * rand(u, v, 1) - x / q, cy + j + .15 + .7 * rand(u, v, 2) - y / q); if (d < a) { b = a; a = d; } else if (d < b) b = d; }
+    return .25 + .75 * Math.min(1, (b - a) * 3.2) - a * .18;
+  });
+}
+/** Trama de lona. */
+export const weave = () => relief(128, 128, (x, y) => { const p = 8, u = x % p / p - .5, v = y % p / p - .5, over = (Math.floor(x / p) + Math.floor(y / p)) % 2; return .35 + .6 * Math.cos((over ? v : u) * Math.PI) * (.75 + .25 * Math.cos((over ? u : v) * Math.PI)); });
+/** Pelo curto de carpete. */
+export const pile = () => relief(128, 128, (x, y) => .35 * rand(x, y, 3) + .65 * rand(Math.floor(x / 2), Math.floor(y / 2), 4));
+/** Desenho da banda de rodagem: u ao redor do pneu, v na largura. */
+export const tread = () => relief(128, 256, (x, y) => {
+  const v = y / 256, u = x / 128, m = Math.abs(v - .5) * 2, groove = [.14, .5].some(g => Math.abs(m - g) < .035);
+  const slant = (u * 2 + m * .7) % 1, cut = m > .56 ? slant < .13 : m > .2 ? (slant + .4) % 1 < .07 : false;
+  return groove || cut ? .05 : .9;
+});
