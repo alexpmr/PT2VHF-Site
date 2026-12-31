@@ -46,6 +46,9 @@ export const CATALOG = [
     pick('mirror', 'Retrovisores', [['original', 'Retangular preto', 'os do carro'], ['corpo', 'Retangular na cor do carro'], ['redondo', 'Redondo cromado']]),
     { id: 'plate', label: 'Texto da placa', type: 'text', max: 7 },
   ] },
+  { id: 'bagagem', label: 'Bicicleta', view: 'bagagem', fields: [
+    pick('rack', 'Suporte de bicicleta', [['sem', 'Sem suporte'], ['suporte', 'Só o suporte'], ['bicicleta', 'Com bicicleta']]),
+  ] },
 ];
 
 /** Configuração igual à do carro das fotos. */
@@ -53,7 +56,7 @@ export const DEFAULTS = {
   paint: '#f1f3f2', finish: 'brilho', hood: 'igual', stripe: 'sem', stripeColor: '#1f5fa8',
   wheel: 'original', rimColor: '#c9ccce', tyre: 'cidade', tyreF: '195', tyreR: '195', drop: '0', small: 'original', head: 'led', aux: 'sem', tail: 'led',
   dial: 'branco', panel: '#eceeed', steering: 'esporte', seat: '#26282a', trim: '#1a1c1e',
-  roof: 'sem', roofColor: '#1c1e20', mirror: 'original', plate: 'BUGRE',
+  roof: 'sem', roofColor: '#1c1e20', mirror: 'original', rack: 'sem', plate: 'BUGRE',
 };
 
 export const PRESETS = [

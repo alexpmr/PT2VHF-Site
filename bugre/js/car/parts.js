@@ -1,7 +1,7 @@
 // Peças trocáveis. Cada função devolve um THREE.Group pronto para montar no carro.
 import * as THREE from 'three';
 import { HEAD, WHEEL, contour, deckY, edge, glassPoint, onNose } from './body.js';
-import { curve, grid, group, lathe, mesh, roundPoly, roundPolyPath, split, tube } from './geom.js';
+import { curve, grid, group, lathe, mesh, roundPoly, roundPolyPath, smooth, split, tube } from './geom.js';
 
 const TAU = Math.PI * 2;
 const ring = (R, r, z, mat) => mesh(new THREE.TorusGeometry(R, r, 12, 48), mat, 0, 0, z);
@@ -131,10 +131,10 @@ function kombiLight(M) {
 export function taillights(M, c) {
   const g = group();
   if (c.tail === 'kombi') {
-    for (const s of [1, -1]) { const t = kombiLight(M); if (s > 0) t.scale.x = -1; const { pos, turn } = onNose(.695, s * .485, .014, true); t.position.set(...pos); t.rotation.y = turn + Math.PI / 2; g.add(t); }
+    for (const s of [1, -1]) { const t = kombiLight(M); if (s > 0) t.scale.x = -1; const { pos, turn } = onNose(.69, s * .47, .014, true); t.position.set(...pos); t.rotation.y = turn + Math.PI / 2; g.add(t); }
     return g;
   }
-  for (const s of [1, -1]) for (const [z, inner] of [[.43, true], [.585, false]]) {
+  for (const s of [1, -1]) for (const [z, inner] of [[.415, true], [.568, false]]) {
     const t = taillight(M, c.tail, inner); const { pos, turn } = onNose(.692, s * z, .012, true); t.position.set(...pos); t.rotation.y = turn + Math.PI / 2; g.add(t);
   }
   return g;
@@ -284,6 +284,42 @@ export function roof(M, c) {
   g.add(mesh(tube(rows[N].filter((_, j) => j % 3 === 0), .008), M.canvas));
   for (const j of [0, S]) g.add(mesh(tube(rows.filter((_, i) => i % 6 === 0).map(r => r[j]), .008), M.canvas));
   return g;
+}
+/** Suporte de bicicleta apoiado no quadro do para-brisa e no santantônio, com a bicicleta opcional. */
+export function rack(M, c) {
+  const g = group(); if (c.rack === 'sem') return g;
+  const Y = 1.318, bar = (pts, r, m, more) => mesh(tube(pts, r, more), m), box = (w, h, d, m, x, y, z) => mesh(new THREE.BoxGeometry(w, h, d), m, x, y, z);
+  const R = .37, hubR = [-.80, Y + .006 + R, 0], hubF = [.32, Y + .006 + R, 0], bb = [-.36, Y + .006 + R - .05, 0];
+  // Trilho em U, com pés nos dois apoios
+  g.add(box(1.42, .008, .062, M.black, -.25, Y, 0)); for (const s of [1, -1]) g.add(box(1.42, .026, .006, M.black, -.25, Y + .012, s * .031));
+  for (const [x, y0] of [[.30, 1.222], [-.575, 1.238]]) { g.add(box(.07, Y - y0, .05, M.black, x, (Y + y0) / 2, 0), box(.09, .014, .16, M.rubber, x, y0 + .006, 0)); for (const s of [1, -1]) g.add(mesh(new THREE.CylinderGeometry(.009, .009, .018, 6), M.chrome, x, y0 + .02, s * .06)); }
+  // Braço que segura o quadro e cintas das rodas
+  const arm = [[.20, Y + .01, .055], [-.02, Y + .30, .055], [-.155, Y + .475, .05]];
+  g.add(bar(arm, .014, M.black), mesh(new THREE.CylinderGeometry(.018, .018, .09, 20).rotateX(Math.PI / 2), M.steelDark, .20, Y + .014, .035), box(.075, .06, .085, M.black, -.165, Y + .485, .012), mesh(new THREE.CylinderGeometry(.02, .02, .03, 20).rotateX(Math.PI / 2), M.knob, -.165, Y + .485, .07));
+  for (const x of [hubR[0], hubF[0]]) for (const s of [1, -1]) g.add(box(.03, .05, .008, M.rubber, x, Y + .03, s * .034));
+  if (c.rack !== 'bicicleta') return g;
+  // Bicicleta aro 29, lado da corrente para a direita do carro
+  const b = group(), at = (p, z = 0) => [p[0], p[1], z];
+  for (const h of [hubR, hubF]) {
+    const w = group(mesh(new THREE.TorusGeometry(R - .027, .027, 14, 72), M.tyre), mesh(new THREE.TorusGeometry(R - .062, .010, 8, 72), M.black), mesh(new THREE.CylinderGeometry(.02, .02, .1, 16).rotateX(Math.PI / 2), M.black), mesh(new THREE.TorusGeometry(.078, .006, 6, 36), M.steelDark, 0, 0, -.045));
+    for (let i = 0; i < 28; i++) { const a = i / 28 * TAU, e = i % 2 ? .3 : -.3, [x0, y0] = polar(.02, a + e), [x1, y1] = polar(R - .068, a); w.add(bar([[x0, y0, i % 4 < 2 ? .035 : -.035], [x1, y1, 0]], .0011, M.chrome, { seg: 1, radial: 4 })); }
+    w.position.set(...h); b.add(w);
+  }
+  const y = Y + .006 + R, seat = [-.50, y + .37], head = [.13, y + .40], low = [.165, y + .30], crown = [.19, y + .245];
+  b.add(bar([at(bb), at([seat[0], seat[1], 0])], .017, M.bike), bar([at(seat), at(head)], .017, M.bike), bar([at(bb), at(low)], .022, M.bikeRed), bar([[.12, y + .425, 0], at(low)], .024, M.bike));
+  for (const s of [1, -1]) b.add(bar([at(bb, s * .03), at(hubR, s * .062)], .010, M.bike), bar([at([seat[0], seat[1] - .05], s * .015), at(hubR, s * .062)], .008, M.bike), bar([at(crown, s * .058), [.255, y + .12, s * .058], at(hubF, s * .055)], .016, M.black));
+  b.add(box(.05, .035, .15, M.black, crown[0], crown[1], 0), bar([at(crown), at(low)], .018, M.black));
+  // Canote, selim, mesa e guidão
+  b.add(bar([at(seat), [-.545, y + .515, 0]], .013, M.black), bar([[.118, y + .43, 0], [.112, y + .465, 0], [.17, y + .485, 0]], .014, M.black), bar([[.14, y + .505, -.35], [.165, y + .495, -.12], [.17, y + .485, 0], [.165, y + .495, .12], [.14, y + .505, .35]], .011, M.black));
+  for (const s of [1, -1]) b.add(bar([[.153, y + .5, s * .24], [.14, y + .505, s * .355]], .016, M.rubber), bar([[.175, y + .49, s * .2], [.21, y + .475, s * .27]], .005, M.black));
+  const sd = []; for (let i = 0; i <= 14; i++) { const t = i / 14, w = .068 * (1 - smooth(.25, .7, t)) + .02, x = -.68 + .27 * t, h = y + .535 + .012 * (1 - 2 * t) ** 2; sd.push([[x, h - .03, -w * .7], [x, h - .008, -w], [x, h, -w * .5], [x, h - .003, 0], [x, h, w * .5], [x, h - .008, w], [x, h - .03, w * .7]]); }
+  b.add(mesh(grid(sd), M.black));
+  // Coroa, pedivela, pedais, corrente e câmbio
+  const cr = mesh(new THREE.TorusGeometry(.08, .006, 8, 40), M.steelDark, bb[0], bb[1], .05), ch = [];
+  for (let i = 0; i <= 12; i++) { const a = -Math.PI / 2 + Math.PI * i / 12; ch.push([bb[0] + .083 * Math.cos(a), bb[1] + .083 * Math.sin(a), .05]); } for (let i = 0; i <= 12; i++) { const a = Math.PI / 2 + Math.PI * i / 12; ch.push([hubR[0] + .045 * Math.cos(a), hubR[1] + .045 * Math.sin(a), .05]); }
+  b.add(cr, bar(ch, .004, M.steelDark, { closed: true, seg: 120, radial: 5 }), mesh(new THREE.CylinderGeometry(.045, .03, .03, 24).rotateX(Math.PI / 2), M.steelDark, hubR[0], hubR[1], .05), bar([at(hubR, .06), [hubR[0] + .03, y - .07, .065], [hubR[0] + .02, y - .13, .06]], .009, M.black));
+  for (const s of [1, -1]) { const e = [bb[0] + s * .10, bb[1] - s * .14, s * .085]; b.add(bar([[bb[0], bb[1], s * .06], e], .010, M.black), box(.09, .016, .08, M.black, e[0], e[1], s * .135)); }
+  g.add(b); return g;
 }
 export function extras(M, c) {
   const g = group();

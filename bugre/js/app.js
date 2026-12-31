@@ -86,7 +86,7 @@ $('tabs').onkeydown = e => {
 };
 const toggle = (id, f) => { $(id).onclick = () => { const on = $(id).getAttribute('aria-pressed') !== 'true'; $(id).setAttribute('aria-pressed', on); f(on); }; };
 toggle('lights', on => viewer?.lights(on)); toggle('spin', on => viewer?.spin(on));
-$('home').onclick = () => viewer?.go('frente34');
+$('home').onclick = () => viewer?.go(config.rack === 'bicicleta' ? 'bagagem' : 'frente34');
 $('undo').onclick = () => { config = history.pop() ?? config; viewer?.apply(config); save(); sync(); };
 let timer; const say = t => { $('msg').textContent = t; clearTimeout(timer); timer = setTimeout(() => { $('msg').textContent = ''; }, 4000); };
 $('copy').onclick = async () => { try { await navigator.clipboard.writeText(summary(config)); say('Ficha copiada.'); } catch { say('O navegador não deixou copiar.'); } };

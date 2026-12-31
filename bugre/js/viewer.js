@@ -9,7 +9,7 @@ import { headlight, taillight, wheel } from './car/parts.js';
 export const VIEWS = {
   frente34: [[4.3, 1.75, 3.3], [0, .55, 0]], lado: [[.25, .8, 5.7], [.03, .52, 0]], capota: [[-3.9, 2.2, 3.9], [-.1, .6, 0]],
   frente: [[3.9, 1.05, .95], [.9, .55, 0]], tras34: [[-3.9, 1.35, 1.9], [-.9, .6, 0]],
-  painel: [[-.42, 1.2, -.13], [.46, .67, -.17]], cima: [[-1.5, 3.3, 1.7], [-.15, .5, 0]],
+  painel: [[-.42, 1.2, -.13], [.46, .67, -.17]], cima: [[-1.5, 3.3, 1.7], [-.15, .5, 0]], bagagem: [[2.6, 1.9, 6.2], [-.05, 1.0, 0]],
 };
 const still = matchMedia('(prefers-reduced-motion: reduce)');
 

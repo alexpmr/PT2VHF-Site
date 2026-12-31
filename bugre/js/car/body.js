@@ -17,7 +17,7 @@ const podTop = curve([[.75, .80], [1.0, .815], [1.3, .778], [1.575, .722]]);
 export function deckY(x, z) {
   const a = Math.min(1, Math.abs(z) / .68);
   let y = centre(x) + (edge(x) - centre(x)) * a * a;
-  y -= .125 * smooth(.36, .82, Math.abs(z)) * smooth(-1.12, -1.75, x); // caída da traseira para os lados
+  y -= .135 * smooth(.44, .84, Math.abs(z)) * smooth(-1.12, -1.75, x); // caída da traseira para os lados
   const dz = (Math.abs(z) - HEAD.z) / .135;
   const soft = .012 + .34 * smooth(.72, 1.05, dz); // o degrau existe só na boca do farol; o flanco externo desce suave
   if (x > .75 && x < HEAD.x + soft && Math.abs(dz) < 1.6) {
@@ -39,7 +39,7 @@ export function deckY(x, z) {
 function outline(step) {
   const raw = [];
   const end = (x, x0, x1, n) => Math.pow(Math.max(0, 1 - Math.pow(Math.max(0, (x - x0) / (x1 - x0)), n)), 1 / n);
-  const xs = [], K = 1500, nf = 3.2, nr = 3.8;
+  const xs = [], K = 1500, nf = 3.2, nr = 4.4;
   for (let i = 0; i <= K; i++) xs.push(NOSE - .82 * (i / K) ** nf);
   for (let i = 1; i < K; i++) xs.push(1.2 - 2.55 * i / K);
   for (let i = 0; i <= K; i++) xs.push(TAIL + .57 * (1 - i / K) ** nr);
@@ -70,19 +70,24 @@ function sideOut(x, y) {
     o += .042 * Math.exp(-(((r - .37) / (r < .37 ? .2 : .085)) ** 2)) * smooth(.24, .42, y);
   }
   // Sulco lateral: nasce raso junto à roda dianteira, afunda para trás e termina num corte inclinado
-  const line = sillLine(x), cut = -.56 - (line - y) * .55;
+  const line = sillLine(x), cut = -.53 - (line - y) * .5;
   o -= (.002 + .03 * smooth(.72, -.5, x)) * (1 - smooth(line - .012, line, y)) * smooth(cut - .008, cut + .026, x) * (1 - smooth(.70, .76, x));
   o -= .055 * (1 - smooth(.25, .42, y)) * smooth(1.45, 1.7, x);
   o -= .05 * (1 - smooth(.36, .5, y)) * smooth(-1.5, -1.75, x);
   return o - .012 * (1 - smooth(.27, .4, y));
 }
 
-/** Painel traseiro levemente rebaixado, com aba em cima, como na carroceria original. */
-const tailRecess = (o, y, top) => .014 * smooth(.75, .93, -o.nx) * smooth(.585, .61, y) * (1 - smooth(top - .06, top - .035, y));
+/** Painel traseiro rebaixado sob uma aba que acompanha a tampa e desce pelos cantos até o para-choque. */
+const RECESS = .026;
+function tailRecess(o, y, top) {
+  if (o.x > -1.6) return 0;
+  const r = .06, a = y - top + .03 + r, b = o.z - .675 + r, d = Math.hypot(Math.max(a, 0), Math.max(b, 0)) + Math.min(Math.max(a, b), 0) - r;
+  return RECESS * (1 - smooth(-.016, .002, d)) * smooth(.585, .605, y);
+}
 
 /** Ponto da frente (ou da traseira) na altura y e lateral z, com o giro que o deixa rente à chapa. */
 export function onNose(y, z, off = 0, tail = false) {
-  const s = Math.sign(z) || 1, [h, p] = contour(y, off - (tail ? .014 : 0), o => tail ? o.x < -1.45 : o.x > 1.2);
+  const s = Math.sign(z) || 1, [h, p] = contour(y, off - (tail && y > .6 ? RECESS : 0), o => tail ? o.x < -1.45 : o.x > 1.2);
   const o = h.reduce((a, b) => Math.abs(b.z - Math.abs(z)) < Math.abs(a.z - Math.abs(z)) ? b : a);
   return { pos: p(o, s), turn: -s * Math.atan2(o.nz, o.nx) };
 }
@@ -165,6 +170,8 @@ export function buildBody(M) {
   // Fundo escuro para fechar as caixas de roda e o assoalho
   g.add(mesh(new THREE.BoxGeometry(1.6, .05, .98), M.under, 0, .27, 0));
   for (const wx of [WHEEL.front, WHEEL.rear]) g.add(mesh(new THREE.BoxGeometry(.56, .36, .96), M.under, wx, .42, 0));
+  // Bujão preto atrás do sulco lateral, como no carro
+  for (const s of [1, -1]) { const x = -.665, y = .312, o = half.reduce((a, b) => Math.abs(b.x - x) < Math.abs(a.x - x) ? b : a), b = mesh(new THREE.CylinderGeometry(.013, .013, .008, 20).rotateX(Math.PI / 2), M.black, x, y, s * (o.z + sideOut(x, y))); g.add(b); }
   for (const s of [-1, 1]) { // escapamento duplo
     const half = Array.from({ length: 15 }, (_, i) => Math.PI * i / 14), at = d => half.map(a => { const y = EXH.y + EXH.r * Math.sin(a), z = s * EXH.z + EXH.r * Math.cos(a); return [onNose(Math.max(y, .385), z, 0, true).pos[0] + d, y, z]; });
     g.add(mesh(grid([at(.016), at(.1), at(.3)]), M.paint));
