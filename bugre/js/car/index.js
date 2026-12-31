@@ -19,7 +19,7 @@ export function materials() {
     lampWhite: lamp('#e9edf0', '#ffffff'), lampWarm: lamp('#d9d2b4', '#fff3cf'), lampYellow: lamp('#ffd23c', '#ffc400'), lampFog: lamp('#b9c0bf', '#fff6df'), lampClear: std('#e3dcd8', .25, .3), lampRed: lamp('#c5161d', '#ff1a1a'), lampAmber: lamp('#e8821a', '#ff8a00'),
     mirror: std('#cfd8dc', .03, 1), carpet: std('#1b1c1d', .97), seat: std('#26282a', .5), seatSeam: std('#1a1b1c', .6), panel: std('#eceeed', .4),
     grip: std('#151617', .6), spoke: std('#1c1d1f', .4, .3), horn: std('#8d7a49', .35, .7), knob: std('#1a1b1c', .3), canvas: std('#1c1e20', .92, 0, { bumpMap: grain, bumpScale: 1 }), stripe: std('#1f5fa8', .35, 0, { polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -2 }),
-    plate: std('#ffffff', .45), dials: {},
+    bike: std('#17191c', .35), bikeRed: std('#c02032', .35), plate: std('#ffffff', .45), dials: {},
   };
   for (const k of ['speed', 'fuel', 'amp', 'oil', 'temp', 'volt']) M.dials[k] = new THREE.MeshStandardMaterial({ color: '#ffffff', roughness: .45, polygonOffset: true, polygonOffsetFactor: -1 });
   return M;
@@ -30,6 +30,7 @@ const SLOTS = {
   body: [buildBody], windshield: [buildWindshield], hoop: [buildHoop], tub: [buildTub], small: [P.smallLamps, 'small'], plates: [P.plates], seats: [P.seats],
   wheels: [P.wheels, 'wheel', 'tyre', 'tyreF', 'tyreR'], head: [P.headlights, 'head'], tail: [P.taillights, 'tail'], bumpers: [P.bumpers],
   mirrors: [P.mirrors, 'mirror'], dash: [P.dash, 'dial', 'steering'], roof: [P.roof, 'roof'],
+  rack: [P.rack, 'rack'],
   extras: [P.extras, 'aux', 'stripe', 'roof'],
 };
 
