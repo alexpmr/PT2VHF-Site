@@ -1,0 +1,70 @@
+// Monta o carro e troca apenas as peças afetadas por cada mudança.
+import * as THREE from 'three';
+import { buildBody, buildHoop, buildTub, buildWindshield } from './body.js';
+import * as P from './parts.js';
+import { dialTexture, plateTexture, speckle } from './textures.js';
+
+const std = (color, roughness, metalness = 0, more = {}) => new THREE.MeshStandardMaterial({ color, roughness, metalness, side: THREE.DoubleSide, ...more });
+const glassy = (color, opacity, more = {}) => new THREE.MeshPhysicalMaterial({ color, opacity, transparent: true, roughness: .06, metalness: 0, clearcoat: 1, depthWrite: false, side: THREE.DoubleSide, ...more });
+const paint = () => new THREE.MeshPhysicalMaterial({ side: THREE.DoubleSide, clearcoat: 1, clearcoatRoughness: .12, roughness: .4 });
+
+export function materials() {
+  const grain = speckle();
+  const lamp = (color, glow = color) => std(color, .25, 0, { emissive: glow, emissiveIntensity: 0 });
+  const M = {
+    paint: paint(), hood: paint(), hoop: std('#1a1c1e', .55), bumper: std('#1a1c1e', .6), mirrorShell: std('#17191b', .55),
+    trim: std('#1a1c1e', .62, 0, { bumpMap: grain, bumpScale: .4 }), rubber: std('#0d0e0f', .7), black: std('#111213', .5), under: std('#0c0d0d', .95), gap: std('#101112', .9),
+    chrome: std('#e6e8ea', .12, 1), steelDark: std('#6b6e70', .4, .9), rim: std('#c9ccce', .28, .85), tyre: std('#17181a', .88), whitewall: std('#ece9df', .7),
+    white: std('#f4f4f2', .5), glass: glassy('#a9c0c4', .2), lens: glassy('#ffffff', .22), lensSmoke: glassy('#b9ad86', .3), lensYellow: glassy('#ffc400', .62), smoke: std('#2a2b2a', .3, .5),
+    lampWhite: lamp('#e9edf0', '#ffffff'), lampWarm: lamp('#d9d2b4', '#fff3cf'), lampYellow: lamp('#ffd23c', '#ffc400'), lampFog: lamp('#b9c0bf', '#fff6df'), lampClear: std('#e3dcd8', .25, .3), lampRed: lamp('#c5161d', '#ff1a1a'), lampAmber: lamp('#e8821a', '#ff8a00'),
+    mirror: std('#cfd8dc', .03, 1), carpet: std('#1b1c1d', .97), seat: std('#26282a', .5), seatSeam: std('#1a1b1c', .6), panel: std('#eceeed', .4),
+    grip: std('#151617', .6), spoke: std('#1c1d1f', .4, .3), horn: std('#8d7a49', .35, .7), knob: std('#1a1b1c', .3), canvas: std('#1c1e20', .92, 0, { bumpMap: grain, bumpScale: 1 }), stripe: std('#1f5fa8', .35, 0, { polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -2 }),
+    board: std('#f4efe2', .25), boardStripe: std('#d2452d', .35), plate: std('#ffffff', .45), dials: {},
+  };
+  for (const k of ['speed', 'fuel', 'amp', 'oil', 'temp', 'volt']) M.dials[k] = new THREE.MeshStandardMaterial({ color: '#ffffff', roughness: .45, polygonOffset: true, polygonOffsetFactor: -1 });
+  return M;
+}
+
+/** Cada peça e os campos da configuração que mudam a sua geometria. */
+const SLOTS = {
+  body: [buildBody], windshield: [buildWindshield], hoop: [buildHoop], tub: [buildTub], front: [P.frontDetails], plates: [P.plates], seats: [P.seats],
+  wheels: [P.wheels, 'wheel', 'tyre'], head: [P.headlights, 'head'], tail: [P.taillights, 'tail'], bumpers: [P.bumpers, 'bumper'],
+  mirrors: [P.mirrors, 'mirror'], dash: [P.dash, 'dial', 'steering'], roof: [P.roof, 'roof'],
+  extras: [P.extras, 'aux', 'rack', 'antenna', 'stripe', 'roof', 'wheel', 'tyre'],
+};
+
+export class Car extends THREE.Group {
+  constructor() { super(); this.M = materials(); this.slots = {}; this.lit = false; }
+
+  apply(c) {
+    this.paintAll(c);
+    for (const [name, [build, ...deps]] of Object.entries(SLOTS)) {
+      const key = deps.map(d => c[d]).join('|'), old = this.slots[name];
+      if (old && old.key === key) continue;
+      if (old) { this.remove(old.g); old.g.traverse(o => o.geometry?.dispose()); }
+      const g = build(this.M, c); g.name = name; this.add(g); this.slots[name] = { g, key };
+    }
+  }
+
+  paintAll(c) {
+    const M = this.M, body = c.paint;
+    const finish = { brilho: [.4, 0, 1], fosco: [.8, 0, 0], metal: [.36, .6, 1] }[c.finish];
+    for (const [m, col] of [[M.paint, body], [M.hood, c.hood === 'igual' ? body : c.hood]]) { m.color.set(col); [m.roughness, m.metalness, m.clearcoat] = finish; }
+    const coat = (m, kind) => {
+      m.color.set(kind === 'corpo' ? body : kind === 'cromado' ? '#e6e8ea' : kind === 'tubular' ? '#1b1d1f' : '#1a1c1e');
+      m.metalness = kind === 'cromado' ? 1 : 0; m.roughness = kind === 'cromado' ? .12 : kind === 'corpo' ? .35 : .58;
+    };
+    coat(M.hoop, c.hoop); coat(M.bumper, c.bumper);
+    const metalRim = ['#c9ccce', '#b8924a'].includes(c.rimColor); M.rim.color.set(c.rimColor); M.rim.metalness = metalRim ? .85 : .15; M.rim.roughness = metalRim ? .28 : .4;
+    M.stripe.color.set(c.stripeColor); M.seat.color.set(c.seat); M.seatSeam.color.set(c.seat).multiplyScalar(.6); M.trim.color.set(c.trim); M.canvas.color.set(c.roofColor);
+    M.panel.color.set(c.panel === 'corpo' ? body : c.panel); M.panel.metalness = c.panel === '#aeb3b6' ? .8 : 0;
+    M.grip.color.set(c.steering === 'madeira' ? '#6f3a1c' : '#151617'); M.spoke.color.set({ madeira: '#dfe2e4', vermelho: '#b3202a' }[c.steering] || '#1c1d1f'); M.spoke.metalness = c.steering === 'madeira' ? 1 : .3; M.spoke.roughness = c.steering === 'madeira' ? .15 : .4;
+    if (this.dialKey !== c.dial) { this.dialKey = c.dial; for (const [k, m] of Object.entries(M.dials)) { m.map?.dispose(); m.map = dialTexture(k, c.dial); m.needsUpdate = true; } }
+    if (this.plateKey !== c.plate) { this.plateKey = c.plate; M.plate.map?.dispose(); M.plate.map = plateTexture(c.plate); M.plate.needsUpdate = true; }
+  }
+
+  setLights(on) {
+    this.lit = on; const M = this.M;
+    for (const [k, v] of Object.entries({ lampWhite: 3, lampWarm: 3, lampYellow: 2.6, lampFog: 2.4, lampRed: 1.8, lampAmber: .9 })) M[k].emissiveIntensity = on ? v : 0;
+  }
+}
