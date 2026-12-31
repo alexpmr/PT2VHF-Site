@@ -1,0 +1,83 @@
+// Catálogo do configurador. Para criar uma opção nova, acrescente uma linha aqui
+// e, se for uma peça, a geometria correspondente em js/car/parts.js.
+const paints = [['#f1f3f2', 'Branco'], ['#d9cdb0', 'Areia'], ['#f2b705', 'Amarelo'], ['#e4572e', 'Laranja'], ['#b3202a', 'Vermelho'], ['#1f5fa8', 'Azul'], ['#6fb7c9', 'Azul-claro'], ['#2f6b46', 'Verde'], ['#7d8488', 'Prata'], ['#17191b', 'Preto']];
+const color = (id, label, list, part) => ({ id, label, type: 'color', part, options: list.map(([v, name]) => ({ v, name })) });
+const pick = (id, label, list, part, thumb) => ({ id, label, type: 'pick', part, thumb, options: list.map(([v, name, note]) => ({ v, name, note })) });
+
+export const CATALOG = [
+  { id: 'cores', label: 'Cores', view: 'frente34', fields: [
+    color('paint', 'Carroceria', paints),
+    pick('finish', 'Acabamento', [['brilho', 'Brilhante'], ['fosco', 'Fosco'], ['metal', 'Metálico']]),
+    color('hood', 'Capô', [['igual', 'Igual à carroceria'], ...paints]),
+    pick('stripe', 'Faixas', [['sem', 'Sem faixa'], ['dupla', 'Duas centrais'], ['central', 'Uma larga'], ['lateral', 'Laterais']]),
+    color('stripeColor', 'Cor das faixas', paints),
+  ] },
+  { id: 'rodas', label: 'Rodas', view: 'lado', fields: [
+    pick('wheel', 'Modelo', [['original', 'Liga 5 janelas', 'a do carro'], ['fuchs', '5 pétalas'], ['oito', 'Aço 8 raios'], ['fusca', 'Aço com calota'], ['raiada', '12 raios']], 'wheel', true),
+    color('rimColor', 'Cor da roda', [['#c9ccce', 'Alumínio'], ['#eef0ef', 'Branco'], ['#2a2c2e', 'Grafite'], ['#b8924a', 'Dourado'], ['#b3202a', 'Vermelho'], ['#121314', 'Preto']]),
+    pick('tyre', 'Pneu', [['cidade', 'Asfalto', 'o do carro'], ['terra', 'Lameiro'], ['branca', 'Faixa branca']]),
+  ] },
+  { id: 'farois', label: 'Faróis', view: 'frente', fields: [
+    pick('head', 'Farol principal', [['led', 'LED com anel', 'o do carro'], ['classico', 'Clássico'], ['amarelo', 'Lente amarela'], ['projetor', 'Projetor duplo'], ['grade', 'Com grade']], 'headlight', true),
+    pick('aux', 'Farol auxiliar', [['sem', 'Sem auxiliar'], ['milha', 'Par no para-choque'], ['santo', 'Quatro no santantônio'], ['barra', 'Barra de LED']]),
+  ] },
+  { id: 'lanternas', label: 'Lanternas', view: 'tras34', fields: [
+    pick('tail', 'Modelo', [['led', 'LED redonda', 'a do carro'], ['classica', 'Clássica'], ['fume', 'Anel fumê'], ['afterburner', 'Turbina']], 'taillight', true),
+  ] },
+  { id: 'instrumentos', label: 'Instrumentos', view: 'painel', fields: [
+    pick('dial', 'Relógios', [['branco', 'Fundo branco', 'os do carro'], ['preto', 'Fundo preto'], ['creme', 'Fundo creme']]),
+    color('panel', 'Chapa do painel', [['#eceeed', 'Branca'], ['#1b1d1f', 'Preta'], ['#aeb3b6', 'Alumínio'], ['#6d3d20', 'Madeira'], ['corpo', 'Cor da carroceria']]),
+    pick('steering', 'Volante', [['esporte', 'Esportivo preto', 'o do carro'], ['madeira', 'Madeira e cromo'], ['vermelho', 'Preto e vermelho']]),
+  ] },
+  { id: 'interior', label: 'Interior', view: 'cima', fields: [
+    color('seat', 'Bancos', [['#26282a', 'Preto'], ['#8a5a34', 'Caramelo'], ['#d8cdb8', 'Creme'], ['#8f1f26', 'Vermelho'], ['#28486e', 'Azul']]),
+    color('trim', 'Acabamento da cabine', [['#1a1c1e', 'Preto'], ['#4a4d50', 'Cinza'], ['#5b3a24', 'Marrom'], ['#d9cdb0', 'Areia']]),
+  ] },
+  { id: 'exterior', label: 'Acessórios', view: 'lado34', fields: [
+    pick('roof', 'Capota', [['sem', 'Aberto', 'como nas fotos'], ['parcial', 'Só o teto'], ['completa', 'Completa']]),
+    color('roofColor', 'Cor da capota', [['#1c1e20', 'Preta'], ['#c9b58e', 'Areia'], ['#6b2025', 'Vinho'], ['#26456b', 'Azul']]),
+    pick('bumper', 'Para-choque', [['borracha', 'Preto', 'o do carro'], ['cromado', 'Cromado'], ['corpo', 'Cor da carroceria'], ['tubular', 'Tubular']]),
+    pick('hoop', 'Santantônio', [['preto', 'Preto', 'o do carro'], ['corpo', 'Cor da carroceria'], ['cromado', 'Cromado']]),
+    pick('mirror', 'Retrovisores', [['original', 'Retangular', 'os do carro'], ['redondo', 'Redondo cromado']]),
+    pick('rack', 'Carga', [['sem', 'Nada'], ['prancha', 'Prancha de surfe'], ['estepe', 'Estepe na traseira']]),
+    pick('antenna', 'Antena', [['sem', 'Sem antena'], ['sim', 'Haste flexível']]),
+    { id: 'plate', label: 'Texto da placa', type: 'text', max: 7 },
+  ] },
+];
+
+/** Configuração igual à do carro das fotos. */
+export const DEFAULTS = {
+  paint: '#f1f3f2', finish: 'brilho', hood: 'igual', stripe: 'sem', stripeColor: '#1f5fa8',
+  wheel: 'original', rimColor: '#c9ccce', tyre: 'cidade', head: 'led', aux: 'sem', tail: 'led',
+  dial: 'branco', panel: '#eceeed', steering: 'esporte', seat: '#26282a', trim: '#1a1c1e',
+  roof: 'sem', roofColor: '#1c1e20', bumper: 'borracha', hoop: 'preto', mirror: 'original', rack: 'sem', antenna: 'sem', plate: 'BUGRE',
+};
+
+export const PRESETS = [
+  { name: 'Como nas fotos', set: {} },
+  { name: 'Praia', set: { paint: '#6fb7c9', hood: 'igual', wheel: 'oito', rimColor: '#eef0ef', seat: '#d8cdb8', head: 'classico', tail: 'classica', roof: 'parcial', roofColor: '#c9b58e', rack: 'prancha', bumper: 'cromado', mirror: 'redondo' } },
+  { name: 'Trilha', set: { paint: '#e4572e', finish: 'fosco', hood: '#17191b', wheel: 'oito', rimColor: '#121314', tyre: 'terra', head: 'grade', aux: 'santo', tail: 'fume', bumper: 'tubular', antenna: 'sim', dial: 'preto', panel: '#1b1d1f' } },
+  { name: 'Anos 70', set: { paint: '#f2b705', stripe: 'dupla', stripeColor: '#17191b', wheel: 'fuchs', head: 'amarelo', tail: 'classica', bumper: 'cromado', mirror: 'redondo', steering: 'madeira', panel: '#6d3d20', dial: 'creme', seat: '#8a5a34' } },
+];
+
+export const FIELDS = CATALOG.flatMap(c => c.fields);
+const hex = /^#[0-9a-f]{6}$/i;
+
+/** Aceita qualquer objeto (inclusive um salvo por versão antiga) e devolve uma configuração válida. */
+export function sanitize(input) {
+  const out = { ...DEFAULTS }, src = input && typeof input === 'object' ? input : {};
+  for (const f of FIELDS) {
+    const v = src[f.id]; if (typeof v !== 'string') continue;
+    if (f.type === 'text') out[f.id] = v.toUpperCase().replace(/[^A-Z0-9 ]/g, '').slice(0, f.max);
+    else if (f.options.some(o => o.v === v) || (f.type === 'color' && hex.test(v))) out[f.id] = v;
+  }
+  return out;
+}
+export function describe(field, value) {
+  if (field.type === 'text') return value || 'sem texto';
+  return field.options.find(o => o.v === value)?.name || value;
+}
+/** Texto da ficha, com as mudanças em relação ao carro das fotos marcadas. */
+export function summary(c) {
+  return ['Meu Bugre', ...CATALOG.map(s => `\n${s.label}\n` + s.fields.map(f => `  ${f.label}: ${describe(f, c[f.id])}${c[f.id] !== DEFAULTS[f.id] ? ' *' : ''}`).join('\n')), '\n* diferente do carro das fotos'].join('\n');
+}
