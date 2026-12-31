@@ -4,6 +4,8 @@ const paints = [['#f1f3f2', 'Branco'], ['#d9cdb0', 'Areia'], ['#f2b705', 'Amarel
 const color = (id, label, list, part) => ({ id, label, type: 'color', part, options: list.map(([v, name]) => ({ v, name })) });
 const pick = (id, label, list, part, thumb) => ({ id, label, type: 'pick', part, thumb, options: list.map(([v, name, note]) => ({ v, name, note })) });
 
+const range = (id, label, min, max, step, unit, ends) => ({ id, label, type: 'range', min, max, step, unit, ends });
+
 const WIDTHS = [['165', '165 mm'], ['195', '195 mm', 'estimada pelas fotos'], ['225', '225 mm'], ['255', '255 mm']];
 
 // Para-choques, laterais e santantônio são de fibra, parte da carroceria: não entram como opção.
@@ -16,12 +18,15 @@ export const CATALOG = [
     color('stripeColor', 'Cor das faixas', paints),
   ] },
   { id: 'rodas', label: 'Rodas e pneus', view: 'lado', fields: [
-    pick('wheel', 'Modelo', [['original', 'Liga 5 janelas', 'a do carro'], ['fuchs', '5 pétalas'], ['oito', 'Aço 8 raios'], ['fusca', 'Aço com calota'], ['raiada', '12 raios']], 'wheel', true),
+    pick('wheel', 'Modelo', [['original', 'Liga 5 janelas', 'a do carro'], ['fuchs', '5 pétalas'], ['oito', 'Aço 8 raios'], ['fusca', 'Aço com calota'], ['raiada', '12 raios'], ['gaucha', 'Gaúcha', 'offset negativo']], 'wheel', true),
     color('rimColor', 'Cor da roda', [['#c9ccce', 'Alumínio'], ['#eef0ef', 'Branco'], ['#2a2c2e', 'Grafite'], ['#b8924a', 'Dourado'], ['#b3202a', 'Vermelho'], ['#121314', 'Preto']]),
     pick('tyre', 'Pneu', [['cidade', 'Asfalto', 'o do carro'], ['terra', 'Lameiro'], ['branca', 'Faixa branca']]),
     pick('tyreF', 'Largura dos pneus dianteiros', WIDTHS),
     pick('tyreR', 'Largura dos pneus traseiros', WIDTHS),
-    pick('drop', 'Rebaixamento', [['0', 'Altura original'], ['3', '3 cm mais baixo'], ['6', '6 cm mais baixo'], ['9', '9 cm mais baixo']]),
+    range('dropF', 'Rebaixamento da frente', 0, 9, .5, 'cm', ['Original', 'Mais baixo']),
+    range('dropR', 'Rebaixamento de trás', 0, 9, .5, 'cm', ['Original', 'Mais baixo']),
+    range('trackF', 'Distância lateral das rodas da frente', -30, 80, 5, 'mm', ['Para dentro', 'Para fora']),
+    range('trackR', 'Distância lateral das rodas de trás', -30, 80, 5, 'mm', ['Para dentro', 'Para fora']),
   ] },
   { id: 'farois', label: 'Faróis', view: 'frente', fields: [
     pick('head', 'Farol principal', [['led', 'LED com anel', 'o do carro'], ['classico', 'Clássico'], ['amarelo', 'Lente amarela'], ['projetor', 'Projetor duplo'], ['grade', 'Com grade']], 'headlight', true),
@@ -29,7 +34,11 @@ export const CATALOG = [
     pick('aux', 'Farol auxiliar', [['sem', 'Sem auxiliar'], ['milha', 'Par no para-choque'], ['santo', 'Quatro sobre o santantônio'], ['barra', 'Barra de LED']]),
   ] },
   { id: 'lanternas', label: 'Lanternas', view: 'tras34', fields: [
-    pick('tail', 'Modelo', [['led', 'LED redonda', 'a do carro'], ['kombi', 'Kombi', 'a original de fábrica'], ['classica', 'Clássica'], ['fume', 'Anel fumê'], ['afterburner', 'Turbina']], 'taillight', true),
+    pick('tail', 'Modelo', [['kombi', 'Kombi deitada', 'a padrão'], ['led', 'LED redonda', 'a do carro das fotos'], ['classica', 'Clássica'], ['fume', 'Anel fumê'], ['afterburner', 'Turbina']], 'taillight', true),
+  ] },
+  { id: 'escapamento', label: 'Escapamento', view: 'escape', fields: [
+    pick('pipe', 'Ponteira', [['fina', 'Fina'], ['media', 'Média', 'a do carro'], ['grossa', 'Grossa']]),
+    pick('pipeFinish', 'Acabamento da ponteira', [['aco', 'Aço', 'a do carro'], ['preto', 'Preta'], ['cromado', 'Cromada']]),
   ] },
   { id: 'instrumentos', label: 'Instrumentos', view: 'painel', fields: [
     pick('dial', 'Relógios', [['branco', 'Fundo branco', 'os do carro'], ['preto', 'Fundo preto'], ['creme', 'Fundo creme']]),
@@ -51,20 +60,21 @@ export const CATALOG = [
   ] },
 ];
 
-/** Configuração igual à do carro das fotos. */
+/** Configuração padrão: o carro das fotos, com a lanterna original da Kombi. */
 export const DEFAULTS = {
   paint: '#f1f3f2', finish: 'brilho', hood: 'igual', stripe: 'sem', stripeColor: '#1f5fa8',
-  wheel: 'original', rimColor: '#c9ccce', tyre: 'cidade', tyreF: '195', tyreR: '195', drop: '0', small: 'original', head: 'led', aux: 'sem', tail: 'led',
+  wheel: 'original', rimColor: '#c9ccce', tyre: 'cidade', tyreF: '195', tyreR: '195', dropF: '0', dropR: '0', trackF: '0', trackR: '0', small: 'original', head: 'led', aux: 'sem', tail: 'kombi', pipe: 'media', pipeFinish: 'aco',
   dial: 'branco', panel: '#eceeed', steering: 'esporte', seat: '#26282a', trim: '#1a1c1e',
   roof: 'sem', roofColor: '#1c1e20', mirror: 'original', rack: 'sem', plate: 'BUGRE',
 };
 
 export const PRESETS = [
-  { name: 'Como nas fotos', set: {} },
-  { name: 'De fábrica', set: { paint: '#f0a21a', head: 'classico', tail: 'kombi', small: 'fabrica' } },
+  { name: 'Padrão', set: {} },
+  { name: 'Como nas fotos', set: { tail: 'led' } },
+  { name: 'De fábrica', set: { paint: '#f0a21a', head: 'classico', small: 'fabrica' } },
   { name: 'Praia', set: { paint: '#6fb7c9', hood: 'igual', wheel: 'oito', rimColor: '#eef0ef', seat: '#d8cdb8', head: 'classico', tail: 'classica', roof: 'completa', roofColor: '#c9b58e', small: 'redondo', mirror: 'redondo' } },
   { name: 'Trilha', set: { paint: '#e4572e', finish: 'fosco', hood: '#17191b', wheel: 'oito', rimColor: '#121314', tyre: 'terra', head: 'grade', aux: 'santo', tail: 'fume', tyreF: '225', tyreR: '225', dial: 'preto', panel: '#1b1d1f' } },
-  { name: 'Anos 70', set: { paint: '#f2b705', stripe: 'dupla', stripeColor: '#17191b', wheel: 'fuchs', head: 'amarelo', tail: 'classica', small: 'redondo', tyreR: '225', drop: '3', mirror: 'redondo', steering: 'madeira', panel: '#6d3d20', dial: 'creme', seat: '#8a5a34' } },
+  { name: 'Anos 70', set: { paint: '#f2b705', stripe: 'dupla', stripeColor: '#17191b', wheel: 'fuchs', head: 'amarelo', tail: 'classica', small: 'redondo', tyreR: '225', dropF: '3', dropR: '3', mirror: 'redondo', steering: 'madeira', panel: '#6d3d20', dial: 'creme', seat: '#8a5a34' } },
 ];
 
 export const FIELDS = CATALOG.flatMap(c => c.fields);
@@ -72,19 +82,22 @@ const hex = /^#[0-9a-f]{6}$/i;
 
 /** Aceita qualquer objeto (inclusive um salvo por versão antiga) e devolve uma configuração válida. */
 export function sanitize(input) {
-  const out = { ...DEFAULTS }, src = input && typeof input === 'object' ? input : {};
+  const out = { ...DEFAULTS }, src = input && typeof input === 'object' ? { ...input } : {};
+  if (typeof src.drop === 'string') { src.dropF ??= src.drop; src.dropR ??= src.drop; } // versão antiga: uma altura só para os dois eixos
   for (const f of FIELDS) {
     const v = src[f.id]; if (typeof v !== 'string') continue;
-    if (f.type === 'text') out[f.id] = v.toUpperCase().replace(/[^A-Z0-9 ]/g, '').slice(0, f.max);
+    if (f.type === 'range') { if (v.trim() && Number.isFinite(+v)) out[f.id] = String(Math.min(f.max, Math.max(f.min, Math.round(v / f.step) * f.step))); }
+    else if (f.type === 'text') out[f.id] = v.toUpperCase().replace(/[^A-Z0-9 ]/g, '').slice(0, f.max);
     else if (f.options.some(o => o.v === v) || (f.type === 'color' && hex.test(v))) out[f.id] = v;
   }
   return out;
 }
 export function describe(field, value) {
   if (field.type === 'text') return value || 'sem texto';
+  if (field.type === 'range') return +value ? `${field.min < 0 && value > 0 ? '+' : ''}${String(value).replace('.', ',')} ${field.unit}` : 'original';
   return field.options.find(o => o.v === value)?.name || value;
 }
-/** Texto da ficha, com as mudanças em relação ao carro das fotos marcadas. */
+/** Texto da ficha, com as mudanças em relação ao padrão marcadas. */
 export function summary(c) {
-  return ['Meu Bugre', ...CATALOG.map(s => `\n${s.label}\n` + s.fields.map(f => `  ${f.label}: ${describe(f, c[f.id])}${c[f.id] !== DEFAULTS[f.id] ? ' *' : ''}`).join('\n')), '\n* diferente do carro das fotos'].join('\n');
+  return ['Meu Bugre', ...CATALOG.map(s => `\n${s.label}\n` + s.fields.map(f => `  ${f.label}: ${describe(f, c[f.id])}${c[f.id] !== DEFAULTS[f.id] ? ' *' : ''}`).join('\n')), '\n* diferente do padrão'].join('\n');
 }

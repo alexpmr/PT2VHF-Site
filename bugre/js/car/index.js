@@ -1,6 +1,6 @@
 // Monta o carro e troca apenas as peças afetadas por cada mudança.
 import * as THREE from 'three';
-import { buildBody, buildHoop, buildTub, buildWindshield } from './body.js';
+import { WHEEL, buildBody, buildHoop, buildTub, buildWindshield } from './body.js';
 import * as P from './parts.js';
 import { dialTexture, plateTexture, speckle } from './textures.js';
 
@@ -28,9 +28,9 @@ export function materials() {
 /** Cada peça e os campos da configuração que mudam a sua geometria. */
 const SLOTS = {
   body: [buildBody], windshield: [buildWindshield], hoop: [buildHoop], tub: [buildTub], small: [P.smallLamps, 'small'], plates: [P.plates], seats: [P.seats],
-  wheels: [P.wheels, 'wheel', 'tyre', 'tyreF', 'tyreR'], head: [P.headlights, 'head'], tail: [P.taillights, 'tail'], bumpers: [P.bumpers],
+  wheels: [P.wheels, 'wheel', 'tyre', 'tyreF', 'tyreR', 'trackF', 'trackR'], head: [P.headlights, 'head'], tail: [P.taillights, 'tail'], bumpers: [P.bumpers],
   mirrors: [P.mirrors, 'mirror'], dash: [P.dash, 'dial', 'steering'], roof: [P.roof, 'roof'],
-  rack: [P.rack, 'rack'],
+  rack: [P.rack, 'rack'], exhaust: [P.exhaust, 'pipe', 'pipeFinish'],
   extras: [P.extras, 'aux', 'stripe', 'roof'],
 };
 
@@ -39,7 +39,9 @@ export class Car extends THREE.Group {
 
   apply(c) {
     this.paintAll(c);
-    this.shell.position.y = -c.drop / 100; // rebaixar desce tudo, menos as rodas
+    // Rebaixar desce tudo, menos as rodas; alturas diferentes inclinam a carroceria sobre os eixos
+    const f = -c.dropF / 100, r = -c.dropR / 100;
+    this.shell.rotation.z = Math.atan2(f - r, WHEEL.front - WHEEL.rear); this.shell.position.y = (f + r) / 2;
     for (const [name, [build, ...deps]] of Object.entries(SLOTS)) {
       const key = deps.map(d => c[d]).join('|'), old = this.slots[name];
       if (old && old.key === key) continue;

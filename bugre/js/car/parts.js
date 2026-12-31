@@ -1,6 +1,6 @@
 // Peças trocáveis. Cada função devolve um THREE.Group pronto para montar no carro.
 import * as THREE from 'three';
-import { HEAD, WHEEL, contour, deckY, edge, glassPoint, onNose } from './body.js';
+import { EXH, HEAD, WHEEL, contour, deckY, edge, glassPoint, onCorner, onNose } from './body.js';
 import { curve, grid, group, lathe, mesh, roundPoly, roundPolyPath, smooth, split, tube } from './geom.js';
 
 const TAU = Math.PI * 2;
@@ -53,6 +53,14 @@ const RIMS = {
     const spokes = around(12, a => { const m = mesh(new THREE.BoxGeometry(.125, .013, .022), M.rim, ...polar(.103, a), -.035); m.rotation.set(0, 0, a); return m; });
     return [barrel(M.rim, -.03), ...spokes, mesh(lathe([[.05, -.06], [.05, -.03], [.04, -.02], [0, -.018]]), M.rim), mesh(new THREE.CylinderGeometry(.13, .13, .008, 40).rotateX(Math.PI / 2), M.steelDark, 0, 0, -.1), ...nuts(4, .036, -.018, M.chrome)];
   },
+  gaucha(M) { // seis pontas em estrela, tala funda e copo central cônico
+    const D = -.088, spokes = around(6, a => {
+      const rows = []; for (let i = 0; i <= 14; i++) { const t = i / 14, r = .05 + .112 * t, w = .036 * (1 - t) ** 1.25 + .006, z = D + .012 + .012 * t * t; rows.push([[r, -w, z - .03], [r, -w, z - .012], [r, 0, z], [r, w, z - .012], [r, w, z - .03]]); }
+      const m = mesh(grid(rows), M.rim); m.rotation.z = a; return m;
+    }, Math.PI / 6);
+    return [barrel(M.rim, D), mesh(lathe([[RIM + .012, -.004], [RIM + .010, .004], [RIM - .008, .005], [RIM - .012, 0], [RIM - .022, D + .006], [RIM - .034, D], [RIM - .034, D - .03]], 72), M.rim), ...spokes,
+      mesh(lathe([[.07, D - .02], [.07, D + .006], [.064, D + .012], [.04, D + .013]]), M.rim), mesh(lathe([[.040, D + .01], [.031, D + .055], [.028, D + .058]]), M.rim), mesh(lathe([[.0285, D + .056], [.02, D + .061], [0, D + .062]]), M.black), ...nuts(4, .055, D + .014, M.chrome)];
+  },
 };
 /** width: largura do pneu em mm. A face externa fica no lugar e o pneu cresce para dentro. */
 export function wheel(M, style, tyre, width = 195) {
@@ -74,8 +82,9 @@ export function wheel(M, style, tyre, width = 195) {
 export function wheels(M, c) {
   const g = group();
   for (const x of [WHEEL.front, WHEEL.rear]) for (const s of [1, -1]) {
-    const mm = +(x > 0 ? c.tyreF : c.tyreR), w = wheel(M, c.wheel, c.tyre, mm);
-    w.position.set(x, WHEEL.y, s * ((x > 0 ? WHEEL.z : WHEEL.z + .008) + (mm - 195) * .0002)); if (s < 0) w.rotation.y = Math.PI; g.add(w);
+    const mm = +(x > 0 ? c.tyreF : c.tyreR), w = wheel(M, c.wheel, c.tyre, mm),
+          out = +(x > 0 ? c.trackF : c.trackR) / 1000 + (c.wheel === 'gaucha' ? .025 : 0); // espaçador; a gaúcha já sai 25 mm pelo offset negativo
+    w.position.set(x, WHEEL.y, s * ((x > 0 ? WHEEL.z : WHEEL.z + .008) + (mm - 195) * .0002 + out)); if (s < 0) w.rotation.y = Math.PI; g.add(w);
   }
   return g;
 }
@@ -102,7 +111,7 @@ export function headlights(M, c) {
 
 // ---- Lanternas (luz para +Z) -----------------------------------------------
 export function taillight(M, style, inner) {
-  if (style === 'kombi') return kombiLight(M);
+  if (style === 'kombi') return kombiLight(M, (u, v, d) => [u - KOMBI / 2, v, d - .5 * (u - KOMBI / 2) ** 2], false);
   const R = .068, cup = m => mesh(lathe([[R - .002, -.02], [R + .004, -.018], [R + .005, .012], [R, .018], [R - .005, .014]]), m), g = group();
   const disk = (r, z, m) => mesh(lathe([[r, z - .004], [r * .96, z], [0, z + .002]]), m);
   if (style === 'led') {
@@ -114,24 +123,32 @@ export function taillight(M, style, inner) {
   if (style === 'afterburner') { g.add(cup(M.black), mesh(lathe([[R - .004, .01], [R - .012, .016], [R - .02, .01], [R - .03, -.004], [.02, -.01], [.018, .006], [0, .01]]), M.lampRed), ring(R - .026, .002, .001, M.chrome)); }
   return g;
 }
-/** Lanterna da Kombi deitada, a original do Bugre: âmbar por fora, vermelho no meio e ré por dentro (+X). */
-function kombiLight(M) {
-  const slab = (x0, x1, y, r, d) => {
-    const s = new THREE.Shape(), k = (p, q) => Math.min(p, q); r = k(r, (x1 - x0) / 2);
-    s.moveTo(x0 + r, -y); s.lineTo(x1 - r, -y); s.quadraticCurveTo(x1, -y, x1, -y + r); s.lineTo(x1, y - r); s.quadraticCurveTo(x1, y, x1 - r, y); s.lineTo(x0 + r, y); s.quadraticCurveTo(x0, y, x0, y - r); s.lineTo(x0, -y + r); s.quadraticCurveTo(x0, -y, x0 + r, -y);
-    return extrude(s, d, .004);
+/** Lanterna da Kombi deitada, a padrão do Bugre: âmbar na quina, dois gomos vermelhos e a ré para o centro. `put(u, v, d)` leva cada ponto à chapa. */
+const KOMBI = .30;
+function kombiLight(M, put, flip) {
+  const g = group(), H = .052;
+  // Almofada de cantos arredondados que acompanha a curva da carroceria
+  const pad = (u0, u1, h, d0, d1, ra, rb, m) => {
+    const rows = [], n = Math.max(8, Math.round((u1 - u0) / .006)), round = (t, r) => t >= r ? 0 : r - Math.sqrt(Math.max(0, r * r - (r - t) ** 2));
+    for (let i = 0; i <= n; i++) {
+      const u = u0 + (u1 - u0) * (1 - Math.cos(Math.PI * i / n)) / 2, k = h - Math.max(round(u - u0, ra), round(u1 - u, rb)), e = Math.min(1, Math.min(u - u0, u1 - u) / .004), d = d0 + (d1 - d0) * e;
+      rows.push([[-k, d0], [-k, d0 + (d - d0) * .7], [-k + .004, d], [0, d + .003 * e], [k - .004, d], [k, d0 + (d - d0) * .7], [k, d0]].map(([v, q]) => put(u, v, q)));
+    }
+    g.add(mesh(grid(rows, { flip }), m));
   };
-  const g = group(mesh(slab(-.128, .128, .056, .022, .012), M.black, 0, 0, -.012), mesh(slab(-.122, .122, .05, .018, .004), M.chrome, 0, 0, .002));
-  for (const [x0, x1, m] of [[-.114, -.048, M.lampAmber], [-.046, .046, M.lampRed], [.048, .114, M.lampClear]]) {
-    g.add(mesh(slab(x0 + .003, x1 - .003, .042, .008, .014), m, 0, 0, .006));
-    for (let y = -3; y <= 3; y++) g.add(mesh(new THREE.BoxGeometry(x1 - x0 - .008, .0014, .002), m, (x0 + x1) / 2, y * .0115, .0245));
+  pad(-.005, KOMBI + .005, H + .005, -.004, .005, .03, .03, M.black);
+  pad(0, KOMBI, H, .003, .011, .026, .026, M.lampClear);
+  for (const [a, b, ra, rb, m] of [[.010, .096, .02, .002, M.lampAmber], [.0975, .150, .002, .002, M.lampRed], [.151, .218, .002, .002, M.lampRed], [.2195, .290, .002, .02, M.lampClear]]) {
+    pad(a, b, H - .008, .009, .024, ra, rb, m);
+    for (let i = -4; i <= 4; i++) g.add(mesh(tube([0, .25, .5, .75, 1].map(t => put(a + .006 + (b - a - .012) * t, i * .0088, .0258)), .0009, { seg: 10, radial: 4 }), m));
   }
+  for (const u of [.030, .150, .270]) g.add(mesh(new THREE.SphereGeometry(.0042, 10, 8), M.chrome, ...put(u, .004, .027)));
   return g;
 }
 export function taillights(M, c) {
   const g = group();
   if (c.tail === 'kombi') {
-    for (const s of [1, -1]) { const t = kombiLight(M); if (s > 0) t.scale.x = -1; const { pos, turn } = onNose(.69, s * .47, .014, true); t.position.set(...pos); t.rotation.y = turn + Math.PI / 2; g.add(t); }
+    for (const s of [1, -1]) g.add(kombiLight(M, onCorner(s, .678, .705), s > 0));
     return g;
   }
   for (const s of [1, -1]) for (const [z, inner] of [[.415, true], [.568, false]]) {
@@ -285,6 +302,13 @@ export function roof(M, c) {
   for (const j of [0, S]) g.add(mesh(tube(rows.filter((_, i) => i % 6 === 0).map(r => r[j]), .008), M.canvas));
   return g;
 }
+/** Ponteiras dos dois escapamentos, saindo pelos sulcos da fibra. */
+export function exhaust(M, c) {
+  const r = { fina: .023, media: .034, grossa: .047 }[c.pipe], m = { aco: M.steelDark, preto: M.black, cromado: M.chrome }[c.pipeFinish], g = group();
+  for (const s of [1, -1]) { const e = mesh(lathe([[r - .004, 0], [r - .004, .196], [r - .002, .2], [r, .197], [r, 0]]), m, -1.755, .378 - Math.max(0, r - .034) * .4, s * EXH.z); e.rotation.y = -Math.PI / 2; g.add(e, mesh(new THREE.CircleGeometry(r - .003, 24).rotateY(-Math.PI / 2), M.under, -1.80, e.position.y, s * EXH.z)); }
+  return g;
+}
+
 /** Suporte de bicicleta apoiado no quadro do para-brisa e no santantônio, com a bicicleta opcional. */
 export function rack(M, c) {
   const g = group(); if (c.rack === 'sem') return g;
