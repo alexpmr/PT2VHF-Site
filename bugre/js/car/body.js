@@ -17,7 +17,7 @@ const podTop = curve([[.75, .80], [1.0, .815], [1.3, .778], [1.575, .722]]);
 export function deckY(x, z) {
   const a = Math.min(1, Math.abs(z) / .68);
   let y = centre(x) + (edge(x) - centre(x)) * a * a;
-  y -= .135 * smooth(.44, .84, Math.abs(z)) * smooth(-1.12, -1.75, x); // caída da traseira para os lados
+  y -= .08 * Math.min(1, Math.abs(z) / .76) ** 2 * Math.min(1, Math.max(0, (-.95 - x) / .95)); // caída suave da traseira para os lados
   const dz = (Math.abs(z) - HEAD.z) / .135;
   const soft = .012 + .34 * smooth(.72, 1.05, dz); // o degrau existe só na boca do farol; o flanco externo desce suave
   if (x > .75 && x < HEAD.x + soft && Math.abs(dz) < 1.6) {
@@ -65,9 +65,9 @@ const corner = x => .016 + .06 * smooth(-1.9, -1.3, x) * (1 - .45 * smooth(1.6, 
 const sillLine = x => .465 + .036 * (x + .56) / 1.27;
 function sideOut(x, y) {
   let o = 0;
-  for (const wx of [WHEEL.front, WHEEL.rear]) {
+  for (const [wx, amp] of [[WHEEL.front, .034], [WHEEL.rear, .02]]) {
     const r = Math.hypot(x - wx, y - .3);
-    o += .042 * Math.exp(-(((r - .37) / (r < .37 ? .2 : .085)) ** 2)) * smooth(.24, .42, y);
+    o += amp * Math.exp(-(((r - .37) / (r < .37 ? .2 : .085)) ** 2)) * smooth(.24, .42, y);
   }
   // Sulco lateral: nasce raso junto à roda dianteira, afunda para trás e termina num corte inclinado
   const line = sillLine(x), cut = -.53 - (line - y) * .5;
@@ -81,7 +81,7 @@ function sideOut(x, y) {
 const RECESS = .026;
 function tailRecess(o, y, top) {
   if (o.x > -1.6) return 0;
-  const r = .06, a = y - top + .03 + r, b = o.z - .675 + r, d = Math.hypot(Math.max(a, 0), Math.max(b, 0)) + Math.min(Math.max(a, b), 0) - r;
+  const r = .06, a = y - top + .03 + r, b = o.z - .722 + r, d = Math.hypot(Math.max(a, 0), Math.max(b, 0)) + Math.min(Math.max(a, b), 0) - r;
   return RECESS * (1 - smooth(-.016, .002, d)) * smooth(.585, .605, y);
 }
 
@@ -90,6 +90,17 @@ export function onNose(y, z, off = 0, tail = false) {
   const s = Math.sign(z) || 1, [h, p] = contour(y, off - (tail && y > .6 ? RECESS : 0), o => tail ? o.x < -1.45 : o.x > 1.2);
   const o = h.reduce((a, b) => Math.abs(b.z - Math.abs(z)) < Math.abs(a.z - Math.abs(z)) ? b : a);
   return { pos: p(o, s), turn: -s * Math.atan2(o.nz, o.nx) };
+}
+
+/** Leva (u, v, d) à quina traseira: u segue o contorno a partir da ponta de fora, v é a altura e d o quanto sai da chapa. */
+export function onCorner(side, y, zOut) {
+  const [h, p] = contour(y, -RECESS, o => o.x < -1.45 && o.z <= zOut + .03);
+  const pts = h.map(o => { const q = p(o, 1); return [q[0], q[2], o.nx, o.nz]; }); let at = 0;
+  const len = pts.map((q, i) => i ? at += Math.hypot(q[0] - pts[i - 1][0], q[1] - pts[i - 1][1]) : 0), start = len[pts.findIndex(q => q[1] <= zOut)];
+  return (u, v, d) => {
+    const t = start + u, i = Math.max(1, len.findIndex(l => l >= t)), k = (t - len[i - 1]) / (len[i] - len[i - 1]), q = pts[i].map((b, n) => pts[i - 1][n] + (b - pts[i - 1][n]) * k);
+    return [q[0] + q[2] * d, y + v, side * (q[1] + q[3] * d)];
+  };
 }
 
 /** Linha da carroceria na altura y; usada também pelos para-choques. */
@@ -101,7 +112,7 @@ export function contour(y, off, filter) {
 
 const HOOD = [[.862, -.43], [1.753, -.365], [1.753, .365], [.862, .43]];
 const LID = [[-2.1, -.5], [-1.275, -.43], [-1.275, .43], [-2.1, .5]];
-const EXH = { y: .378, z: .43, r: .062 };
+export const EXH = { y: .378, z: .43, r: .062 };
 const cowlX = z => .80 - .17 * (z / .66) ** 2;
 
 export function buildBody(M) {
@@ -172,15 +183,12 @@ export function buildBody(M) {
   for (const wx of [WHEEL.front, WHEEL.rear]) g.add(mesh(new THREE.BoxGeometry(.56, .36, .96), M.under, wx, .42, 0));
   // Bujão preto atrás do sulco lateral, como no carro
   for (const s of [1, -1]) { const x = -.665, y = .312, o = half.reduce((a, b) => Math.abs(b.x - x) < Math.abs(a.x - x) ? b : a), b = mesh(new THREE.CylinderGeometry(.013, .013, .008, 20).rotateX(Math.PI / 2), M.black, x, y, s * (o.z + sideOut(x, y))); g.add(b); }
-  for (const s of [-1, 1]) { // escapamento duplo
+  for (const s of [-1, 1]) { // forro do sulco de cada escapamento
     const half = Array.from({ length: 15 }, (_, i) => Math.PI * i / 14), at = d => half.map(a => { const y = EXH.y + EXH.r * Math.sin(a), z = s * EXH.z + EXH.r * Math.cos(a); return [onNose(Math.max(y, .385), z, 0, true).pos[0] + d, y, z]; });
     g.add(mesh(grid([at(.016), at(.1), at(.3)]), M.paint));
-    const e = mesh(lathe2([[.030, 0], [.034, 0], [.034, .2], [.030, .2], [.030, 0]]), M.steelDark, -1.955, .372, s * EXH.z);
-    e.rotation.set(0, Math.PI / 2, 0); g.add(e);
   }
   return g;
 }
-const lathe2 = p => new THREE.LatheGeometry(p.map(q => new THREE.Vector2(...q)), 28).rotateX(Math.PI / 2);
 
 // ---- Para-brisa ----------------------------------------------------------
 const glassL = t => [.634 - .369 * t, .822 + .325 * t, .662 - .087 * t];

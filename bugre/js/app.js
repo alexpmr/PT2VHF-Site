@@ -1,5 +1,5 @@
 // Interface do configurador.
-import { CATALOG, DEFAULTS, PRESETS, describe, sanitize, summary } from './catalog.js';
+import { CATALOG, DEFAULTS, FIELDS, PRESETS, describe, sanitize, summary } from './catalog.js';
 import { Viewer } from './viewer.js';
 
 const $ = id => document.getElementById(id), KEY = 'bugre-config';
@@ -23,6 +23,7 @@ function sync() {
   document.querySelectorAll('#panel [data-f]').forEach(b => {
     const v = config[b.dataset.f];
     if (b.type === 'color') b.value = /^#/.test(v) ? v : config.paint;
+    else if (b.type === 'range') { b.value = v; b.setAttribute('aria-valuetext', describe(FIELDS.find(f => f.id === b.dataset.f), v)); }
     else if (b.type === 'text') { if (b !== document.activeElement) b.value = v; }
     else b.setAttribute('aria-pressed', b.dataset.v === v);
     if (b.dataset.v === 'igual' || b.dataset.v === 'corpo') b.style.setProperty('--c', config.paint);
@@ -41,6 +42,13 @@ function field(f) {
     input.onblur = () => { if (before && before[f.id] !== config[f.id]) history = [...history.slice(-49), before]; before = null; sync(); };
     const label = el('label', { className: 'name', htmlFor: input.id }, f.label);
     return el('fieldset', {}, label, input);
+  }
+  if (f.type === 'range') {
+    const input = el('input', { type: 'range', id: 'f-' + f.id, min: f.min, max: f.max, step: f.step, value: config[f.id] }), now = el('span'); let before;
+    input.dataset.f = f.id; now.dataset.now = f.id;
+    input.oninput = () => { before ??= config; set({ [f.id]: input.value }, false); };
+    input.onchange = () => { if (before && before[f.id] !== config[f.id]) history = [...history.slice(-49), before]; before = null; sync(); };
+    return el('fieldset', {}, el('label', { className: 'name', htmlFor: input.id }, f.label + ': ', now), input, el('div', { className: 'ends' }, ...f.ends.map(t => el('small', {}, t))));
   }
   const box = el('div', { className: f.type === 'color' ? 'swatches' : 'grid' });
   for (const o of f.options) {
