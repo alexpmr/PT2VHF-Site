@@ -23,7 +23,7 @@ const disc = r => { const s = new THREE.Shape(); s.absarc(0, 0, r, 0, TAU); retu
 // ---- Rodas (face externa voltada para +Z) ---------------------------------
 const RIM = .187;
 function barrel(mat, dish) {
-  return mesh(lathe([[RIM + .004, -.185], [RIM + .012, -.18], [RIM - .012, -.165], [RIM - .03, -.1], [RIM - .03, dish - .012], [RIM - .022, dish], [RIM - .018, -.022], [RIM - .008, -.014], [RIM - .006, -.003], [RIM + .006, .002], [RIM + .012, -.004]], 64), mat);
+  return mesh(lathe([[RIM + .004, -.13], [RIM - .012, -.125], [RIM - .03, -.1], [RIM - .03, dish - .012], [RIM - .022, dish], [RIM - .018, -.022], [RIM - .008, -.014], [RIM - .006, -.003], [RIM + .006, .002], [RIM + .012, -.004]], 64), mat);
 }
 const nuts = (n, r, z, mat) => around(n, a => { const m = mesh(new THREE.CylinderGeometry(.0105, .0105, .02, 6), mat, ...polar(r, a), z); m.rotation.x = Math.PI / 2; return m; }, .4);
 const RIMS = {
@@ -54,18 +54,19 @@ const RIMS = {
     return [barrel(M.rim, -.03), ...spokes, mesh(lathe([[.05, -.06], [.05, -.03], [.04, -.02], [0, -.018]]), M.rim), mesh(new THREE.CylinderGeometry(.13, .13, .008, 40).rotateX(Math.PI / 2), M.steelDark, 0, 0, -.1), ...nuts(4, .036, -.018, M.chrome)];
   },
 };
-export function wheel(M, style, tyre) {
-  const k = tyre === 'cidade' ? 0 : .006, R = WHEEL.r, g = group();
-  const T = [[RIM, -.19], [RIM + .03, -.2], [R - .045, -.2], [R - .012, -.192], [R, -.172], [R, -.022], [R - .012, -.004], [R - .045, .008], [RIM + .03, .008], [RIM + .004, -.004]];
+/** width: largura do pneu em mm. A face externa fica no lugar e o pneu cresce para dentro. */
+export function wheel(M, style, tyre, width = 195) {
+  const R = WHEEL.r, g = group(), B = -width / 1000;
+  const T = [[RIM - .012, B + .02], [RIM, B + .005], [RIM + .03, B - .005], [R - .045, B - .005], [R - .012, B + .003], [R, B + .023], [R, -.022], [R - .012, -.004], [R - .045, .008], [RIM + .03, .008], [RIM + .004, -.004]];
   g.add(mesh(lathe(T, 72), M.tyre));
   if (tyre === 'branca') g.add(mesh(lathe([[RIM + .022, .0062], [RIM + .026, .0102], [RIM + .058, .0102], [RIM + .062, .008]], 72), M.whitewall));
-  if (tyre === 'cidade') for (const z of [-.055, -.097, -.14]) g.add(ring(R - .0015, .0032, z, M.black));
-  else { // blocos de borracha
-    const geo = new THREE.BoxGeometry(.03, .016 + k, .046), n = 34, im = new THREE.InstancedMesh(geo, M.tyre, n * 4), o = new THREE.Object3D();
+  if (tyre === 'cidade') for (const t of [.28, .5, .72]) g.add(ring(R - .0015, .0032, B * t, M.black));
+  if (tyre === 'terra') { // blocos de borracha
+    const geo = new THREE.BoxGeometry(.03, .022, -B * .236), n = 34, im = new THREE.InstancedMesh(geo, M.tyre, n * 4), o = new THREE.Object3D();
     for (let i = 0; i < n; i++) for (let j = 0; j < 4; j++) {
-      const a = (i + (j % 2) * .5) / n * TAU; o.position.set(...polar(R + .003, a), -.022 - j * .05); o.rotation.set(0, 0, a - Math.PI / 2); o.updateMatrix(); im.setMatrixAt(i * 4 + j, o.matrix);
+      const a = (i + (j % 2) * .5) / n * TAU; o.position.set(...polar(R + .003, a), B * (.113 + j * .256)); o.rotation.set(0, 0, a - Math.PI / 2); o.updateMatrix(); im.setMatrixAt(i * 4 + j, o.matrix);
     }
-    im.castShadow = true; if (tyre === 'terra') g.add(im);
+    im.castShadow = true; g.add(im);
   }
   g.add(...RIMS[style](M), mesh(new THREE.CylinderGeometry(.135, .135, .05, 40).rotateX(Math.PI / 2), M.under, 0, 0, -.14));
   return g;
@@ -73,7 +74,8 @@ export function wheel(M, style, tyre) {
 export function wheels(M, c) {
   const g = group();
   for (const x of [WHEEL.front, WHEEL.rear]) for (const s of [1, -1]) {
-    const w = wheel(M, c.wheel, c.tyre); w.position.set(x, WHEEL.y, s * (x > 0 ? WHEEL.z : WHEEL.z + .008)); if (s < 0) w.rotation.y = Math.PI; g.add(w);
+    const mm = +(x > 0 ? c.tyreF : c.tyreR), w = wheel(M, c.wheel, c.tyre, mm);
+    w.position.set(x, WHEEL.y, s * ((x > 0 ? WHEEL.z : WHEEL.z + .008) + (mm - 195) * .0002)); if (s < 0) w.rotation.y = Math.PI; g.add(w);
   }
   return g;
 }
@@ -119,7 +121,7 @@ export function taillights(M, c) {
 }
 
 // ---- Para-choques -----------------------------------------------------------
-export function bumpers(M, c) {
+export function bumpers(M) { // de fibra, junto da carroceria: não é opção
   const g = group();
   const run = h => (h[0].x > 0 ? [h.slice().reverse(), h] : [h, h.slice().reverse()]); // de ponta a ponta, passando pelo centro
   const band = (y, f, taper) => {
@@ -128,25 +130,25 @@ export function bumpers(M, c) {
     return pts.map(([o, s], i) => { const a = p(o, s), e = taper ? Math.min(1, .55 + .45 * Math.min(i, pts.length - 1 - i) / 3) : 1; return prof.map(([d, h]) => [a[0] + o.nx * d * e, y + h * e, a[2] + s * o.nz * d * e]); });
   };
   const front = o => o.x > 1.49, rear = o => o.x < -1.47;
-  if (c.bumper === 'tubular') {
-    for (const [f, ys] of [[front, [.43, .3]], [rear, [.54, .42]]]) for (const y of ys) {
-      const [half, p] = contour(ys[0], .07, o => f(o) && Math.abs(o.z) < .7), [r, l] = run(half), a = r.map(o => p(o, 1)), b = l.map(o => p(o, -1));
-      g.add(mesh(tube([...a, ...b.slice(1)].map(q => [q[0], y, q[2]]), .021, { seg: 120, radial: 14 }), M.bumper));
-    }
-    for (const [x, y0, y1] of [[2.05, .3, .43], [-1.95, .42, .54]]) for (const z of [-.3, .3]) { const dx = x > 0 ? -.005 : -.045; g.add(mesh(tube([[x + dx, y0, z], [x + dx, y1, z]], .016), M.bumper)); g.add(mesh(new THREE.BoxGeometry(.12, .03, .03), M.bumper, x + (x > 0 ? -.07 : .02), y1, z)); }
-  } else {
-    for (const [y, f] of [[.435, front], [.54, rear]]) { const r = band(y, f, true); g.add(mesh(grid(r, { flip: y < .5 }), M.bumper)); }
-  }
+  for (const [y, f] of [[.435, front], [.54, rear]]) { const r = band(y, f, true); g.add(mesh(grid(r, { flip: y < .5 }), M.bumper)); }
   return g;
 }
-/** Setas, milhas embutidas e placas: ficam em todos os conjuntos. */
-export function frontDetails(M) {
+/** Faroletes: setas e luzes pequenas sob o para-choque dianteiro. */
+export function smallLamps(M, c) {
   const g = group();
   for (const s of [1, -1]) {
     const put = (geo, mat, z, off) => { const { pos, turn } = onNose(.35, s * z, off), m = mesh(geo, mat, ...pos); m.rotation.y = turn; g.add(m); };
-    put(new THREE.BoxGeometry(.014, .03, .10), M.lampAmber, .56, .003);
-    put(new THREE.BoxGeometry(.03, .064, .15), M.black, .31, -.004);
-    put(new THREE.BoxGeometry(.012, .046, .13), M.lampFog, .31, .008);
+    const round = (r, m, z) => { put(new THREE.CylinderGeometry(r * 1.18, r * 1.18, .02, 28).rotateZ(Math.PI / 2), M.chrome, z, .002); put(new THREE.SphereGeometry(r, 24, 16).scale(.35, 1, 1), m, z, .012); };
+    if (c.small === 'original') {
+      put(new THREE.BoxGeometry(.014, .03, .10), M.lampAmber, .56, .003);
+      put(new THREE.BoxGeometry(.03, .064, .15), M.black, .31, -.004);
+      put(new THREE.BoxGeometry(.012, .046, .13), M.lampFog, .31, .008);
+    }
+    if (c.small === 'redondo') { round(.03, M.lampAmber, .54); round(.034, M.lampFog, .32); }
+    if (c.small === 'led') {
+      put(new THREE.BoxGeometry(.022, .05, .30), M.black, .42, -.004);
+      for (let i = 0; i < 6; i++) put(new THREE.BoxGeometry(.01, .026, .034), i > 3 ? M.lampAmber : M.lampWhite, .305 + i * .046, .010);
+    }
   }
   return g;
 }
@@ -162,11 +164,12 @@ export function mirrors(M, c) {
   const g = group();
   for (const s of [1, -1]) {
     const m = group();
+    const shell = c.mirror === 'corpo' ? M.paint : M.mirrorShell;
     if (c.mirror === 'redondo') {
       m.add(mesh(new THREE.SphereGeometry(.062, 28, 18, 0, TAU, 0, Math.PI / 2).rotateZ(-Math.PI / 2).scale(.8, 1, 1), M.chrome), mesh(new THREE.CircleGeometry(.058, 32).rotateY(-Math.PI / 2), M.mirror, -.001, 0, 0));
     } else {
       const sh = shapeOf([[-.085, -.05], [.075, -.058], [.085, .045], [-.07, .055]]);
-      m.add(mesh(extrude(sh, .035, .014).rotateY(-Math.PI / 2).scale(1, 1, s), M.mirrorShell), mesh(new THREE.ShapeGeometry(sh).rotateY(-Math.PI / 2).scale(1, 1, s), [M.mirror][0], -.052, 0, 0));
+      m.add(mesh(extrude(sh, .035, .014).rotateY(-Math.PI / 2).scale(1, 1, s), shell), mesh(new THREE.ShapeGeometry(sh).rotateY(-Math.PI / 2).scale(1, 1, s), M.mirror, -.052, 0, 0));
     }
     m.scale.setScalar(.78); m.position.set(.60, .872, s * .81); g.add(m);
     g.add(mesh(tube([[.61, .80, s * .725], [.615, .83, s * .745], [.605, .85, s * .765]], .010), c.mirror === 'redondo' ? M.chrome : M.mirrorShell));
@@ -252,19 +255,6 @@ export function extras(M, c) {
   if (c.aux === 'milha') for (const s of [1, -1]) { g.add(lamp(.075, 2.06, .565, s * .22), mesh(tube([[2.03, .47, s * .22], [2.03, .52, s * .22]], .009), M.black)); }
   if (c.aux === 'santo') { const y = c.roof === 'sem' ? 1.31 : 1.335; for (const z of [-.39, -.13, .13, .39]) g.add(lamp(.075, -.5, y, z), mesh(tube([[-.54, y - .1, z], [-.54, y - .05, z]], .009), M.black)); }
   if (c.aux === 'barra') { const y = c.roof === 'sem' ? 1.262 : 1.288; g.add(mesh(new THREE.BoxGeometry(.06, .05, .9), M.black, -.52, y, 0), mesh(new THREE.BoxGeometry(.006, .036, .87), M.lampWhite, -.488, y, 0)); }
-  if (c.rack === 'prancha') {
-    const N = 40, w = curve([[0, .01], [.08, .12], [.35, .255], [.6, .26], [.9, .16], [1, .05]]), up = c.roof === 'sem' ? 1.272 : 1.3, rows = [];
-    for (let i = 0; i <= N; i++) { const t = i / N, h = w(t), x = .85 - 2.05 * t, y = up + .02 + .10 * Math.max(0, 1 - t * 3.2) ** 2; rows.push(Array.from({ length: 20 }, (_, j) => { const a = j / 20 * TAU; return [x, y + .028 * Math.sin(a), h * Math.cos(a)]; })); }
-    g.add(mesh(grid(rows, { closeRow: true }), M.board));
-    const line = rows.map(r => [r[5][0], r[5][1] + .001, 0]); g.add(mesh(tube(line, .004), M.boardStripe));
-    for (const z of [-.12, .0, .12]) g.add(mesh(shapeFin(), M.boardStripe, -1.02 + Math.abs(z) * .6, up, z));
-    for (const x of [.27, -.55]) { const y = x > 0 ? 1.215 : 1.225; g.add(mesh(tube([[x, y, -.42], [x, up - .008, -.36], [x, up - .008, .36], [x, y, .42]], .012), M.black)); }
-  }
-  if (c.rack === 'estepe') {
-    const w = wheel(M, c.wheel, c.tyre); w.rotation.x = -Math.PI / 2; w.position.set(-1.6, deckY(-1.6, 0) + .215, 0); g.add(w);
-    for (const z of [-.3, .3]) g.add(mesh(tube([[-1.3, deckY(-1.3, z) + .008, z], [-1.6, deckY(-1.6, z) + .012, z], [-1.86, deckY(-1.86, z) + .008, z]], .011), M.black));
-  }
-  if (c.antenna === 'sim') g.add(mesh(new THREE.CylinderGeometry(.011, .015, .03, 14), M.black, .79, edge(.79) + .015, .62), mesh(tube([[.79, .85, .62], [.70, 1.2, .64], [.60, 1.55, .655]], .0022), M.steelDark));
   if (c.stripe !== 'sem') {
     const strip = (z0, z1) => { for (const [a, b] of [[2.0, .80], [-1.085, -1.9]]) { const rows = []; for (let i = 0; i <= 90; i++) { const x = a + (b - a) * i / 90; rows.push(Array.from({ length: 7 }, (_, j) => { const z = z0 + (z1 - z0) * j / 6; return [x, deckY(x, z) + .0022, z]; })); } g.add(mesh(grid(rows, { flip: false }), M.stripe)); } };
     if (c.stripe === 'dupla') { strip(-.17, -.04); strip(.04, .17); }
@@ -275,4 +265,3 @@ export function extras(M, c) {
   }
   return g;
 }
-const shapeFin = () => { const s = new THREE.Shape(); s.moveTo(0, 0); s.quadraticCurveTo(-.02, .1, -.09, .12); s.quadraticCurveTo(-.06, .05, -.08, 0); s.closePath(); return new THREE.ExtrudeGeometry(s, { depth: .006, bevelEnabled: false }); };

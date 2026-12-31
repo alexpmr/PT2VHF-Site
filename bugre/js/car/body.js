@@ -149,7 +149,7 @@ export function buildBody(M) {
     g.add(mesh(tube([[-1.24, .915, z], [-1.2, .925, z], [-1.14, .922, z * .97]], .004), M.steelDark));
   }
   // Fundo escuro para fechar as caixas de roda e o assoalho
-  g.add(mesh(new THREE.BoxGeometry(3.2, .05, .98), M.under, 0, .25, 0));
+  g.add(mesh(new THREE.BoxGeometry(1.6, .05, .98), M.under, 0, .27, 0));
   for (const wx of [WHEEL.front, WHEEL.rear]) g.add(mesh(new THREE.BoxGeometry(.56, .36, .96), M.under, wx, .42, 0));
   for (const s of [-1, 1]) { // escapamento duplo
     const e = mesh(lathe2([[.030, 0], [.034, 0], [.034, .2], [.030, .2], [.030, 0]]), M.steelDark, -1.965, .355, s * .43);
