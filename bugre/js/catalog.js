@@ -25,11 +25,11 @@ export const CATALOG = [
   ] },
   { id: 'farois', label: 'Faróis', view: 'frente', fields: [
     pick('head', 'Farol principal', [['led', 'LED com anel', 'o do carro'], ['classico', 'Clássico'], ['amarelo', 'Lente amarela'], ['projetor', 'Projetor duplo'], ['grade', 'Com grade']], 'headlight', true),
-    pick('small', 'Faroletes', [['original', 'Seta e milha', 'os do carro'], ['redondo', 'Redondos cromados'], ['led', 'Barra de LED']]),
+    pick('small', 'Faroletes', [['original', 'Seta e milha', 'os do carro'], ['fabrica', 'Só setas âmbar', 'de fábrica'], ['redondo', 'Redondos cromados'], ['led', 'Barra de LED']]),
     pick('aux', 'Farol auxiliar', [['sem', 'Sem auxiliar'], ['milha', 'Par no para-choque'], ['santo', 'Quatro sobre o santantônio'], ['barra', 'Barra de LED']]),
   ] },
   { id: 'lanternas', label: 'Lanternas', view: 'tras34', fields: [
-    pick('tail', 'Modelo', [['led', 'LED redonda', 'a do carro'], ['classica', 'Clássica'], ['fume', 'Anel fumê'], ['afterburner', 'Turbina']], 'taillight', true),
+    pick('tail', 'Modelo', [['led', 'LED redonda', 'a do carro'], ['kombi', 'Kombi', 'a original de fábrica'], ['classica', 'Clássica'], ['fume', 'Anel fumê'], ['afterburner', 'Turbina']], 'taillight', true),
   ] },
   { id: 'instrumentos', label: 'Instrumentos', view: 'painel', fields: [
     pick('dial', 'Relógios', [['branco', 'Fundo branco', 'os do carro'], ['preto', 'Fundo preto'], ['creme', 'Fundo creme']]),
@@ -40,8 +40,8 @@ export const CATALOG = [
     color('seat', 'Bancos', [['#26282a', 'Preto'], ['#8a5a34', 'Caramelo'], ['#d8cdb8', 'Creme'], ['#8f1f26', 'Vermelho'], ['#28486e', 'Azul']]),
     color('trim', 'Acabamento da cabine', [['#1a1c1e', 'Preto'], ['#4a4d50', 'Cinza'], ['#5b3a24', 'Marrom'], ['#d9cdb0', 'Areia']]),
   ] },
-  { id: 'exterior', label: 'Capota e espelhos', view: 'lado34', fields: [
-    pick('roof', 'Capota', [['sem', 'Aberto', 'como nas fotos'], ['parcial', 'Só o teto'], ['completa', 'Completa']]),
+  { id: 'exterior', label: 'Capota e espelhos', view: 'capota', fields: [
+    pick('roof', 'Capota', [['sem', 'Aberto', 'como nas fotos'], ['completa', 'Com capota', 'fechada atrás']]),
     color('roofColor', 'Cor da capota', [['#1c1e20', 'Preta'], ['#c9b58e', 'Areia'], ['#6b2025', 'Vinho'], ['#26456b', 'Azul']]),
     pick('mirror', 'Retrovisores', [['original', 'Retangular preto', 'os do carro'], ['corpo', 'Retangular na cor do carro'], ['redondo', 'Redondo cromado']]),
     { id: 'plate', label: 'Texto da placa', type: 'text', max: 7 },
@@ -58,7 +58,8 @@ export const DEFAULTS = {
 
 export const PRESETS = [
   { name: 'Como nas fotos', set: {} },
-  { name: 'Praia', set: { paint: '#6fb7c9', hood: 'igual', wheel: 'oito', rimColor: '#eef0ef', seat: '#d8cdb8', head: 'classico', tail: 'classica', roof: 'parcial', roofColor: '#c9b58e', small: 'redondo', mirror: 'redondo' } },
+  { name: 'De fábrica', set: { paint: '#f0a21a', head: 'classico', tail: 'kombi', small: 'fabrica' } },
+  { name: 'Praia', set: { paint: '#6fb7c9', hood: 'igual', wheel: 'oito', rimColor: '#eef0ef', seat: '#d8cdb8', head: 'classico', tail: 'classica', roof: 'completa', roofColor: '#c9b58e', small: 'redondo', mirror: 'redondo' } },
   { name: 'Trilha', set: { paint: '#e4572e', finish: 'fosco', hood: '#17191b', wheel: 'oito', rimColor: '#121314', tyre: 'terra', head: 'grade', aux: 'santo', tail: 'fume', tyreF: '225', tyreR: '225', dial: 'preto', panel: '#1b1d1f' } },
   { name: 'Anos 70', set: { paint: '#f2b705', stripe: 'dupla', stripeColor: '#17191b', wheel: 'fuchs', head: 'amarelo', tail: 'classica', small: 'redondo', tyreR: '225', drop: '3', mirror: 'redondo', steering: 'madeira', panel: '#6d3d20', dial: 'creme', seat: '#8a5a34' } },
 ];

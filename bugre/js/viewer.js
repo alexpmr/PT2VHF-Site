@@ -7,7 +7,7 @@ import { headlight, taillight, wheel } from './car/parts.js';
 
 // [posição da câmera, ponto para onde olha]
 export const VIEWS = {
-  frente34: [[4.3, 1.75, 3.3], [0, .55, 0]], lado: [[.25, .8, 5.7], [.03, .52, 0]], lado34: [[2.95, 2.05, 4.95], [0, .62, 0]],
+  frente34: [[4.3, 1.75, 3.3], [0, .55, 0]], lado: [[.25, .8, 5.7], [.03, .52, 0]], capota: [[-3.9, 2.2, 3.9], [-.1, .6, 0]],
   frente: [[3.9, 1.05, .95], [.9, .55, 0]], tras34: [[-3.9, 1.35, 1.9], [-.9, .6, 0]],
   painel: [[-.42, 1.2, -.13], [.46, .67, -.17]], cima: [[-1.5, 3.3, 1.7], [-.15, .5, 0]],
 };
@@ -87,7 +87,7 @@ export class Viewer {
     const M = this.car.M, g = kind === 'wheel' ? wheel(M, v, 'cidade') : kind === 'headlight' ? headlight(M, v) : taillight(M, v, false);
     const s = new THREE.Scene(); s.environment = this.scene.environment; s.environmentIntensity = .75; s.background = new THREE.Color('#ffffff'); s.add(g);
     const l = new THREE.DirectionalLight('#fff', 1.6); l.position.set(1, 2, 3); s.add(l);
-    const R = { wheel: .33, headlight: .115, taillight: .08 }[kind], cam = new THREE.PerspectiveCamera(20, 4 / 3, .05, 10); cam.position.set(R * 2.2, R * .8, R * 6); cam.lookAt(0, 0, kind === 'wheel' ? -.06 : 0);
+    const R = { wheel: .33, headlight: .115, taillight: v === 'kombi' ? .125 : .08 }[kind], cam = new THREE.PerspectiveCamera(20, 4 / 3, .05, 10); cam.position.set(R * 2.2, R * .8, R * 6); cam.lookAt(0, 0, kind === 'wheel' ? -.06 : 0);
     const W = 240, H = 180, rt = new THREE.WebGLRenderTarget(W, H, { samples: 4, type: THREE.UnsignedByteType }), px = new Uint8Array(W * H * 4), r = this.renderer;
     rt.texture.colorSpace = THREE.SRGBColorSpace; r.setRenderTarget(rt); r.render(s, cam); r.readRenderTargetPixels(rt, 0, 0, W, H, px); r.setRenderTarget(null); rt.dispose(); g.traverse(o => o.geometry?.dispose());
     const cv = document.createElement('canvas'); cv.width = W; cv.height = H; const x = cv.getContext('2d'), im = x.createImageData(W, H);
