@@ -4,6 +4,9 @@ const paints = [['#f1f3f2', 'Branco'], ['#d9cdb0', 'Areia'], ['#f2b705', 'Amarel
 const color = (id, label, list, part) => ({ id, label, type: 'color', part, options: list.map(([v, name]) => ({ v, name })) });
 const pick = (id, label, list, part, thumb) => ({ id, label, type: 'pick', part, thumb, options: list.map(([v, name, note]) => ({ v, name, note })) });
 
+const WIDTHS = [['165', '165 mm'], ['195', '195 mm', 'estimada pelas fotos'], ['225', '225 mm'], ['255', '255 mm']];
+
+// Para-choques, laterais e santantônio são de fibra, parte da carroceria: não entram como opção.
 export const CATALOG = [
   { id: 'cores', label: 'Cores', view: 'frente34', fields: [
     color('paint', 'Carroceria', paints),
@@ -12,14 +15,18 @@ export const CATALOG = [
     pick('stripe', 'Faixas', [['sem', 'Sem faixa'], ['dupla', 'Duas centrais'], ['central', 'Uma larga'], ['lateral', 'Laterais']]),
     color('stripeColor', 'Cor das faixas', paints),
   ] },
-  { id: 'rodas', label: 'Rodas', view: 'lado', fields: [
+  { id: 'rodas', label: 'Rodas e pneus', view: 'lado', fields: [
     pick('wheel', 'Modelo', [['original', 'Liga 5 janelas', 'a do carro'], ['fuchs', '5 pétalas'], ['oito', 'Aço 8 raios'], ['fusca', 'Aço com calota'], ['raiada', '12 raios']], 'wheel', true),
     color('rimColor', 'Cor da roda', [['#c9ccce', 'Alumínio'], ['#eef0ef', 'Branco'], ['#2a2c2e', 'Grafite'], ['#b8924a', 'Dourado'], ['#b3202a', 'Vermelho'], ['#121314', 'Preto']]),
     pick('tyre', 'Pneu', [['cidade', 'Asfalto', 'o do carro'], ['terra', 'Lameiro'], ['branca', 'Faixa branca']]),
+    pick('tyreF', 'Largura dos pneus dianteiros', WIDTHS),
+    pick('tyreR', 'Largura dos pneus traseiros', WIDTHS),
+    pick('drop', 'Rebaixamento', [['0', 'Altura original'], ['3', '3 cm mais baixo'], ['6', '6 cm mais baixo'], ['9', '9 cm mais baixo']]),
   ] },
   { id: 'farois', label: 'Faróis', view: 'frente', fields: [
     pick('head', 'Farol principal', [['led', 'LED com anel', 'o do carro'], ['classico', 'Clássico'], ['amarelo', 'Lente amarela'], ['projetor', 'Projetor duplo'], ['grade', 'Com grade']], 'headlight', true),
-    pick('aux', 'Farol auxiliar', [['sem', 'Sem auxiliar'], ['milha', 'Par no para-choque'], ['santo', 'Quatro no santantônio'], ['barra', 'Barra de LED']]),
+    pick('small', 'Faroletes', [['original', 'Seta e milha', 'os do carro'], ['redondo', 'Redondos cromados'], ['led', 'Barra de LED']]),
+    pick('aux', 'Farol auxiliar', [['sem', 'Sem auxiliar'], ['milha', 'Par no para-choque'], ['santo', 'Quatro sobre o santantônio'], ['barra', 'Barra de LED']]),
   ] },
   { id: 'lanternas', label: 'Lanternas', view: 'tras34', fields: [
     pick('tail', 'Modelo', [['led', 'LED redonda', 'a do carro'], ['classica', 'Clássica'], ['fume', 'Anel fumê'], ['afterburner', 'Turbina']], 'taillight', true),
@@ -33,14 +40,10 @@ export const CATALOG = [
     color('seat', 'Bancos', [['#26282a', 'Preto'], ['#8a5a34', 'Caramelo'], ['#d8cdb8', 'Creme'], ['#8f1f26', 'Vermelho'], ['#28486e', 'Azul']]),
     color('trim', 'Acabamento da cabine', [['#1a1c1e', 'Preto'], ['#4a4d50', 'Cinza'], ['#5b3a24', 'Marrom'], ['#d9cdb0', 'Areia']]),
   ] },
-  { id: 'exterior', label: 'Acessórios', view: 'lado34', fields: [
+  { id: 'exterior', label: 'Capota e espelhos', view: 'lado34', fields: [
     pick('roof', 'Capota', [['sem', 'Aberto', 'como nas fotos'], ['parcial', 'Só o teto'], ['completa', 'Completa']]),
     color('roofColor', 'Cor da capota', [['#1c1e20', 'Preta'], ['#c9b58e', 'Areia'], ['#6b2025', 'Vinho'], ['#26456b', 'Azul']]),
-    pick('bumper', 'Para-choque', [['borracha', 'Preto', 'o do carro'], ['cromado', 'Cromado'], ['corpo', 'Cor da carroceria'], ['tubular', 'Tubular']]),
-    pick('hoop', 'Santantônio', [['preto', 'Preto', 'o do carro'], ['corpo', 'Cor da carroceria'], ['cromado', 'Cromado']]),
-    pick('mirror', 'Retrovisores', [['original', 'Retangular', 'os do carro'], ['redondo', 'Redondo cromado']]),
-    pick('rack', 'Carga', [['sem', 'Nada'], ['prancha', 'Prancha de surfe'], ['estepe', 'Estepe na traseira']]),
-    pick('antenna', 'Antena', [['sem', 'Sem antena'], ['sim', 'Haste flexível']]),
+    pick('mirror', 'Retrovisores', [['original', 'Retangular preto', 'os do carro'], ['corpo', 'Retangular na cor do carro'], ['redondo', 'Redondo cromado']]),
     { id: 'plate', label: 'Texto da placa', type: 'text', max: 7 },
   ] },
 ];
@@ -48,16 +51,16 @@ export const CATALOG = [
 /** Configuração igual à do carro das fotos. */
 export const DEFAULTS = {
   paint: '#f1f3f2', finish: 'brilho', hood: 'igual', stripe: 'sem', stripeColor: '#1f5fa8',
-  wheel: 'original', rimColor: '#c9ccce', tyre: 'cidade', head: 'led', aux: 'sem', tail: 'led',
+  wheel: 'original', rimColor: '#c9ccce', tyre: 'cidade', tyreF: '195', tyreR: '195', drop: '0', small: 'original', head: 'led', aux: 'sem', tail: 'led',
   dial: 'branco', panel: '#eceeed', steering: 'esporte', seat: '#26282a', trim: '#1a1c1e',
-  roof: 'sem', roofColor: '#1c1e20', bumper: 'borracha', hoop: 'preto', mirror: 'original', rack: 'sem', antenna: 'sem', plate: 'BUGRE',
+  roof: 'sem', roofColor: '#1c1e20', mirror: 'original', plate: 'BUGRE',
 };
 
 export const PRESETS = [
   { name: 'Como nas fotos', set: {} },
-  { name: 'Praia', set: { paint: '#6fb7c9', hood: 'igual', wheel: 'oito', rimColor: '#eef0ef', seat: '#d8cdb8', head: 'classico', tail: 'classica', roof: 'parcial', roofColor: '#c9b58e', rack: 'prancha', bumper: 'cromado', mirror: 'redondo' } },
-  { name: 'Trilha', set: { paint: '#e4572e', finish: 'fosco', hood: '#17191b', wheel: 'oito', rimColor: '#121314', tyre: 'terra', head: 'grade', aux: 'santo', tail: 'fume', bumper: 'tubular', antenna: 'sim', dial: 'preto', panel: '#1b1d1f' } },
-  { name: 'Anos 70', set: { paint: '#f2b705', stripe: 'dupla', stripeColor: '#17191b', wheel: 'fuchs', head: 'amarelo', tail: 'classica', bumper: 'cromado', mirror: 'redondo', steering: 'madeira', panel: '#6d3d20', dial: 'creme', seat: '#8a5a34' } },
+  { name: 'Praia', set: { paint: '#6fb7c9', hood: 'igual', wheel: 'oito', rimColor: '#eef0ef', seat: '#d8cdb8', head: 'classico', tail: 'classica', roof: 'parcial', roofColor: '#c9b58e', small: 'redondo', mirror: 'redondo' } },
+  { name: 'Trilha', set: { paint: '#e4572e', finish: 'fosco', hood: '#17191b', wheel: 'oito', rimColor: '#121314', tyre: 'terra', head: 'grade', aux: 'santo', tail: 'fume', tyreF: '225', tyreR: '225', dial: 'preto', panel: '#1b1d1f' } },
+  { name: 'Anos 70', set: { paint: '#f2b705', stripe: 'dupla', stripeColor: '#17191b', wheel: 'fuchs', head: 'amarelo', tail: 'classica', small: 'redondo', tyreR: '225', drop: '3', mirror: 'redondo', steering: 'madeira', panel: '#6d3d20', dial: 'creme', seat: '#8a5a34' } },
 ];
 
 export const FIELDS = CATALOG.flatMap(c => c.fields);

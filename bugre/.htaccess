@@ -1,0 +1,9 @@
+# Sempre conferir se há versão nova, para não misturar arquivos de versões diferentes.
+<IfModule mod_expires.c>
+  ExpiresActive Off
+</IfModule>
+<IfModule mod_headers.c>
+  <FilesMatch "\.(html|js|css)$">
+    Header set Cache-Control "no-cache"
+  </FilesMatch>
+</IfModule>
