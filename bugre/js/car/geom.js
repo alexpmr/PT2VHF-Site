@@ -117,6 +117,52 @@ export function lathe(pairs, seg = 48) {
   return g.rotateX(Math.PI / 2);
 }
 
+/** Refaz o UV em tamanho real, para a trama de couro, lona e carpete sair igual em qualquer peça. */
+export function metric(geo, size = .1) {
+  if (geo.index === null && !geo.attributes.normal) geo.computeVertexNormals();
+  const P = geo.attributes.position, N = geo.attributes.normal, uv = new Float32Array(P.count * 2);
+  for (let i = 0; i < P.count; i++) {
+    const n = [N.getX(i), N.getY(i), N.getZ(i)].map(Math.abs), p = [P.getX(i), P.getY(i), P.getZ(i)], k = n[1] > n[0] && n[1] > n[2] ? [0, 2] : n[0] > n[2] ? [2, 1] : [0, 1];
+    uv[2 * i] = p[k[0]] / size; uv[2 * i + 1] = p[k[1]] / size;
+  }
+  geo.setAttribute('uv', new THREE.BufferAttribute(uv, 2)); return geo;
+}
+
+/** UV pelo comprimento real de cada linha da malha, para o couro acompanhar a forma sem emendas. */
+export function unroll(geo, rows, size) {
+  const uv = [], d = (a, b) => Math.hypot(a[0] - b[0], a[1] - b[1], a[2] - b[2]), mid = rows[0].length >> 1; let v = 0;
+  rows.forEach((r, i) => { if (i) v += d(r[mid], rows[i - 1][mid]); const at = [0]; for (let j = 1; j < r.length; j++) at.push(at[j - 1] + d(r[j], r[j - 1])); for (const u of at) uv.push((u - at[mid]) / size, v / size); });
+  geo.setAttribute('uv', new THREE.Float32BufferAttribute(uv, 2)); return geo;
+}
+
+/** Costura: pontos de linha ao longo de um caminho. */
+export function stitches(points, mat, { step = .011, len = .0072, r = .0011, closed = false } = {}) {
+  const c = new THREE.CatmullRomCurve3(points.map(p => new THREE.Vector3(...p)), closed, 'centripetal'), n = Math.max(1, Math.round(c.getLength() / step));
+  const im = new THREE.InstancedMesh(new THREE.CapsuleGeometry(r, len - 2 * r, 2, 5), mat, n), o = new THREE.Object3D(), up = new THREE.Vector3(0, 1, 0);
+  for (let i = 0; i < n; i++) { const t = (i + .5) / n; o.position.copy(c.getPointAt(t)); o.quaternion.setFromUnitVectors(up, c.getTangentAt(t)); o.updateMatrix(); im.setMatrixAt(i, o.matrix); }
+  im.name = 'Costura'; return im;
+}
+
+/** Junta as peças opacas de mesmo material numa malha só: a placa de vídeo recebe dezenas de pedidos em vez de centenas. */
+export function compact(g) {
+  g.updateMatrixWorld(true); const inv = g.matrixWorld.clone().invert(), sets = new Map();
+  g.traverse(o => { if (o.isMesh && !o.isInstancedMesh && !Array.isArray(o.material) && !o.material.transparent) { const k = o.material.uuid + o.castShadow; sets.has(k) ? sets.get(k).push(o) : sets.set(k, [o]); } });
+  for (const list of sets.values()) {
+    if (list.length < 2) continue;
+    let n = 0, t = 0; for (const { geometry: q } of list) { n += q.attributes.position.count; t += q.index ? q.index.count : q.attributes.position.count; }
+    const pos = new Float32Array(n * 3), nor = new Float32Array(n * 3), uv = new Float32Array(n * 2), idx = new Uint32Array(t); let v = 0, k = 0;
+    for (const o of list) {
+      const q = o.geometry.clone(), m = inv.clone().multiply(o.matrixWorld), c = q.attributes.position.count, len = q.index ? q.index.count : c, flip = m.determinant() < 0;
+      for (let i = 0; i < len; i++) { const j = flip ? i - i % 3 + 2 - i % 3 : i; idx[k + i] = v + (q.index ? q.index.getX(j) : j); }
+      q.applyMatrix4(m); pos.set(q.attributes.position.array, v * 3); nor.set(q.attributes.normal.array, v * 3); if (q.attributes.uv) uv.set(q.attributes.uv.array, v * 2);
+      v += c; k += len; o.removeFromParent();
+    }
+    const geo = new THREE.BufferGeometry(); geo.setAttribute('position', new THREE.BufferAttribute(pos, 3)); geo.setAttribute('normal', new THREE.BufferAttribute(nor, 3)); geo.setAttribute('uv', new THREE.BufferAttribute(uv, 2)); geo.setIndex(new THREE.BufferAttribute(idx, 1));
+    const one = mesh(geo, list[0].material); one.castShadow = list[0].castShadow; one.name = 'Conjunto'; g.add(one);
+  }
+  return g;
+}
+
 export function mesh(geo, mat, x = 0, y = 0, z = 0) {
   const m = new THREE.Mesh(geo, mat); m.position.set(x, y, z); m.castShadow = m.receiveShadow = true; return m;
 }

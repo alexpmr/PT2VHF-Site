@@ -1,5 +1,5 @@
 /* Cores tiradas das fotos: parede azul, grade vermelho-ferrugem, meio-fio claro. */
-:root { --wall: #8fb2dc; --deep: #173a66; --iron: #8c2f22; --kerb: #fbfaf6; --line: #d5dbe3; --ink: #14233a; --soft: #4d5d73; color-scheme: light; }
+:root { --wall: #a9bdd3; --deep: #173a66; --iron: #8c2f22; --kerb: #fbfaf6; --line: #d5dbe3; --ink: #14233a; --soft: #4d5d73; color-scheme: light; }
 * { box-sizing: border-box; min-width: 0; }
 body { margin: 0; background: var(--wall); color: var(--ink); font: 16px/1.45 Kanit, "Trebuchet MS", sans-serif; }
 button, input { font: inherit; color: inherit; }
@@ -47,7 +47,7 @@ input[type=range] { display: block; width: 100%; height: 44px; margin: 0; accent
 .ends small { font-size: 14px; }
 footer { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; padding: 12px 20px; border-top: 1px solid var(--line); }
 footer button { min-height: 44px; padding: 0 16px; border: 1px solid var(--deep); border-radius: 22px; background: none; color: var(--deep); }
-footer #copy { background: var(--iron); border-color: var(--iron); color: #fff; }
+footer #photo { background: var(--iron); border-color: var(--iron); color: #fff; }
 footer button:disabled { opacity: .4; cursor: default; }
 #msg { font-size: 14px; color: var(--soft); }
 @media (max-width: 820px) {

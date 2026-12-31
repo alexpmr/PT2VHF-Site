@@ -30,7 +30,6 @@ export const CATALOG = [
   ] },
   { id: 'farois', label: 'Faróis', view: 'frente', fields: [
     pick('head', 'Farol principal', [['led', 'LED com anel', 'o do carro'], ['classico', 'Clássico'], ['amarelo', 'Lente amarela'], ['projetor', 'Projetor duplo'], ['grade', 'Com grade']], 'headlight', true),
-    pick('small', 'Faroletes', [['original', 'Seta e milha', 'os do carro'], ['fabrica', 'Só setas âmbar', 'de fábrica'], ['redondo', 'Redondos cromados'], ['led', 'Barra de LED']]),
     pick('aux', 'Farol auxiliar', [['sem', 'Sem auxiliar'], ['milha', 'Par no para-choque'], ['santo', 'Quatro sobre o santantônio'], ['barra', 'Barra de LED']]),
   ] },
   { id: 'lanternas', label: 'Lanternas', view: 'tras34', fields: [
@@ -43,7 +42,7 @@ export const CATALOG = [
   { id: 'instrumentos', label: 'Instrumentos', view: 'painel', fields: [
     pick('dial', 'Relógios', [['branco', 'Fundo branco', 'os do carro'], ['preto', 'Fundo preto'], ['creme', 'Fundo creme']]),
     color('panel', 'Chapa do painel', [['#eceeed', 'Branca'], ['#1b1d1f', 'Preta'], ['#aeb3b6', 'Alumínio'], ['#6d3d20', 'Madeira'], ['corpo', 'Cor da carroceria']]),
-    pick('steering', 'Volante', [['esporte', 'Esportivo preto', 'o do carro'], ['madeira', 'Madeira e cromo'], ['vermelho', 'Preto e vermelho']]),
+    pick('steering', 'Volante', [['esporte', 'Esportivo preto', 'o do carro'], ['madeira', 'Madeira e cromo'], ['vermelho', 'Preto e vermelho'], ['original', 'Original antigo', 'fino, dois raios'], ['quatro', 'Quatro raios'], ['fundo', 'Cubo fundo', 'raios furados'], ['reto', 'Base reta']]),
   ] },
   { id: 'interior', label: 'Interior', view: 'cima', fields: [
     color('seat', 'Bancos', [['#26282a', 'Preto'], ['#8a5a34', 'Caramelo'], ['#d8cdb8', 'Creme'], ['#8f1f26', 'Vermelho'], ['#28486e', 'Azul']]),
@@ -63,7 +62,7 @@ export const CATALOG = [
 /** Configuração padrão: o carro das fotos, com a lanterna original da Kombi. */
 export const DEFAULTS = {
   paint: '#f1f3f2', finish: 'brilho', hood: 'igual', stripe: 'sem', stripeColor: '#1f5fa8',
-  wheel: 'original', rimColor: '#c9ccce', tyre: 'cidade', tyreF: '195', tyreR: '195', dropF: '0', dropR: '0', trackF: '0', trackR: '0', small: 'original', head: 'led', aux: 'sem', tail: 'kombi', pipe: 'media', pipeFinish: 'aco',
+  wheel: 'original', rimColor: '#c9ccce', tyre: 'cidade', tyreF: '195', tyreR: '195', dropF: '0', dropR: '0', trackF: '0', trackR: '0', head: 'led', aux: 'sem', tail: 'kombi', pipe: 'media', pipeFinish: 'aco',
   dial: 'branco', panel: '#eceeed', steering: 'esporte', seat: '#26282a', trim: '#1a1c1e',
   roof: 'sem', roofColor: '#1c1e20', mirror: 'original', rack: 'sem', plate: 'BUGRE',
 };
@@ -71,10 +70,10 @@ export const DEFAULTS = {
 export const PRESETS = [
   { name: 'Padrão', set: {} },
   { name: 'Como nas fotos', set: { tail: 'led' } },
-  { name: 'De fábrica', set: { paint: '#f0a21a', head: 'classico', small: 'fabrica' } },
-  { name: 'Praia', set: { paint: '#6fb7c9', hood: 'igual', wheel: 'oito', rimColor: '#eef0ef', seat: '#d8cdb8', head: 'classico', tail: 'classica', roof: 'completa', roofColor: '#c9b58e', small: 'redondo', mirror: 'redondo' } },
+  { name: 'De fábrica', set: { paint: '#f0a21a', head: 'classico' } },
+  { name: 'Praia', set: { paint: '#6fb7c9', hood: 'igual', wheel: 'oito', rimColor: '#eef0ef', seat: '#d8cdb8', head: 'classico', tail: 'classica', roof: 'completa', roofColor: '#c9b58e', mirror: 'redondo' } },
   { name: 'Trilha', set: { paint: '#e4572e', finish: 'fosco', hood: '#17191b', wheel: 'oito', rimColor: '#121314', tyre: 'terra', head: 'grade', aux: 'santo', tail: 'fume', tyreF: '225', tyreR: '225', dial: 'preto', panel: '#1b1d1f' } },
-  { name: 'Anos 70', set: { paint: '#f2b705', stripe: 'dupla', stripeColor: '#17191b', wheel: 'fuchs', head: 'amarelo', tail: 'classica', small: 'redondo', tyreR: '225', dropF: '3', dropR: '3', mirror: 'redondo', steering: 'madeira', panel: '#6d3d20', dial: 'creme', seat: '#8a5a34' } },
+  { name: 'Anos 70', set: { paint: '#f2b705', stripe: 'dupla', stripeColor: '#17191b', wheel: 'fuchs', head: 'amarelo', tail: 'classica', tyreR: '225', dropF: '3', dropR: '3', mirror: 'redondo', steering: 'madeira', panel: '#6d3d20', dial: 'creme', seat: '#8a5a34' } },
 ];
 
 export const FIELDS = CATALOG.flatMap(c => c.fields);
