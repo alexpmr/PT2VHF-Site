@@ -1,7 +1,7 @@
 // Peças trocáveis. Cada função devolve um THREE.Group pronto para montar no carro.
 import * as THREE from 'three';
 import { HEAD, WHEEL, contour, deckY, edge, glassPoint, onNose } from './body.js';
-import { curve, grid, group, lathe, mesh, tube } from './geom.js';
+import { curve, grid, group, lathe, mesh, roundPoly, roundPolyPath, split, tube } from './geom.js';
 
 const TAU = Math.PI * 2;
 const ring = (R, r, z, mat) => mesh(new THREE.TorusGeometry(R, r, 12, 48), mat, 0, 0, z);
@@ -82,10 +82,11 @@ export function wheels(M, c) {
 
 // ---- Faróis (luz para +Z) --------------------------------------------------
 export function headlight(M, style) {
-  const g = group(mesh(lathe([[.088, -.06], [.101, -.05], [.104, -.004], [.1, .008], [.09, .010], [.086, 0]]), style === 'led' ? M.steelDark : M.chrome));
+  // Aro do carro: faixa preta larga entre dois filetes cromados
+  const g = group(mesh(lathe([[.086, -.06], [.100, -.05], [.103, -.004], [.100, .006], [.086, .012], [.083, 0]]), M.ringBlack), ring(.103, .0022, .001, M.chrome), ring(.0855, .0028, .011, M.chrome));
   const dome = (m, h = .02) => { const d = mesh(lathe([[.088, 0], [.075, h * .5], [.045, h * .85], [0, h]]), m); d.castShadow = false; return d; };
   const bowl = m => mesh(lathe([[.088, 0], [.07, -.025], [.035, -.045], [0, -.05]]), m);
-  if (style === 'led') g.add(bowl(M.smoke), ring(.07, .0065, .002, M.lampWarm), mesh(new THREE.SphereGeometry(.03, 20, 14), M.lampWhite, 0, -.004, -.03), ...[-.04, .04].map(x => mesh(new THREE.BoxGeometry(.022, .03, .01), M.chrome, x, .004, -.018)), dome(M.lensSmoke));
+  if (style === 'led') g.add(bowl(M.smoke), ring(.072, .0062, .004, M.lampWarm), mesh(new THREE.SphereGeometry(.03, 20, 14), M.lampWhite, 0, -.004, -.03), ...[-.04, .04].map(x => mesh(new THREE.BoxGeometry(.022, .03, .01), M.chrome, x, .004, -.018)), dome(M.lensSmoke));
   if (style === 'classico' || style === 'grade') {
     g.add(bowl(M.chrome), mesh(new THREE.SphereGeometry(.018, 16, 12), M.lampWhite, 0, 0, -.022), dome(M.lens));
     for (let i = -5; i <= 5; i++) { const x = i * .0135, h = Math.sqrt(.08 ** 2 - x * x); g.add(mesh(new THREE.BoxGeometry(.0012, h * 2, .003), M.lens, x, 0, .012 - x * x * 1.6)); }
@@ -101,6 +102,7 @@ export function headlights(M, c) {
 
 // ---- Lanternas (luz para +Z) -----------------------------------------------
 export function taillight(M, style, inner) {
+  if (style === 'kombi') return kombiLight(M);
   const R = .068, cup = m => mesh(lathe([[R - .002, -.02], [R + .004, -.018], [R + .005, .012], [R, .018], [R - .005, .014]]), m), g = group();
   const disk = (r, z, m) => mesh(lathe([[r, z - .004], [r * .96, z], [0, z + .002]]), m);
   if (style === 'led') {
@@ -112,10 +114,28 @@ export function taillight(M, style, inner) {
   if (style === 'afterburner') { g.add(cup(M.black), mesh(lathe([[R - .004, .01], [R - .012, .016], [R - .02, .01], [R - .03, -.004], [.02, -.01], [.018, .006], [0, .01]]), M.lampRed), ring(R - .026, .002, .001, M.chrome)); }
   return g;
 }
+/** Lanterna da Kombi deitada, a original do Bugre: âmbar por fora, vermelho no meio e ré por dentro (+X). */
+function kombiLight(M) {
+  const slab = (x0, x1, y, r, d) => {
+    const s = new THREE.Shape(), k = (p, q) => Math.min(p, q); r = k(r, (x1 - x0) / 2);
+    s.moveTo(x0 + r, -y); s.lineTo(x1 - r, -y); s.quadraticCurveTo(x1, -y, x1, -y + r); s.lineTo(x1, y - r); s.quadraticCurveTo(x1, y, x1 - r, y); s.lineTo(x0 + r, y); s.quadraticCurveTo(x0, y, x0, y - r); s.lineTo(x0, -y + r); s.quadraticCurveTo(x0, -y, x0 + r, -y);
+    return extrude(s, d, .004);
+  };
+  const g = group(mesh(slab(-.128, .128, .056, .022, .012), M.black, 0, 0, -.012), mesh(slab(-.122, .122, .05, .018, .004), M.chrome, 0, 0, .002));
+  for (const [x0, x1, m] of [[-.114, -.048, M.lampAmber], [-.046, .046, M.lampRed], [.048, .114, M.lampClear]]) {
+    g.add(mesh(slab(x0 + .003, x1 - .003, .042, .008, .014), m, 0, 0, .006));
+    for (let y = -3; y <= 3; y++) g.add(mesh(new THREE.BoxGeometry(x1 - x0 - .008, .0014, .002), m, (x0 + x1) / 2, y * .0115, .0245));
+  }
+  return g;
+}
 export function taillights(M, c) {
   const g = group();
+  if (c.tail === 'kombi') {
+    for (const s of [1, -1]) { const t = kombiLight(M); if (s > 0) t.scale.x = -1; const { pos, turn } = onNose(.695, s * .485, .014, true); t.position.set(...pos); t.rotation.y = turn + Math.PI / 2; g.add(t); }
+    return g;
+  }
   for (const s of [1, -1]) for (const [z, inner] of [[.43, true], [.585, false]]) {
-    const t = taillight(M, c.tail, inner); t.position.set(inner ? -1.915 : -1.902, .695, s * z); t.rotation.y = -Math.PI / 2 - s * (inner ? .02 : .1); g.add(t);
+    const t = taillight(M, c.tail, inner); const { pos, turn } = onNose(.692, s * z, .012, true); t.position.set(...pos); t.rotation.y = turn + Math.PI / 2; g.add(t);
   }
   return g;
 }
@@ -144,6 +164,7 @@ export function smallLamps(M, c) {
       put(new THREE.BoxGeometry(.03, .064, .15), M.black, .31, -.004);
       put(new THREE.BoxGeometry(.012, .046, .13), M.lampFog, .31, .008);
     }
+    if (c.small === 'fabrica') { put(new THREE.BoxGeometry(.016, .05, .19), M.black, .47, 0); put(new THREE.BoxGeometry(.014, .038, .176), M.lampAmber, .47, .007); }
     if (c.small === 'redondo') { round(.03, M.lampAmber, .54); round(.034, M.lampFog, .32); }
     if (c.small === 'led') {
       put(new THREE.BoxGeometry(.022, .05, .30), M.black, .42, -.004);
@@ -242,11 +263,26 @@ export function roof(M, c) {
   const g = group(); if (c.roof === 'sem') return g;
   const U = 32, row = f => Array.from({ length: U + 1 }, (_, j) => f(j / U * 2 - 1));
   const side = (hw, crown, x, y) => row(u => { const e = Math.abs(u) ** 5; return [x, y + crown * (1 - u * u) - .055 * e, hw * u]; });
-  const R = [row(u => { const p = glassPoint(u, 1); return [p[0] + .01, p[1] + .018, p[2] * 1.02]; }), row(u => { const p = glassPoint(u, 1); return [p[0] - .06, p[1] + .034, p[2] * 1.03]; }), side(.62, .045, 0, 1.2), side(.645, .04, -.3, 1.222), side(.65, .03, -.48, 1.225), side(.65, .028, -.66, 1.222)];
-  if (c.roof === 'completa') R.push(side(.665, .03, -.8, 1.17), side(.68, .025, -.95, 1.045), row(u => [-1.09, deckY(-1.09, .66 * u) + .012, .69 * u]));
+  const R = [row(u => { const p = glassPoint(u, 1); return [p[0] + .01, p[1] + .018, p[2] * 1.02]; }), row(u => { const p = glassPoint(u, 1); return [p[0] - .06, p[1] + .034, p[2] * 1.03]; }), side(.62, .045, 0, 1.2), side(.645, .04, -.3, 1.222), side(.66, .035, -.49, 1.236)];
   g.add(mesh(grid(R, { flip: true }), M.canvas));
-  g.add(mesh(tube(R[R.length - 1], .009), M.canvas));
-  for (const s of [0, U]) g.add(mesh(tube(R.slice(0, 6).map(r => r[s]), .009), M.canvas));
+  for (const s of [0, U]) g.add(mesh(tube(R.map(r => r[s]), .009), M.canvas));
+  // Traseira fechada: a lona desce dos dois lados até a borda da cabine, com janela de plástico atrás
+  const top = curve([[-1.095, .925], [-1.0, 1.02], [-.86, 1.15], [-.74, 1.228], [-.62, 1.262], [-.46, 1.268]]), N = 60, S = 72, rows = [];
+  // Seção da lona: o mesmo desenho do arco, um pouco maior para passar por fora dele (altura e meia largura de 0 a 1)
+  const arc = new THREE.CatmullRomCurve3([[1.03, 0], [1.015, .2], [.99, .42], [.965, .64], [.94, .79], [.885, .9], [.78, .955], [.53, .982], [.26, .995], [0, 1]].map(([z, y]) => new THREE.Vector3(z, y, 0)), false, 'centripetal');
+  const sec = Array.from({ length: S + 1 }, (_, j) => { const p = arc.getPointAt(1 - Math.abs(1 - 2 * j / S)); return [j > S / 2 ? -p.x : p.x, p.y]; });
+  const kAt = z => { z = Math.abs(z) / .722; const i = sec.findIndex(p => p[0] <= z), [a, b] = [sec[i - 1], sec[i]]; return a[1] + (b[1] - a[1]) * (a[0] - z) / (a[0] - b[0]); };
+  for (let i = 0; i <= N; i++) {
+    const x = -.46 - .635 * i / N, y0 = deckY(x, .69) + .014, h = top(x) - y0;
+    rows.push(sec.map(([z, k]) => [x, y0 + h * k, .722 * z]));
+  }
+  const pane = roundPoly([[-1.035, -.50], [-.79, -.45], [-.79, .45], [-1.035, .50]], .05), high = x => deckY(x, .69) + (top(x) - deckY(x, .69)) * .55;
+  const [win, cloth] = split(grid(rows, { flip: true }), (x, y, z) => y > high(x) ? pane(x, z) : -1);
+  const w = mesh(win, M.vinyl); w.castShadow = false; w.name = 'Janela traseira'; g.add(mesh(cloth, M.canvas), w);
+  const seam = roundPolyPath([[-1.035, -.50], [-.79, -.45], [-.79, .45], [-1.035, .50]], .05).map(([x, z]) => { const y0 = deckY(x, .69) + .014; return [x, y0 + (top(x) - y0) * kAt(z) + .001, z]; });
+  g.add(mesh(tube(seam, .005, { closed: true, seg: 160 }), M.canvas));
+  g.add(mesh(tube(rows[N].filter((_, j) => j % 3 === 0), .008), M.canvas));
+  for (const j of [0, S]) g.add(mesh(tube(rows.filter((_, i) => i % 6 === 0).map(r => r[j]), .008), M.canvas));
   return g;
 }
 export function extras(M, c) {
