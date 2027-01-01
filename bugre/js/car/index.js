@@ -2,7 +2,7 @@
 import * as THREE from 'three';
 import { compact } from './geom.js';
 import { WHEEL, archRoom, archLift, bury, widen, buildBody, buildHoop, buildTub, buildWindshield } from './body.js';
-import { engine } from './engine.js';
+import { engine, tank } from './engine.js';
 import * as P from './parts.js';
 import { amberLens, dialTexture, leather, pile, plateTexture, speckle, tread, weave } from './textures.js';
 
@@ -39,11 +39,11 @@ const SLOTS = {
   wheels: [P.wheels, 'wheel', 'tyre', 'tyreF', 'tyreR', 'rimF', 'rimR', 'trackF', 'trackR'], head: [P.headlights, 'head'], tail: [P.taillights, 'tail', 'tailFit'], bumpers: [P.bumpers],
   mirrors: [P.mirrors, 'mirror'], dash: [P.dash, 'dial', 'steering', 'steerD'], roof: [P.roof, 'roof'],
   rack: [P.rack, 'rack'], exhaust: [P.exhaust, 'pipe', 'pipeFinish'],
-  extras: [P.extras, 'aux', 'stripe', 'roof'], lidStripe: [P.lidStripe, 'stripe'], engine: [engine, 'engine', c => c.engine !== 'fusca' && c.turbo],
+  extras: [P.extras, 'aux', 'stripe', 'roof'], lidStripe: [P.lidStripe, 'stripe'], bonnetStripe: [P.bonnetStripe, 'stripe'], tank: [tank], engine: [engine, 'engine', c => c.engine !== 'fusca' && c.turbo],
 };
 
-/** Ângulo da tampa do motor aberta, em radianos. */
-const LID_OPEN = 1.13;
+/** Cada tampa: ângulo aberta, em radianos, e a peça que aparece embaixo, montada só quando ela abre pela primeira vez. */
+const LIDS = { lid: { open: 1.13, under: 'engine', seen: 'opened' }, bonnet: { open: 1.27, under: 'tank', seen: 'openedFront' } };
 export class Car extends THREE.Group {
   constructor({ joined = false } = {}) { super(); this.joined = joined; this.M = materials(); this.slots = {}; this.power = {}; this.blink = true; this.shell = new THREE.Group(); this.add(this.shell); }
 
@@ -53,15 +53,15 @@ export class Car extends THREE.Group {
     const f = -c.dropF / 100, r = -c.dropR / 100;
     this.shell.rotation.z = Math.atan2(f - r, WHEEL.front - WHEEL.rear); this.shell.position.y = (f + r) / 2;
     for (const [name, [build, ...deps]] of Object.entries(SLOTS)) {
-      if (name === 'engine' && !this.opened) continue; // o motor só é montado quando a tampa abre pela primeira vez
+      if ((name === 'engine' && !this.opened) || (name === 'tank' && !this.openedFront)) continue;
       const key = deps.map(d => typeof d === 'function' ? d(c) : c[d]).join('|'), old = this.slots[name];
       if (old && old.key === key) continue;
       if (old) { old.g.removeFromParent(); old.g.traverse(o => o.geometry?.dispose()); }
-      const g = build(this.M, c), lid = g.userData.lid;
-      if (lid) { this.slots.lid?.g.removeFromParent(); this.slots.lid?.g.traverse(o => o.geometry?.dispose()); if (this.joined) compact(lid); this.shell.add(lid); this.slots.lid = { g: lid, key: '' }; }
+      const g = build(this.M, c);
+      for (const id of Object.keys(LIDS)) { const lid = g.userData[id]; if (!lid) continue; this.slots[id]?.g.removeFromParent(); this.slots[id]?.g.traverse(o => o.geometry?.dispose()); if (this.joined) compact(lid); this.shell.add(lid); this.slots[id] = { g: lid, key: '' }; }
       if (this.joined) compact(g); g.name = name; (name === 'wheels' ? this : this.shell).add(g); this.slots[name] = { g, key };
     }
-    this.slots.lidStripe.g.position.copy(this.slots.lid.g.position).negate(); this.slots.lid.g.add(this.slots.lidStripe.g); this.setLid(this.lid ?? 0);
+    for (const id of Object.keys(LIDS)) { const s = this.slots[id + 'Stripe'].g, l = this.slots[id].g; s.position.copy(l.position).negate(); l.add(s); this.setLid(this[id] ?? 0, id); }
     // Para-lamas: só se alargam quando a lateral do pneu (12 mm além da roda) passaria da aba, com 6 mm de sobra.
     // Com folga escolhida (pokeF, pokeR), o pneu pode passar da aba até esse tanto, e a chapa só cobre o resto.
     // Rebaixado, o pneu sobe por trás da chapa: ou ela passa por fora dele, ou o arco sobe para ele caber na abertura.
@@ -76,8 +76,10 @@ export class Car extends THREE.Group {
     for (const name of ['body', 'bumpers', 'tub', 'hoop', 'extras', 'windshield']) { const s = this.slots[name]; if ((s.wide ?? '0|0|0|0') !== k) { s.wide = k; widen(s.g, front, rear, name === 'tub' ? .42 : -1, [liftF, liftR]); } }
   }
 
-  /** Abre a tampa do motor: 0 fechada, 1 aberta. */
-  setLid(k) { this.lid = k; this.slots.lid.g.rotation.z = -k * LID_OPEN; if (this.slots.engine) this.slots.engine.g.visible = k > 0; }
+  /** Abre uma tampa, 'lid' a do motor ou 'bonnet' a do tanque: 0 fechada, 1 aberta. */
+  setLid(k, id = 'lid') { const { open, under } = LIDS[id]; this[id] = k; this.slots[id].g.rotation.z = -k * open; if (this.slots[under]) this.slots[under].g.visible = k > 0; }
+  /** Monta o que fica embaixo da tampa, na primeira vez que ela abre. */
+  reveal(id, c) { const k = LIDS[id].seen; if (this[k]) return false; this[k] = true; this.apply(c); return true; }
 
   paintAll(c) {
     this.M.engPaint.color.set(c.engineColor); this.M.engHose.color.set(c.hoseColor); { const bare = c.engineColor === '#a9adae'; this.M.engPaint.metalness = bare ? .85 : .1; this.M.engPaint.roughness = bare ? .42 : .34; }

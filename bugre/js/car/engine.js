@@ -199,4 +199,27 @@ function boxer(M, c) {
   return g;
 }
 
+/** Tanque e o que aparece no vão da frente, como no Fusca: tanque preto com boca e tampa, trinco, travessa, rebaixo do estepe e reservatório do freio. */
+export function tank(M) {
+  const g = group(), box = (m, x, y, z, w, h, d, r = .006) => { const o = mesh(soft(w, h, d, r), m, x, y, z); g.add(o); return o; };
+  // Tanque: duas meias conchas estampadas, unidas por uma aba; por cima ele desce para a frente
+  const X = 1.165, rim = (k, n = 144) => Array.from({ length: n + 1 }, (_, i) => { const a = i / n * TAU, p = v => Math.sign(v) * Math.abs(v) ** .34; return [X + .190 * k * p(Math.cos(a)), .335 * k * p(Math.sin(a)) * (1 - .08 * p(Math.cos(a)))]; });
+  const level = (x, h) => .505 + h - (x - X) * .16, shell = list => mesh(grid(rim(1).map((_, i) => list.map(([k, h]) => { const [x, z] = rim(k)[i]; return [x, level(x, h), z]; }))), M.engCap), close = m => { const n = m.geometry.attributes.normal, w = n.count / 145, v = new THREE.Vector3(), u = new THREE.Vector3(); for (let i = 0; i < w; i++) { const j = n.count - w + i; v.fromBufferAttribute(n, i).add(u.fromBufferAttribute(n, j)).normalize(); for (const k of [i, j]) n.setXYZ(k, v.x, v.y, v.z); } return m; }; // sem emenda na volta
+  const press = k => k < .5 ? 0 : .004 * Math.sin((k - .5) * Math.PI * 6); g.add(close(shell([[1, 0], [1, .004], [.955, .006], [.945, .012], [.94, .060], [.925, .078], [.89, .088], [.84, .091], ...[.78, .70, .62, .54, .46, .38, .30, .20, .10, 0].map(k => [k, .092 + press(k)])])), shell([[1, 0], [.955, -.002], [.945, -.010], [.93, -.09], [.88, -.112], [0, -.115]]));
+  rim(.978, 14).slice(0, 14).forEach(([x, z]) => bolt(g, M.steelDark, x, level(x, .006), z, [0, 1, 0], .9));
+  const nx = 1.075, nz = .185, ny = level(nx, .09); g.add(mesh(up([[.060, 0], [.052, .006], [.040, .010], [.036, .020], [.036, .046], [.040, .048]], 56), M.engCap, nx, ny, nz), mesh(up([[.043, .044], [.045, .047], [.045, .060], [.042, .065], [.030, .068], [.028, .072], [0, .073]], 56), M.chrome, nx, ny, nz)); ring(16, a => g.add(mesh(soft(.004, .012, .007, .0015), M.chrome, nx + .0450 * Math.cos(a), ny + .0535, nz + .0450 * Math.sin(a))));
+  const sx = 1.135, sy = level(sx, .091); g.add(mesh(up([[.034, 0], [.034, .004], [.022, .006], [.020, .012], [0, .013]], 44), M.steelDark, sx, sy, -.06)); ring(5, a => bolt(g, M.chrome, sx + .027 * Math.cos(a), sy + .004, -.06 + .027 * Math.sin(a), [0, 1, 0], .55)); // boia do marcador
+  g.add(mesh(tube([[sx, sy + .012, -.06], [sx - .01, sy + .035, -.07], [1.03, .655, -.13], [.965, .640, -.22], [.935, .60, -.33]], .0035, { seg: 70, radial: 10 }), M.engWire), mesh(tube([[nx, ny + .034, nz + .034], [nx - .01, ny + .040, nz + .07], [1.00, .66, .30], [.95, .62, .345], [.94, .52, .35]], .0055, { seg: 60, radial: 12 }), M.rubber));
+  for (const s of [1, -1]) { box(M.steelDark, X, level(X, .010), s * .352, .040, .004, .045, .0015); bolt(g, M.chrome, X, level(X, .012), s * .358, [0, 1, 0], 1.2); }
+  // Degrau de trás com o trinco redondo
+  box(M.bay, .935, .690, 0, .100, .012, .80, .004); box(M.bay, .984, .655, 0, .008, .075, .80, .003); g.add(mesh(up([[.046, 0], [.046, .004], [.038, .010], [.022, .011], [.019, .016], [.012, .016], [.011, .006]], 56), M.steelDark, .935, .696, 0)); ring(3, a => bolt(g, M.chrome, .935 + .037 * Math.cos(a), .706, .037 * Math.sin(a), [0, 1, 0], .7));
+  // Reservatório do freio
+  const bx = .945, bz = -.26; g.add(mesh(up([[0, 0], [.028, 0], [.031, .003], [.031, .050], [.027, .056], [.019, .058], [.019, .062]], 48), M.white, bx, .690, bz), mesh(up([[.023, .058], [.024, .060], [.024, .072], [.021, .075], [0, .076]], 40), M.black, bx, .690, bz)); clamp(g, M, [bx, .722, bz], [0, 1, 0], .0318);
+  // Travessa com furos e, na frente, o rebaixo redondo do estepe
+  box(M.bay, 1.405, .475, 0, .050, .045, .76, .008); for (const z of [-.28, -.14, 0, .14, .28]) g.add(mesh(new THREE.CylinderGeometry(.012, .012, .001, 24), M.under, 1.405, .4985, z)); for (const z of [-.33, .33]) bolt(g, M.chrome, 1.405, .498, z, [0, 1, 0], 1.3);
+  g.add(mesh(up([[.150, .030], [.146, .034], [.138, .034], [.132, .028], [.128, .006], [.118, 0], [.050, .001], [.046, .010], [.030, .013], [0, .013]], 96), M.engCap, 1.573, .336, 0)); bolt(g, M.steelDark, 1.573, .349, 0, [0, 1, 0], 2);
+  g.add(mesh(tube([[1.42, .505, -.345], [1.50, .50, -.335], [1.62, .485, -.318], [1.70, .47, -.28]], .0065, { seg: 50, radial: 12 }), M.engWire));
+  return g;
+}
+
 export function engine(M, c) { const g = (c.engine === 'fusca' ? fusca : boxer)(M, c); g.name = 'Motor'; return g; }

@@ -283,8 +283,7 @@ export function buildBody(M, c = {}) {
   const tailAt = z => half.reduce((m, o, k) => o.x < -1.8 && Math.abs(o.z - Math.abs(z)) < Math.abs(half[m].z - Math.abs(z)) ? k : m, n - 1), rim = Array.from({ length: 101 }, (_, i) => { const [x, , r] = inner[tailAt(i * .005)]; return [x, deckY(x, i * .005) - r * .9 - .034]; });
   const seamY = z => { const t = Math.min(99.999, Math.abs(z) / .005), i = Math.floor(t); return [0, 1].map(k => rim[i][k] + (rim[i + 1][k] - rim[i][k]) * (t - i)); };
   let lidSkin; [lidSkin, rest] = split(rest, (x, y, z) => x > -1.2 || Math.abs(z) > .5 ? -1 : Math.min(inLid(x, z), y - (x > -1.7 ? deckY(x, z) - .04 : seamY(z)[1])));
-  const g = group(mesh(rest, M.paint), mesh(hood, M.hood));
-  g.children.forEach((c, i) => { c.name = ['Carroceria', 'Capô'][i]; });
+  const g = group(mesh(rest, M.paint)); g.children[0].name = 'Carroceria'; g.userData.bonnet = bonnet(M, hood, g);
   if (seats) for (const { pos, turn } of seats.list) {
     const loop = [...seats.rim, seats.rim[0]], cup = group(mesh(grid(loop.map(([x, y]) => [[x, y, .002], [x * .995, y * .995, -.004], [x * .99, y * .99, -.012]]), { flip: true }), M.paint), mesh(grid(loop.map(([x, y]) => [[x * .99, y * .99, -.012], [x * .985, y * .985, -.034]]), { flip: true }), M.under), mesh(grid(loop.map(([x, y]) => [[x, y, -.033], [0, 0, -.033]]), { flip: true }), M.under));
     cup.position.set(...pos); cup.rotation.y = turn; g.add(cup);
@@ -323,7 +322,8 @@ export function buildBody(M, c = {}) {
   }
   // Fundo escuro para fechar as caixas de roda e o assoalho
   g.add(mesh(new THREE.BoxGeometry(1.6, .05, .98), M.under, 0, .27, 0));
-  for (const wx of [WHEEL.front, WHEEL.rear]) g.add(mesh(new THREE.BoxGeometry(.56, .36, .96), M.under, wx, .42, 0));
+  g.add(mesh(new THREE.BoxGeometry(.56, .36, .96), M.under, WHEEL.rear, .42, 0));
+  for (const s of [1, -1]) g.add(mesh(new THREE.BoxGeometry(.56, .36, .008), M.under, WHEEL.front, .42, s * .476)); // na frente o meio é o vão do tanque
   // Forro preto em arco por dentro de cada para-lama, da caixa de roda até perto da aba
   for (const [wx, r] of [[1.112, .350], [-1.09, .359]]) for (const s of [1, -1]) {
     const arc = Array.from({ length: 41 }, (_, i) => { const a = Math.PI * (i / 40 * 1.04 - .02), x = wx + r * Math.cos(a), y = .29 + r * Math.sin(a), o = half.reduce((p, q) => Math.abs(q.x - x) < Math.abs(p.x - x) ? q : p); return [[x, y, s * .46], [x, y, s * (o.z + sideOut(o.x, y, o.nz) - .014)]]; });
@@ -429,22 +429,46 @@ export function buildHoop(M) {
   return group(...faces.map((f, i) => mesh(grid(f, { flip: i === 1 || i === 2 }), M.hoop)));
 }
 
+/** Chapa de uma tampa com forro e espessura, presa a um eixo de dobradiça, e as ferramentas para o reforço de dentro. */
+function panel(skin, mat, [hx, hy], name) {
+  const lid = group(), T = .010; lid.name = name; lid.position.set(hx, hy, 0);
+  const local = m => { m.position.x -= hx; m.position.y -= hy; lid.add(m); return m; }, P = skin.attributes.position.array, N = skin.attributes.normal.array, I = skin.index.array;
+  const under = P.map((v, i) => v + N[i] * T); local(mesh(skin, mat)).name = 'Chapa da tampa';
+  local(mesh(geometry([...under], Array.from(I, (_, i) => I[i - i % 3 + 2 - i % 3]), Array.from(N, v => -v)), mat));
+  const seen = new Map(); for (let t = 0; t < I.length; t += 3) for (let k = 0; k < 3; k++) { const a = I[t + k], b = I[t + (k + 1) % 3], e = a < b ? a + '_' + b : b + '_' + a; seen.set(e, seen.has(e) ? null : [a, b]); }
+  const rp = [], ri = []; for (const e of seen.values()) if (e) { const [a, b] = e, o = rp.length / 3; for (const [Q, i] of [[P, a], [P, b], [under, a], [under, b]]) rp.push(Q[3 * i], Q[3 * i + 1], Q[3 * i + 2]); ri.push(o, o + 2, o + 1, o + 1, o + 2, o + 3); }
+  local(mesh(geometry(rp, ri), mat));
+  // Reforço por dentro: uma calha em volta e duas travessas, mais o pino que entra no trinco
+  const rib = (pts, closed) => { const q = closed ? [...pts, pts[0], pts[1]] : pts; return grid(q.slice(0, closed ? -1 : undefined).map(([x, z], i) => { const a = q[Math.max(0, i - 1)], b = q[Math.min(q.length - 1, i + 1)], l = Math.hypot(b[0] - a[0], b[1] - a[1]) || 1, nx = (b[1] - a[1]) / l, nz = -(b[0] - a[0]) / l; return [[-.030, 0], [-.024, .003], [-.017, .012], [-.010, .0145], [.010, .0145], [.017, .012], [.024, .003], [.030, 0]].map(([d, h]) => [x + nx * d, deckY(x + nx * d, z + nz * d) - T - h, z + nz * d]); })); };
+  const fine = (a, b, n = 30) => Array.from({ length: n + 1 }, (_, i) => [a[0] + (b[0] - a[0]) * i / n, a[1] + (b[1] - a[1]) * i / n]);
+  const around = (box, r) => { const loop = roundPolyPath(box, r, 10); return loop.flatMap((p, i) => { const q = loop[(i + 1) % loop.length], k = Math.max(1, Math.ceil(Math.hypot(q[0] - p[0], q[1] - p[1]) / .03)); return Array.from({ length: k }, (_, j) => [p[0] + (q[0] - p[0]) * j / k, p[1] + (q[1] - p[1]) * j / k]); }); };
+  return { lid, local, rib, fine, around, T };
+}
+
+/** Eixo da tampa dianteira: ela gira pela borda da frente, junto ao para-choque, como nas fotos. */
+export const NOSEHINGE = [1.775, deckY(1.775, 0) + .003];
+/** Tampa dianteira; em g ficam o rebaixo com a borda virada e o vão do tanque. */
+function bonnet(M, skin, g) {
+  const { lid, local, rib, fine, around, T } = panel(skin, M.hood, NOSEHINGE, 'Tampa do tanque');
+  const box = [[.945, -.375], [1.695, -.300], [1.695, .300], [.945, .375]]; local(mesh(rib(around(box, .05), true), M.hood)); for (const s of [1, -1]) local(mesh(rib(fine([.975, s * .10], [1.665, s * .22])), M.hood));
+  const kx = .935, ky = deckY(kx, 0) - T; local(mesh(new THREE.CylinderGeometry(.0055, .0055, .050, 20), M.chrome, kx, ky - .025, 0)); local(mesh(new THREE.SphereGeometry(.0085, 20, 14), M.chrome, kx, ky - .050, 0)); local(mesh(new THREE.CylinderGeometry(.018, .018, .006, 28), M.steelDark, kx, ky - .004, 0));
+  // Rebaixo onde a tampa assenta: o contorno de fora e o da abertura têm os mesmos pontos, ligados um a um
+  const IN = [[.917, -.397], [1.718, -.322], [1.718, .322], [.917, .397]], A = roundPolyPath(HOOD, .075, 12), B = roundPolyPath(IN, .060, 12), ring = [], mix = (p, q, t) => p.map((v, i) => v + (q[i] - v) * t);
+  A.forEach((p, i) => { const j = (i + 1) % A.length, k = Math.max(1, Math.ceil(Math.hypot(A[j][0] - p[0], A[j][1] - p[1]) / .02)); for (let m = 0; m < k; m++) ring.push([mix(p, A[j], m / k), mix(B[i], B[j], m / k)]); }); ring.push(ring[0]);
+  const low = .017, shelf = mesh(grid(ring.map(([a, b]) => [[0, -.001], [.01, -low * .6], [.03, -low], [.35, -low], [.72, -low], [.84, -low + .004], [.93, -low + .0055], [1, -low + .003], [1.02, -low - .004], [1.03, -low - .034]].map(([t, h]) => { const [x, z] = mix(a, b, t); return [x, deckY(x, z) + h, z]; }))), M.paint); shelf.name = 'Rebaixo da tampa do tanque'; g.add(shelf);
+  for (const z of [-.24, 0, .24]) { const x = 1.747, y = deckY(x, z) - low; g.add(mesh(new THREE.CylinderGeometry(.011, .011, .002, 24), M.chrome, x, y + .001, z), mesh(new THREE.CylinderGeometry(.0062, .0062, .006, 6), M.chrome, x, y + .004, z)); } // parafusos da dobradiça
+  // Vão: paredes que seguem a abertura por fora, até o fundo
+  const wall = ring.map(([a, b]) => { const [x, z] = mix(b, a, .30), y = deckY(x, z) - low - .004; return [[x, y, z], [x, (y + .33) / 2, z], [x, .33, z]]; }); g.add(mesh(grid(wall), M.bay), mesh(new THREE.BoxGeometry(.86, .008, .84), M.bay, 1.318, .33, 0));
+  return lid;
+}
+
 /** Eixo das dobradiças da tampa do motor, no alto da carroceria. */
 export const HINGE = [-1.285, deckY(-1.285, .3) + .0075];
 /** Tampa do motor com forro, espessura e reforço, girando nas dobradiças; em g ficam o rebaixo onde ela assenta, a abertura e o cofre. */
 function engineLid(M, skin, g, { path, shoulder, JOINT, seamY }) {
-  const lid = group(), T = .010, [hx, hy] = HINGE; lid.name = 'Tampa do motor'; lid.position.set(hx, hy, 0);
-  const local = m => { m.position.x -= hx; m.position.y -= hy; lid.add(m); return m; }, P = skin.attributes.position.array, N = skin.attributes.normal.array, I = skin.index.array;
-  const under = P.map((v, i) => v + N[i] * T); local(mesh(skin, M.paint)).name = 'Chapa da tampa';
-  local(mesh(geometry([...under], Array.from(I, (_, i) => I[i - i % 3 + 2 - i % 3]), Array.from(N, v => -v)), M.paint));
-  const seen = new Map(); for (let t = 0; t < I.length; t += 3) for (let k = 0; k < 3; k++) { const a = I[t + k], b = I[t + (k + 1) % 3], e = a < b ? a + '_' + b : b + '_' + a; seen.set(e, seen.has(e) ? null : [a, b]); }
-  const rp = [], ri = []; for (const e of seen.values()) if (e) { const [a, b] = e, o = rp.length / 3; for (const [Q, i] of [[P, a], [P, b], [under, a], [under, b]]) rp.push(Q[3 * i], Q[3 * i + 1], Q[3 * i + 2]); ri.push(o, o + 2, o + 1, o + 1, o + 2, o + 3); }
-  local(mesh(geometry(rp, ri), M.paint));
-  // Reforço por dentro: uma calha em volta e duas travessas, mais o pino que entra no trinco
-  const rib = (pts, closed) => { const q = closed ? [...pts, pts[0], pts[1]] : pts; return grid(q.slice(0, closed ? -1 : undefined).map(([x, z], i) => { const a = q[Math.max(0, i - 1)], b = q[Math.min(q.length - 1, i + 1)], l = Math.hypot(b[0] - a[0], b[1] - a[1]) || 1, nx = (b[1] - a[1]) / l, nz = -(b[0] - a[0]) / l; return [[-.030, 0], [-.024, .003], [-.017, .012], [-.010, .0145], [.010, .0145], [.017, .012], [.024, .003], [.030, 0]].map(([d, h]) => [x + nx * d, deckY(x + nx * d, z + nz * d) - T - h, z + nz * d]); })); };
-  const fine = (a, b, n = 30) => Array.from({ length: n + 1 }, (_, i) => [a[0] + (b[0] - a[0]) * i / n, a[1] + (b[1] - a[1]) * i / n]);
-  const box = [[-1.79, -.395], [-1.345, -.365], [-1.345, .365], [-1.79, .395]], loop = roundPolyPath(box, .06, 10), dense = loop.flatMap((p, i) => { const q = loop[(i + 1) % loop.length], k = Math.max(1, Math.ceil(Math.hypot(q[0] - p[0], q[1] - p[1]) / .03)); return Array.from({ length: k }, (_, j) => [p[0] + (q[0] - p[0]) * j / k, p[1] + (q[1] - p[1]) * j / k]); });
-  local(mesh(rib(dense, true), M.paint)); for (const s of [1, -1]) local(mesh(rib(fine([-1.375, s * .09], [-1.765, s * .20])), M.paint));
+  const { lid, local, rib, fine, around, T } = panel(skin, M.paint, HINGE, 'Tampa do motor');
+  const box = [[-1.79, -.395], [-1.345, -.365], [-1.345, .365], [-1.79, .395]];
+  local(mesh(rib(around(box, .06), true), M.paint)); for (const s of [1, -1]) local(mesh(rib(fine([-1.375, s * .09], [-1.765, s * .20])), M.paint));
   const ky = deckY(-1.80, 0) - T; local(mesh(new THREE.CylinderGeometry(.0055, .0055, .050, 20), M.chrome, -1.80, ky - .025, 0)); local(mesh(new THREE.SphereGeometry(.0085, 20, 14), M.chrome, -1.80, ky - .050, 0)); local(mesh(new THREE.CylinderGeometry(.018, .018, .006, 28), M.steelDark, -1.80, ky - .004, 0));
 
   // Rebaixo: raso na frente e fundo atrás, onde encontra o painel das lanternas; no meio, a abertura com a borda virada
