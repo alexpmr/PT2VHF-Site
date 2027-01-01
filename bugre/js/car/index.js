@@ -16,7 +16,7 @@ export function materials() {
   const M = {
     paint: paint(), hood: paint(), hoop: std('#1a1c1e', .55), bumper: std('#1a1c1e', .6, 0, bump(grain, .25)), mirrorShell: std('#17191b', .55),
     trim: std('#1a1c1e', .62, 0, bump(hide, 1.2)), rubber: std('#0d0e0f', .7), black: std('#111213', .5), under: std('#0c0d0d', .95), gap: std('#101112', .9),
-    bay: std('#4a4d50', .85), brass: std('#b8923f', .32, .95), engPaint: std('#15171a', .3, .1), engAlu: std('#8e9293', .5, .85), engCap: std('#1a1210', .35), engWire: std('#1c1d20', .5), engPaper: std('#8f8c84', .7, .2),
+    bay: std('#4a4d50', .85), brass: std('#b8923f', .32, .95), engPaint: std('#15171a', .3, .1), engAlu: std('#8e9293', .5, .85), engCap: std('#1a1210', .35), engWire: std('#1c1d20', .5), engPaper: std('#8f8c84', .7, .2), engHose: std('#17181a', .38), engIron: std('#5d5149', .72, .55), engRed: std('#a8141f', .26, .65), engYellow: std('#d8a20f', .45), engInj: std('#5b6a3c', .5),
     chrome: std('#e6e8ea', .12, 1), steelDark: std('#6b6e70', .4, .9), rim: std('#c9ccce', .28, .85), rimPolish: std('#eceff1', .045, 1), rimCast: std('#e6e9eb', .11, 1), tyre: std('#232426', .86), whitewall: std('#ece9df', .7),
     white: std('#f4f4f2', .5), glass: glassy('#a9c0c4', .2), lens: glassy('#ffffff', .22), lensSmoke: glassy('#d8cfae', .12), lensYellow: glassy('#ffc400', .62), smoke: std('#2a2b2a', .3, .5), ringBlack: std('#0c0d0e', .32), vinyl: glassy('#dfe5df', .42, { roughness: .3, clearcoat: .6 }),
     lampWhite: lamp('#e9edf0', '#ffffff'), lampYellow: lamp('#ffd23c', '#ffc400'), lampFog: lamp('#b9c0bf', '#fff6df'), lampClear: std('#d3d2d0', .2, .35), lampReverse: std('#d3d2d0', .2, .35, { emissive: '#ffffff', emissiveIntensity: 0 }), lampDrl: lamp('#d9d2b4', '#fff6e0'), lampRim: std('#e9eaea', .22, .45), lampRed: lamp('#c5161d', '#ff1a1a'), lampAmber: lamp('#e8821a', '#ff8a00'),
@@ -39,7 +39,7 @@ const SLOTS = {
   wheels: [P.wheels, 'wheel', 'tyre', 'tyreF', 'tyreR', 'rimF', 'rimR', 'trackF', 'trackR'], head: [P.headlights, 'head'], tail: [P.taillights, 'tail', 'tailFit'], bumpers: [P.bumpers],
   mirrors: [P.mirrors, 'mirror'], dash: [P.dash, 'dial', 'steering', 'steerD'], roof: [P.roof, 'roof'],
   rack: [P.rack, 'rack'], exhaust: [P.exhaust, 'pipe', 'pipeFinish'],
-  extras: [P.extras, 'aux', 'stripe', 'roof'], lidStripe: [P.lidStripe, 'stripe'], engine: [engine, 'engine'],
+  extras: [P.extras, 'aux', 'stripe', 'roof'], lidStripe: [P.lidStripe, 'stripe'], engine: [engine, 'engine', c => c.engine !== 'fusca' && c.turbo],
 };
 
 /** Ângulo da tampa do motor aberta, em radianos. */
@@ -80,7 +80,7 @@ export class Car extends THREE.Group {
   setLid(k) { this.lid = k; this.slots.lid.g.rotation.z = -k * LID_OPEN; if (this.slots.engine) this.slots.engine.g.visible = k > 0; }
 
   paintAll(c) {
-    this.M.engPaint.color.set(c.engineColor); { const bare = c.engineColor === '#a9adae'; this.M.engPaint.metalness = bare ? .85 : .1; this.M.engPaint.roughness = bare ? .42 : .34; }
+    this.M.engPaint.color.set(c.engineColor); this.M.engHose.color.set(c.hoseColor); { const bare = c.engineColor === '#a9adae'; this.M.engPaint.metalness = bare ? .85 : .1; this.M.engPaint.roughness = bare ? .42 : .34; }
     const M = this.M, body = c.paint;
     const finish = { brilho: [.4, 0, 1], fosco: [.8, 0, 0], metal: [.36, .6, 1] }[c.finish];
     for (const [m, col] of [[M.paint, body], [M.hood, c.hood === 'igual' ? body : c.hood]]) { m.color.set(col); [m.roughness, m.metalness, m.clearcoat] = finish; }

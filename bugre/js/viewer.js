@@ -16,7 +16,7 @@ export const VIEWS = {
 };
 /** Abertura da lente: mais longa por fora, como numa foto tirada de longe, para a frente não parecer mais larga; aberta dentro da cabine. */
 /** Peças que refletem rua e horizonte em vez do estúdio. */
-const SHINY = ['chrome', 'rimPolish', 'rimCast', 'brass', 'engAlu', 'engPaint', 'engCap'];
+const SHINY = ['chrome', 'rimPolish', 'rimCast', 'brass', 'engAlu', 'engPaint', 'engCap', 'engIron', 'engRed'];
 const LENS = 22, INSIDE = 32, BACK = Math.tan(INSIDE * Math.PI / 360) / Math.tan(LENS * Math.PI / 360);
 const still = matchMedia('(prefers-reduced-motion: reduce)');
 

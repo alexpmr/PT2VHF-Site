@@ -97,5 +97,106 @@ function fusca(M) {
   return g;
 }
 
-const ENGINES = { fusca };
-export function engine(M, c) { const g = (ENGINES[c.engine] ?? fusca)(M, c); g.name = 'Motor'; return g; }
+/** Tubo de seção variável: cada ponto traz [x, y, z, raio]. */
+function pipe(pts, seg = 60, radial = 28) {
+  const c = new THREE.CatmullRomCurve3(pts.map(p => new THREE.Vector3(...p)), false, 'centripetal'), f = c.computeFrenetFrames(seg, false), n = pts.length - 1;
+  return grid(Array.from({ length: seg + 1 }, (_, i) => { const t = c.getUtoTmapping(i / seg) * n, k = Math.min(n - 1, Math.floor(t)), r = (pts[k][3] ?? .01) + ((pts[k + 1][3] ?? .01) - (pts[k][3] ?? .01)) * (t - k), p = c.getPointAt(i / seg), N = f.normals[i], B = f.binormals[i]; return Array.from({ length: radial + 1 }, (_, j) => { const a = j / radial * TAU; return [p.x + r * (Math.cos(a) * N.x + Math.sin(a) * B.x), p.y + r * (Math.cos(a) * N.y + Math.sin(a) * B.y), p.z + r * (Math.cos(a) * N.z + Math.sin(a) * B.z)]; }); }));
+}
+/** Mangueira de silicone com abraçadeira nas duas pontas. */
+function hose(g, M, pts, r, mat = M.engHose, seg = 50) {
+  g.add(mesh(pipe(pts.map(p => [...p, r]), seg), mat)); const d = (a, b) => b.map((v, i) => v - a[i]), at = (a, b, q) => { const u = d(a, b), l = Math.hypot(...u); return a.map((v, i) => v + u[i] / l * q); };
+  for (const [a, b] of [[pts[0], pts[1]], [pts.at(-1), pts.at(-2)]]) { g.add(mesh(new THREE.TorusGeometry(r - .001, .0022, 10, 36).applyQuaternion(new THREE.Quaternion().setFromUnitVectors(new THREE.Vector3(0, 0, 1), new THREE.Vector3(...d(a, b)).normalize())).translate(...a), mat)); clamp(g, M, at(a, b, .010), d(a, b), r + .0012); }
+}
+/** Turbina: caracol do compressor em alumínio, com o rotor à vista, mancal e caracol quente de ferro. Entrada virada para trás. */
+function turbo(M, g, x, y, z) {
+  const t = group(), N = 72, row = (i, R0, k, w) => { const a = i / N * TAU, r = .012 + .017 * i / N, R = R0 + r * k; return Array.from({ length: 21 }, (_, j) => { const b = j / 20 * TAU, q = R + r * Math.cos(b); return [w + r * .95 * Math.sin(b), q * Math.cos(a), q * Math.sin(a)]; }); };
+  const scroll = (w, R0, mat) => t.add(mesh(grid(Array.from({ length: N + 1 }, (_, i) => row(i, R0, .55, w))), mat));
+  scroll(0, .042, M.engAlu); // boca de saída reta, no fim do caracol, subindo para o meio do cofre
+  t.add(mesh(aft([[.060, -.016], [.060, .004], [.052, .012], [.043, .018], [.041, .034], [.039, .040], [.035, .040], [.031, .030], [.029, .008]], 64), M.engAlu), mesh(new THREE.CircleGeometry(.030, 40).rotateY(-Math.PI / 2), M.under, -.007, 0, 0));
+  const blade = new THREE.PlaneGeometry(.018, .024, 1, 4); { const p = blade.attributes.position; for (let i = 0; i < p.count; i++) { const v = p.getY(i) + .018; p.setXYZ(i, p.getX(i) - .016, v, p.getX(i) * .55 + v * v * 5); } blade.computeVertexNormals(); }
+  ring(7, a => { const b = mesh(blade, M.chrome); b.rotation.x = a; t.add(b); }); t.add(mesh(aft([[.011, -.004], [.008, .014], [.005, .024], [.0045, .030], [0, .031]], 24), M.chrome));
+  ring(6, a => bolt(t, M.steelDark, -.013, .058 * Math.cos(a), .058 * Math.sin(a), [-1, 0, 0], .6));
+  t.add(mesh(aft([[.040, -.052], [.040, -.046], [.028, -.044], [.026, -.030], [.044, -.022], [.056, -.018], [.056, -.012]], 48), M.engIron), mesh(aft([[.020, -.120], [.030, -.118], [.030, -.092], [.050, -.086]], 40), M.engIron)); scroll(.072, .034, M.engIron);
+  // Atuador da válvula de alívio, com a haste, e a linha de óleo
+  t.add(mesh(up([[0, 0], [.018, 0], [.021, .004], [.021, .012], [.023, .014], [.021, .016], [.018, .026], [0, .028]], 36), M.brass, -.004, -.072, -.012), mesh(tube([[-.004, -.060, -.012], [.03, -.060, -.016], [.07, -.050, -.020]], .0022), M.chrome));
+  t.add(mesh(new THREE.CylinderGeometry(.007, .007, .012, 6), M.brass, .036, .032, 0), mesh(tube([[.036, .036, 0], [.04, .052, .02], [.05, .040, .06], [.06, -.06, .09], [.05, -.15, .10]], .0042, { seg: 60, radial: 12 }), M.steelDark));
+  t.position.set(x, y, z); g.add(t); // a boca: do fim do caracol, no alto, para a direita do carro
+  const R = .042 + .029 * .55; g.add(mesh(pipe([[x, y + R, z - .004, .0275], [x, y + R + .001, z + .03, .0265], [x, y + R + .001, z + .055, .0265]], 16), M.engAlu)); return [x, y + R + .001, z + .048];
+}
+
+/** Subaru EJ montado como nas adaptações: volante para a frente do carro e correias para trás. Comando simples ou duplo, aspirado, turbo ou turbo com intercooler. */
+function boxer(M, c) {
+  const g = group(), alu = M.engAlu, blk = M.black, twin = c.engine === 'ej20' || c.engine === 'ej25d', big = c.engine === 'ej25' || c.engine === 'ej25d', blown = c.turbo !== 'sem', cool = c.turbo === 'intercooler';
+  const box = (m, x, y, z, w, h, d, r = .006) => { const o = mesh(soft(w, h, d, r), m, x, y, z); g.add(o); return o; };
+  // Bloco fundido, partido no meio, com nervuras; cabeçotes dos dois lados
+  box(alu, -1.53, .452, 0, .32, .13, .27, .016); box(alu, -1.53, .521, 0, .30, .012, .030, .004); for (const x of [-1.41, -1.49, -1.57, -1.65]) for (const s of [1, -1]) bolt(g, M.steelDark, x, .519, s * .026, [0, 1, 0], .8);
+  for (const s of [1, -1]) {
+    for (let i = 0; i < 6; i++) box(alu, -1.405 - i * .05, .515, s * .085, .006, .016, .085, .002);
+    box(alu, -1.53, .440, s * .195, .31, .090, .13, .012); box(alu, -1.53, .438, s * .305, .32, twin ? .106 : .088, .105, .012);
+    box(twin ? alu : blk, -1.53, .436, s * .392, .31, twin ? .098 : .084, .085, .022); for (const x of [-1.40, -1.49, -1.57, -1.66]) bolt(g, M.steelDark, x, twin ? .487 : .480, s * .388, [0, 1, 0], .8);
+    for (const x of [-1.455, -1.605]) { box(alu, x, .497, s * .305, .085, .014, .070, .004); for (const q of [-.034, .034]) bolt(g, M.steelDark, x + q, .503, s * .305, [0, 1, 0], .9); }
+  }
+  // Capas da correia dentada: uma roda de comando por lado, ou duas uma sobre a outra, que deixam a capa mais alta
+  const cam = twin ? .078 : .070, hi = twin ? .485 : .455, prof = []; for (let i = 0; i <= 80; i++) { const z = -.375 + .75 * i / 80, side = Math.abs(Math.abs(z) - .295), lobe = side < cam ? hi - cam * .62 + Math.sqrt(cam * cam - side * side) * .9 : 0, mid = .452 + .030 * Math.exp(-((z / .09) ** 2)); prof.push([z, Math.max(lobe, mid - .03 * Math.max(0, Math.abs(z) - .3) / .075)]); }
+  const faceX = -1.745; g.add(mesh(grid(prof.map(([z, y]) => [[-1.692, y - .002], [-1.700, y], [-1.732, y], [-1.740, y - .003], [faceX, y - .010], [faceX, .392]].map(([x, v]) => [x, v, z]))), M.engCap));
+  for (const s of [1, -1]) { g.add(mesh(aft([[Math.min(cam * .78, .045), -.002], [Math.min(cam * .76, .044), .003], [cam * .60, .004], [cam * .56, .001], [0, .001]], 56), M.engCap, faceX, hi - cam * .55, s * .295)); for (const [z, y] of [[.225, .47], [.36, twin ? .50 : .475], [.10, .455]]) bolt(g, M.steelDark, faceX + .001, y - .03, s * z, [-1, 0, 0], .8); }
+  // Alternador, com aletas e janelas, suporte e correia estriada
+  const ay = .600, az = .085, a0 = -1.625; g.add(mesh(aft([[0, 0], [.040, 0], [.058, .008], [.066, .020], [.066, .046], [.063, .048], [.063, .066], [.066, .068], [.066, .092], [.056, .108], [.030, .114], [.022, .122], [0, .122]], 72), alu, a0, ay, az));
+  ring(22, a => { for (const [x, w] of [[a0 - .030, .026], [a0 - .084, .026]]) { const s = mesh(soft(w, .003, .0068, .0012), M.under, x, ay + .0662 * Math.cos(a), az + .0662 * Math.sin(a)); s.rotation.x = a; g.add(s); } });
+  ring(12, a => { const s = mesh(soft(.003, .020, .007, .001), M.under, a0 - .1085, ay + .044 * Math.cos(a), az + .044 * Math.sin(a)); s.rotation.x = a; s.rotation.order = 'XYZ'; g.add(s); });
+  for (const s of [1, -1]) { const ear = box(alu, a0 - .060, ay - .018 * s, az + s * .078, .030, .034, .036, .010); ear.rotation.x = .4; bolt(g, M.steelDark, a0 - .077, ay - .018 * s, az + s * .082, [-1, 0, 0], 1.2); }
+  const ribs = (r, w = .024) => aft([[0, -w / 2], [r, -w / 2], ...Array.from({ length: 11 }, (_, i) => [r - (i % 2 ? .0022 : 0), -w / 2 + w * (i + .5) / 11]), [r, w / 2], [r * .72, w / 2], [r * .66, w * .3], [r * .3, w * .3], [r * .28, w * .55], [0, w * .55]], 56), bx = -1.772;
+  g.add(mesh(ribs(.030), M.steelDark, bx, ay, az), mesh(ribs(.066), M.engCap, bx, .452, 0), mesh(ribs(.031), M.steelDark, bx, .560, -.095)); bolt(g, M.steelDark, bx - .013, .452, 0, [-1, 0, 0], 2); bolt(g, M.steelDark, bx - .012, ay, az, [-1, 0, 0], 1.4); bolt(g, M.steelDark, bx - .012, .560, -.095, [-1, 0, 0], 1.2);
+  { // correia por fora das três polias
+    const P = [[ay, az, .031], [.560, -.095, .032], [.452, 0, .067]], pts = []; P.forEach(([y, z, r], i) => { const q = P[(i + 2) % 3], n = P[(i + 1) % 3], nrm = ([y0, z0, r0], [y1, z1, r1]) => { const d = Math.hypot(y1 - y0, z1 - z0); return Math.atan2(z1 - z0, y1 - y0) + Math.acos((r0 - r1) / d); }; let s = nrm(q, [y, z, r]), e = nrm([y, z, r], n); while (e < s) e += TAU; for (let k = 0; k <= 20; k++) { const a = s + (e - s) * k / 20; pts.push([y + r * Math.cos(a), z + r * Math.sin(a), Math.cos(a), Math.sin(a)]); } }); pts.push(pts[0]);
+    g.add(mesh(grid(pts.map(([y, z, ny, nz]) => [[-.011, 0], [.011, 0], [.011, .004], [-.011, .004], [-.011, 0]].map(([u, v]) => [bx + u, y + ny * v, z + nz * v]))), M.rubber));
+  }
+  box(blk, -1.705, .520, -.120, .016, .050, .15, .008); box(blk, -1.700, .545, .02, .014, .020, .16, .005); for (const z of [-.18, -.06, .07]) bolt(g, M.steelDark, -1.714, .528, z, [-1, 0, 0], 1.1);
+  // Coletor de admissão: corpo central e quatro tubos que abrem para os lados e descem até os cabeçotes
+  const paint = M.engPaint, k = big ? 1.12 : 1, py = .672; g.add(mesh(pipe([[-1.400, py + .022, 0, .030], [-1.44, py + .010, 0, .042], [-1.50, py, 0, .046], [-1.57, py - .004, 0, .044], [-1.625, py - .006, 0, .032], [-1.640, py - .006, 0, .004]], 60), paint));
+  for (const s of [1, -1]) for (const [x, e] of [[-1.475, -1.455], [-1.585, -1.605]]) {
+    g.add(mesh(pipe([[x, py - .004, s * .012, .030 * k], [x, py + .010, s * .08, .027 * k], [(x + e) / 2, py + .020, s * .155, .0255 * k], [e, py + .004, s * .235, .0255 * k], [e, .610, s * .290, .0255 * k], [e, .552, s * .305, .027 * k], [e, .504, s * .305, .029 * k]], 90), paint)); box(paint, e, .510, s * .305, .088, .012, .074, .005);
+    const inj = group(mesh(up([[.008, 0], [.010, .004], [.010, .028], [.0075, .032], [.0075, .048]], 20), M.engInj), mesh(soft(.016, .014, .012, .003), blk, .012, .030, 0)); inj.position.set(e, .556, s * .272); inj.rotation.x = -s * .7; g.add(inj);
+  }
+  for (const s of [1, -1]) { g.add(mesh(tube([[-1.415, .596, s * .236], [-1.53, .596, s * .236], [-1.655, .596, s * .236]], .0085, { seg: 20, radial: 16 }), M.chrome)); box(alu, -1.53, .655, s * .085, .050, .006, .024, .002); }
+  g.add(mesh(tube([[-1.655, .596, -.236], [-1.672, .612, -.225], [-1.676, .652, -.10], [-1.676, .655, 0], [-1.676, .652, .10], [-1.672, .612, .225], [-1.655, .596, .236]], .0062, { seg: 90, radial: 12 }), M.rubber));
+  // Corpo de borboleta: a boca vira para o lado de onde vem o ar
+  const ts = cool ? 1 : -1, ty = .735, tx = -1.425, body = group(mesh(lathe([[.027, -.034], [.036, -.032], [.036, -.026], [.031, -.024], [.031, .018], [.0335, .020], [.0335, .034], [.028, .034], [.0265, .020]], 48), alu), mesh(new THREE.CircleGeometry(.027, 36), M.brass, 0, 0, .004), mesh(new THREE.CylinderGeometry(.035, .035, .006, 40).rotateX(Math.PI / 2), alu, 0, 0, -.033), mesh(soft(.018, .040, .030, .004), blk, -.036, -.004, 0), mesh(lathe([[0, .010], [.017, .008], [.019, .003], [.019, -.004], [0, -.004]]).rotateY(Math.PI / 2), M.brass, .036, 0, -.004)); body.position.set(tx, ty, ts * .018); if (ts < 0) body.rotation.y = Math.PI; g.add(body); box(alu, tx, ty - .032, 0, .056, .030, .050, .008);
+  const mouth = [tx, ty, ts * .050];
+  // Ignição: bobina no meio do coletor com quatro cabos, ou uma bobina em cada vela nos motores de comando duplo
+  const top = py + .046;
+  if (!twin) {
+    box(blk, -1.540, top + .016, 0, .070, .030, .062, .006); box(blk, -1.540, top + .034, 0, .050, .010, .040, .004); for (const q of [-.046, .046]) bolt(g, M.steelDark, -1.540 + q, top + .004, 0, [0, 1, 0], .9);
+    for (const s of [1, -1]) for (const [i, x] of [[0, -1.525], [1, -1.557]]) { const e = i ? -1.640 : -1.415; g.add(mesh(new THREE.CylinderGeometry(.0075, .0075, .024, 16).rotateX(Math.PI / 2), M.rubber, x, top + .018, s * .042), mesh(tube([[x, top + .018, s * .050], [x - .004, top + .020, s * .09], [(x + e) / 2, py + .062 - i * .004, s * .19], [e, py + .020, s * .30], [e, .60, s * .368], [e, .500, s * .385]], .0042, { seg: 90, radial: 10 }), M.engWire), mesh(new THREE.CylinderGeometry(.008, .010, .05, 16), M.rubber, e, .500, s * .385)); }
+  } else for (const s of [1, -1]) for (const x of [-1.455, -1.605]) { const q = group(mesh(soft(.036, .020, .044, .004), blk), mesh(soft(.018, .014, .020, .003), M.engInj, 0, .004, s * -.028)); q.position.set(x, .500, s * .388); g.add(q, mesh(tube([[x, .505, s * .360], [x - .008, .53, s * .352], [-1.53, .548, s * .350], [-1.66, .548, s * .340], [-1.69, .53, s * .25]], .0042, { seg: 50, radial: 10 }), M.engWire)); }
+  // Chicote, mangueiras de vácuo e sensores
+  g.add(mesh(tube([[-1.40, .60, -.16], [-1.45, .618, -.130], [-1.56, .612, -.125], [-1.645, .598, -.14], [-1.69, .57, -.20], [-1.69, .50, -.24]], .0075, { seg: 80, radial: 12 }), M.engWire), mesh(tube([[-1.47, top - .016, .028], [-1.475, .752, .05], [-1.50, .742, .10], [-1.60, .70, .140], [-1.635, .63, .135], [-1.64, .505, .110]], .0036, { seg: 80, radial: 10 }), blown ? M.engHose : M.rubber));
+  box(blk, -1.600, top + .004, .004, .026, .022, .020, .003); box(M.engInj, -1.600, top + .016, .004, .014, .008, .014, .002);
+  // Bocal de óleo com tampa amarela de gomos e a vareta
+  const ox = -1.690, oz = .225; g.add(mesh(pipe([[-1.655, .47, .20, .014], [ox + .006, .53, oz - .006, .014], [ox, .580, oz, .016]], 24), blk), mesh(up([[.022, .580], [.022, .588], [.030, .590], [.030, .604], [.026, .608], [.018, .609], [.016, .606], [0, .606]], 48), M.engYellow, ox, 0, oz)); ring(8, a => g.add(mesh(soft(.010, .016, .010, .003), M.engYellow, ox + .030 * Math.cos(a), .598, oz + .030 * Math.sin(a))));
+  g.add(mesh(tube([[-1.675, .46, .150], [-1.690, .56, .168], [-1.692, .640, .172]], .0038, { seg: 30 }), M.steelDark), mesh(soft(.010, .022, .034, .005), M.engYellow, -1.692, .652, .172));
+  // Água: cano de alumínio, mangueira grossa e reservatório
+  g.add(mesh(pipe([[-1.60, .50, -.10, .020], [-1.655, .545, -.135, .020], [-1.668, .550, -.20, .020]], 24), alu)); hose(g, M, [[-1.668, .550, -.185], [-1.672, .548, -.24], [-1.690, .530, -.33], [-1.700, .47, -.385], [-1.700, .405, -.395]], .0235);
+  const rx = cool || blown ? -1.700 : -1.400, rz = cool || blown ? .385 : .385, ry = cool || blown ? .50 : .545; g.add(mesh(up([[0, 0], [.036, 0], [.040, .004], [.040, .146], [.036, .152], [.020, .158], [.020, .168], [0, .168]], 56), alu, rx, ry, rz), mesh(up([[0, .168], [.027, .168], [.029, .172], [.029, .184], [.025, .188], [0, .188]], 40), M.engYellow, rx, ry, rz)); ring(6, a => g.add(mesh(soft(.012, .012, .010, .003), M.engYellow, rx + .028 * Math.cos(a), ry + .178, rz + .028 * Math.sin(a))));
+  for (const q of [.03, .12]) clamp(g, M, [rx, ry + q, rz], [0, 1, 0], .0412);
+  if (!blown) { // aspirado: cotovelo e filtro cônico
+    hose(g, M, [mouth, [tx, ty, -.10], [tx, ty - .004, -.16], [tx, ty - .010, -.215]], .0345); const f = group(mesh(lathe([[.030, -.004], [.042, 0], [.046, .006], [.046, .016]], 56), blk), mesh(lathe([[.030, .108], [.033, .112], [.030, .118], [0, .119]], 56), M.chrome)); const pleat = Array.from({ length: 145 }, (_, i) => { const a = i / 144 * TAU, d = i % 4 < 2 ? 0 : .0045; return [[.0445 - d, .014], [.0325 - d * .7, .110]].map(([r, z]) => [r * Math.cos(a), r * Math.sin(a), z]); }); f.add(mesh(grid(pleat), M.engRed)); f.position.set(tx, ty - .012, -.222); f.rotation.y = Math.PI; f.rotation.x = .06; g.add(f);
+  } else {
+    const out = turbo(M, g, -1.655, .700, -.285);
+    g.add(mesh(pipe([[-1.555, .690, -.300, .024], [-1.50, .660, -.335, .025], [-1.455, .59, -.375, .026], [-1.44, .48, -.405, .026]], 40), M.engIron)); // saída do escape
+    if (!cool) hose(g, M, [out, [-1.655, .760, -.195], [-1.625, .763, -.150], [-1.545, .758, -.150], [-1.475, .748, -.165], [-1.432, .738, -.135], [tx, ty, -.085], mouth], .0315, M.engHose, 90);
+    else { // turbo, cano por cima, intercooler na frente à direita e volta para a borboleta
+      hose(g, M, [out, [-1.655, .760, -.185], [-1.635, .768, -.150], [-1.630, .770, -.110]], .0310); g.add(mesh(pipe([[-1.630, .770, -.125, .0285], [-1.625, .771, -.05, .0285], [-1.620, .771, .10, .0285], [-1.618, .770, .215, .0285]], 30), M.chrome));
+      hose(g, M, [[-1.618, .770, .195], [-1.616, .769, .25], [-1.590, .766, .315], [-1.530, .760, .345], [-1.455, .752, .345], [-1.430, .750, .345]], .0310);
+      const ix = -1.385, iy = .745; box(alu, ix, iy, .225, .070, .112, .006, .002); for (const z of [.110, .340]) box(alu, ix, iy, z, .074, .118, .050, .014); for (let i = 0; i < 7; i++) box(alu, ix, iy - .051 + i * .017, .225, .070, .0052, .190, .001); for (let i = 0; i < 46; i++) { const z = .134 + i * .004; box(M.steelDark, ix, iy, z, .062, .104, .0011, .0004); } // colmeia
+      hose(g, M, [[ix - .010, iy - .004, .092], [-1.405, .742, .080], [tx + .004, ty + .001, .066], mouth], .0325, M.engHose, 24);
+      const v = group(mesh(up([[.014, 0], [.014, .010], [.022, .012], [.024, .016], [.024, .030], [.021, .032], [.021, .036], [.024, .038], [.022, .046], [0, .047]], 44), M.engRed), mesh(new THREE.CylinderGeometry(.009, .009, .028, 20).rotateX(Math.PI / 2), M.engRed, 0, .020, .032)); v.position.set(-1.645, .768, .060); v.rotation.z = 1.25; g.add(v); // válvula de alívio
+    }
+    const q = group(mesh(up([[0, 0], [.018, 0], [.020, .003], [.020, .030], [.024, .032], [.024, .040], [.020, .042], [.018, .060], [.006, .062], [.006, .070], [0, .070]], 44), M.engRed), mesh(aft([[0, 0], [.019, 0], [.020, .003], [.020, .010], [.0175, .011], [.0172, .008], [0, .008]], 40), M.chrome, -.024, .012, 0), mesh(new THREE.CircleGeometry(.0172, 36).rotateY(-Math.PI / 2), M.white, -.0325, .012, 0), mesh(soft(.001, .013, .0018, .0004), M.engRed, -.0332, .016, .003)); q.position.set(-1.735, .580, -.190); g.add(q); // regulador de combustível com relógio
+    ring(9, (a, i) => { if (i < 8) { const m = mesh(soft(.0008, .0035, .0010, .0002), blk, -1.7678, .592 + .0145 * Math.cos(a + .5), -.190 + .0145 * Math.sin(a + .5)); m.rotation.x = a + .5; g.add(m); } });
+    g.add(mesh(tube([[-1.735, .600, -.214], [-1.715, .612, -.245], [-1.68, .604, -.240], [-1.655, .596, -.236]], .0068, { seg: 40, radial: 14 }), M.steelDark));
+  }
+  return g;
+}
+
+export function engine(M, c) { const g = (c.engine === 'fusca' ? fusca : boxer)(M, c); g.name = 'Motor'; return g; }
