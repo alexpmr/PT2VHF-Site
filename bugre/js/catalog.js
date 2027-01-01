@@ -30,11 +30,13 @@ export const CATALOG = [
   ] },
   { id: 'farois', label: 'Faróis', view: 'frente', fields: [
     pick('head', 'Farol principal', [['led', 'LED com anel', 'o do carro'], ['classico', 'Clássico'], ['amarelo', 'Lente amarela'], ['projetor', 'Projetor duplo'], ['grade', 'Com grade']], 'headlight', true),
-    pick('aux', 'Farol auxiliar', [['sem', 'Sem auxiliar'], ['milha', 'Par no para-choque'], ['santo', 'Quatro sobre o santantônio'], ['barra', 'Barra de LED']]),
+    pick('fog', 'Farol de milha', [['com', 'Ao lado da placa', 'os do carro'], ['sem', 'Sem farol de milha']]),
+    pick('aux', 'Farol auxiliar', [['sem', 'Sem auxiliar'], ['milha', 'Par redondo sobre o para-choque'], ['santo', 'Quatro sobre o santantônio'], ['barra', 'Barra de LED']]),
   ] },
   { id: 'lanternas', label: 'Lanternas', view: 'tras34', fields: [
     pick('tail', 'Modelo', [['kombi', 'Kombi deitada', 'a padrão'], ['led', 'LED redonda', 'a do carro das fotos'], ['redonda', 'Redondas', 'âmbar e vermelha'], ['classica', 'Clássica'], ['fume', 'Anel fumê'], ['afterburner', 'Turbina']], 'taillight', true),
   ] },
+  { id: 'eletrica', label: 'Elétrica', view: 'frente34', fields: [] }, // liga e desliga as luzes: ver CIRCUITS
   { id: 'escapamento', label: 'Escapamento', view: 'escape', fields: [
     pick('pipe', 'Ponteira', [['fina', 'Fina'], ['media', 'Média', 'a do carro'], ['grossa', 'Grossa']]),
     pick('pipeFinish', 'Acabamento da ponteira', [['aco', 'Aço', 'a do carro'], ['preto', 'Preta'], ['cromado', 'Cromada']]),
@@ -43,13 +45,14 @@ export const CATALOG = [
     pick('dial', 'Relógios', [['branco', 'Fundo branco', 'os do carro'], ['preto', 'Fundo preto'], ['creme', 'Fundo creme']]),
     color('panel', 'Chapa do painel', [['#eceeed', 'Branca'], ['#1b1d1f', 'Preta'], ['#aeb3b6', 'Alumínio'], ['#6d3d20', 'Madeira'], ['corpo', 'Cor da carroceria']]),
     pick('steering', 'Volante', [['esporte', 'Esportivo preto', 'o do carro'], ['madeira', 'Madeira e cromo'], ['vermelho', 'Preto e vermelho'], ['original', 'Original antigo', 'fino, dois raios'], ['quatro', 'Quatro raios'], ['fundo', 'Cubo fundo', 'raios furados'], ['reto', 'Base reta']]),
+    range('steerD', 'Diâmetro do volante', 30, 42, 1, 'cm', ['Menor', 'Maior']),
   ] },
   { id: 'interior', label: 'Interior', view: 'cima', fields: [
     color('seat', 'Bancos', [['#26282a', 'Preto'], ['#8a5a34', 'Caramelo'], ['#d8cdb8', 'Creme'], ['#8f1f26', 'Vermelho'], ['#28486e', 'Azul']]),
     color('trim', 'Acabamento da cabine', [['#1a1c1e', 'Preto'], ['#4a4d50', 'Cinza'], ['#5b3a24', 'Marrom'], ['#d9cdb0', 'Areia']]),
   ] },
   { id: 'exterior', label: 'Capota e espelhos', view: 'capota', fields: [
-    pick('roof', 'Capota', [['sem', 'Aberto', 'como nas fotos'], ['completa', 'Com capota', 'fechada atrás']]),
+    pick('roof', 'Capota', [['sem', 'Aberto', 'como nas fotos'], ['completa', 'Completa', 'do para-brisa até atrás'], ['dianteira', 'Dianteira', 'do santantônio ao para-brisa'], ['traseira', 'Traseira', 'do santantônio até atrás']]),
     color('roofColor', 'Cor da capota', [['#1c1e20', 'Preta'], ['#c9b58e', 'Areia'], ['#6b2025', 'Vinho'], ['#26456b', 'Azul']]),
     pick('mirror', 'Retrovisores', [['original', 'Retangular preto', 'os do carro'], ['corpo', 'Retangular na cor do carro'], ['redondo', 'Redondo cromado']]),
     { id: 'plate', label: 'Texto da placa', type: 'text', max: 7 },
@@ -59,11 +62,26 @@ export const CATALOG = [
   ] },
 ];
 
+/** Circuitos do painel elétrico: [nome, título, observação, condição para existir no carro montado]. Não fazem parte da configuração salva. */
+export const CIRCUITS = [
+  { label: 'Frente', view: 'frente34', items: [
+    ['farol', 'Faróis'], ['drl', 'DRL', 'anel do farol (angel eyes)', c => ['led', 'projetor'].includes(c.head), 'só no farol de LED e no projetor'],
+    ['farolete', 'Faroletes'], ['milha', 'Farol de milha', 'e os auxiliares', c => c.fog === 'com' || c.aux !== 'sem', 'este carro está sem'],
+  ] },
+  { label: 'Traseira', view: 'tras34', items: [
+    ['tras', 'Lanternas'], ['freio', 'Freio'], ['re', 'Luz de ré', '', c => ['kombi', 'led'].includes(c.tail), 'só na Kombi e na LED'],
+  ] },
+  { label: 'Interior', view: 'painel', items: [['painel', 'Instrumentos']] },
+];
+export const TURNS = [['esq', 'Pisca esquerdo'], ['dir', 'Pisca direito'], ['alerta', 'Pisca-alerta']];
+/** Tira da lista ligada o que o carro montado não tem. */
+export const wired = (power, c) => ({ ...power, ...Object.fromEntries(CIRCUITS.flatMap(g => g.items).filter(([, , , has]) => has && !has(c)).map(([id]) => [id, false])) });
+
 /** Configuração padrão: o carro das fotos, com a lanterna original da Kombi. */
 export const DEFAULTS = {
   paint: '#f1f3f2', finish: 'brilho', hood: 'igual', stripe: 'sem', stripeColor: '#1f5fa8',
-  wheel: 'original', rimColor: '#c9ccce', tyre: 'cidade', tyreF: '195', tyreR: '195', dropF: '0', dropR: '0', trackF: '0', trackR: '0', head: 'led', aux: 'sem', tail: 'kombi', pipe: 'media', pipeFinish: 'aco',
-  dial: 'branco', panel: '#eceeed', steering: 'esporte', seat: '#26282a', trim: '#1a1c1e',
+  wheel: 'original', rimColor: '#c9ccce', tyre: 'cidade', tyreF: '195', tyreR: '195', dropF: '0', dropR: '0', trackF: '0', trackR: '0', head: 'led', fog: 'com', aux: 'sem', tail: 'kombi', pipe: 'media', pipeFinish: 'aco',
+  dial: 'branco', panel: '#eceeed', steering: 'esporte', steerD: '36', seat: '#26282a', trim: '#1a1c1e',
   roof: 'sem', roofColor: '#1c1e20', mirror: 'original', rack: 'sem', plate: 'BUGRE',
 };
 
@@ -98,5 +116,5 @@ export function describe(field, value) {
 }
 /** Texto da ficha, com as mudanças em relação ao padrão marcadas. */
 export function summary(c) {
-  return ['Meu Bugre', ...CATALOG.map(s => `\n${s.label}\n` + s.fields.map(f => `  ${f.label}: ${describe(f, c[f.id])}${c[f.id] !== DEFAULTS[f.id] ? ' *' : ''}`).join('\n')), '\n* diferente do padrão'].join('\n');
+  return ['Meu Bugre', ...CATALOG.filter(s => s.fields.length).map(s => `\n${s.label}\n` + s.fields.map(f => `  ${f.label}: ${describe(f, c[f.id])}${c[f.id] !== DEFAULTS[f.id] ? ' *' : ''}`).join('\n')), '\n* diferente do padrão'].join('\n');
 }

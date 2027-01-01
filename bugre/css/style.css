@@ -35,6 +35,7 @@ legend span, label.name span { font-weight: 400; color: var(--soft); }
 .opt img { width: 100%; aspect-ratio: 4 / 3; object-fit: contain; margin-bottom: 4px; }
 .opt[aria-pressed=true] { border-color: var(--iron); box-shadow: inset 0 0 0 2px var(--iron); }
 .opt:hover { border-color: var(--deep); }
+.opt:disabled { opacity: .55; cursor: default; border-color: var(--line); }
 .swatches { display: flex; flex-wrap: wrap; gap: 8px; }
 .sw { position: relative; width: 44px; height: 44px; padding: 0; border: 1px solid #0003; border-radius: 50%; background: var(--c); }
 .sw[aria-pressed=true] { box-shadow: 0 0 0 3px var(--kerb), 0 0 0 6px var(--iron); }
