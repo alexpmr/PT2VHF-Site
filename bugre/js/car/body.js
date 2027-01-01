@@ -129,18 +129,34 @@ export function bury(skin, axle, cx, cy, out) {
   }
   return g;
 }
-/** Puxa para fora os pontos já prontos de uma peça da carroceria, junto com a direção da luz. Guarda a forma original: com zero, volta a ela. */
-export function widen(root, front, rear, low = -1) { // low: altura abaixo da qual a peça não mexe
+/** Quanto o arco da roda precisa subir para o pneu caber na abertura; rise: quanto o pneu subiu em relação à carroceria. */
+export const archLift = (axle, rise) => Math.max(0, WHEEL.y + rise + WHEEL.r + .014 - .29 - ARCH[axle][1]);
+/** Subida do arco no ponto (x, y): quanto anda em x e em y. Inteira na borda de cima, some até os lados da roda e até o alto do para-lama; centra a abertura na roda, que não fica bem no meio do arco. */
+function raise(x, y, up) {
+  const d = [0, 0]; ['front', 'rear'].forEach((k, i) => {
+    if (!up[i]) return; const [wx, r] = ARCH[k], w = smooth(0, .17, y - .29) * (1 - smooth(r, r + .26, Math.hypot(x - wx, y - .29)));
+    d[0] += w * 1.3 * (WHEEL[k] - wx) * Math.min(1, up[i] / .06); d[1] += w * up[i];
+  }); return d;
+}
+/** Puxa para fora os pontos já prontos de uma peça da carroceria e sobe o arco das rodas, junto com a direção da luz. Guarda a forma original: com zero, volta a ela. */
+export function widen(root, front, rear, low = -1, up = [0, 0]) { // low: altura abaixo da qual a peça não mexe; up: subida do arco da frente e de trás
   root.updateMatrixWorld(true); const back = new THREE.Matrix4().copy(root.parent?.matrixWorld ?? new THREE.Matrix4()).invert(), E = .002, v = new THREE.Vector3(), n = new THREE.Vector3();
   root.traverse(o => {
     if (!o.isMesh || o.isInstancedMesh) return; const g = o.geometry, P = g.attributes.position, N = g.attributes.normal;
     const base = g.userData.base ??= { p: P.array.slice(), n: N.array.slice() }, m = new THREE.Matrix4().multiplyMatrices(back, o.matrixWorld), inv = m.clone().invert(), nm = new THREE.Matrix3().getNormalMatrix(m), ni = new THREE.Matrix3().getNormalMatrix(inv);
     P.array.set(base.p); N.array.set(base.n);
-    if (front || rear) for (let i = 0; i < P.count; i++) {
+    if (front || rear || up[0] || up[1]) for (let i = 0; i < P.count; i++) {
       v.fromBufferAttribute(P, i).applyMatrix4(m); const a = Math.abs(v.z); if (a < .5) continue;
-      const s = Math.sign(v.z), k = smooth(.5, .72, a), f = v.y < low ? 0 : spread(v.x, v.y, front, rear); if (!f) continue;
+      const s = Math.sign(v.z), k = smooth(.5, .72, a), f = v.y < low ? 0 : spread(v.x, v.y, front, rear), u = v.y < low ? [0, 0] : raise(v.x, v.y, up); if (!f && !u[1]) continue;
       const dx = s * k * (spread(v.x + E, v.y, front, rear) - f) / E, dy = s * k * (spread(v.x, v.y + E, front, rear) - f) / E, dz = f * (smooth(.5, .72, a + E) - k) / E;
-      n.fromBufferAttribute(N, i).applyMatrix3(nm); n.z /= 1 + dz; n.x -= dx * n.z; n.y -= dy * n.z; n.applyMatrix3(ni).normalize(); N.setXYZ(i, n.x, n.y, n.z);
+      n.fromBufferAttribute(N, i).applyMatrix3(nm);
+      if (u[1]) { // com o arco subindo, a direção da luz vem da deformação inteira, medida em volta do ponto
+        const F = (x, y, b) => { const q = smooth(.5, .72, b), [p, h] = raise(x, y, up); return new THREE.Vector3(x + q * p, y + q * h, b + q * spread(x, y, front, rear)); }, o0 = F(v.x, v.y, a);
+        const A = F(v.x + E, v.y, a).sub(o0), B = F(v.x, v.y + E, a).sub(o0), C = F(v.x, v.y, a + E).sub(o0), m3 = [n.x, n.y, s * n.z];
+        n.crossVectors(B, C).multiplyScalar(m3[0]).addScaledVector(new THREE.Vector3().crossVectors(C, A), m3[1]).addScaledVector(new THREE.Vector3().crossVectors(A, B), m3[2]).normalize(); n.z *= s;
+        n.applyMatrix3(ni).normalize(); N.setXYZ(i, n.x, n.y, n.z); v.set(v.x + k * u[0], v.y + k * u[1], v.z + s * k * f).applyMatrix4(inv); P.setXYZ(i, v.x, v.y, v.z); continue;
+      }
+      n.z /= 1 + dz; n.x -= dx * n.z; n.y -= dy * n.z; n.applyMatrix3(ni).normalize(); N.setXYZ(i, n.x, n.y, n.z);
       v.z += s * k * f; v.applyMatrix4(inv); P.setXYZ(i, v.x, v.y, v.z);
     }
     P.needsUpdate = N.needsUpdate = true; g.boundingSphere = g.boundingBox = null;
@@ -181,10 +197,11 @@ export function onTail(side, y, zIn, zOut) {
 }
 
 /** Lugar de cada lanterna traseira: [lado, é a de dentro, centro, giro] e, para as embutidas, o recorte da fibra em coordenadas da peça. */
+const LAMP_Y = c => c.tailFit === 'embutida' ? .674 : .682; // embutida, desce um pouco para a folga aparecer também em cima
 export function tailSeats(c) {
   const k = c.tail === 'kombi', list = [];
   for (const s of [1, -1]) for (const z of k ? [0] : [.398, .550]) {
-    const { pos, turn } = k ? onTail(s, .682, .322, .632) : onNose(.682, s * z, 0, true);
+    const { pos, turn } = k ? onTail(s, LAMP_Y(c), .322, .632) : onNose(LAMP_Y(c), s * z, 0, true);
     list.push({ s, inner: z === .398, pos, turn: k ? turn : turn + Math.PI / 2 });
   }
   const box = [[-.153, -.0585], [.153, -.0585], [.153, .0585], [-.153, .0585]], inside = roundPoly(box, .034);
@@ -264,7 +281,7 @@ export function buildBody(M, c = {}) {
   const g = group(mesh(rest, M.paint), mesh(hood, M.hood));
   g.children.forEach((c, i) => { c.name = ['Carroceria', 'Capô'][i]; });
   if (seats) for (const { pos, turn } of seats.list) {
-    const loop = [...seats.rim, seats.rim[0]], cup = group(mesh(grid(loop.map(([x, y]) => [[x, y, .002], [x * .995, y * .995, -.004], [x * .99, y * .99, -.034]]), { flip: true }), M.paint), mesh(grid(loop.map(([x, y]) => [[x, y, -.033], [0, 0, -.033]]), { flip: true }), M.under));
+    const loop = [...seats.rim, seats.rim[0]], cup = group(mesh(grid(loop.map(([x, y]) => [[x, y, .002], [x * .995, y * .995, -.004], [x * .99, y * .99, -.012]]), { flip: true }), M.paint), mesh(grid(loop.map(([x, y]) => [[x * .99, y * .99, -.012], [x * .985, y * .985, -.034]]), { flip: true }), M.under), mesh(grid(loop.map(([x, y]) => [[x, y, -.033], [0, 0, -.033]]), { flip: true }), M.under));
     cup.position.set(...pos); cup.rotation.y = turn; g.add(cup);
   }
 

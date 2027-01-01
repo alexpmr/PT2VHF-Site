@@ -189,8 +189,8 @@ export function taillights(M, c) {
   // Salientes ficam sobre a fibra; embutidas entram no recorte, um pouco menores, com a lente rente à chapa
   const kombi = c.tail === 'kombi', sunk = c.tailFit === 'embutida';
   for (const { s, inner, pos, turn } of tailSeats(c).list) {
-    const t = wire(taillight(M, c.tail, inner), s, c.tail === 'afterburner' && !inner), k = sunk ? (kombi ? 1 : .9) : kombi ? 1.07 : 1;
-    t.scale.set(kombi && s > 0 ? -k : k, k, kombi ? 1 : k); t.position.set(...pos); t.rotation.y = turn; t.translateZ(sunk ? -.022 : kombi ? 0 : .012); g.add(t);
+    const t = wire(taillight(M, c.tail, inner), s, c.tail === 'afterburner' && !inner), k = sunk ? (kombi ? .94 : .84) : kombi ? 1.07 : 1;
+    t.scale.set(kombi && s > 0 ? -k : k, k, kombi ? 1 : k); t.position.set(...pos); t.rotation.y = turn; t.translateZ(sunk ? -.029 : kombi ? 0 : .012); g.add(t);
   }
   return g;
 }
