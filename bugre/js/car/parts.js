@@ -1,6 +1,6 @@
 // Peças trocáveis. Cada função devolve um THREE.Group pronto para montar no carro.
 import * as THREE from 'three';
-import { EXH, HEAD, NOSE, WHEEL, contour, deckY, edge, frameTop, hoopFront, onCorner, onNose, tailSeats } from './body.js';
+import { EXH, HEAD, bubble, NOSE, WHEEL, contour, deckY, edge, frameTop, hoopFront, onCorner, onNose, tailSeats } from './body.js';
 import { TREAD, sidewall } from './textures.js';
 import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
 import { curve, grid, group, lathe, mesh, metric, roundPoly, roundPolyPath, smooth, split, stitches, tube, unroll } from './geom.js';
@@ -135,6 +135,19 @@ export function headlights(M, c) {
   return group(...[1, -1].map(s => { const h = headlight(M, c.head); h.position.set(HEAD.x + .006, HEAD.y, s * HEAD.z); h.scale.setScalar(1.1); h.rotation.order = 'YXZ'; h.rotation.y = Math.PI / 2 - s * .05; h.rotation.x = -.16; return h; }));
 }
 
+/** Bolha transparente em gota sobre cada farol, rente à carroceria, com um friso em volta. */
+export function covers(M, c) {
+  const g = group(); if (c.cover === 'sem') return g;
+  const N = 96, R = 20, { rim, foot, at } = bubble(N), ring = Array.from({ length: N + 1 }, (_, i) => i % N);
+  for (const s of [1, -1]) {
+    const flip = ([x, y, z]) => [x, y, s * z], glass = mesh(grid(ring.map(i => Array.from({ length: R + 1 }, (_, j) => flip(at(Math.sin(j / R * Math.PI / 2), i)))), { flip: s < 0 }), M.cover);
+    glass.castShadow = false; glass.renderOrder = 3;
+    g.add(glass, mesh(tube(rim.map(flip), .0045, { closed: true, seg: 220, radial: 10 }), c.cover === 'preto' ? M.rubber : M.chrome));
+    g.add(mesh(grid(ring.map(i => [flip(rim[i]), flip(foot[i])]), { flip: s < 0 }), M.paint)); // base de fibra, só onde a borda passa acima da chapa
+  }
+  return g;
+}
+
 // ---- Lanternas (luz para +Z) -----------------------------------------------
 export function taillight(M, style, inner) {
   if (style === 'kombi') return kombiLight(M);
@@ -209,7 +222,7 @@ export function bumpers(M) { // de fibra, junto da carroceria: não é opção
     if (y < .5) off = pts.map(([o], i) => Math.max(FRONTBUMP(o.z), o.x > 1.6 ? off[i] - .012 : -1)); // na frente, a distância medida no escaneamento
     const raw = off; for (let k = 0; k < 8; k++) off = (k === 6 ? off.map((v, i) => Math.max(v, raw[i] - .010)) : off).map((v, i) => { const w = off.slice(Math.max(0, i - 3), i + 4); return w.reduce((m, q) => m + q, 0) / w.length; });
     off = off.map((v, i) => Math.max(v, raw[i] - .010));
-    return pts.map(([o, s], i) => { const a = [o.x + o.nx * off[i], 0, s * (o.z + o.nz * off[i])], e = taper ? Math.min(1, .75 + .25 * Math.min(i, pts.length - 1 - i) / 3) : 1; return prof.map(([d, h]) => [a[0] + o.nx * d * e, y + h * e * 1.15, a[2] + s * o.nz * d * e]); });
+    return pts.map(([o, s], i) => { const a = [o.x + o.nx * off[i], 0, s * (o.z + o.nz * off[i])], e = taper ? Math.min(1, .75 + .25 * Math.min(i, pts.length - 1 - i) / 3) : 1; const tip = Math.min(i, pts.length - 1 - i), groove = taper ? .008 * (1 - smooth(3, 12, tip)) : 0; return prof.map(([D, h], j) => [D + (j === 4 ? groove : 0), h]).map(([d, h]) => [a[0] + o.nx * d * e, y + h * e * 1.15, a[2] + s * o.nz * d * e]); });
   };
   const front = o => o.x > 1.49, rear = o => o.x < -1.47;
   for (const [y, f] of [[.382, front], [.512, rear]]) { const r = band(y, f, true), cap = (a, b) => { const mid = q => q[1].map((v, n) => (v + q[2][n] + q.at(-2)[n] + q.at(-3)[n]) / 4), m = mid(a), t = m.map((v, n) => v - mid(b)[n]), e = Math.hypot(...t), at = (k, d) => a.map(p => p.map((v, n) => m[n] + (v - m[n]) * k + t[n] / e * d)); return [at(.001, .012), at(.55, .0115), at(.85, .008), at(.96, .004)]; }; /* ponta arredondada e fechada */ r.unshift(...cap(r[0], r[1])); r.push(...cap(r.at(-1), r.at(-2)).reverse()); g.add(mesh(grid(r, { flip: y < .5 }), M.bumper)); }

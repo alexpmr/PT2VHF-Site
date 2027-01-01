@@ -35,6 +35,7 @@ export const CATALOG = [
   ] },
   { id: 'farois', label: 'Faróis', view: 'frente', fields: [
     pick('head', 'Farol principal', [['led', 'LED com anel', 'o do carro'], ['classico', 'Clássico'], ['amarelo', 'Lente amarela'], ['projetor', 'Projetor duplo'], ['grade', 'Com grade']], 'headlight', true),
+    pick('cover', 'Bolha do farol', [['sem', 'Sem bolha', 'como o carro'], ['cromado', 'Com friso cromado'], ['preto', 'Com friso preto']]),
     pick('fog', 'Farol de milha', [['com', 'Ao lado da placa', 'os do carro'], ['sem', 'Sem farol de milha']]),
     pick('aux', 'Farol auxiliar', [['sem', 'Sem auxiliar'], ['milha', 'Par redondo sobre o para-choque'], ['santo', 'Quatro sobre o santantônio'], ['barra', 'Barra de LED']]),
   ] },
@@ -95,7 +96,7 @@ export const wired = (power, c) => ({ ...power, ...Object.fromEntries(CIRCUITS.f
 /** Configuração padrão: o carro das fotos, com a lanterna original da Kombi. */
 export const DEFAULTS = {
   paint: '#f1f3f2', finish: 'brilho', hood: 'igual', stripe: 'sem', stripeColor: '#1f5fa8',
-  wheel: 'original', rimColor: '#c9ccce', tyre: 'cidade', tyreF: '195', tyreR: '195', rimF: '15', rimR: '15', dropF: '0', dropR: '0', trackF: '0', trackR: '0', pokeF: '0', pokeR: '0', head: 'led', fog: 'com', aux: 'sem', tail: 'kombi', tailFit: 'saliente', engine: 'fusca', engineColor: '#15171a', turbo: 'sem', hoseColor: '#17181a', pipe: 'media', pipeFinish: 'aco',
+  wheel: 'original', rimColor: '#c9ccce', tyre: 'cidade', tyreF: '195', tyreR: '195', rimF: '15', rimR: '15', dropF: '0', dropR: '0', trackF: '0', trackR: '0', pokeF: '0', pokeR: '0', head: 'led', cover: 'sem', fog: 'com', aux: 'sem', tail: 'kombi', tailFit: 'saliente', engine: 'fusca', engineColor: '#15171a', turbo: 'sem', hoseColor: '#17181a', pipe: 'media', pipeFinish: 'aco',
   dial: 'branco', panel: '#eceeed', steering: 'esporte', steerD: '36', seat: '#26282a', trim: '#1a1c1e',
   roof: 'sem', roofColor: '#1c1e20', mirror: 'original', rack: 'sem', floor: 'estudio', plate: 'BUGRE',
 };
