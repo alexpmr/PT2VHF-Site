@@ -10,9 +10,9 @@ export class Ghost {
     t.onBeforeCompile = s => { s.uniforms.ghost = this.k; s.fragmentShader = 'uniform float ghost;\n' + s.fragmentShader.replace('#include <opaque_fragment>', `{ float edge = pow(1. - abs(dot(normalize(normal), normalize(vViewPosition))), 2.2); diffuseColor.a *= mix(1., .065 + .55 * edge, ghost); }\n#include <opaque_fragment>`); };
     t.customProgramCacheKey = () => 'ghost'; this.twins.set(m, t); return t;
   }
-  /** Veste os grupos; quem já era transparente fica como está. */
-  wear(groups) {
-    for (const g of groups) { const list = []; g?.traverse(o => { if (o.isMesh && !Array.isArray(o.material) && !o.material.transparent) list.push(o); });
+  /** Veste os grupos, ou só as peças deles feitas de certos materiais; quem já era transparente fica como está. */
+  wear(groups, only) {
+    for (const g of groups) { const list = []; g?.traverse(o => { if (o.isMesh && !Array.isArray(o.material) && !o.material.transparent && (!only || only.includes(o.material))) list.push(o); });
       for (const o of list) { const p = o.isInstancedMesh ? null : new THREE.Mesh(o.geometry, this.depth); this.worn.push({ o, m: o.material, cast: o.castShadow, p }); o.material = this.twin(o.material); o.castShadow = false; o.renderOrder = 2; if (p) { p.renderOrder = 1; p.name = 'Profundidade'; o.add(p); } } }
     this.sync();
   }

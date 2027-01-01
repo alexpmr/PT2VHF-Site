@@ -45,8 +45,8 @@ const SLOTS = {
   extras: [P.extras, 'aux', 'stripe', 'roof'], lidStripe: [P.lidStripe, 'stripe'], bonnetStripe: [P.bonnetStripe, 'stripe'], tank: [tank], engine: [engine, 'engine', c => c.engine !== 'fusca' && c.turbo],
   chassis: [chassis, c => c.engine === 'fusca'], axles: [axles, 'dropF', 'dropR', 'trackF', 'trackR', 'tyreF', 'tyreR', c => c.wheel === 'gaucha'],
 };
-/** O que fica transparente para mostrar a mecânica. */
-const SKIN = ['body', 'bumpers', 'tub', 'seats', 'hoop', 'roof', 'extras', 'lid', 'bonnet'];
+/** O que fica transparente para mostrar a mecânica: tudo o que é carroceria. Do painel, só a cobertura e a chapa; volante, relógios, alavancas e pedais ficam. */
+const SKIN = ['body', 'bumpers', 'tub', 'seats', 'hoop', 'roof', 'extras', 'lid', 'bonnet', 'windshield', 'mirrors'], FASCIA = ['trim', 'under', 'panel', 'thread'];
 
 /** Cada tampa: ângulo aberta, em radianos, e a peça que aparece embaixo, montada só quando ela abre pela primeira vez. */
 const LIDS = { lid: { open: 1.99, under: 'engine', seen: 'opened' }, bonnet: { open: 1.27, under: 'tank', seen: 'openedFront' } };
@@ -84,7 +84,7 @@ export class Car extends THREE.Group {
 
   /** Carroceria transparente: 0 normal, 1 transparente, com a mecânica à mostra. */
   setXray(k) {
-    this.xray = k; this.ghost.k.value = k; const on = k > 0; if (on !== this.ghost.worn.length > 0) on ? this.ghost.wear(SKIN.map(n => this.slots[n]?.g)) : this.ghost.strip();
+    this.xray = k; this.ghost.k.value = k; const on = k > 0; if (on !== this.ghost.worn.length > 0) on ? (this.ghost.wear(SKIN.map(n => this.slots[n]?.g)), this.ghost.wear([this.slots.dash.g], FASCIA.map(n => this.M[n]))) : this.ghost.strip();
     for (const n of ['chassis', 'axles']) if (this.slots[n]) this.slots[n].g.visible = on; for (const id of Object.keys(LIDS)) this.setLid(this[id] ?? 0, id);
   }
   /** Monta a mecânica, o motor e o tanque na primeira vez que a carroceria fica transparente. */
