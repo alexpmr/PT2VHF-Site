@@ -98,7 +98,7 @@ function outline(step) {
   const out = [raw[0]]; let acc = 0;
   for (let i = 1; i <= N; i++) {
     acc += Math.hypot(raw[i][0] - raw[i - 1][0], raw[i][1] - raw[i - 1][1]);
-    if (acc >= step * (step < .012 && raw[i][0] > HEAD.x - .19 && raw[i][0] < HEAD.x + .36 ? Math.abs(raw[i][0] - HEAD.x) < .04 ? .22 : .45 : 1)) { /* malha mais fina em volta do farol */ out.push(raw[i]); acc = 0; }
+    if (acc >= step * (step < .012 && raw[i][0] > HEAD.x - .19 && raw[i][0] < HEAD.x + .36 ? Math.abs(raw[i][0] - HEAD.x) < .04 ? .11 : .45 : 1)) { /* malha mais fina em volta do farol */ out.push(raw[i]); acc = 0; }
   }
   if (acc > step / 3) out.push(raw[N]); else out[out.length - 1] = raw[N];
   return out.map((p, i) => {
@@ -253,13 +253,17 @@ export const EXH = { y: .366, z: .45, r: .052 };
 const cowlX = z => .797 - .170 * (z / .66) ** 2;
 
 export function buildBody(M, c = {}) {
-  const half = outline(.0115), n = half.length, C = 200, V = 76, A = 20; // A: fileiras do canto redondo entre o topo e a lateral
+  const half = outline(.0115), n = half.length, C = 220, V = 76, A = 20; // A: fileiras do canto redondo entre o topo e a lateral
   const pos = [], idx = [];
   // Raio do canto entre o topo e a lateral: abre atrás da cabine e, na quina, fica menor que a curva vista de cima, para a chapa não dobrar sobre si
   const inner = half.map(o => { const c = corner(o.x), R = .076 + .104 * smooth(-1.04, -1.42, o.x) - .064 * smooth(-1.52, -1.79, o.x), r = c + (o.x < -1 ? Math.max(0, R - c) * Math.abs(o.nz) ** 1.5 : 0); return [o.x - o.nx * r, Math.max(0, o.z - o.nz * r), r]; });
-  inner.forEach(([x, z]) => { for (let j = 0; j <= C; j++) { const t = (j / C) * 2 - 1, a = Math.abs(t), b = Math.sign(t) * (a < .28 ? a * 1.96 : .549 + (a - .28) * .6264); // colunas juntas na faixa dos faróis, para a borda do rebaixo sair lisa
+  inner.forEach(([x, z]) => { for (let j = 0; j <= C; j++) { const t = (j / C) * 2 - 1, a = Math.abs(t), b = Math.sign(t) * (a < .28 ? a * 1.96 : .549 + .451 * (1.4 - .4 * (a - .28) / .72) * (a - .28) / .72); // colunas juntas na faixa dos faróis, e mais ainda do lado de fora, para a borda do rebaixo sair lisa
     pos.push(x, deckY(x, z * b), z * b); } });
-  for (let i = 0; i < n - 1; i++) for (let j = 0; j < C; j++) { const a = i * (C + 1) + j; idx.push(a, a + 1, a + C + 1, a + 1, a + C + 2, a + C + 1); }
+  for (let i = 0; i < n - 1; i++) for (let j = 0; j < C; j++) {
+    // Cada quadrado é cortado pela diagonal que passa mais perto da forma: nas quinas do rebaixo do farol a outra deixaria um serrilhado
+    const a = i * (C + 1) + j, b = a + 1, c = a + C + 1, d = c + 1, y = k => pos[3 * k + 1], near = Math.abs(pos[3 * a] - HEAD.x - .15) < .25, mid = near && deckY((pos[3 * a] + pos[3 * d]) / 2, (pos[3 * a + 2] + pos[3 * d + 2]) / 2);
+    if (near && Math.abs((y(a) + y(d)) / 2 - mid) < Math.abs((y(b) + y(c)) / 2 - mid)) idx.push(a, b, d, a, d, c); else idx.push(a, b, c, b, d, c);
+  }
   for (const s of [1, -1]) {
     const base = pos.length / 3;
     half.forEach((o, i) => {
