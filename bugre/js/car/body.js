@@ -67,21 +67,19 @@ export function deckY(x, z, filled) {
 }
 
 /**
- * Bolha que fecha o rebaixo do farol, do lado direito: rim é a borda, apoiada na chapa e sem cair nos cantos do rebaixo;
- * at(r, i) vai do meio, r = 0, até o ponto i da borda, r = 1, continuando a linha do para-lama como se o rebaixo não existisse.
+ * Bolha que fecha o rebaixo do farol inteiro, do lado direito. rim é a borda, na chapa logo depois de onde o rebaixo acaba;
+ * at(r, i) vai do meio, r = 0, até o ponto i da borda, r = 1, pela superfície que a carroceria teria sem o rebaixo. dome: quanto o meio sobe além dela.
  */
-export function bubble(N) {
-  const P = 2 / 2.4, F = .118, sq = v => Math.sign(v) * Math.abs(v) ** P, K = [-3, -2, -1, 0, 1, 2, 3].map(k => Math.exp(-k * k / 5)), sum = K.reduce((a, b) => a + b);
-  const even = l => l.map((_, i) => K.reduce((t, k, n) => t + k * l[(i + n - 3 + N) % N], 0) / sum), lamp = (f, d) => Math.abs(f) < .05 && Math.abs(d) < .116 ? HEAD.y + Math.sqrt(.116 ** 2 - d * d) + .004 : 0;
-  const side = (f, w) => { const [i, o] = well(f), a = i - .010, b = Math.min(o + .008, plan(HEAD.x + f) - corner(HEAD.x + f) - .001 - HEAD.z); return (a + b) / 2 + w * (b - a) / 2; };
-  let f = [], d = []; for (let i = 0; i < N; i++) { const a = i / N * Math.PI * 2; f.push(F + .168 * sq(Math.cos(a))); d.push(side(f[i], sq(Math.sin(a)))); }
-  f = even(even(f)); d = even(even(d));
-  const low = f.map((v, i) => Math.max(deckY(HEAD.x + v, HEAD.z + d[i]) + .002, lamp(v, d[i]))); let y = low;
-  for (let k = 0; k < 40; k++) y = even(y).map((v, i) => Math.max(v, low[i])); y = even(y);
-  const fill = (v, e) => deckY(HEAD.x + v, HEAD.z + e, true), d0 = side(F, 0), gap = y.map((v, i) => v - fill(f[i], d[i]));
+export function bubble(N, dome = .005) {
+  const F = .13, D = -.02, K = [-3, -2, -1, 0, 1, 2, 3].map(k => Math.exp(-k * k / 5)), sum = K.reduce((a, b) => a + b);
+  const even = l => l.map((_, i) => K.reduce((t, k, n) => t + k * l[(i + n - 3 + N) % N], 0) / sum), fill = (f, d) => deckY(HEAD.x + f, HEAD.z + d, true), deep = (f, d) => fill(f, d) - deckY(HEAD.x + f, HEAD.z + d);
+  const dir = Array.from({ length: N }, (_, i) => [Math.cos(i / N * Math.PI * 2), Math.sin(i / N * Math.PI * 2)]), last = x => plan(x) - corner(x) - .001 - HEAD.z;
+  let r = dir.map(([a, b]) => { let q = .03; while (q < .3 && deep(F + a * q, D + b * q) > .005) q += .001; return q + .007; }); r = even(r).map((v, i) => Math.max(v, r[i])); r = even(r);
+  const f = r.map((v, i) => F + dir[i][0] * v), d = r.map((v, i) => Math.min(D + dir[i][1] * v, last(HEAD.x + f[i])));
+  const y = even(f.map((v, i) => Math.max(fill(v, d[i]), deckY(HEAD.x + v, HEAD.z + d[i])) + .0015)), gap = y.map((v, i) => v - fill(f[i], d[i]));
   return {
-    rim: y.map((v, i) => [HEAD.x + f[i], v, HEAD.z + d[i]]), foot: y.map((v, i) => { const a = f[i] - F, b = d[i] - d0, k = .018 / Math.hypot(a, b), x = HEAD.x + f[i] + a * k, z = Math.min(HEAD.z + d[i] + b * k, plan(x) - corner(x) - .001); return [x, deckY(x, z) - .003, z]; }),
-    at: (r, i) => { const v = F + (f[i] - F) * r, e = d0 + (d[i] - d0) * r; return [HEAD.x + v, fill(v, e) + .038 * (1 - r ** 2.5) + gap[i] * r ** 4, HEAD.z + e]; },
+    rim: y.map((v, i) => [HEAD.x + f[i], v, HEAD.z + d[i]]), foot: y.map((v, i) => { const x = HEAD.x + f[i] + dir[i][0] * .008, z = HEAD.z + Math.min(d[i] + dir[i][1] * .008, last(x)); return [x, deckY(x, z) - .003, z]; }),
+    at: (r, i) => { const v = F + (f[i] - F) * r, e = D + (d[i] - D) * r; return [HEAD.x + v, fill(v, e) + dome * (1 - r ** 6) + gap[i] * r ** 4, HEAD.z + e]; },
   };
 }
 
