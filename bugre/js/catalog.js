@@ -66,10 +66,10 @@ export const CATALOG = [
 export const CIRCUITS = [
   { label: 'Frente', view: 'frente34', items: [
     ['farol', 'Faróis'], ['drl', 'DRL', 'anel do farol (angel eyes)', c => ['led', 'projetor'].includes(c.head), 'só no farol de LED e no projetor'],
-    ['farolete', 'Faroletes'], ['milha', 'Farol de milha', 'e os auxiliares', c => c.fog === 'com' || c.aux !== 'sem', 'este carro está sem'],
+    ['farolete', 'Faroletes', 'e a luz da placa'], ['milha', 'Farol de milha', 'e os auxiliares', c => c.fog === 'com' || c.aux !== 'sem', 'este carro está sem'],
   ] },
   { label: 'Traseira', view: 'tras34', items: [
-    ['tras', 'Lanternas'], ['freio', 'Freio'], ['re', 'Luz de ré', '', c => ['kombi', 'led'].includes(c.tail), 'só na Kombi e na LED'],
+    ['tras', 'Lanternas', 'e a luz da placa'], ['freio', 'Freio'], ['re', 'Luz de ré', '', c => ['kombi', 'led'].includes(c.tail), 'só na Kombi e na LED'],
   ] },
   { label: 'Interior', view: 'painel', items: [['painel', 'Instrumentos']] },
 ];

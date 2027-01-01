@@ -92,7 +92,7 @@ function electrics() {
   const box = (label, ...kids) => el('fieldset', {}, el('legend', {}, label), el('div', { className: 'grid' }, ...kids));
   const all = el('button', { type: 'button', className: 'opt', textContent: 'Ligar tudo' }), none = el('button', { type: 'button', className: 'opt', textContent: 'Desligar tudo' });
   all.onclick = () => setPower({ ...power, ...ALL }); none.onclick = () => setPower({});
-  return [box('Geral', sw('noite', 'Ambiente noturno'), all, none), ...CIRCUITS.map(g => box(g.label, ...g.items.map(([id, name, note, has]) => sw(id, name, has ? note : undefined, g.view)))), box('Pisca, na frente e atrás', ...TURNS.map(([v, name]) => sw('pisca', name, undefined, '', v)))];
+  return [box('Geral', sw('noite', 'Ambiente noturno'), all, none), ...CIRCUITS.map(g => box(g.label, ...g.items.map(([id, name, note, has]) => sw(id, name, has || note ? note : undefined, g.view)))), box('Pisca, na frente e atrás', ...TURNS.map(([v, name]) => sw('pisca', name, undefined, '', v)))];
 }
 
 function show(id, focus) {
