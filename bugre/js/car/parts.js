@@ -466,12 +466,13 @@ export function rack(M, c) {
   for (const s of [1, -1]) { const e = [bb[0] + s * .10, bb[1] - s * .14, s * .085]; b.add(bar([[bb[0], bb[1], s * .06], e], .010, M.black), box(.09, .016, .08, M.black, e[0], e[1], s * .135)); }
   g.add(b); return g;
 }
-/** Parte da faixa que fica na tampa do motor e anda com ela. */
-export function lidStripe(M, c) {
-  const g = group(), strip = (z0, z1) => g.add(mesh(grid(Array.from({ length: 61 }, (_, i) => { const x = -1.278 - .622 * i / 60; return Array.from({ length: 7 }, (_, j) => { const z = z0 + (z1 - z0) * j / 6; return [x, deckY(x, z) + .0022, z]; }); })), M.stripe));
+/** Parte da faixa que fica em uma tampa e anda com ela: de x0, no comprimento len. */
+const stripeOn = (x0, len) => (M, c) => {
+  const g = group(), strip = (z0, z1) => g.add(mesh(grid(Array.from({ length: 61 }, (_, i) => { const x = x0 - len * i / 60; return Array.from({ length: 7 }, (_, j) => { const z = z0 + (z1 - z0) * j / 6; return [x, deckY(x, z) + .0022, z]; }); })), M.stripe));
   if (c.stripe === 'dupla') { strip(-.17, -.04); strip(.04, .17); } if (c.stripe === 'central') strip(-.14, .14);
   return g;
-}
+};
+export const lidStripe = stripeOn(-1.278, .622), bonnetStripe = stripeOn(1.772, .907);
 export function extras(M, c) {
   const g = group();
   const lamp = (r, x, y, z) => { const l = group(mesh(lathe([[0, -.06], [r * .7, -.05], [r, -.01], [r * 1.05, .004], [r * .95, .01]]), M.black), mesh(lathe([[r * .95, .004], [r * .6, .012], [0, .015]]), M.lampFog)); l.position.set(x, y, z); l.rotation.y = Math.PI / 2; return l; };
@@ -479,7 +480,7 @@ export function extras(M, c) {
   if (c.aux === 'santo') { const y = c.roof === 'sem' ? 1.31 : 1.335; for (const z of [-.39, -.13, .13, .39]) g.add(lamp(.075, -.5, y, z), mesh(tube([[-.54, y - .1, z], [-.54, y - .05, z]], .009), M.black)); }
   if (c.aux === 'barra') { const y = c.roof === 'sem' ? 1.277 : 1.298; for (const z of [-.34, .34]) g.add(mesh(new THREE.BoxGeometry(.04, .05, .03), M.black, -.52, y - .035, z)); g.add(mesh(new THREE.BoxGeometry(.06, .05, .9), M.black, -.52, y, 0), mesh(new THREE.BoxGeometry(.006, .036, .87), M.lampFog, -.488, y, 0)); }
   if (c.stripe !== 'sem') {
-    const strip = (z0, z1) => { for (const [a, b] of [[NOSE - .02, .80], [-1.085, -1.272]]) { const rows = []; for (let i = 0; i <= 90; i++) { const x = a + (b - a) * i / 90; rows.push(Array.from({ length: 7 }, (_, j) => { const z = z0 + (z1 - z0) * j / 6; return [x, deckY(x, z) + .0022, z]; })); } g.add(mesh(grid(rows, { flip: false }), M.stripe)); } };
+    const strip = (z0, z1) => { for (const [a, b] of [[NOSE - .02, 1.778], [.859, .80], [-1.085, -1.272]]) { const rows = []; for (let i = 0; i <= 90; i++) { const x = a + (b - a) * i / 90; rows.push(Array.from({ length: 7 }, (_, j) => { const z = z0 + (z1 - z0) * j / 6; return [x, deckY(x, z) + .0022, z]; })); } g.add(mesh(grid(rows, { flip: false }), M.stripe)); } };
     if (c.stripe === 'dupla') { strip(-.17, -.04); strip(.04, .17); }
     if (c.stripe === 'central') strip(-.14, .14);
     if (c.stripe === 'lateral') for (const s of [1, -1]) {

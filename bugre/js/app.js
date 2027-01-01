@@ -32,6 +32,7 @@ function sync() {
     else b.setAttribute('aria-pressed', b.dataset.v === v);
     if (b.dataset.v === 'igual' || b.dataset.v === 'corpo') b.style.setProperty('--c', config.paint);
   });
+  document.querySelectorAll('#panel [data-lid]').forEach(b => { const on = isOpen(b.dataset.lid); b.setAttribute('aria-pressed', on); b.querySelector('small').textContent = on ? 'aberta' : 'fechada'; });
   document.querySelectorAll('#panel [data-when]').forEach(b => { b.hidden = !FIELDS.find(f => f.id === b.dataset.when).when(config); }); // só aparece quando vale para a escolha atual
   document.querySelectorAll('#panel [data-now]').forEach(s => { const f = CATALOG.flatMap(c => c.fields).find(x => x.id === s.dataset.now); s.textContent = describe(f, config[f.id]); });
   document.querySelectorAll('#panel [data-preset]').forEach(b => b.setAttribute('aria-pressed', JSON.stringify(sanitize({ ...PRESETS[b.dataset.preset].set, plate: config.plate })) === JSON.stringify(config)));
@@ -96,6 +97,11 @@ function electrics() {
   return [box('Geral', sw('noite', 'Ambiente noturno'), all, none), ...CIRCUITS.map(g => box(g.label, ...g.items.map(([id, name, note, has]) => sw(id, name, has || note ? note : undefined, g.view)))), box('Pisca, na frente e atrás', ...TURNS.map(([v, name]) => sw('pisca', name, undefined, '', v)))];
 }
 
+/** As duas tampas, também na aba Motor. */
+function lids() {
+  return el('fieldset', {}, el('legend', {}, 'Tampas'), el('div', { className: 'grid' }, ...[['lid', 'Tampa do motor'], ['bonnet', 'Tampa do tanque']].map(([id, name]) => { const b = el('button', { type: 'button', className: 'opt' }, el('span', { textContent: name }), el('small')); b.dataset.lid = id; b.onclick = () => lid(!isOpen(id), id); return b; })));
+}
+
 function show(id, focus) {
   tab = id; const cat = CATALOG.find(c => c.id === id), panel = $('panel'); panel.replaceChildren();
   for (const b of $('tabs').children) { const on = b.dataset.id === id; b.setAttribute('aria-selected', on); b.tabIndex = on ? 0 : -1; if (on) { b.scrollIntoView({ block: 'nearest', inline: 'center' }); if (focus) b.focus(); } }
@@ -104,6 +110,7 @@ function show(id, focus) {
     PRESETS.forEach((p, i) => { const b = el('button', { type: 'button', className: 'opt', textContent: p.name }); b.dataset.preset = i; b.onclick = () => set({ ...DEFAULTS, ...p.set, plate: config.plate }); box.append(b); });
     panel.append(el('fieldset', {}, el('legend', {}, 'Ponto de partida'), box));
   }
+  if (id === 'motor') panel.append(lids());
   panel.append(...(id === 'eletrica' ? electrics() : cat.fields.map(f => { const box = field(f); if (f.when) box.dataset.when = f.id; return box; }))); panel.scrollTop = 0; panel.setAttribute('aria-labelledby', 'tab-' + id); sync();
 }
 
@@ -118,9 +125,10 @@ $('tabs').onkeydown = e => {
 const toggle = (id, f) => { $(id).onclick = () => { const on = $(id).getAttribute('aria-pressed') !== 'true'; $(id).setAttribute('aria-pressed', on); f(on); }; };
 $('lights').onclick = () => setPower(power.noite ? {} : { ...power, ...ALL }); toggle('spin', on => viewer?.spin(on));
 $('home').onclick = () => viewer?.go(config.rack === 'bicicleta' ? 'bagagem' : 'frente34');
-// Tampa do motor: o botão abre e fecha; a aba Motor abre sozinha para mostrar a escolha
-const lid = on => { const b = $('lid'); if ((b.getAttribute('aria-pressed') === 'true') === on) return; b.setAttribute('aria-pressed', on); b.textContent = on ? 'Fechar tampa' : 'Abrir tampa'; viewer?.lid(on, config); };
-$('lid').onclick = () => lid($('lid').getAttribute('aria-pressed') !== 'true');
+// Tampas: cada botão abre e fecha a sua; a aba Motor abre a do motor sozinha para mostrar a escolha
+const isOpen = id => $(id).getAttribute('aria-pressed') === 'true';
+const lid = (on, id = 'lid') => { if (isOpen(id) === on) return; const b = $(id); b.setAttribute('aria-pressed', on); b.textContent = (on ? 'Fechar ' : 'Abrir ') + (id === 'lid' ? 'motor' : 'tanque'); viewer?.lid(on, config, id); sync(); };
+for (const id of ['lid', 'bonnet']) $(id).onclick = () => lid(!isOpen(id), id);
 const AIR = 'Aproximação em câmera lenta. Não é medição.';
 toggle('wind', on => {
   $('tunnel').hidden = !on;
@@ -130,7 +138,7 @@ $('speed').oninput = () => { const v = $('speed').value; $('kmh').textContent = 
 $('undo').onclick = () => { config = history.pop() ?? config; viewer?.apply(config); viewer?.lights(wired(power, config)); save(); sync(); };
 $('reset').onclick = () => {
   set(DEFAULTS); say('Carro como no primeiro acesso. Use Desfazer para voltar atrás.');
-  setPower({}); if ($('spin').getAttribute('aria-pressed') === 'true') $('spin').click(); if ($('wind').getAttribute('aria-pressed') === 'true') $('wind').click(); lid(false);
+  setPower({}); if ($('spin').getAttribute('aria-pressed') === 'true') $('spin').click(); if ($('wind').getAttribute('aria-pressed') === 'true') $('wind').click(); lid(false); lid(false, 'bonnet');
   viewer?.go('frente34');
 };
 $('photo').onclick = async () => {
