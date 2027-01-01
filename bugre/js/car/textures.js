@@ -51,6 +51,23 @@ export function leather() {
 export const weave = () => relief(128, 128, (x, y) => { const p = 8, u = x % p / p - .5, v = y % p / p - .5, over = (Math.floor(x / p) + Math.floor(y / p)) % 2; return .35 + .6 * Math.cos((over ? v : u) * Math.PI) * (.75 + .25 * Math.cos((over ? u : v) * Math.PI)); });
 /** Pelo curto de carpete. */
 export const pile = () => relief(128, 128, (x, y) => .35 * rand(x, y, 3) + .65 * rand(Math.floor(x / 2), Math.floor(y / 2), 4));
+/** Forros do miolo do banco: relevo (bump), cor por cima (map) e o acabamento. rep: repetições a cada 7,5 cm. */
+const size = (t, rep) => { if (t) t.repeat.set(rep, rep); return t; }, flat = () => { const c = canvas(4, 4); if (!c) return null; const g = c.getContext('2d'); g.fillStyle = '#fff'; g.fillRect(0, 0, 4, 4); return new THREE.CanvasTexture(c); };
+const holes = k => (x, y) => { const q = 32, odd = Math.floor(y / q) % 2, d = Math.hypot((x + odd * q / 2) % q - q / 2, y % q - q / 2); return 1 - k * (1 - Math.min(1, Math.max(0, (d - 5) / 3))); };
+function plaid(base) { // xadrez: faixas do tom oposto e fios vermelhos, cruzados em sarja
+  const c = canvas(256, 256); if (!c) return null; const g = c.getContext('2d'), b = new THREE.Color(base), dark = b.getHSL({}).l < .45, other = b.clone().lerp(new THREE.Color(dark ? '#e9e4d8' : '#16181a'), .62), red = new THREE.Color('#b3202a'), rgb = [b, other, red].map(q => { const h = q.getHex(); return [h >> 16, h >> 8 & 255, h & 255]; }), d = g.createImageData(256, 256);
+  const band = v => v > 46 && v < 110 || v > 174 && v < 190 ? 1 : v > 224 && v < 232 ? 2 : 0;
+  for (let y = 0, i = 0; y < 256; y++) for (let x = 0; x < 256; x++, i += 4) { const p = rgb[(x + y >> 1) % 4 < 2 ? band(x) : band(y)], k = .9 + .1 * ((x + y) % 4 < 2); for (let n = 0; n < 3; n++) d.data[i + n] = p[n] * k; d.data[i + 3] = 255; }
+  g.putImageData(d, 0, 0); const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.wrapS = t.wrapT = THREE.RepeatWrapping; t.anisotropy = 8; return t;
+}
+const LINING = {
+  couro: () => ({ bump: leather(), map: flat(), k: 1.6, rough: .52 }),
+  tecido: () => ({ bump: size(weave(), 2), map: flat(), k: 2.2, rough: .96 }),
+  perfurado: () => ({ bump: size(relief(128, 128, holes(1)), 2.6), map: size(relief(128, 128, holes(.8)), 2.6), k: 2, rough: .56 }),
+  veludo: () => ({ bump: size(pile(), 1.4), map: flat(), k: 1.2, rough: 1 }),
+}, linings = {};
+/** Forro pronto; os que não dependem da cor ficam guardados. */
+export const lining = (kind, color) => kind === 'xadrez' ? { bump: (linings.tecido ??= LINING.tecido()).bump, map: size(plaid(color), .75), k: 1.2, rough: .94, own: true } : linings[kind] ??= LINING[kind]();
 /** Desenho da banda de rodagem: u ao redor do pneu, v na largura. */
 export const TREAD = [.20, .40, .60, .80]; // sulcos que correm em volta do pneu, na largura de 0 a 1
 export const tread = () => relief(256, 512, (x, y) => { // um passo do desenho: nervura central, blocos com cortes finos e ombros abertos

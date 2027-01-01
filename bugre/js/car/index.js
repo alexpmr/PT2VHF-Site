@@ -6,7 +6,7 @@ import { axles, chassis, stance } from './chassis.js';
 import { cord, engine, tank } from './engine.js';
 import { Ghost } from './ghost.js';
 import * as P from './parts.js';
-import { amberLens, dialTexture, leather, pile, plateTexture, speckle, tread, weave } from './textures.js';
+import { amberLens, dialTexture, leather, lining, pile, plateTexture, speckle, tread, weave } from './textures.js';
 
 const std = (color, roughness, metalness = 0, more = {}) => new THREE.MeshStandardMaterial({ color, roughness, metalness, side: THREE.DoubleSide, ...more });
 const glassy = (color, opacity, more = {}) => new THREE.MeshPhysicalMaterial({ color, opacity, transparent: true, roughness: .06, metalness: 0, clearcoat: 1, depthWrite: false, side: THREE.DoubleSide, ...more });
@@ -22,7 +22,7 @@ export function materials() {
     chrome: std('#e6e8ea', .12, 1), steelDark: std('#6b6e70', .4, .9), rim: std('#c9ccce', .28, .85), rimPolish: std('#eceff1', .045, 1), rimCast: std('#e6e9eb', .11, 1), tyre: std('#232426', .86), whitewall: std('#ece9df', .7),
     white: std('#f4f4f2', .5), glass: glassy('#a9c0c4', .2), lens: glassy('#ffffff', .22), cover: glassy('#f4f8f8', .15), lensSmoke: glassy('#d8cfae', .12), lensYellow: glassy('#ffc400', .62), smoke: std('#2a2b2a', .3, .5), ringBlack: std('#0c0d0e', .32), vinyl: glassy('#dfe5df', .42, { roughness: .3, clearcoat: .6 }),
     lampWhite: lamp('#e9edf0', '#ffffff'), lampYellow: lamp('#ffd23c', '#ffc400'), lampFog: lamp('#b9c0bf', '#fff6df'), lampClear: std('#d3d2d0', .2, .35), lampReverse: std('#d3d2d0', .2, .35, { emissive: '#ffffff', emissiveIntensity: 0 }), lampDrl: lamp('#d9d2b4', '#fff6e0'), lampRim: std('#e9eaea', .22, .45), lampRed: lamp('#c5161d', '#ff1a1a'), lampAmber: lamp('#e8821a', '#ff8a00'),
-    mirror: std('#cfd8dc', .03, 1), carpet: std('#1b1c1d', .97, 0, bump(fur, 3)), tread: std('#2e3032', .88, 0, { ...bump(band, 6), map: band }), seat: std('#26282a', .52, 0, bump(hide, 1.6)), seatSeam: std('#1a1b1c', .6), thread: std('#d8d4c8', .7), panel: std('#eceeed', .4),
+    mirror: std('#cfd8dc', .03, 1), carpet: std('#1b1c1d', .97, 0, bump(fur, 3)), tread: std('#2e3032', .88, 0, { ...bump(band, 6), map: band }), seat: std('#26282a', .52, 0, bump(hide, 1.6)), seatIn: std('#26282a', .52, 0, { ...bump(hide, 1.6), map: hide }), seatSeam: std('#1a1b1c', .6), thread: std('#d8d4c8', .7), panel: std('#eceeed', .4),
     grip: std('#151617', .6, 0, bump(hide, .8)), dialGlass: glassy('#ffffff', .1), red: std('#a3161c', .3), green: lamp('#1d7a3a', '#2bff6a'), spoke: std('#1c1d1f', .4, .3), horn: std('#8d7a49', .35, .7), knob: std('#1a1b1c', .3), canvas: std('#1c1e20', .92, 0, bump(cloth, 1.4)), canvasSeam: std('#1c1e20', .8), stripe: std('#1f5fa8', .35, 0, { polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -2 }),
     bike: std('#17191c', .35), bikeRed: std('#c02032', .35), plate: std('#ffffff', .45, 0, { emissive: '#fff1d6', emissiveIntensity: 0 }), lampPlate: lamp('#dfe0dc', '#fff1d6'), plateLow: std('#ffffff', .45), dials: {},
   };
@@ -38,7 +38,7 @@ export function materials() {
 
 /** Cada peça e os campos da configuração que mudam a sua geometria. */
 const SLOTS = {
-  body: [buildBody, c => c.tailFit === 'embutida' && (c.tail === 'kombi' ? 'kombi' : 'redonda')], windshield: [buildWindshield], hoop: [buildHoop], tub: [buildTub], small: [P.smallLamps, 'fog'], plates: [P.plates], seats: [P.seats],
+  body: [buildBody, c => c.tailFit === 'embutida' && (c.tail === 'kombi' ? 'kombi' : 'redonda')], windshield: [buildWindshield], hoop: [buildHoop], tub: [buildTub], small: [P.smallLamps, 'fog'], plates: [P.plates], seats: [P.seats, 'seatKind', 'seatSew'],
   wheels: [P.wheels, 'wheel', 'tyre', 'tyreF', 'tyreR', 'rimF', 'rimR', 'trackF', 'trackR'], head: [P.headlights, 'head'], cover: [P.covers, 'cover'], tail: [P.taillights, 'tail', 'tailFit'], bumpers: [P.bumpers],
   mirrors: [P.mirrors, 'mirror'], dash: [P.dash, 'dial', 'steering', 'steerD'], roof: [P.roof, 'roof'],
   rack: [P.rack, 'rack'], exhaust: [P.exhaust, 'pipe', 'pipeFinish'],
@@ -110,7 +110,8 @@ export class Car extends THREE.Group {
     const metalRim = ['#c9ccce', '#b8924a'].includes(c.rimColor); M.rim.color.set(c.rimColor); M.rim.metalness = metalRim ? .85 : .15; M.rim.roughness = metalRim ? .28 : .4;
     { const own = c.rimColor !== '#c9ccce'; M.rimCast.color.set(own ? c.rimColor : '#e6e9eb'); M.rimCast.metalness = own && !metalRim ? .15 : 1; M.rimCast.roughness = own && !metalRim ? .3 : .11; } // gaúcha: cromada; com outra cor, pinta os braços e a aba continua cromada
     M.stripe.color.set(c.stripeColor); M.seat.color.set(c.seat); M.seatSeam.color.set(c.seat).multiplyScalar(.6); M.trim.color.set(c.trim); M.canvas.color.set(c.roofColor); M.canvasSeam.color.set(c.roofColor).multiplyScalar(.75);
-    const l = M.seat.color.getHSL({}).l; M.thread.color.set(c.seat).lerp(new THREE.Color(l > .5 ? '#3a3128' : '#f2ead8'), .55); // linha que contrasta com o banco
+    const l = M.seat.color.getHSL({}).l; if (c.seatThread === 'auto') M.thread.color.set(c.seat).lerp(new THREE.Color(l > .5 ? '#3a3128' : '#f2ead8'), .55); else M.thread.color.set(c.seatThread); // no automático, a linha contrasta com o banco
+    const core = c.seatIn === 'igual' ? c.seat : c.seatIn, key = c.seatMat + core; if (this.seatKey !== key) { this.seatKey = key; const m = M.seatIn, q = lining(c.seatMat, core); this.seatOwn?.map?.dispose(); this.seatOwn = q.own && q; m.map = q.map; m.bumpMap = q.bump; m.bumpScale = q.k; m.roughness = q.rough; m.color.set(q.own ? '#ffffff' : core); }
     M.panel.color.set(c.panel === 'corpo' ? body : c.panel); M.panel.metalness = c.panel === '#aeb3b6' ? .8 : 0;
     M.grip.bumpScale = c.steering === 'madeira' ? 0 : .8; M.grip.roughness = c.steering === 'madeira' ? .25 : .6; M.grip.color.set(c.steering === 'madeira' ? '#6f3a1c' : '#151617'); const shiny = ['madeira', 'fundo'].includes(c.steering); M.spoke.color.set(shiny ? '#dfe2e4' : c.steering === 'vermelho' ? '#b3202a' : '#1c1d1f'); M.spoke.metalness = shiny ? 1 : .3; M.spoke.roughness = shiny ? .18 : .4;
     if (this.dialKey !== c.dial) { this.dialKey = c.dial; for (const [k, m] of Object.entries(M.dials)) { m.map?.dispose(); m.map = m.emissiveMap = dialTexture(k, c.dial); m.needsUpdate = true; } }

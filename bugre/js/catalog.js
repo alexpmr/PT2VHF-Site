@@ -61,7 +61,12 @@ export const CATALOG = [
     range('steerD', 'Diâmetro do volante', 30, 42, 1, 'cm', ['Menor', 'Maior']),
   ] },
   { id: 'interior', label: 'Interior', view: 'cima', fields: [
-    color('seat', 'Bancos', [['#26282a', 'Preto'], ['#8a5a34', 'Caramelo'], ['#d8cdb8', 'Creme'], ['#8f1f26', 'Vermelho'], ['#28486e', 'Azul']]),
+    pick('seatKind', 'Formato do banco', [['concha', 'Concha', 'o do carro'], ['encosto', 'Assento e encosto separados']]),
+    color('seat', 'Cor dos bancos', [['#26282a', 'Preto'], ['#8a5a34', 'Caramelo'], ['#d8cdb8', 'Creme'], ['#8f1f26', 'Vermelho'], ['#28486e', 'Azul']]),
+    pick('seatMat', 'Forro do miolo', [['couro', 'Courvin', 'como no carro'], ['tecido', 'Tecido trançado'], ['perfurado', 'Courvin perfurado'], ['xadrez', 'Tecido xadrez'], ['veludo', 'Veludo']]),
+    color('seatIn', 'Cor do miolo', [['igual', 'Igual ao banco'], ['#26282a', 'Preto'], ['#8b8f91', 'Cinza'], ['#8a5a34', 'Caramelo'], ['#d8cdb8', 'Creme'], ['#8f1f26', 'Vermelho'], ['#28486e', 'Azul']]),
+    pick('seatSew', 'Costura do miolo', [['deitados', 'Gomos deitados', 'como no carro'], ['empe', 'Gomos em pé'], ['losango', 'Losangos'], ['liso', 'Liso']]),
+    color('seatThread', 'Cor da linha', [['auto', 'Combinando'], ['#efece4', 'Branca'], ['#c4161d', 'Vermelha'], ['#e8b411', 'Amarela'], ['#2b62b8', 'Azul'], ['#17181a', 'Preta']]),
     color('trim', 'Acabamento da cabine', [['#1a1c1e', 'Preto'], ['#4a4d50', 'Cinza'], ['#5b3a24', 'Marrom'], ['#d9cdb0', 'Areia']]),
   ] },
   { id: 'exterior', label: 'Capota e espelhos', view: 'capota', fields: [
@@ -97,7 +102,7 @@ export const wired = (power, c) => ({ ...power, ...Object.fromEntries(CIRCUITS.f
 export const DEFAULTS = {
   paint: '#f1f3f2', finish: 'brilho', hood: 'igual', stripe: 'sem', stripeColor: '#1f5fa8',
   wheel: 'original', rimColor: '#c9ccce', tyre: 'cidade', tyreF: '195', tyreR: '195', rimF: '15', rimR: '15', dropF: '0', dropR: '0', trackF: '0', trackR: '0', pokeF: '0', pokeR: '0', head: 'led', cover: 'sem', fog: 'com', aux: 'sem', tail: 'kombi', tailFit: 'saliente', engine: 'fusca', engineColor: '#15171a', turbo: 'sem', hoseColor: '#17181a', pipe: 'media', pipeFinish: 'aco',
-  dial: 'branco', panel: '#eceeed', steering: 'esporte', steerD: '36', seat: '#26282a', trim: '#1a1c1e',
+  dial: 'branco', panel: '#eceeed', steering: 'esporte', steerD: '36', seat: '#26282a', seatKind: 'concha', seatMat: 'couro', seatIn: 'igual', seatSew: 'deitados', seatThread: 'auto', trim: '#1a1c1e',
   roof: 'sem', roofColor: '#1c1e20', mirror: 'original', rack: 'sem', floor: 'estudio', plate: 'BUGRE',
 };
 
