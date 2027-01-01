@@ -112,7 +112,7 @@ export function wheels(M, c) {
 // ---- Faróis (luz para +Z) --------------------------------------------------
 export function headlight(M, style) {
   // Aro do carro: faixa preta larga entre dois filetes cromados
-  const g = group(mesh(lathe([[.086, -.06], [.100, -.05], [.103, -.004], [.100, .006], [.086, .012], [.083, 0]]), M.ringBlack), ring(.103, .0022, .001, M.chrome), ring(.0855, .0028, .011, M.chrome));
+  const g = group(mesh(lathe([[.086, -.06], [.096, -.05], [.100, -.004], [.098, .006], [.086, .012], [.083, 0]]), M.ringBlack), ring(.100, .0022, .001, M.chrome), ring(.0855, .0028, .011, M.chrome));
   const dome = (m, h = .02) => { const d = mesh(lathe([[.088, 0], [.075, h * .5], [.045, h * .85], [0, h]]), m); d.castShadow = false; return d; };
   const bowl = m => mesh(lathe([[.088, 0], [.07, -.025], [.035, -.045], [0, -.05]]), m);
   if (style === 'led') g.add(bowl(M.smoke), ...around(24, a => { const f = mesh(soft(.0022, .026, .004, .001), M.chrome, ...polar(.054, a), -.0215); f.rotation.set(0, 0, a - Math.PI / 2); return f; }), ring(.074, .0055, .004, M.lampDrl), ring(.031, .0035, -.012, M.chrome), mesh(new THREE.SphereGeometry(.027, 28, 18), M.lampWhite, 0, 0, -.028), ...[-.04, .04].map(x => mesh(new THREE.BoxGeometry(.022, .03, .01), M.chrome, x, .004, -.018)), dome(M.lensSmoke));
@@ -126,7 +126,7 @@ export function headlight(M, style) {
   return g;
 }
 export function headlights(M, c) {
-  return group(...[1, -1].map(s => { const h = headlight(M, c.head); h.position.set(HEAD.x + .014, HEAD.y, s * HEAD.z); h.scale.setScalar(1.1); h.rotation.order = 'YXZ'; h.rotation.y = Math.PI / 2 - s * .05; h.rotation.x = -.12; return h; }));
+  return group(...[1, -1].map(s => { const h = headlight(M, c.head); h.position.set(HEAD.x + .006, HEAD.y, s * HEAD.z); h.scale.setScalar(1.1); h.rotation.order = 'YXZ'; h.rotation.y = Math.PI / 2 - s * .05; h.rotation.x = -.16; return h; }));
 }
 
 // ---- Lanternas (luz para +Z) -----------------------------------------------
@@ -370,9 +370,9 @@ export function roof(M, c) {
   const g = group(); if (c.roof === 'sem') return g;
   const ahead = c.roof !== 'traseira', behind = c.roof !== 'dianteira'; // a completa tem as duas partes
   // Traseira fechada: a lona cobre o santantônio inteiro e desce até a borda da cabine, com janela de plástico atrás
-  const top = curve([[-1.095, .925], [-1.0, 1.02], [-.86, 1.15], [-.74, 1.228], [-.62, 1.262], [-.46, 1.268], [-.33, 1.268]]), N = 60, S = 72;
+  const top = curve([[-1.095, .925], [-1.0, 1.02], [-.86, 1.15], [-.74, 1.234], [-.62, 1.270], [-.46, 1.276], [-.33, 1.276]]), N = 60, S = 72;
   // Seção da lona: o mesmo desenho do arco, um pouco maior para passar por fora dele (altura e meia largura de 0 a 1)
-  const arc = new THREE.CatmullRomCurve3([[1.03, 0], [1.015, .2], [.99, .42], [.965, .64], [.94, .79], [.885, .9], [.78, .955], [.53, .982], [.26, .995], [0, 1]].map(([z, y]) => new THREE.Vector3(z, y, 0)), false, 'centripetal');
+  const arc = new THREE.CatmullRomCurve3([[1.03, 0], [1.015, .2], [.99, .42], [.965, .64], [.94, .79], [.885, .892], [.78, .938], [.53, .972], [.26, .992], [0, 1]].map(([z, y]) => new THREE.Vector3(z, y, 0)), false, 'centripetal');
   const sec = Array.from({ length: S + 1 }, (_, j) => { const p = arc.getPointAt(1 - Math.abs(1 - 2 * j / S)); return [j > S / 2 ? -p.x : p.x, p.y]; });
   const kAt = z => { z = Math.abs(z) / .722; const i = Math.max(1, sec.findIndex(p => p[0] <= z)), [a, b] = [sec[i - 1], sec[i]]; return a[1] + (b[1] - a[1]) * (a[0] - z) / (a[0] - b[0]); };
   const yAt = (x, k) => { const y0 = deckY(x, .69) + .014; return y0 + (top(x) - y0) * k; };
@@ -427,7 +427,7 @@ export function rack(M, c) {
   const R = .37, hubR = [-.80, Y + .006 + R, 0], hubF = [.32, Y + .006 + R, 0], bb = [-.36, Y + .006 + R - .05, 0];
   // Trilho em U, com pés nos dois apoios
   g.add(box(1.42, .008, .062, M.black, -.25, Y, 0)); for (const s of [1, -1]) g.add(box(1.42, .026, .006, M.black, -.25, Y + .012, s * .031));
-  for (const [x, y0] of [[.27, 1.222], [-.575, 1.238]]) { g.add(box(.07, Y - y0, .05, M.black, x, (Y + y0) / 2, 0), box(.09, .014, .16, M.rubber, x, y0 + .006, 0)); for (const s of [1, -1]) g.add(mesh(new THREE.CylinderGeometry(.009, .009, .018, 6), M.chrome, x, y0 + .02, s * .06)); }
+  for (const [x, y0] of [[.27, 1.222], [-.575, 1.253]]) { g.add(box(.07, Y - y0, .05, M.black, x, (Y + y0) / 2, 0), box(.09, .014, .16, M.rubber, x, y0 + .006, 0)); for (const s of [1, -1]) g.add(mesh(new THREE.CylinderGeometry(.009, .009, .018, 6), M.chrome, x, y0 + .02, s * .06)); }
   // Braço que segura o quadro e cintas das rodas
   const arm = [[.20, Y + .01, .055], [-.02, Y + .30, .055], [-.155, Y + .475, .05]];
   g.add(bar(arm, .014, M.black), mesh(new THREE.CylinderGeometry(.018, .018, .09, 20).rotateX(Math.PI / 2), M.steelDark, .20, Y + .014, .035), box(.075, .06, .085, M.black, -.165, Y + .485, .012), mesh(new THREE.CylinderGeometry(.02, .02, .03, 20).rotateX(Math.PI / 2), M.knob, -.165, Y + .485, .07));
@@ -461,7 +461,7 @@ export function extras(M, c) {
   const lamp = (r, x, y, z) => { const l = group(mesh(lathe([[0, -.06], [r * .7, -.05], [r, -.01], [r * 1.05, .004], [r * .95, .01]]), M.black), mesh(lathe([[r * .95, .004], [r * .6, .012], [0, .015]]), M.lampFog)); l.position.set(x, y, z); l.rotation.y = Math.PI / 2; return l; };
   if (c.aux === 'milha') for (const s of [1, -1]) { g.add(lamp(.075, NOSE + .04, .52, s * .22), mesh(tube([[NOSE + .01, .42, s * .22], [NOSE + .01, .475, s * .22]], .009), M.black)); }
   if (c.aux === 'santo') { const y = c.roof === 'sem' ? 1.31 : 1.335; for (const z of [-.39, -.13, .13, .39]) g.add(lamp(.075, -.5, y, z), mesh(tube([[-.54, y - .1, z], [-.54, y - .05, z]], .009), M.black)); }
-  if (c.aux === 'barra') { const y = c.roof === 'sem' ? 1.262 : 1.288; g.add(mesh(new THREE.BoxGeometry(.06, .05, .9), M.black, -.52, y, 0), mesh(new THREE.BoxGeometry(.006, .036, .87), M.lampFog, -.488, y, 0)); }
+  if (c.aux === 'barra') { const y = c.roof === 'sem' ? 1.277 : 1.298; for (const z of [-.34, .34]) g.add(mesh(new THREE.BoxGeometry(.04, .05, .03), M.black, -.52, y - .035, z)); g.add(mesh(new THREE.BoxGeometry(.06, .05, .9), M.black, -.52, y, 0), mesh(new THREE.BoxGeometry(.006, .036, .87), M.lampFog, -.488, y, 0)); }
   if (c.stripe !== 'sem') {
     const strip = (z0, z1) => { for (const [a, b] of [[NOSE - .02, .80], [-1.085, -1.9]]) { const rows = []; for (let i = 0; i <= 90; i++) { const x = a + (b - a) * i / 90; rows.push(Array.from({ length: 7 }, (_, j) => { const z = z0 + (z1 - z0) * j / 6; return [x, deckY(x, z) + .0022, z]; })); } g.add(mesh(grid(rows, { flip: false }), M.stripe)); } };
     if (c.stripe === 'dupla') { strip(-.17, -.04); strip(.04, .17); }
