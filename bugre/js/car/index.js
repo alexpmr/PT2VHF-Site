@@ -1,7 +1,7 @@
 // Monta o carro e troca apenas as peças afetadas por cada mudança.
 import * as THREE from 'three';
 import { compact } from './geom.js';
-import { WHEEL, archRoom, widen, buildBody, buildHoop, buildTub, buildWindshield } from './body.js';
+import { WHEEL, archRoom, bury, widen, buildBody, buildHoop, buildTub, buildWindshield } from './body.js';
 import * as P from './parts.js';
 import { amberLens, dialTexture, leather, pile, plateTexture, speckle, tread, weave } from './textures.js';
 
@@ -55,7 +55,12 @@ export class Car extends THREE.Group {
       const g = build(this.M, c); if (this.joined) compact(g); g.name = name; (name === 'wheels' ? this : this.shell).add(g); this.slots[name] = { g, key };
     }
     // Para-lamas: só se alargam quando a lateral do pneu (12 mm além da roda) passaria da aba, com 6 mm de sobra
-    const need = axle => Math.max(0, Math.round((.006 - archRoom(axle, P.wheelOut(c, axle === 'front') + .012)) * 1e4) / 1e4); this.fenders = { front: need('front'), rear: need('rear') };
+    // Rebaixado, o pneu sobe por trás da chapa: ali também ela passa por fora dele
+    const skin = this.slots.body.g.children.find(o => o.material === this.M.paint), need = axle => {
+      const out = P.wheelOut(c, axle === 'front'), at = this.shell.worldToLocal(new THREE.Vector3(WHEEL[axle], WHEEL.y, 0).applyMatrix4(this.matrixWorld));
+      return Math.ceil(Math.max(0, .006 - archRoom(axle, out + .012), c[axle === 'front' ? 'dropF' : 'dropR'] > 0 ? bury(skin, axle, at.x, at.y, out) : 0) * 1e4) / 1e4;
+    };
+    this.updateMatrixWorld(true); this.fenders = { front: need('front'), rear: need('rear') };
     for (const name of ['body', 'bumpers', 'tub', 'hoop', 'extras', 'windshield']) { const s = this.slots[name], k = this.fenders.front + '|' + this.fenders.rear; if ((s.wide ?? '0|0') !== k) { s.wide = k; widen(s.g, this.fenders.front, this.fenders.rear, name === 'tub' ? .42 : -1); } }
   }
 

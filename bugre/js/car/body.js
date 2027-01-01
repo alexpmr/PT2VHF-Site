@@ -116,6 +116,19 @@ function spread(x, y, front, rear) {
   const at = (g, wx, fore, aft) => g && g * (1 - smooth(.37, .58 + .8 * g, Math.hypot((x - wx) * (x > wx ? fore : aft), y - .29)));
   return (at(front, ARCH.front[0], .92, .8) + at(rear, ARCH.rear[0], .8, .62) * (1 - smooth(-1.45, -1.82, x))) * smooth(.10, .24, y);
 }
+/**
+ * Alargamento que falta para a chapa passar por fora do pneu também acima do arco, onde ele aparece quando o carro é rebaixado.
+ * skin: malha da carroceria; (cx, cy): centro da roda visto da carroceria; out: lateral da roda.
+ */
+export function bury(skin, axle, cx, cy, out) {
+  const P = skin.geometry.userData.base?.p ?? skin.geometry.attributes.position.array, [front, rear] = axle === 'front' ? [1, 0] : [0, 1]; let g = 0;
+  for (let i = 0; i < P.length; i += 3) {
+    const x = P[i], y = P[i + 1], z = P[i + 2]; if (z < .58 || Math.abs(x - cx) > .33) continue;
+    const r = Math.hypot(x - cx, y - cy); if (r > WHEEL.r + .012 || y < .5) continue;
+    const gap = out + (r < WHEEL.r - .02 ? .012 : .002) + .008 - z; if (gap > 0) g = Math.max(g, gap / Math.max(.3, smooth(.5, .72, z) * (1 - smooth(.37, .58, Math.hypot((x - ARCH[axle][0]) * .92, y - .29)))));
+  }
+  return g;
+}
 /** Puxa para fora os pontos já prontos de uma peça da carroceria, junto com a direção da luz. Guarda a forma original: com zero, volta a ela. */
 export function widen(root, front, rear, low = -1) { // low: altura abaixo da qual a peça não mexe
   root.updateMatrixWorld(true); const back = new THREE.Matrix4().copy(root.parent?.matrixWorld ?? new THREE.Matrix4()).invert(), E = .002, v = new THREE.Vector3(), n = new THREE.Vector3();
