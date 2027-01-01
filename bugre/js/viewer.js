@@ -46,7 +46,7 @@ export class Viewer {
       fragmentShader: // w: força do farol, do milha, da lanterna e da ré, que clareiam o chão à noite
         `varying vec2 p;uniform vec3 c;uniform vec4 w;
         float cone(float x,float z,float a,float far){return smoothstep(-.1,2.4,x)*exp(-x*x/(far*far))*exp(-z*z/pow(.16+x*a,2.));}
-        void main(){float d=length(p*vec2(.75,1.1)),f=p.x-1.85,b=-1.95-p.x;
+        void main(){float d=length(p*vec2(.75,1.1)),f=p.x-1.98,b=-1.95-p.x;
         float h=w.x*(cone(f,p.y-.56,.3,3.2)+cone(f,p.y+.56,.3,3.2))+w.y*(cone(f,p.y-.31,.62,1.5)+cone(f,p.y+.31,.62,1.5)),v=cone(b,p.y-.5,.6,.9)+cone(b,p.y+.5,.6,.9);
         vec3 l=vec3(1.,.95,.84)*h+vec3(1.,.07,.05)*w.z*v+vec3(1.)*w.w*v;
         float a=.9*(1.-smoothstep(.6,4.6,d)),k=clamp(1.6*max(l.r,l.g),0.,.9);gl_FragColor=vec4(c+l,max(a,k));}` });
@@ -136,8 +136,8 @@ export class Viewer {
       this.orbit.target.lerpVectors(m.ta, m.tb, e); this.camera.position.setFromSpherical(s).add(this.orbit.target); this.dirty = true;
       if (k === 1) this.move = null;
     }
-    let flip = false; // pisca a 90 vezes por minuto; quem prefere menos movimento vê a luz fixa
-    if (this.car.power.pisca && !still.matches) { const n = Math.floor((t - this.beat) / 333) & 1; if (n !== this.phase) { this.phase = n; this.car.setLights(this.car.power, !n); flip = true; } }
+    let flip = false; // pisca a 90 vezes por minuto, mesmo com as animações do sistema reduzidas: é uma luz pequena que a pessoa ligou e pode desligar
+    if (this.car.power.pisca) { const n = Math.floor((t - this.beat) / 333) & 1; if (n !== this.phase) { this.phase = n; this.car.setLights(this.car.power, !n); flip = true; } }
     if (this.orbit.update() || this.orbit.autoRotate) this.dirty = true;
     if (this.dirty) { this.dirty = false; this.count = 0; this.sample(); this.present(); } else if (this.count < IDLE) { this.sample(); if (flip || this.car.power.pisca || this.count > 7) this.present(); } else if (flip) this.present();
   }

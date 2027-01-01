@@ -20,7 +20,7 @@ export function materials() {
     lampWhite: lamp('#e9edf0', '#ffffff'), lampYellow: lamp('#ffd23c', '#ffc400'), lampFog: lamp('#b9c0bf', '#fff6df'), lampClear: std('#d3d2d0', .2, .35), lampReverse: std('#d3d2d0', .2, .35, { emissive: '#ffffff', emissiveIntensity: 0 }), lampDrl: lamp('#d9d2b4', '#fff6e0'), lampRim: std('#e9eaea', .22, .45), lampRed: lamp('#c5161d', '#ff1a1a'), lampAmber: lamp('#e8821a', '#ff8a00'),
     mirror: std('#cfd8dc', .03, 1), carpet: std('#1b1c1d', .97, 0, bump(fur, 3)), tread: std('#17181a', .9, 0, { ...bump(band, 6), map: band }), seat: std('#26282a', .52, 0, bump(hide, 1.6)), seatSeam: std('#1a1b1c', .6), thread: std('#d8d4c8', .7), panel: std('#eceeed', .4),
     grip: std('#151617', .6, 0, bump(hide, .8)), dialGlass: glassy('#ffffff', .1), red: std('#a3161c', .3), green: lamp('#1d7a3a', '#2bff6a'), spoke: std('#1c1d1f', .4, .3), horn: std('#8d7a49', .35, .7), knob: std('#1a1b1c', .3), canvas: std('#1c1e20', .92, 0, bump(cloth, 1.4)), canvasSeam: std('#1c1e20', .8), stripe: std('#1f5fa8', .35, 0, { polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -2 }),
-    bike: std('#17191c', .35), bikeRed: std('#c02032', .35), plate: std('#ffffff', .45), plateLow: std('#ffffff', .45), dials: {},
+    bike: std('#17191c', .35), bikeRed: std('#c02032', .35), plate: std('#ffffff', .45, 0, { emissive: '#fff1d6', emissiveIntensity: 0 }), lampPlate: lamp('#dfe0dc', '#fff1d6'), plateLow: std('#ffffff', .45), dials: {},
   };
   for (const s of ['R', 'L']) { for (const k of ['frontAmber', 'rearAmber']) M[k + s] = lamp('#e8821a', '#ff8a00'); M['rearTurn' + s] = lamp('#c5161d', '#ff1a1a'); }
   for (const k of ['speed', 'fuel', 'amp', 'oil', 'temp', 'volt']) M.dials[k] = new THREE.MeshStandardMaterial({ color: '#ffffff', roughness: .45, emissive: '#ffe7bd', emissiveIntensity: 0, polygonOffset: true, polygonOffsetFactor: -1 });
@@ -62,7 +62,7 @@ export class Car extends THREE.Group {
     M.panel.color.set(c.panel === 'corpo' ? body : c.panel); M.panel.metalness = c.panel === '#aeb3b6' ? .8 : 0;
     M.grip.bumpScale = c.steering === 'madeira' ? 0 : .8; M.grip.roughness = c.steering === 'madeira' ? .25 : .6; M.grip.color.set(c.steering === 'madeira' ? '#6f3a1c' : '#151617'); const shiny = ['madeira', 'fundo'].includes(c.steering); M.spoke.color.set(shiny ? '#dfe2e4' : c.steering === 'vermelho' ? '#b3202a' : '#1c1d1f'); M.spoke.metalness = shiny ? 1 : .3; M.spoke.roughness = shiny ? .18 : .4;
     if (this.dialKey !== c.dial) { this.dialKey = c.dial; for (const [k, m] of Object.entries(M.dials)) { m.map?.dispose(); m.map = m.emissiveMap = dialTexture(k, c.dial); m.needsUpdate = true; } }
-    if (this.plateKey !== c.plate) { this.plateKey = c.plate; for (const [m, h] of [[M.plate, 130], [M.plateLow, 106]]) { m.map?.dispose(); m.map = plateTexture(c.plate, h); m.needsUpdate = true; } }
+    if (this.plateKey !== c.plate) { this.plateKey = c.plate; for (const [m, h] of [[M.plate, 130], [M.plateLow, 106]]) { m.map?.dispose(); m.map = plateTexture(c.plate, h); if (m === M.plate) m.emissiveMap = m.map; m.needsUpdate = true; } }
   }
 
   /** Liga cada circuito: farol, drl, farolete, milha, tras, freio, re e painel; pisca é 'esq', 'dir' ou 'alerta'. */
@@ -74,6 +74,7 @@ export class Car extends THREE.Group {
       const turning = p.pisca === side || p.pisca === 'alerta', on = turning && blink;
       set('frontAmber' + k, on ? 1 : p.farolete && !turning ? .45 : 0); set('rearAmber' + k, on && 1); set('rearTurn' + k, turning ? on && 1.1 : red);
     }
+    const tag = p.farolete || p.tras; set('plate', tag && .55); set('lampPlate', tag && 2.2); // a luz da placa acende junto com as luzes de posição
     set('green', p.pisca && blink && 2); for (const m of Object.values(M.dials)) m.emissiveIntensity = p.painel ? .75 : 0;
   }
 }
