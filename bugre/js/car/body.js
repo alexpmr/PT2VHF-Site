@@ -218,7 +218,7 @@ export function contour(y, off, filter, step = .03) {
 }
 
 const HOOD = [[.862, -.455], [1.775, -.375], [1.775, .375], [.862, .455]];
-const LID = [[-2.1, -.475], [-1.275, -.43], [-1.275, .43], [-2.1, .475]];
+const LIDR = .08, LID = [[-2.1, -.475], [-1.275, -.43], [-1.275, .43], [-2.1, .475]];
 export const EXH = { y: .366, z: .45, r: .052 };
 const cowlX = z => .797 - .170 * (z / .66) ** 2;
 
@@ -276,7 +276,7 @@ export function buildBody(M, c = {}) {
     if (rear < r && side < r) d = r - Math.hypot(r - rear, r - side);
     return y < deckY(x, z) - .02 ? 1 : -Math.min(d, front);
   })[0];
-  const inHood = roundPoly(HOOD, .075), inLid = roundPoly(LID, .02);
+  const inHood = roundPoly(HOOD, .075), inLid = roundPoly(LID, LIDR);
   const upper = (f) => (x, y, z) => y > deckY(x, z) - .012 ? f(x, z) : -1;
   let [hood, rest] = split(shell, upper(inHood));
   // Tampa do motor: o teto dentro da junta, mais o rebordo que dobra na quina de trás
@@ -303,7 +303,7 @@ export function buildBody(M, c = {}) {
     return [x + o.nx * (r * Math.sin(a) + sideOut(o.x, y, o.nz) * Math.min(1, down) - tailRecess(o, y, top) + .0005), y, z];
   };
   const JOINT = .462, edgeX = inner[tailAt(JOINT)][0], fold = [0, .25, .5, .75, 1, 1.008, 1.014, 1.020, 1.027, 1.034].map(d => shoulder(JOINT, d)), side = s => fold.map(([x, y, z]) => [x, y, s * z]);
-  const top = dense([[edgeX + .01, -JOINT], ...roundPolyPath(LID, .02).slice(9, 27), [edgeX + .01, JOINT]], false).filter(p => p[0] > edgeX + .004);
+  const top = dense([[edgeX + .01, -JOINT], ...roundPolyPath(LID, LIDR).slice(9, 27), [edgeX + .01, JOINT]], false).filter(p => p[0] > edgeX + .004);
   const joint = mesh(tube([...side(-1).reverse(), ...top.map(on), ...side(1)], .0028, { seg: 320, radial: 6 }), M.gap); joint.name = 'Junta da tampa'; g.add(joint);
   g.add(mesh(tube(Array.from({ length: 61 }, (_, i) => shoulder((i / 30 - 1) * JOINT, 1.034)), .0034, { seg: 120, radial: 6 }), M.gap));
   { const [x, y] = shoulder(0, 1.046); g.add(mesh(new RoundedBoxGeometry(.010, .010, .05, 3, .003), M.steelDark, x - .003, y, 0)); } // trinco
@@ -467,20 +467,25 @@ export const HINGE = [-1.285, deckY(-1.285, .3) + .0075];
 /** Tampa do motor com forro, espessura e reforço, girando nas dobradiças; em g ficam o rebaixo onde ela assenta, a abertura e o cofre. */
 function engineLid(M, skin, g, { path, shoulder, JOINT, seamY }) {
   const { lid, local, rib, fine, around, T } = panel(skin, M.paint, HINGE, 'Tampa do motor');
-  const box = [[-1.79, -.395], [-1.345, -.365], [-1.345, .365], [-1.79, .395]];
-  local(mesh(rib(around(box, .06), true), M.paint)); for (const s of [1, -1]) local(mesh(rib(fine([-1.375, s * .09], [-1.765, s * .20])), M.paint));
-  const ky = deckY(-1.80, 0) - T; local(mesh(new THREE.CylinderGeometry(.0055, .0055, .050, 20), M.chrome, -1.80, ky - .025, 0)); local(mesh(new THREE.SphereGeometry(.0085, 20, 14), M.chrome, -1.80, ky - .050, 0)); local(mesh(new THREE.CylinderGeometry(.018, .018, .006, 28), M.steelDark, -1.80, ky - .004, 0));
+  // Por dentro, como no carro: liso, com um degrau de lado a lado perto das dobradiças, parafusos e a chapa do pino no meio da ponta
+  local(mesh(rib(fine([-1.415, -.400], [-1.415, .400], 60)), M.paint));
+  const kx = -1.803, ky = deckY(kx, 0) - T; local(mesh(new RoundedBoxGeometry(.046, .005, .088, 3, .002), M.steelDark, kx, ky - .002, 0)); local(mesh(new THREE.TorusGeometry(.013, .003, 12, 36).rotateX(Math.PI / 2), M.chrome, kx, ky - .006, 0)); local(mesh(new THREE.CylinderGeometry(.0055, .0055, .046, 20), M.chrome, kx, ky - .025, 0)); local(mesh(new THREE.SphereGeometry(.0085, 20, 14), M.chrome, kx, ky - .048, 0));
+  for (const [x, z] of [[kx, .033], [kx, -.033], [-1.322, .28], [-1.322, .32], [-1.322, -.28], [-1.322, -.32], [-1.57, 0], [-1.65, 0]]) local(mesh(new THREE.SphereGeometry(.0055, 16, 10).scale(1, .5, 1), M.steelDark, x, deckY(x, z) - T - (x === kx ? .005 : .0005), z));
 
   // Rebaixo: raso na frente e fundo atrás, onde encontra o painel das lanternas; no meio, a abertura com a borda virada
   const ledge = (x, z) => { const [ex, ey] = seamY(Math.min(JOINT, Math.abs(z))), u = Math.min(1, Math.max(0, (-1.275 - x) / (-1.275 - ex))); return (deckY(Math.max(x, ex), z) - .020) * (1 - u) + ey * u; };
+  { // aba dobrada para dentro em volta da tampa: rasa nas dobradiças e mais funda para trás, onde o rebaixo é mais fundo
+    const e = path.slice(10, -10), lip = e.map((p, i) => { const a = e[Math.max(0, i - 1)], b = e[Math.min(e.length - 1, i + 1)], l = Math.hypot(b[0] - a[0], b[2] - a[2]) || 1, nx = -(b[2] - a[2]) / l, nz = (b[0] - a[0]) / l, k = (p[0] + nx * .01 + 1.6) ** 2 + (p[2] + nz * .01) ** 2 < (p[0] + 1.6) ** 2 + p[2] ** 2 ? 1 : -1, at = d => [p[0] + k * nx * d, p[2] + k * nz * d], d0 = Math.min(.046, Math.max(.008, deckY(p[0], p[2]) - ledge(p[0], p[2]) - .005)); return [[.003, .002], [.003, d0 - .003], [.005, d0], [.014, d0], [.017, d0 - .003], [.020, T]].map(([d, h]) => { const [x, z] = at(d); return [x, deckY(x, z) - h, z]; }); });
+    local(mesh(grid(lip), M.paint)).name = 'Aba da tampa';
+  }
   const rear = Array.from({ length: 78 }, (_, i) => shoulder(JOINT * (1 - (i + 1) / 39.5), 1.0345)), ring = []; for (const list of [path, rear]) list.forEach((p, i) => { const q = list[i + 1]; ring.push([p, list === rear]); if (q) { const k = Math.ceil(Math.hypot(q[0] - p[0], q[2] - p[2]) / .014); for (let j = 1; j < k; j++) ring.push([p.map((v, m) => v + (q[m] - v) * j / k), list === rear]); } });
   const wall = path.map(p => { const y = Math.min(p[1], ledge(p[0], p[2])); return [[p[0], p[1] - .001, p[2]], [p[0], (p[1] + y) / 2, p[2] * .9985], [p[0], y, p[2] * .997]]; }); g.add(mesh(grid(wall), M.paint));
-  const R = .045, X = [-1.742, -1.325], Z = .400, near = ([x, , z]) => { const cx = Math.min(X[1] - R, Math.max(X[0] + R, x)), cz = Math.min(Z - R, Math.max(R - Z, z)), d = Math.hypot(x - cx, z - cz) || 1; return [cx, cz, (x - cx) / d, (z - cz) / d]; };
-  const edgeOf = [[.016, 0], [.011, .0045], [.005, .0055], [0, .003], [-.0025, -.003], [-.003, -.030]], loops = [...ring, ring[0]].map(([p]) => { const [cx, cz, nx, nz] = near(p), y0 = Math.min(p[1], ledge(p[0], p[2])), at = (d, h) => { const x = cx + nx * (R + d), z = cz + nz * (R + d); return [x, ledge(x, z) + h, z]; }; return [[p[0], y0, p[2] * .997], ...edgeOf.map(([d, h]) => at(d, h))]; });
+  const X = [-1.742, -1.325], near = ([x, , z]) => { const R = x > -1.5 ? .085 : .018, Z = .408 - .018 * Math.min(1, Math.max(0, (x - X[0]) / (X[1] - X[0]))), cx = Math.min(X[1] - R, Math.max(X[0] + R, x)), cz = Math.min(Z - R, Math.max(R - Z, z)), d = Math.hypot(x - cx, z - cz) || 1; return [cx, cz, (x - cx) / d, (z - cz) / d, R]; };
+  const edgeOf = [[.016, 0], [.011, .0045], [.005, .0055], [0, .003], [-.0025, -.003], [-.003, -.030]], loops = [...ring, ring[0]].map(([p]) => { const [cx, cz, nx, nz, R] = near(p), y0 = Math.min(p[1], ledge(p[0], p[2])), at = (d, h) => { const x = cx + nx * (R + d), z = cz + nz * (R + d); return [x, ledge(x, z) + h, z]; }; return [[p[0], y0, p[2] * .997], ...edgeOf.map(([d, h]) => at(d, h))]; });
   const shelf = mesh(grid(loops), M.paint); shelf.name = 'Rebaixo da tampa'; g.add(shelf);
   { // trinco dourado no meio da faixa de trás, como nas fotos
-    const x = -1.803, y = ledge(x, 0), cup = new THREE.LatheGeometry([[.007, -.004], [.009, .004], [.013, .009], [.019, .0095], [.021, .006], [.022, 0]].map(p => new THREE.Vector2(...p)), 40), t = group(mesh(new RoundedBoxGeometry(.062, .003, .052, 3, .0014), M.brass, 0, .0015, 0), mesh(cup, M.brass, 0, .003, 0), mesh(new THREE.CircleGeometry(.008, 24).rotateX(-Math.PI / 2), M.under, 0, .0032, 0));
-    for (const [a, b] of [[1, 1], [1, -1], [-1, 1], [-1, -1]]) t.add(mesh(new THREE.SphereGeometry(.0042, 14, 8).scale(1, .55, 1), M.steelDark, a * .025, .0032, b * .020)); t.position.set(x, y, 0); t.rotation.z = -.12; g.add(t);
+    const x = -1.803, y = ledge(x, 0), cup = new THREE.LatheGeometry([[.007, -.004], [.009, .004], [.013, .009], [.019, .0095], [.021, .006], [.022, 0]].map(p => new THREE.Vector2(...p)), 40), t = group(mesh(new THREE.CylinderGeometry(1, 1, .003, 56).scale(.026, 1, .046), M.brass, 0, .0015, 0), mesh(cup, M.brass, 0, .003, 0), mesh(new THREE.CircleGeometry(.008, 24).rotateX(-Math.PI / 2), M.under, 0, .0032, 0));
+    for (const b of [1, -1]) t.add(mesh(new THREE.SphereGeometry(.0052, 16, 8).scale(1, .55, 1), M.steelDark, 0, .0032, b * .034)); t.position.set(x, y, 0); t.rotation.z = -.12; g.add(t);
   }
   // Cofre: paredes escuras dos lados, na frente e atrás do painel, e o fundo
   const box2 = (w, h, d, x, y, z) => g.add(mesh(new THREE.BoxGeometry(w, h, d), M.bay, x, y, z));
