@@ -32,6 +32,7 @@ function sync() {
     else b.setAttribute('aria-pressed', b.dataset.v === v);
     if (b.dataset.v === 'igual' || b.dataset.v === 'corpo') b.style.setProperty('--c', config.paint);
   });
+  document.querySelectorAll('#panel [data-when]').forEach(b => { b.hidden = !FIELDS.find(f => f.id === b.dataset.when).when(config); }); // só aparece quando vale para a escolha atual
   document.querySelectorAll('#panel [data-now]').forEach(s => { const f = CATALOG.flatMap(c => c.fields).find(x => x.id === s.dataset.now); s.textContent = describe(f, config[f.id]); });
   document.querySelectorAll('#panel [data-preset]').forEach(b => b.setAttribute('aria-pressed', JSON.stringify(sanitize({ ...PRESETS[b.dataset.preset].set, plate: config.plate })) === JSON.stringify(config)));
   document.querySelectorAll('#panel [data-p]').forEach(b => {
@@ -103,7 +104,7 @@ function show(id, focus) {
     PRESETS.forEach((p, i) => { const b = el('button', { type: 'button', className: 'opt', textContent: p.name }); b.dataset.preset = i; b.onclick = () => set({ ...DEFAULTS, ...p.set, plate: config.plate }); box.append(b); });
     panel.append(el('fieldset', {}, el('legend', {}, 'Ponto de partida'), box));
   }
-  panel.append(...(id === 'eletrica' ? electrics() : cat.fields.map(field))); panel.scrollTop = 0; panel.setAttribute('aria-labelledby', 'tab-' + id); sync();
+  panel.append(...(id === 'eletrica' ? electrics() : cat.fields.map(f => { const box = field(f); if (f.when) box.dataset.when = f.id; return box; }))); panel.scrollTop = 0; panel.setAttribute('aria-labelledby', 'tab-' + id); sync();
 }
 
 for (const c of CATALOG) {

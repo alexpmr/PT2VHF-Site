@@ -44,8 +44,10 @@ export const CATALOG = [
   ] },
   { id: 'eletrica', label: 'Elétrica', view: 'frente34', fields: [] }, // liga e desliga as luzes: ver CIRCUITS
   { id: 'motor', label: 'Motor', view: 'motor', fields: [
-    pick('engine', 'Motor', [['fusca', 'Fusca 1600 a ar', 'o do carro']]),
+    pick('engine', 'Motor', [['fusca', 'Fusca 1600 a ar', 'o do carro'], ['ej22', 'Subaru EJ22', '2.2, comando simples'], ['ej25', 'Subaru EJ25', '2.5, comando simples'], ['ej20', 'Subaru EJ20', '2.0, comando duplo'], ['ej25d', 'Subaru EJ25 DOHC', '2.5, comando duplo']]),
+    { ...pick('turbo', 'Turbo', [['sem', 'Aspirado'], ['com', 'Turbo'], ['intercooler', 'Turbo com intercooler']]), when: c => c.engine !== 'fusca' },
     color('engineColor', 'Pintura do motor', [['#15171a', 'Preto'], ['#a9adae', 'Alumínio'], ['#b3202a', 'Vermelho'], ['#1f5fa8', 'Azul'], ['#e8b411', 'Amarelo'], ['#eef0ef', 'Branco']]),
+    { ...color('hoseColor', 'Mangueiras', [['#17181a', 'Preto'], ['#1747c4', 'Azul'], ['#b3202a', 'Vermelho'], ['#6b6f72', 'Cinza']]), when: c => c.engine !== 'fusca' },
   ] },
   { id: 'escapamento', label: 'Escapamento', view: 'escape', fields: [
     pick('pipe', 'Ponteira', [['fina', 'Fina'], ['media', 'Média', 'a do carro'], ['grossa', 'Grossa']]),
@@ -93,7 +95,7 @@ export const wired = (power, c) => ({ ...power, ...Object.fromEntries(CIRCUITS.f
 /** Configuração padrão: o carro das fotos, com a lanterna original da Kombi. */
 export const DEFAULTS = {
   paint: '#f1f3f2', finish: 'brilho', hood: 'igual', stripe: 'sem', stripeColor: '#1f5fa8',
-  wheel: 'original', rimColor: '#c9ccce', tyre: 'cidade', tyreF: '195', tyreR: '195', rimF: '15', rimR: '15', dropF: '0', dropR: '0', trackF: '0', trackR: '0', pokeF: '0', pokeR: '0', head: 'led', fog: 'com', aux: 'sem', tail: 'kombi', tailFit: 'saliente', engine: 'fusca', engineColor: '#15171a', pipe: 'media', pipeFinish: 'aco',
+  wheel: 'original', rimColor: '#c9ccce', tyre: 'cidade', tyreF: '195', tyreR: '195', rimF: '15', rimR: '15', dropF: '0', dropR: '0', trackF: '0', trackR: '0', pokeF: '0', pokeR: '0', head: 'led', fog: 'com', aux: 'sem', tail: 'kombi', tailFit: 'saliente', engine: 'fusca', engineColor: '#15171a', turbo: 'sem', hoseColor: '#17181a', pipe: 'media', pipeFinish: 'aco',
   dial: 'branco', panel: '#eceeed', steering: 'esporte', steerD: '36', seat: '#26282a', trim: '#1a1c1e',
   roof: 'sem', roofColor: '#1c1e20', mirror: 'original', rack: 'sem', floor: 'estudio', plate: 'BUGRE',
 };
@@ -129,5 +131,5 @@ export function describe(field, value) {
 }
 /** Texto da ficha, com as mudanças em relação ao padrão marcadas. */
 export function summary(c) {
-  return ['Meu Bugre', ...CATALOG.filter(s => s.fields.length).map(s => `\n${s.label}\n` + s.fields.map(f => `  ${f.label}: ${describe(f, c[f.id])}${c[f.id] !== DEFAULTS[f.id] ? ' *' : ''}`).join('\n')), '\n* diferente do padrão'].join('\n');
+  return ['Meu Bugre', ...CATALOG.filter(s => s.fields.length).map(s => `\n${s.label}\n` + s.fields.filter(f => !f.when || f.when(c)).map(f => `  ${f.label}: ${describe(f, c[f.id])}${c[f.id] !== DEFAULTS[f.id] ? ' *' : ''}`).join('\n')), '\n* diferente do padrão'].join('\n');
 }
