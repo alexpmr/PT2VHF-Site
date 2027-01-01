@@ -43,6 +43,10 @@ export const CATALOG = [
     pick('tailFit', 'Montagem', [['saliente', 'Saliente', 'como no carro'], ['embutida', 'Embutida', 'rente à fibra, com uma folga em volta']]),
   ] },
   { id: 'eletrica', label: 'Elétrica', view: 'frente34', fields: [] }, // liga e desliga as luzes: ver CIRCUITS
+  { id: 'motor', label: 'Motor', view: 'motor', fields: [
+    pick('engine', 'Motor', [['fusca', 'Fusca 1600 a ar', 'o do carro']]),
+    color('engineColor', 'Pintura do motor', [['#15171a', 'Preto'], ['#a9adae', 'Alumínio'], ['#b3202a', 'Vermelho'], ['#1f5fa8', 'Azul'], ['#e8b411', 'Amarelo'], ['#eef0ef', 'Branco']]),
+  ] },
   { id: 'escapamento', label: 'Escapamento', view: 'escape', fields: [
     pick('pipe', 'Ponteira', [['fina', 'Fina'], ['media', 'Média', 'a do carro'], ['grossa', 'Grossa']]),
     pick('pipeFinish', 'Acabamento da ponteira', [['aco', 'Aço', 'a do carro'], ['preto', 'Preta'], ['cromado', 'Cromada']]),
@@ -89,7 +93,7 @@ export const wired = (power, c) => ({ ...power, ...Object.fromEntries(CIRCUITS.f
 /** Configuração padrão: o carro das fotos, com a lanterna original da Kombi. */
 export const DEFAULTS = {
   paint: '#f1f3f2', finish: 'brilho', hood: 'igual', stripe: 'sem', stripeColor: '#1f5fa8',
-  wheel: 'original', rimColor: '#c9ccce', tyre: 'cidade', tyreF: '195', tyreR: '195', rimF: '15', rimR: '15', dropF: '0', dropR: '0', trackF: '0', trackR: '0', pokeF: '0', pokeR: '0', head: 'led', fog: 'com', aux: 'sem', tail: 'kombi', tailFit: 'saliente', pipe: 'media', pipeFinish: 'aco',
+  wheel: 'original', rimColor: '#c9ccce', tyre: 'cidade', tyreF: '195', tyreR: '195', rimF: '15', rimR: '15', dropF: '0', dropR: '0', trackF: '0', trackR: '0', pokeF: '0', pokeR: '0', head: 'led', fog: 'com', aux: 'sem', tail: 'kombi', tailFit: 'saliente', engine: 'fusca', engineColor: '#15171a', pipe: 'media', pipeFinish: 'aco',
   dial: 'branco', panel: '#eceeed', steering: 'esporte', steerD: '36', seat: '#26282a', trim: '#1a1c1e',
   roof: 'sem', roofColor: '#1c1e20', mirror: 'original', rack: 'sem', floor: 'estudio', plate: 'BUGRE',
 };

@@ -6,14 +6,17 @@ import { Car } from './car/index.js';
 import { Wind } from './wind.js';
 import { FLOOR_SIZE, floorTexture } from './car/textures.js';
 import { headlight, taillight, wheel } from './car/parts.js';
+import { smooth } from './car/geom.js';
 
 // [posição da câmera, ponto para onde olha]
 export const VIEWS = {
   frente34: [[4.3, 1.75, 3.3], [0, .55, 0]], lado: [[1.5, .95, 5.5], [.03, .52, 0]], capota: [[-3.9, 2.2, 3.9], [-.1, .6, 0]],
   frente: [[3.9, 1.05, .95], [.9, .55, 0]], escape: [[-3.7, .8, 1.5], [-1.5, .5, 0]], tras34: [[-3.9, 1.35, 1.9], [-.9, .6, 0]],
-  painel: [[-.42, 1.2, -.13], [.46, .67, -.17]], cima: [[-1.5, 3.3, 1.7], [-.15, .5, 0]], bagagem: [[2.6, 1.9, 6.2], [-.05, 1.0, 0]], vento: [[2.6, 1.5, 6.2], [-.5, .45, 0]],
+  painel: [[-.42, 1.2, -.13], [.46, .67, -.17]], cima: [[-1.5, 3.3, 1.7], [-.15, .5, 0]], bagagem: [[2.6, 1.9, 6.2], [-.05, 1.0, 0]], vento: [[2.6, 1.5, 6.2], [-.5, .45, 0]], motor: [[-3.25, 2.55, .85], [-1.40, .98, 0]],
 };
 /** Abertura da lente: mais longa por fora, como numa foto tirada de longe, para a frente não parecer mais larga; aberta dentro da cabine. */
+/** Peças que refletem rua e horizonte em vez do estúdio. */
+const SHINY = ['chrome', 'rimPolish', 'rimCast', 'brass', 'engAlu', 'engPaint', 'engCap'];
 const LENS = 22, INSIDE = 32, BACK = Math.tan(INSIDE * Math.PI / 360) / Math.tan(LENS * Math.PI / 360);
 const still = matchMedia('(prefers-reduced-motion: reduce)');
 
@@ -139,9 +142,9 @@ export class Viewer {
   reflect() {
     if (!this.pm) return; const old = this.shine, M = this.car.M, s = street(GROUND[this.floorKind] ?? GROUND.estudio);
     this.shine = this.pm.fromScene(s, 0); s.traverse(o => { o.geometry?.dispose(); o.material?.dispose(); });
-    for (const m of [M.chrome, M.rimPolish, M.rimCast]) m.envMap = this.shine.texture; old?.dispose(); this.glow();
+    for (const m of SHINY.map(k => M[k])) m.envMap = this.shine.texture; old?.dispose(); this.glow();
   }
-  glow() { const M = this.car.M; for (const m of [M.chrome, M.rimPolish, M.rimCast]) m.envMapIntensity = this.scene.environmentIntensity; }
+  glow() { const M = this.car.M; for (const m of SHINY.map(k => M[k])) m.envMapIntensity = this.scene.environmentIntensity * (m === M.engPaint || m === M.engCap ? 1.25 : 1); }
   apply(c) {
     if (this.floorKind !== c.floor) { this.floorKind = c.floor; const u = this.floor.uniforms, size = FLOOR_SIZE[c.floor]; u.t.value?.dispose(); u.t.value = size ? floorTexture(c.floor) : null; u.m.value = u.t.value ? size : 0; this.reflect(); }
     this.car.apply(c); this.wind.update(c); this.changed = this.dirty = true; }
@@ -162,6 +165,11 @@ export class Viewer {
     this.camera.clearViewOffset();
   }
   present() { this.shower.material.uniforms.t.value = this.sums[this.phase].rt.texture; this.shower.material.uniforms.k.value = 1 / this.count; this.shower.render(this.renderer); if (this.wind.shown) this.wind.render(this.renderer, this.scene, this.camera, this.ground, !!this.car.power.noite); }
+  /** Abre ou fecha a tampa do motor aos poucos. Anda mesmo com as animações do sistema reduzidas: é um movimento curto que a pessoa pediu. */
+  lid(on, c) {
+    if (on && !this.car.opened) { this.car.opened = true; this.car.apply(c); this.car.setLights(this.car.power, !this.phase); }
+    this.swing = { t0: performance.now(), a: this.car.lid, b: on ? 1 : 0, ms: (on ? 1900 : 1500) * Math.max(.35, Math.abs(this.car.lid - (on ? 1 : 0))), c }; if (on) this.go('motor'); this.dirty = true;
+  }
   /** Liga ou desliga o túnel de vento. say recebe a porcentagem do cálculo, 1 quando termina e null se falhar. */
   tunnel(on, c, say) { this.wind.on = on; this.wind.say = say; if (on) { this.wind.update(c); this.go('vento'); } else this.wind.stop(); this.dirty = true; }
   /** Foto do carro como está na tela, em tamanho grande. */
@@ -184,6 +192,11 @@ export class Viewer {
       const s = new THREE.Spherical(A.radius + (B.radius - A.radius) * e, A.phi + (B.phi - A.phi) * e, A.theta + d * e);
       this.zoom(m.fa + (m.fb - m.fa) * e); this.orbit.target.lerpVectors(m.ta, m.tb, e); this.camera.position.setFromSpherical(s).add(this.orbit.target); this.dirty = true;
       if (k === 1) this.move = null;
+    }
+    if (this.swing) { // abrindo, sai devagar e assenta nas molas; fechando, ganha velocidade e encosta com um leve repique
+      const { t0, a, b, ms, c } = this.swing, k = Math.min(1, Math.max(0, (t - t0) / ms));
+      const e = b ? k ** 3 * (k * (k * 6 - 15) + 10) + .014 * Math.sin(Math.PI * 3 * k) * smooth(.55, .8, k) * (1 - k) * 4 : k < .86 ? (k / .86) ** 2.3 : 1 - .016 * Math.sin((k - .86) / .14 * Math.PI);
+      this.car.setLid(k === 1 ? b : Math.max(0, a + (b - a) * e)); this.changed = this.dirty = true; if (k === 1) { this.swing = null; this.wind.update(c); }
     }
     let flip = false; // pisca a 90 vezes por minuto, mesmo com as animações do sistema reduzidas: é uma luz pequena que a pessoa ligou e pode desligar
     if (this.car.power.pisca) { const n = Math.floor((t - this.beat) / 333) & 1; if (n !== this.phase) { this.phase = n; this.car.setLights(this.car.power, !n); flip = true; } }

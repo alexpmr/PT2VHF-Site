@@ -160,6 +160,7 @@ export function compact(g) {
     const geo = new THREE.BufferGeometry(); geo.setAttribute('position', new THREE.BufferAttribute(pos, 3)); geo.setAttribute('normal', new THREE.BufferAttribute(nor, 3)); geo.setAttribute('uv', new THREE.BufferAttribute(uv, 2)); geo.setIndex(new THREE.BufferAttribute(idx, 1));
     const one = mesh(geo, list[0].material); one.castShadow = list[0].castShadow; one.name = 'Conjunto'; g.add(one);
   }
+  for (const o of [...g.children]) if (o.isGroup && !o.children.length && !o.name) o.removeFromParent(); // grupos que ficaram vazios
   return g;
 }
 
