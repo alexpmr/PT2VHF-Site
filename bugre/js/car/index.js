@@ -1,8 +1,8 @@
 // Monta o carro e troca apenas as peças afetadas por cada mudança.
 import * as THREE from 'three';
 import { compact } from './geom.js';
-import { WHEEL, archRoom, archLift, bury, widen, buildBody, buildHoop, buildTub, buildWindshield } from './body.js';
-import { engine, tank } from './engine.js';
+import { WHEEL, archRoom, archLift, bury, deckY, widen, buildBody, buildHoop, buildTub, buildWindshield } from './body.js';
+import { cord, engine, tank } from './engine.js';
 import * as P from './parts.js';
 import { amberLens, dialTexture, leather, pile, plateTexture, speckle, tread, weave } from './textures.js';
 
@@ -16,7 +16,7 @@ export function materials() {
   const M = {
     paint: paint(), hood: paint(), hoop: std('#1a1c1e', .55), bumper: std('#1a1c1e', .6, 0, bump(grain, .25)), mirrorShell: std('#17191b', .55),
     trim: std('#1a1c1e', .62, 0, bump(hide, 1.2)), rubber: std('#0d0e0f', .7), black: std('#111213', .5), under: std('#0c0d0d', .95), gap: std('#101112', .9),
-    bay: std('#4a4d50', .85), brass: std('#b8923f', .32, .95), engPaint: std('#15171a', .3, .1), engAlu: std('#8e9293', .5, .85), engCap: std('#1a1210', .35), engWire: std('#1c1d20', .5), engPaper: std('#8f8c84', .7, .2), engHose: std('#17181a', .38), engIron: std('#5d5149', .72, .55), engRed: std('#a8141f', .26, .65), engYellow: std('#d8a20f', .45), engInj: std('#5b6a3c', .5),
+    bay: std('#4a4d50', .85), brass: std('#b8923f', .32, .95), engPaint: std('#15171a', .3, .1), engAlu: std('#8e9293', .5, .85), engCap: std('#1a1210', .35), engWire: std('#1c1d20', .5), engPaper: std('#3b3835', .75, .1), engDist: std('#8e2018', .42), engHose: std('#17181a', .38), engIron: std('#5d5149', .72, .55), engRed: std('#a8141f', .26, .65), engYellow: std('#d8a20f', .45), engInj: std('#5b6a3c', .5),
     chrome: std('#e6e8ea', .12, 1), steelDark: std('#6b6e70', .4, .9), rim: std('#c9ccce', .28, .85), rimPolish: std('#eceff1', .045, 1), rimCast: std('#e6e9eb', .11, 1), tyre: std('#232426', .86), whitewall: std('#ece9df', .7),
     white: std('#f4f4f2', .5), glass: glassy('#a9c0c4', .2), lens: glassy('#ffffff', .22), lensSmoke: glassy('#d8cfae', .12), lensYellow: glassy('#ffc400', .62), smoke: std('#2a2b2a', .3, .5), ringBlack: std('#0c0d0e', .32), vinyl: glassy('#dfe5df', .42, { roughness: .3, clearcoat: .6 }),
     lampWhite: lamp('#e9edf0', '#ffffff'), lampYellow: lamp('#ffd23c', '#ffc400'), lampFog: lamp('#b9c0bf', '#fff6df'), lampClear: std('#d3d2d0', .2, .35), lampReverse: std('#d3d2d0', .2, .35, { emissive: '#ffffff', emissiveIntensity: 0 }), lampDrl: lamp('#d9d2b4', '#fff6e0'), lampRim: std('#e9eaea', .22, .45), lampRed: lamp('#c5161d', '#ff1a1a'), lampAmber: lamp('#e8821a', '#ff8a00'),
@@ -43,12 +43,12 @@ const SLOTS = {
 };
 
 /** Cada tampa: ângulo aberta, em radianos, e a peça que aparece embaixo, montada só quando ela abre pela primeira vez. */
-const LIDS = { lid: { open: 1.13, under: 'engine', seen: 'opened' }, bonnet: { open: 1.27, under: 'tank', seen: 'openedFront' } };
+const LIDS = { lid: { open: 1.99, under: 'engine', seen: 'opened' }, bonnet: { open: 1.27, under: 'tank', seen: 'openedFront' } };
 export class Car extends THREE.Group {
   constructor({ joined = false } = {}) { super(); this.joined = joined; this.M = materials(); this.slots = {}; this.power = {}; this.blink = true; this.shell = new THREE.Group(); this.add(this.shell); }
 
   apply(c) {
-    this.paintAll(c);
+    this.paintAll(c); this.bike = c.rack === 'bicicleta';
     // Rebaixar desce tudo, menos as rodas; alturas diferentes inclinam a carroceria sobre os eixos
     const f = -c.dropF / 100, r = -c.dropR / 100;
     this.shell.rotation.z = Math.atan2(f - r, WHEEL.front - WHEEL.rear); this.shell.position.y = (f + r) / 2;
@@ -77,7 +77,14 @@ export class Car extends THREE.Group {
   }
 
   /** Abre uma tampa, 'lid' a do motor ou 'bonnet' a do tanque: 0 fechada, 1 aberta. */
-  setLid(k, id = 'lid') { const { open, under } = LIDS[id]; this[id] = k; this.slots[id].g.rotation.z = -k * open; if (this.slots[under]) this.slots[under].g.visible = k > 0; }
+  setLid(k, id = 'lid') { const { open, under } = LIDS[id]; this[id] = k; this.slots[id].g.rotation.z = -k * (id === 'lid' && this.bike ? 1.80 : open); // com a bicicleta no suporte, para antes da roda dela
+    if (this.slots[under]) this.slots[under].g.visible = k > 0; if (id === 'lid') this.hang(k > 0); }
+  /** A cordinha vai da borda esquerda da tampa até a borda da abertura. */
+  hang(on) {
+    const lid = this.slots.lid.g, tip = new THREE.Vector3(-1.640, deckY(-1.640, -.43) - .022, -.436).sub(lid.position), foot = new THREE.Vector3(-1.615, deckY(-1.615, -.40) - .040, -.404), at = a => tip.clone().applyAxisAngle(new THREE.Vector3(0, 0, 1), a).add(lid.position);
+    if (!this.cord) { if (!on) return; this.cord = cord(this.M, at(-LIDS.lid.open).distanceTo(foot) * 1.004); this.shell.add(this.cord); }
+    this.cord.visible = on; if (on) this.cord.userData.place(at(lid.rotation.z), foot);
+  }
   /** Monta o que fica embaixo da tampa, na primeira vez que ela abre. */
   reveal(id, c) { const k = LIDS[id].seen; if (this[k]) return false; this[k] = true; this.apply(c); return true; }
 
