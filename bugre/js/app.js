@@ -108,15 +108,18 @@ function show(id, focus) {
 
 for (const c of CATALOG) {
   const b = el('button', { type: 'button', id: 'tab-' + c.id, textContent: c.label, role: 'tab' }); b.dataset.id = c.id; b.setAttribute('role', 'tab'); b.setAttribute('aria-controls', 'panel');
-  b.onclick = () => { show(c.id); viewer?.go(c.view); }; $('tabs').append(b);
+  b.onclick = () => { show(c.id); viewer?.go(c.view); if (c.id === 'motor') lid(true); }; $('tabs').append(b);
 }
 $('tabs').onkeydown = e => {
   const d = { ArrowRight: 1, ArrowLeft: -1 }[e.key]; if (!d) return; e.preventDefault();
-  const i = (CATALOG.findIndex(c => c.id === tab) + d + CATALOG.length) % CATALOG.length; show(CATALOG[i].id, true); viewer?.go(CATALOG[i].view);
+  const i = (CATALOG.findIndex(c => c.id === tab) + d + CATALOG.length) % CATALOG.length; show(CATALOG[i].id, true); viewer?.go(CATALOG[i].view); if (CATALOG[i].id === 'motor') lid(true);
 };
 const toggle = (id, f) => { $(id).onclick = () => { const on = $(id).getAttribute('aria-pressed') !== 'true'; $(id).setAttribute('aria-pressed', on); f(on); }; };
 $('lights').onclick = () => setPower(power.noite ? {} : { ...power, ...ALL }); toggle('spin', on => viewer?.spin(on));
 $('home').onclick = () => viewer?.go(config.rack === 'bicicleta' ? 'bagagem' : 'frente34');
+// Tampa do motor: o botão abre e fecha; a aba Motor abre sozinha para mostrar a escolha
+const lid = on => { const b = $('lid'); if ((b.getAttribute('aria-pressed') === 'true') === on) return; b.setAttribute('aria-pressed', on); b.textContent = on ? 'Fechar tampa' : 'Abrir tampa'; viewer?.lid(on, config); };
+$('lid').onclick = () => lid($('lid').getAttribute('aria-pressed') !== 'true');
 const AIR = 'Aproximação em câmera lenta. Não é medição.';
 toggle('wind', on => {
   $('tunnel').hidden = !on;
@@ -126,7 +129,7 @@ $('speed').oninput = () => { const v = $('speed').value; $('kmh').textContent = 
 $('undo').onclick = () => { config = history.pop() ?? config; viewer?.apply(config); viewer?.lights(wired(power, config)); save(); sync(); };
 $('reset').onclick = () => {
   set(DEFAULTS); say('Carro como no primeiro acesso. Use Desfazer para voltar atrás.');
-  setPower({}); if ($('spin').getAttribute('aria-pressed') === 'true') $('spin').click(); if ($('wind').getAttribute('aria-pressed') === 'true') $('wind').click();
+  setPower({}); if ($('spin').getAttribute('aria-pressed') === 'true') $('spin').click(); if ($('wind').getAttribute('aria-pressed') === 'true') $('wind').click(); lid(false);
   viewer?.go('frente34');
 };
 $('photo').onclick = async () => {
