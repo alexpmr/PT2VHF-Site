@@ -32,6 +32,7 @@ function sync() {
     else b.setAttribute('aria-pressed', b.dataset.v === v);
     if (b.dataset.v === 'igual' || b.dataset.v === 'corpo') b.style.setProperty('--c', config.paint);
   });
+  for (const b of document.querySelectorAll('#panel [data-bare]')) { b.setAttribute('aria-pressed', isOpen('bare')); b.querySelector('small').textContent = isOpen('bare') ? 'transparente' : 'normal'; }
   document.querySelectorAll('#panel [data-lid]').forEach(b => { const on = isOpen(b.dataset.lid); b.setAttribute('aria-pressed', on); b.querySelector('small').textContent = on ? 'aberta' : 'fechada'; });
   document.querySelectorAll('#panel [data-when]').forEach(b => { b.hidden = !FIELDS.find(f => f.id === b.dataset.when).when(config); }); // só aparece quando vale para a escolha atual
   document.querySelectorAll('#panel [data-now]').forEach(s => { const f = CATALOG.flatMap(c => c.fields).find(x => x.id === s.dataset.now); s.textContent = describe(f, config[f.id]); });
@@ -99,7 +100,7 @@ function electrics() {
 
 /** As duas tampas, também na aba Motor. */
 function lids() {
-  return el('fieldset', {}, el('legend', {}, 'Tampas'), el('div', { className: 'grid' }, ...[['lid', 'Tampa do motor'], ['bonnet', 'Tampa do tanque']].map(([id, name]) => { const b = el('button', { type: 'button', className: 'opt' }, el('span', { textContent: name }), el('small')); b.dataset.lid = id; b.onclick = () => lid(!isOpen(id), id); return b; })));
+  return el('fieldset', {}, el('legend', {}, 'Tampas e carroceria'), el('div', { className: 'grid' }, ...[['lid', 'Tampa do motor'], ['bonnet', 'Tampa do tanque']].map(([id, name]) => { const b = el('button', { type: 'button', className: 'opt' }, el('span', { textContent: name }), el('small')); b.dataset.lid = id; b.onclick = () => lid(!isOpen(id), id); return b; })));
 }
 
 function show(id, focus) {
@@ -110,7 +111,7 @@ function show(id, focus) {
     PRESETS.forEach((p, i) => { const b = el('button', { type: 'button', className: 'opt', textContent: p.name }); b.dataset.preset = i; b.onclick = () => set({ ...DEFAULTS, ...p.set, plate: config.plate }); box.append(b); });
     panel.append(el('fieldset', {}, el('legend', {}, 'Ponto de partida'), box));
   }
-  if (id === 'motor') panel.append(lids());
+  if (id === 'motor') { const box = lids(), b = el('button', { type: 'button', className: 'opt' }, el('span', { textContent: 'Carroceria' }), el('small')); b.dataset.bare = ''; b.onclick = () => bare(!isOpen('bare')); box.querySelector('.grid').append(b); panel.append(box); }
   panel.append(...(id === 'eletrica' ? electrics() : cat.fields.map(f => { const box = field(f); if (f.when) box.dataset.when = f.id; return box; }))); panel.scrollTop = 0; panel.setAttribute('aria-labelledby', 'tab-' + id); sync();
 }
 
@@ -129,6 +130,9 @@ $('home').onclick = () => viewer?.go(config.rack === 'bicicleta' ? 'bagagem' : '
 const isOpen = id => $(id).getAttribute('aria-pressed') === 'true';
 const lid = (on, id = 'lid') => { if (isOpen(id) === on) return; const b = $(id); b.setAttribute('aria-pressed', on); b.textContent = (on ? 'Fechar ' : 'Abrir ') + (id === 'lid' ? 'motor' : 'tanque'); viewer?.lid(on, config, id); sync(); };
 for (const id of ['lid', 'bonnet']) $(id).onclick = () => lid(!isOpen(id), id);
+// Carroceria transparente, para ver a mecânica
+const bare = on => { if (isOpen('bare') === on) return; const b = $('bare'); b.setAttribute('aria-pressed', on); b.textContent = on ? 'Ver carroceria' : 'Ver mecânica'; viewer?.bare(on, config); sync(); };
+$('bare').onclick = () => bare(!isOpen('bare'));
 const AIR = 'Aproximação em câmera lenta. Não é medição.';
 toggle('wind', on => {
   $('tunnel').hidden = !on;
@@ -138,7 +142,7 @@ $('speed').oninput = () => { const v = $('speed').value; $('kmh').textContent = 
 $('undo').onclick = () => { config = history.pop() ?? config; viewer?.apply(config); viewer?.lights(wired(power, config)); save(); sync(); };
 $('reset').onclick = () => {
   set(DEFAULTS); say('Carro como no primeiro acesso. Use Desfazer para voltar atrás.');
-  setPower({}); if ($('spin').getAttribute('aria-pressed') === 'true') $('spin').click(); if ($('wind').getAttribute('aria-pressed') === 'true') $('wind').click(); lid(false); lid(false, 'bonnet');
+  setPower({}); if ($('spin').getAttribute('aria-pressed') === 'true') $('spin').click(); if ($('wind').getAttribute('aria-pressed') === 'true') $('wind').click(); lid(false); lid(false, 'bonnet'); bare(false);
   viewer?.go('frente34');
 };
 $('photo').onclick = async () => {
