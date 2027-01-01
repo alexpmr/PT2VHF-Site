@@ -212,12 +212,16 @@ export const LOW = .300;
 export function smallLamps(M, c) {
   const g = group();
   for (const s of [1, -1]) {
-    const amber = M[s > 0 ? 'frontAmberR' : 'frontAmberL'], put = onCorner(s, .3195, .655), lens = mesh(grid(Array.from({ length: 181 }, (_, i) => { // lente reta com frisos finos, que acompanha a curva da quina
-      const u = .186 * i / 180, end = Math.min(1, Math.min(i, 180 - i) / 3), d = .003 + .0085 * Math.sqrt(1 - (1 - end) ** 2) + (i % 4 < 2 ? .0007 : 0) * end;
-      return [[-.0245, 0], [-.0245, d - .002], [-.0230, d], [0, d + .0006], [.0230, d], [.0245, d - .002], [.0245, 0]].map(([v, q]) => put(u, v, q));
-    })), amber); lens.name = 'Farolete';
-    g.add(lens);
-    for (const u of [.010, .176]) { const q = put(u, 0, .0118), screw = mesh(new THREE.SphereGeometry(.0036, 12, 8).scale(1, 1, .5), M.chrome, ...q), a = put(u, 0, 1); screw.lookAt(a[0], a[1], a[2]); g.add(screw); }
+    // Farolete: lente laranja em arco sobre uma base clara, que acompanha a curva da quina, com um parafuso no fundo de um furo em cada ponta
+    const amber = M[s > 0 ? 'frontAmberR' : 'frontAmberL'], put = onCorner(s, .3195, .655), W = .186, holes = [.0115, W - .0115];
+    const low = -.0245, high = (u, e = 0) => .0245 + e - .0055 * (2 * u / W - 1) ** 2, N = 186, K = 26, uv = [];
+    const lens = mesh(grid(Array.from({ length: N + 1 }, (_, i) => Array.from({ length: K + 1 }, (_, j) => {
+      const u = W * i / N, t = j / K, v = low + (high(u) - low) * t, rim = Math.min(u, W - u, v - low, high(u) - v) / .0035, side = 1 - Math.min(1, Math.max(0, rim));
+      const hole = Math.min(...holes.map(h => Math.hypot(u - h, v + .001)));
+      uv.push(u / W, t); return put(u, v, .0035 + .0085 * Math.sqrt(1 - side ** 2) + .0012 * (1 - (2 * t - 1) ** 2) - .0065 * (1 - smooth(.0038, .0062, hole)));
+    }))), amber); lens.name = 'Farolete'; lens.geometry.setAttribute('uv', new THREE.Float32BufferAttribute(uv, 2)); g.add(lens);
+    const E = .0022, tray = mesh(grid(Array.from({ length: 63 }, (_, i) => { const u = -E + (W + 2 * E) * i / 62, a = low - E, b = high(Math.min(W, Math.max(0, u)), E), d = i && i < 62 ? .0045 : 0; return [[a, 0], [a, d], [b, d], [b, 0]].map(([v, q]) => put(u, v, q)); })), M.lampBase); tray.name = 'Base do farolete'; g.add(tray);
+    for (const u of holes) { const at = d => put(u, -.001, d), screw = group(mesh(new THREE.SphereGeometry(.0034, 14, 10).scale(1, 1, .45), M.chrome), mesh(new THREE.BoxGeometry(.0052, .0008, .0006), M.black, 0, 0, .0015)); screw.position.set(...at(.0062)); screw.lookAt(...at(1)); g.add(screw); }
     if (c.fog === 'com') {
       const box = (w, h, r) => roundPolyPath([[-w, -h], [w, -h], [w, h], [-w, h]], r, 12), frame = shapeOf(box(.076, .040, .022)); frame.holes.push(new THREE.Path(box(.066, .030, .015).map(p => new THREE.Vector2(...p))));
       const lamp = group(mesh(extrude(shapeOf(box(.074, .038, .021)), .03, .001), M.black, 0, 0, -.034), mesh(extrude(frame, .010, .003), M.black, 0, 0, -.002), mesh(extrude(shapeOf(box(.064, .028, .014)), .002, .003), M.lampFog, 0, 0, .001));
