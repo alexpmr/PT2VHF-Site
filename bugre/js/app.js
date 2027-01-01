@@ -57,7 +57,7 @@ function field(f) {
     input.dataset.f = f.id; now.dataset.now = f.id;
     input.oninput = () => { before ??= config; set({ [f.id]: input.value }, false); };
     input.onchange = () => { if (before && before[f.id] !== config[f.id]) history = [...history.slice(-49), before]; before = null; sync(); };
-    return el('fieldset', {}, el('label', { className: 'name', htmlFor: input.id }, f.label + ': ', now), input, el('div', { className: 'ends' }, ...f.ends.map(t => el('small', {}, t))));
+    return el('fieldset', {}, el('label', { className: 'name', htmlFor: input.id }, f.label + ': ', now), input, el('div', { className: 'ends' }, ...f.ends.map(t => el('small', {}, t))), ...(f.hint ? [el('p', { className: 'hint' }, f.hint)] : []));
   }
   const box = el('div', { className: f.type === 'color' ? 'swatches' : 'grid' });
   for (const o of f.options) {

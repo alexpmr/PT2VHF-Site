@@ -4,7 +4,7 @@ const paints = [['#f1f3f2', 'Branco'], ['#d9cdb0', 'Areia'], ['#f2b705', 'Amarel
 const color = (id, label, list, part) => ({ id, label, type: 'color', part, options: list.map(([v, name]) => ({ v, name })) });
 const pick = (id, label, list, part, thumb) => ({ id, label, type: 'pick', part, thumb, options: list.map(([v, name, note]) => ({ v, name, note })) });
 
-const range = (id, label, min, max, step, unit, ends) => ({ id, label, type: 'range', min, max, step, unit, ends });
+const range = (id, label, min, max, step, unit, ends, zero = 'original', hint) => ({ id, label, type: 'range', min, max, step, unit, ends, zero, hint });
 
 const RIMS = [['13', 'Aro 13'], ['14', 'Aro 14'], ['15', 'Aro 15', 'estimado pelas fotos'], ['16', 'Aro 16'], ['17', 'Aro 17']];
 const WIDTHS = [['165', '165 mm'], ['195', '195 mm', 'estimada pelas fotos'], ['225', '225 mm'], ['255', '255 mm']];
@@ -30,6 +30,8 @@ export const CATALOG = [
     range('dropR', 'Rebaixamento de trás', 0, 9, .5, 'cm', ['Original', 'Mais baixo']),
     range('trackF', 'Distância lateral das rodas da frente', -30, 80, 5, 'mm', ['Para dentro', 'Para fora']),
     range('trackR', 'Distância lateral das rodas de trás', -30, 80, 5, 'mm', ['Para dentro', 'Para fora']),
+    range('pokeF', 'Pneu da frente para fora do para-lama', 0, 100, 5, 'mm', ['Sempre coberto', 'Pode sair mais'], 'coberto'),
+    range('pokeR', 'Pneu de trás para fora do para-lama', 0, 100, 5, 'mm', ['Sempre coberto', 'Pode sair mais'], 'coberto', 'É o limite: o pneu só aparece para fora se a distância lateral, a largura ou a roda o levarem até lá.'),
   ] },
   { id: 'farois', label: 'Faróis', view: 'frente', fields: [
     pick('head', 'Farol principal', [['led', 'LED com anel', 'o do carro'], ['classico', 'Clássico'], ['amarelo', 'Lente amarela'], ['projetor', 'Projetor duplo'], ['grade', 'Com grade']], 'headlight', true),
@@ -87,7 +89,7 @@ export const wired = (power, c) => ({ ...power, ...Object.fromEntries(CIRCUITS.f
 /** Configuração padrão: o carro das fotos, com a lanterna original da Kombi. */
 export const DEFAULTS = {
   paint: '#f1f3f2', finish: 'brilho', hood: 'igual', stripe: 'sem', stripeColor: '#1f5fa8',
-  wheel: 'original', rimColor: '#c9ccce', tyre: 'cidade', tyreF: '195', tyreR: '195', rimF: '15', rimR: '15', dropF: '0', dropR: '0', trackF: '0', trackR: '0', head: 'led', fog: 'com', aux: 'sem', tail: 'kombi', tailFit: 'saliente', pipe: 'media', pipeFinish: 'aco',
+  wheel: 'original', rimColor: '#c9ccce', tyre: 'cidade', tyreF: '195', tyreR: '195', rimF: '15', rimR: '15', dropF: '0', dropR: '0', trackF: '0', trackR: '0', pokeF: '0', pokeR: '0', head: 'led', fog: 'com', aux: 'sem', tail: 'kombi', tailFit: 'saliente', pipe: 'media', pipeFinish: 'aco',
   dial: 'branco', panel: '#eceeed', steering: 'esporte', steerD: '36', seat: '#26282a', trim: '#1a1c1e',
   roof: 'sem', roofColor: '#1c1e20', mirror: 'original', rack: 'sem', floor: 'estudio', plate: 'BUGRE',
 };
@@ -118,7 +120,7 @@ export function sanitize(input) {
 }
 export function describe(field, value) {
   if (field.type === 'text') return value || 'sem texto';
-  if (field.type === 'range') return +value ? `${field.min < 0 && value > 0 ? '+' : ''}${String(value).replace('.', ',')} ${field.unit}` : 'original';
+  if (field.type === 'range') return +value ? `${field.min < 0 && value > 0 ? '+' : ''}${String(value).replace('.', ',')} ${field.unit}` : field.zero;
   return field.options.find(o => o.v === value)?.name || value;
 }
 /** Texto da ficha, com as mudanças em relação ao padrão marcadas. */
