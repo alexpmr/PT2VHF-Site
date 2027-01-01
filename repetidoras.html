@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>PT2VHF Repetidoras — repetidoras de radioamador do Brasil</title>
-  <meta name="description" content="PT2VHF Repetidoras para Android: as repetidoras de radioamador do Brasil mais perto de você, com frequências, shift, filtros por banda e estado e mapa. Funciona sem internet. Cadastre-se para testar no Google Play.">
+  <meta name="description" content="PT2VHF Repetidoras para Android: as repetidoras de radioamador do Brasil mais perto de você, com frequências, shift, filtros por banda e estado e mapa. Funciona sem internet. Disponível no Google Play.">
   <link rel="canonical" href="https://www.pt2vhf.com/repetidoras">
   <meta property="og:type" content="website">
   <meta property="og:title" content="PT2VHF Repetidoras">
@@ -20,7 +20,7 @@
   <link rel="stylesheet" href="/assets/css/aprs-language-menu.css?v=20261203-i18n14">
   <link rel="stylesheet" href="/assets/css/repetidoras-consulta.css?v=20261223">
   <style>
-    /* Repetidoras: hero com a arte do app, recursos em cartões e formulário de testadores (indicativo + e-mail). */
+    /* Repetidoras: hero com a arte do app, recursos em cartões e selo do Google Play na aba Download. */
     .rp-hero{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:36px;align-items:center}
     .rp-splash{width:100%;height:auto;border-radius:22px;border:1px solid var(--border);box-shadow:0 18px 50px rgba(0,0,0,.35)}
     .rp-features{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:16px}
@@ -276,9 +276,10 @@
           <p class="eyebrow mono">ANDROID · RADIOAMADOR · BRASIL</p>
           <h1>PT2VHF Repetidoras</h1>
           <p class="lead">As repetidoras de radioamador do Brasil na palma da mão. O app mostra as mais perto de você, com a frequência de escuta e de transmissão, o shift, a distância e o rumo, e funciona sem internet.</p>
-          <p class="mono" role="status" style="margin: 0.75rem 0 1rem; color: #f9ce79;">O Repetidoras está em teste fechado no Google Play. Cadastre seu indicativo e e-mail abaixo para testar antes de todos.</p>
           <div class="hero-actions">
-            <a class="btn btn-primary btn-lg" href="#testadores">Quero testar</a>
+            <a class="gp-badge" href="https://play.google.com/store/apps/details?id=com.pt2vhf.repetidoras&amp;hl=pt-BR" target="_blank" rel="noopener" aria-label="Abrir o PT2VHF Repetidoras no Google Play">
+              <img class="gp-badge-img gp-badge-lg" src="https://play.google.com/intl/en_us/badges/static/images/badges/pt-br_badge_web_generic.png" alt="Disponível no Google Play" width="250" height="97">
+            </a>
             <a class="btn btn-ghost btn-lg" href="#consulta">Consultar no navegador</a>
             <a class="btn btn-ghost btn-lg" href="#recursos">Conhecer os recursos</a>
           </div>
@@ -388,37 +389,16 @@
         <div role="tabpanel" id="painel-download" aria-labelledby="aba-download" tabindex="0" hidden>
           <div class="rp-bloco google-play" id="google-play" aria-labelledby="play-title">
               <div class="section-head">
-                <h2 id="play-title">Como participar do teste no Google Play</h2>
-                <p>O PT2VHF Repetidoras para Android será distribuído pelo <strong>Google Play</strong>, com atualização pela loja. Antes de liberar o app para todos, o Google exige um <strong>teste fechado</strong>: só instala quem está na lista de testadores.</p>
+                <h2 id="play-title">Baixe no Google Play</h2>
+                <p>O PT2VHF Repetidoras para Android é distribuído pelo <strong>Google Play</strong>, de graça e com atualização automática pela loja. Toque no selo abaixo e instale. Android 8 ou mais novo.</p>
               </div>
-              <h3 id="testadores" class="speed-step"><span class="speed-step-n">Passo 1</span> Cadastre seu indicativo e o e-mail da sua conta Google</h3>
-              <p>Use o seu e-mail <strong>@gmail.com</strong>, da conta Google que está no celular Android. Eu incluo você na lista de testadores e você recebe as instruções por e-mail. Android 8 ou mais novo.</p>
-              <form class="testers-form" action="/testers.php" method="post" aria-labelledby="testadores">
-                <input type="hidden" name="product" value="repetidoras">
-                <input type="hidden" name="lang" value="pt">
-                <label style="flex:1 1 170px"><span>Indicativo</span>
-                  <input type="text" name="call" required minlength="3" maxlength="16" pattern="[A-Za-z0-9/]{3,16}(-[0-9]{1,2})?" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="PY2ABC">
-                </label>
-                <label style="flex:2 1 280px"><span>E-mail do Gmail (conta Google)</span>
-                  <input type="email" name="email" required maxlength="254" autocomplete="email" placeholder="seuemail@gmail.com"
-                    pattern="[^@\s]+@(gmail|googlemail)\.com" title="Use um endereço @gmail.com: o teste do Google Play precisa de uma conta Google.">
-                </label>
-                <label style="position:absolute;left:-9999px" aria-hidden="true">Não preencha<input type="text" name="website" tabindex="-1" autocomplete="off"></label>
-                <button class="btn btn-primary" type="submit">Quero testar</button>
-              </form>
-              <p id="testers-status" role="status" class="mono" style="margin-top:10px;color:#f9ce79" hidden></p>
-              <p style="color: var(--muted); font-size: .9rem;">Seu indicativo e e-mail são usados só para o teste do app no Google Play.
-                Veja a <a href="/privacidade-repetidoras">política de privacidade</a>.</p>
-
-              <h3 class="speed-step"><span class="speed-step-n">Passo 2</span> Entre no teste e instale pelo Google Play</h3>
-              <ol class="speed-steps">
-                <li>Espere meu e-mail confirmando que você está na lista (pode levar algumas horas; veja também a caixa de spam).</li>
-                <li>No celular, abra o link do teste que vem no e-mail, com a <strong>mesma conta Google</strong> que você cadastrou.</li>
-                <li>Toque em <strong>"Torne-se um testador"</strong> (em inglês, "Become a tester").</li>
-                <li>Toque em <strong>"Baixe no Google Play"</strong> e depois em <strong>"Instalar"</strong>.</li>
-                <li>Continue no teste por pelo menos <strong>14 dias</strong>: é o que o Google exige para liberar o app para todos.</li>
-              </ol>
-              <p>Algum problema para instalar ou entrar no teste? Fale comigo pelo <a href="/contato">formulário de contato</a> ou pelo e-mail <a href="mailto:alexpmr@gmail.com">alexpmr@gmail.com</a>.</p>
+              <p id="testadores">
+                <a class="gp-badge" href="https://play.google.com/store/apps/details?id=com.pt2vhf.repetidoras&amp;hl=pt-BR" target="_blank" rel="noopener" aria-label="Abrir o PT2VHF Repetidoras no Google Play">
+                  <img class="gp-badge-img gp-badge-lg" src="https://play.google.com/intl/en_us/badges/static/images/badges/pt-br_badge_web_generic.png" alt="Disponível no Google Play" width="250" height="97">
+                </a>
+              </p>
+              <p>Quem instalou o APK do site antes: desinstale e instale pelo Google Play. Depois de abrir, entre com o seu indicativo e o código que chega por e-mail.</p>
+              <p>Algum problema para instalar? Fale comigo pelo <a href="/contato">formulário de contato</a> ou pelo e-mail <a href="mailto:alexpmr@gmail.com">alexpmr@gmail.com</a>.</p>
           </div>
         </div>
         <div role="tabpanel" id="painel-estatisticas" aria-labelledby="aba-estatisticas" tabindex="0" hidden>
@@ -561,26 +541,6 @@
       </div>
     </section>
   </main>
-
-  <script>
-  // Resultado do cadastro (testers.php volta com ?testers=ok|dup|erro#testadores).
-  (function () {
-    var st = new URLSearchParams(location.search).get('testers');
-    var el = document.getElementById('testers-status');
-    var msg = {
-      ok: 'Cadastro recebido! Vou incluir você na lista de testadores e você recebe as instruções por e-mail.',
-      dup: 'Este e-mail já estava cadastrado. Confira a mensagem que enviamos antes ou fale comigo pelo contato.',
-      gmail: 'Use um e-mail @gmail.com: o teste no Google Play só funciona com a conta Google do celular.',
-      erro: 'Não deu para cadastrar. Confira o indicativo e o e-mail e tente de novo; se continuar, fale comigo pelo contato.'
-    };
-    if (el && msg[st]) { el.textContent = msg[st]; el.hidden = false; }
-    var f = document.querySelector('.testers-form'), em = f && f.querySelector('input[name=email]');
-    if (em) em.addEventListener('input', function () {
-      var v = em.value.trim().toLowerCase();
-      em.setCustomValidity(v && v.indexOf('@') > 0 && !/@(gmail|googlemail)\.com$/.test(v) ? msg.gmail : '');
-    });
-  })();
-  </script>
 
   <footer class="site-footer">
     <div class="container footer-inner">
