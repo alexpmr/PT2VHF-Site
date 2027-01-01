@@ -104,12 +104,13 @@ export function wheel(M, style, tyre, width = 195, aro = 15) {
   g.add(face, mesh(new THREE.CylinderGeometry(.135, .135, .05, 40).rotateX(Math.PI / 2), M.under, 0, 0, -.14));
   return g;
 }
+/** Lateral de fora da roda, em metros a partir do centro do carro: pneu mais largo, espaçador e offset da gaúcha. */
+export const wheelOut = (c, front) => WHEEL.z + (front ? 0 : .008) + (+(front ? c.tyreF : c.tyreR) - 195) * .0002 + +(front ? c.trackF : c.trackR) / 1000 + (c.wheel === 'gaucha' ? .025 : 0); // a gaúcha já sai 25 mm pelo offset negativo
 export function wheels(M, c) {
   const g = group();
   for (const x of [WHEEL.front, WHEEL.rear]) for (const s of [1, -1]) {
-    const mm = +(x > 0 ? c.tyreF : c.tyreR), w = wheel(M, c.wheel, c.tyre, mm, +(x > 0 ? c.rimF : c.rimR)),
-          out = +(x > 0 ? c.trackF : c.trackR) / 1000 + (c.wheel === 'gaucha' ? .025 : 0); // espaçador; a gaúcha já sai 25 mm pelo offset negativo
-    w.position.set(x, WHEEL.y, s * ((x > 0 ? WHEEL.z : WHEEL.z + .008) + (mm - 195) * .0002 + out)); if (s < 0) w.rotation.y = Math.PI; g.add(w);
+    const mm = +(x > 0 ? c.tyreF : c.tyreR), w = wheel(M, c.wheel, c.tyre, mm, +(x > 0 ? c.rimF : c.rimR));
+    w.position.set(x, WHEEL.y, s * wheelOut(c, x > 0)); if (s < 0) w.rotation.y = Math.PI; g.add(w);
   }
   return g;
 }
