@@ -11,20 +11,22 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700&family=Kanit:ital,wght@0,400;0,500;1,700&display=swap">
-<link rel="stylesheet" href="css/style.css?v=16">
+<link rel="stylesheet" href="css/style.css?v=17">
 <!-- A CDN do site guarda arquivos por dias: aumente o número de versão (v=) em todos a cada publicação. -->
 <script type="importmap">
 {
   "imports": {
     "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
     "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/",
-    "./js/catalog.js": "./js/catalog.js?v=16",
-    "./js/viewer.js": "./js/viewer.js?v=16",
-    "./js/car/index.js": "./js/car/index.js?v=16",
-    "./js/car/body.js": "./js/car/body.js?v=16",
-    "./js/car/geom.js": "./js/car/geom.js?v=16",
-    "./js/car/parts.js": "./js/car/parts.js?v=16",
-    "./js/car/textures.js": "./js/car/textures.js?v=16"
+    "./js/catalog.js": "./js/catalog.js?v=17",
+    "./js/viewer.js": "./js/viewer.js?v=17",
+    "./js/wind.js": "./js/wind.js?v=17",
+    "./js/flow.js": "./js/flow.js?v=17",
+    "./js/car/index.js": "./js/car/index.js?v=17",
+    "./js/car/body.js": "./js/car/body.js?v=17",
+    "./js/car/geom.js": "./js/car/geom.js?v=17",
+    "./js/car/parts.js": "./js/car/parts.js?v=17",
+    "./js/car/textures.js": "./js/car/textures.js?v=17"
   }
 }
 </script>
@@ -39,7 +41,15 @@
       <button id="lights" type="button" aria-pressed="false">Luzes</button>
       <button id="spin" type="button" aria-pressed="false">Girar</button>
       <button id="home" type="button">Ver inteiro</button>
+      <button id="wind" type="button" aria-pressed="false" aria-controls="tunnel">Túnel de vento</button>
     </div>
+    <section id="tunnel" aria-label="Túnel de vento" hidden>
+      <label for="speed">Velocidade: <output id="kmh" for="speed">80 km/h</output></label>
+      <input id="speed" type="range" min="20" max="140" step="10" value="80">
+      <div class="scale" aria-hidden="true"></div>
+      <div class="ends"><small>ar mais lento</small><small>ar mais rápido</small></div>
+      <p id="windmsg" role="status"></p>
+    </section>
   </section>
   <aside aria-label="Opções">
     <nav id="tabs" role="tablist" aria-label="Partes do carro"></nav>
@@ -54,6 +64,6 @@
   </aside>
 </main>
 <noscript>Esta página precisa de JavaScript para mostrar o carro em 3D.</noscript>
-<script type="module" src="js/app.js?v=16"></script>
+<script type="module" src="js/app.js?v=17"></script>
 </body>
 </html>
