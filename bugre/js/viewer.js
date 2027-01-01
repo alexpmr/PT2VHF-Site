@@ -188,7 +188,7 @@ export class Viewer {
     let flip = false; // pisca a 90 vezes por minuto, mesmo com as animações do sistema reduzidas: é uma luz pequena que a pessoa ligou e pode desligar
     if (this.car.power.pisca) { const n = Math.floor((t - this.beat) / 333) & 1; if (n !== this.phase) { this.phase = n; this.car.setLights(this.car.power, !n); flip = true; } }
     if (this.orbit.update() || this.orbit.autoRotate) this.dirty = true;
-    if (this.wind.shown) { if (!still.matches) this.wind.step(t); flip = true; } // a fumaça anda sobre a imagem parada do carro
+    if (this.wind.shown) { this.wind.step(t); flip = true; } // a fumaça anda mesmo com as animações do sistema reduzidas: a pessoa ligou o túnel para vê-la andar e pode desligar
     if (this.dirty) { this.dirty = false; this.count = 0; this.sample(); this.present(); } else if (this.count < IDLE) { this.sample(); if (flip || this.car.power.pisca || this.count > 7) this.present(); } else if (flip) this.present();
   }
 
