@@ -2,7 +2,9 @@
 import * as THREE from 'three';
 import { compact } from './geom.js';
 import { WHEEL, archRoom, archLift, bury, deckY, widen, buildBody, buildHoop, buildTub, buildWindshield } from './body.js';
+import { axles, chassis, stance } from './chassis.js';
 import { cord, engine, tank } from './engine.js';
+import { Ghost } from './ghost.js';
 import * as P from './parts.js';
 import { amberLens, dialTexture, leather, pile, plateTexture, speckle, tread, weave } from './textures.js';
 
@@ -16,7 +18,7 @@ export function materials() {
   const M = {
     paint: paint(), hood: paint(), hoop: std('#1a1c1e', .55), bumper: std('#1a1c1e', .6, 0, bump(grain, .25)), mirrorShell: std('#17191b', .55),
     trim: std('#1a1c1e', .62, 0, bump(hide, 1.2)), rubber: std('#0d0e0f', .7), black: std('#111213', .5), under: std('#0c0d0d', .95), gap: std('#101112', .9),
-    bay: std('#4a4d50', .85), brass: std('#b8923f', .32, .95), engPaint: std('#15171a', .3, .1), engAlu: std('#8e9293', .5, .85), engCap: std('#1a1210', .35), engWire: std('#1c1d20', .5), engPaper: std('#3b3835', .75, .1), engDist: std('#8e2018', .42), engHose: std('#17181a', .38), engIron: std('#5d5149', .72, .55), engRed: std('#a8141f', .26, .65), engYellow: std('#d8a20f', .45), engInj: std('#5b6a3c', .5),
+    bay: std('#4a4d50', .85), brass: std('#b8923f', .32, .95), engPaint: std('#15171a', .3, .1), engAlu: std('#8e9293', .5, .85), engCap: std('#1a1210', .35), engWire: std('#1c1d20', .5), engPaper: std('#3b3835', .75, .1), engDist: std('#8e2018', .42), engHose: std('#17181a', .38), mechFrame: std('#3a4047', .5, .25), mechArm: std('#565e66', .45, .45), mechPipe: std('#8b8680', .5, .7), engIron: std('#5d5149', .72, .55), engRed: std('#a8141f', .26, .65), engYellow: std('#d8a20f', .45), engInj: std('#5b6a3c', .5),
     chrome: std('#e6e8ea', .12, 1), steelDark: std('#6b6e70', .4, .9), rim: std('#c9ccce', .28, .85), rimPolish: std('#eceff1', .045, 1), rimCast: std('#e6e9eb', .11, 1), tyre: std('#232426', .86), whitewall: std('#ece9df', .7),
     white: std('#f4f4f2', .5), glass: glassy('#a9c0c4', .2), lens: glassy('#ffffff', .22), lensSmoke: glassy('#d8cfae', .12), lensYellow: glassy('#ffc400', .62), smoke: std('#2a2b2a', .3, .5), ringBlack: std('#0c0d0e', .32), vinyl: glassy('#dfe5df', .42, { roughness: .3, clearcoat: .6 }),
     lampWhite: lamp('#e9edf0', '#ffffff'), lampYellow: lamp('#ffd23c', '#ffc400'), lampFog: lamp('#b9c0bf', '#fff6df'), lampClear: std('#d3d2d0', .2, .35), lampReverse: std('#d3d2d0', .2, .35, { emissive: '#ffffff', emissiveIntensity: 0 }), lampDrl: lamp('#d9d2b4', '#fff6e0'), lampRim: std('#e9eaea', .22, .45), lampRed: lamp('#c5161d', '#ff1a1a'), lampAmber: lamp('#e8821a', '#ff8a00'),
@@ -29,6 +31,7 @@ export function materials() {
     M['frontAmber' + s] = new THREE.MeshPhysicalMaterial({ color: wavy ? '#ffffff' : '#ff9a2e', map: wavy?.map, bumpMap: wavy?.bump, bumpScale: 1.8, roughness: .16, clearcoat: 1, clearcoatRoughness: .08, side: THREE.DoubleSide, emissive: wavy ? '#ffffff' : '#ff8a00', emissiveMap: wavy?.glow, emissiveIntensity: 0 });
     M['rearAmber' + s] = lamp('#e8821a', '#ff8a00'); M['rearTurn' + s] = lamp('#c5161d', '#ff1a1a');
   }
+  M.carpet.userData.plain = true; // de longe, o relevo do carpete transparente vira chuvisco
   for (const k of ['speed', 'fuel', 'amp', 'oil', 'temp', 'volt']) M.dials[k] = new THREE.MeshStandardMaterial({ color: '#ffffff', roughness: .45, emissive: '#ffe7bd', emissiveIntensity: 0, polygonOffset: true, polygonOffsetFactor: -1 });
   return M;
 }
@@ -40,26 +43,28 @@ const SLOTS = {
   mirrors: [P.mirrors, 'mirror'], dash: [P.dash, 'dial', 'steering', 'steerD'], roof: [P.roof, 'roof'],
   rack: [P.rack, 'rack'], exhaust: [P.exhaust, 'pipe', 'pipeFinish'],
   extras: [P.extras, 'aux', 'stripe', 'roof'], lidStripe: [P.lidStripe, 'stripe'], bonnetStripe: [P.bonnetStripe, 'stripe'], tank: [tank], engine: [engine, 'engine', c => c.engine !== 'fusca' && c.turbo],
+  chassis: [chassis, c => c.engine === 'fusca'], axles: [axles, 'dropF', 'dropR', 'trackF', 'trackR', 'tyreF', 'tyreR', c => c.wheel === 'gaucha'],
 };
+/** O que fica transparente para mostrar a mecânica. */
+const SKIN = ['body', 'bumpers', 'tub', 'seats', 'hoop', 'roof', 'extras', 'lid', 'bonnet'];
 
 /** Cada tampa: ângulo aberta, em radianos, e a peça que aparece embaixo, montada só quando ela abre pela primeira vez. */
 const LIDS = { lid: { open: 1.99, under: 'engine', seen: 'opened' }, bonnet: { open: 1.27, under: 'tank', seen: 'openedFront' } };
 export class Car extends THREE.Group {
-  constructor({ joined = false } = {}) { super(); this.joined = joined; this.M = materials(); this.slots = {}; this.power = {}; this.blink = true; this.shell = new THREE.Group(); this.add(this.shell); }
+  constructor({ joined = false } = {}) { super(); this.joined = joined; this.M = materials(); this.slots = {}; this.power = {}; this.blink = true; this.ghost = new Ghost(); this.xray = 0; this.shell = new THREE.Group(); this.add(this.shell); }
 
   apply(c) {
-    this.paintAll(c); this.bike = c.rack === 'bicicleta';
+    this.ghost.strip(); this.paintAll(c); this.bike = c.rack === 'bicicleta';
     // Rebaixar desce tudo, menos as rodas; alturas diferentes inclinam a carroceria sobre os eixos
-    const f = -c.dropF / 100, r = -c.dropR / 100;
-    this.shell.rotation.z = Math.atan2(f - r, WHEEL.front - WHEEL.rear); this.shell.position.y = (f + r) / 2;
+    const { y, angle } = stance(c); this.shell.rotation.z = angle; this.shell.position.y = y;
     for (const [name, [build, ...deps]] of Object.entries(SLOTS)) {
-      if ((name === 'engine' && !this.opened) || (name === 'tank' && !this.openedFront)) continue;
+      if ((name === 'engine' && !this.opened) || (name === 'tank' && !this.openedFront) || ((name === 'chassis' || name === 'axles') && !this.bare)) continue;
       const key = deps.map(d => typeof d === 'function' ? d(c) : c[d]).join('|'), old = this.slots[name];
       if (old && old.key === key) continue;
       if (old) { old.g.removeFromParent(); old.g.traverse(o => o.geometry?.dispose()); }
       const g = build(this.M, c);
       for (const id of Object.keys(LIDS)) { const lid = g.userData[id]; if (!lid) continue; this.slots[id]?.g.removeFromParent(); this.slots[id]?.g.traverse(o => o.geometry?.dispose()); if (this.joined) compact(lid); this.shell.add(lid); this.slots[id] = { g: lid, key: '' }; }
-      if (this.joined) compact(g); g.name = name; (name === 'wheels' ? this : this.shell).add(g); this.slots[name] = { g, key };
+      if (this.joined) compact(g); g.name = name; (name === 'wheels' || name === 'axles' ? this : this.shell).add(g); this.slots[name] = { g, key };
     }
     for (const id of Object.keys(LIDS)) { const s = this.slots[id + 'Stripe'].g, l = this.slots[id].g; s.position.copy(l.position).negate(); l.add(s); this.setLid(this[id] ?? 0, id); }
     // Para-lamas: só se alargam quando a lateral do pneu (12 mm além da roda) passaria da aba, com 6 mm de sobra.
@@ -74,11 +79,20 @@ export class Car extends THREE.Group {
     };
     const [[front, liftF], [rear, liftR]] = [fit('front', 'F'), fit('rear', 'R')], k = [front, rear, liftF, liftR].join('|'); this.fenders = { front, rear }; this.arches = { front: liftF, rear: liftR };
     for (const name of ['body', 'bumpers', 'tub', 'hoop', 'extras', 'windshield']) { const s = this.slots[name]; if ((s.wide ?? '0|0|0|0') !== k) { s.wide = k; widen(s.g, front, rear, name === 'tub' ? .42 : -1, [liftF, liftR]); } }
+    this.setXray(this.xray);
   }
+
+  /** Carroceria transparente: 0 normal, 1 transparente, com a mecânica à mostra. */
+  setXray(k) {
+    this.xray = k; this.ghost.k.value = k; const on = k > 0; if (on !== this.ghost.worn.length > 0) on ? this.ghost.wear(SKIN.map(n => this.slots[n]?.g)) : this.ghost.strip();
+    for (const n of ['chassis', 'axles']) if (this.slots[n]) this.slots[n].g.visible = on; for (const id of Object.keys(LIDS)) this.setLid(this[id] ?? 0, id);
+  }
+  /** Monta a mecânica, o motor e o tanque na primeira vez que a carroceria fica transparente. */
+  strip(c) { if (this.bare) return false; this.bare = this.opened = this.openedFront = true; this.apply(c); return true; }
 
   /** Abre uma tampa, 'lid' a do motor ou 'bonnet' a do tanque: 0 fechada, 1 aberta. */
   setLid(k, id = 'lid') { const { open, under } = LIDS[id]; this[id] = k; this.slots[id].g.rotation.z = -k * (id === 'lid' && this.bike ? 1.80 : open); // com a bicicleta no suporte, para antes da roda dela
-    if (this.slots[under]) this.slots[under].g.visible = k > 0; if (id === 'lid') this.hang(k > 0); }
+    if (this.slots[under]) this.slots[under].g.visible = k > 0 || this.xray > 0; if (id === 'lid') this.hang(k > 0); }
   /** A cordinha vai da borda esquerda da tampa até a borda da abertura. */
   hang(on) {
     const lid = this.slots.lid.g, tip = new THREE.Vector3(-1.640, deckY(-1.640, -.43) - .022, -.436).sub(lid.position), foot = new THREE.Vector3(-1.615, deckY(-1.615, -.40) - .040, -.404), at = a => tip.clone().applyAxisAngle(new THREE.Vector3(0, 0, 1), a).add(lid.position);

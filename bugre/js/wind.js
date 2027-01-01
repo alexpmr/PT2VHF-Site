@@ -8,8 +8,9 @@ export function tunnel(h) { const dims = [Math.round(8.1 / h) + 2, Math.round(2.
 export function voxels(car, { h, dims: [nx, ny, nz], origin: [ox, oy, oz] }) {
   const mask = new Uint8Array(nx * ny * nz), M = new THREE.Matrix4(), I = new THREE.Matrix4(), P = new Float64Array(9); car.updateMatrixWorld(true);
   const mark = (x, y, z) => { const i = Math.floor((x - ox) / h), j = Math.floor((y - oy) / h), k = Math.floor((z - oz) / h); if (i > 0 && j > 0 && k > 0 && i < nx - 1 && j < ny - 1 && k < nz - 1) mask[i + nx * (j + ny * k)] = 1; };
-  car.traverse(o => {
-    if (!o.isMesh) return; const a = o.geometry.attributes.position, ix = o.geometry.index, n = ix ? ix.count : a.count;
+  const inner = new Set(); car.traverse(o => {
+    if (o.userData.inner || inner.has(o.parent)) return inner.add(o); if (!o.isMesh) return; // a mecânica que só aparece com a carroceria transparente não muda o vento
+    const a = o.geometry.attributes.position, ix = o.geometry.index, n = ix ? ix.count : a.count;
     for (let c = 0; c < (o.isInstancedMesh ? o.count : 1); c++) {
       M.copy(o.matrixWorld); if (o.isInstancedMesh) { o.getMatrixAt(c, I); M.multiply(I); } const e = M.elements;
       for (let t = 0; t < n; t += 3) {
@@ -78,7 +79,7 @@ export class Wind {
   constructor(car) { this.car = car; this.on = false; this.speed = 80; this.scene = new THREE.Scene(); this.grid = tunnel(.1); }
   get shown() { return this.on && !!this.mesh; }
   /** Peças e alturas que mudam o caminho do ar; cor não entra. */
-  shape(c) { return Object.values(this.car.slots).map(s => s.key).join() + [c.dropF, c.dropR, c.pokeF, c.pokeR, this.car.lid > 0, this.car.bonnet > 0].join('/'); }
+  shape(c) { return Object.entries(this.car.slots).filter(([n]) => n !== 'chassis' && n !== 'axles').map(([, s]) => s.key).join() + [c.dropF, c.dropR, c.pokeF, c.pokeR, this.car.lid > 0, this.car.bonnet > 0].join('/'); }
   /** Recalcula se o carro mudou de forma. say recebe a porcentagem, 1 quando termina e null se falhar. */
   update(c) {
     if (!this.on) return; const say = k => this.say?.(k), key = this.shape(c); if (key === this.key) { if (!this.worker && this.mesh) say(1); return; } this.stop(); this.key = key; this.busy = true; say(0); if (this.mesh) this.mesh.material.uniforms.fade.value = .2;

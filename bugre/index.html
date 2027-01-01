@@ -11,23 +11,25 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700&family=Kanit:ital,wght@0,400;0,500;1,700&display=swap">
-<link rel="stylesheet" href="css/style.css?v=24">
+<link rel="stylesheet" href="css/style.css?v=25">
 <!-- A CDN do site guarda arquivos por dias: aumente o número de versão (v=) em todos a cada publicação. -->
 <script type="importmap">
 {
   "imports": {
     "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
     "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/",
-    "./js/catalog.js": "./js/catalog.js?v=24",
-    "./js/viewer.js": "./js/viewer.js?v=24",
-    "./js/wind.js": "./js/wind.js?v=24",
-    "./js/flow.js": "./js/flow.js?v=24",
-    "./js/car/index.js": "./js/car/index.js?v=24",
-    "./js/car/body.js": "./js/car/body.js?v=24",
-    "./js/car/engine.js": "./js/car/engine.js?v=24",
-    "./js/car/geom.js": "./js/car/geom.js?v=24",
-    "./js/car/parts.js": "./js/car/parts.js?v=24",
-    "./js/car/textures.js": "./js/car/textures.js?v=24"
+    "./js/catalog.js": "./js/catalog.js?v=25",
+    "./js/viewer.js": "./js/viewer.js?v=25",
+    "./js/wind.js": "./js/wind.js?v=25",
+    "./js/flow.js": "./js/flow.js?v=25",
+    "./js/car/index.js": "./js/car/index.js?v=25",
+    "./js/car/body.js": "./js/car/body.js?v=25",
+    "./js/car/chassis.js": "./js/car/chassis.js?v=25",
+    "./js/car/engine.js": "./js/car/engine.js?v=25",
+    "./js/car/ghost.js": "./js/car/ghost.js?v=25",
+    "./js/car/geom.js": "./js/car/geom.js?v=25",
+    "./js/car/parts.js": "./js/car/parts.js?v=25",
+    "./js/car/textures.js": "./js/car/textures.js?v=25"
   }
 }
 </script>
@@ -44,6 +46,7 @@
       <button id="home" type="button">Ver inteiro</button>
       <button id="lid" type="button" aria-pressed="false" title="Tampa do motor">Abrir motor</button>
       <button id="bonnet" type="button" aria-pressed="false" title="Tampa dianteira, do tanque">Abrir tanque</button>
+      <button id="bare" type="button" aria-pressed="false" title="Deixa a carroceria transparente">Ver mecânica</button>
       <button id="wind" type="button" aria-pressed="false" aria-controls="tunnel">Túnel de vento</button>
     </div>
     <section id="tunnel" aria-label="Túnel de vento" hidden>
@@ -67,6 +70,6 @@
   </aside>
 </main>
 <noscript>Esta página precisa de JavaScript para mostrar o carro em 3D.</noscript>
-<script type="module" src="js/app.js?v=24"></script>
+<script type="module" src="js/app.js?v=25"></script>
 </body>
 </html>
