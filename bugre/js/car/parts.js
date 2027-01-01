@@ -56,13 +56,18 @@ const RIMS = {
     const spokes = around(12, a => { const m = mesh(new THREE.BoxGeometry(.125, .013, .022), M.rim, ...polar(.103, a), -.035); m.rotation.set(0, 0, a); return m; });
     return [barrel(M.rim, -.03), ...spokes, mesh(lathe([[.05, -.06], [.05, -.03], [.04, -.02], [0, -.018]]), M.rim), mesh(new THREE.CylinderGeometry(.13, .13, .008, 40).rotateX(Math.PI / 2), M.steelDark, 0, 0, -.1), ...nuts(4, .036, -.018, M.chrome)];
   },
-  gaucha(M) { // seis pontas em estrela, tala funda e copo central cônico
-    const D = -.088, spokes = around(6, a => {
-      const rows = []; for (let i = 0; i <= 14; i++) { const t = i / 14, r = .05 + .112 * t, w = .036 * (1 - t) ** 1.25 + .006, z = D + .012 + .012 * t * t; rows.push([[r, -w, z - .03], [r, -w, z - .012], [r, 0, z], [r, w, z - .012], [r, w, z - .03]]); }
-      const m = mesh(grid(rows), M.rim); m.rotation.z = a; return m;
-    }, Math.PI / 6);
-    return [barrel(M.rim, D), mesh(lathe([[RIM + .012, -.004], [RIM + .010, .004], [RIM - .008, .005], [RIM - .012, 0], [RIM - .022, D + .006], [RIM - .034, D], [RIM - .034, D - .03]], 72), M.rim), ...spokes,
-      mesh(lathe([[.07, D - .02], [.07, D + .006], [.064, D + .012], [.04, D + .013]]), M.rim), mesh(lathe([[.040, D + .01], [.031, D + .055], [.028, D + .058]]), M.rim), mesh(lathe([[.0285, D + .056], [.02, D + .061], [0, D + .062]]), M.black), ...nuts(4, .055, D + .014, M.chrome)];
+  gaucha(M) { // seis braços com friso no meio, janelas arredondadas, aba larga usinada, tala funda polida e quatro furos 4x130
+    const D = -.088, IN = .070, OUT = .158, arms = around(6, a => [1, -1].map(side => { // cada metade do braço à parte, para o friso do meio ficar vivo
+      const rows = []; for (let i = 0; i <= 20; i++) {
+        const t = i / 20, r = IN + (OUT - IN) * t, w = .0185 + .022 * (1 - smooth(0, .5, t)) + .020 * smooth(.5, 1, t) ** 1.6, z = D + .010 + .017 * t * t, fall = .019 * smooth(.02, .4, t), at = (k, h) => { const f = Math.asin(side * w * k / r); return [r * Math.cos(f), r * Math.sin(f), h]; };
+        rows.push([...[0, .2, .4, .6, .8, .93, 1].map(k => at(k, z - fall * k ** 1.5)), at(1.03, z - fall - .004), at(1.04, z - fall - .030)]);
+      }
+      const m = mesh(grid(rows, { flip: side < 0 }), M.rimCast); m.rotation.z = a; return m;
+    })).flat();
+    const bands = [[[RIM + .011, -.006], [RIM + .012, .002], [RIM + .010, .005]], [[RIM + .010, .005], [RIM + .004, .0068], [RIM - .003, .0068], [RIM - .009, .005]], [[RIM - .009, .005], [RIM - .0115, .003], [RIM - .013, -.001]], [[RIM - .013, -.001], [RIM - .019, -.034]], [[RIM - .019, -.034], [RIM - .025, -.037]], [[RIM - .025, -.037], [RIM - .030, D + .026]], [[RIM - .030, D + .026], [RIM - .033, D + .017], [RIM - .040, D + .008], [RIM - .047, D - .002], [RIM - .050, D - .014], [RIM - .051, D - .034]]]; // um torneado por faixa: as quinas ficam vivas
+    return [...bands.map((b, i) => mesh(lathe(b, 96), i === 6 ? M.rimCast : M.rimPolish)), barrel(M.steelDark, D - .03), ...arms, mesh(lathe([[.079, D - .02], [.079, D + .0065], [.0778, D + .0082]], 64), M.rimPolish), mesh(lathe([[.0778, D + .0082], [.066, D + .0102], [.052, D + .0114], [.038, D + .012]], 64), M.rimPolish),
+      ...around(4, a => mesh(lathe([[.0175, D + .0085], [.0168, D + .0118], [.0152, D + .0122]], 28), M.rimPolish, ...polar(.063, a)), .4), ...around(4, a => mesh(lathe([[.0152, D + .0122], [.0135, D + .0108], [0, D + .0107]], 28), M.black, ...polar(.063, a)), .4), ...nuts(4, .063, D + .011, M.chrome), ...around(4, a => mesh(lathe([[.0085, D + .021], [.006, D + .0235], [0, D + .0245]], 16), M.chrome, ...polar(.063, a)), .4),
+      mesh(lathe([[.040, D + .010], [.0325, D + .052]], 64), M.rimPolish), mesh(lathe([[.0325, D + .052], [.031, D + .0545], [.0285, D + .055]], 64), M.rimPolish), mesh(lathe([[.0285, D + .0545], [.02, D + .056], [0, D + .057]]), M.black)];
   },
 };
 /** Medida escrita na lateral: o perfil sai do diâmetro de fora, que é sempre o mesmo. */

@@ -15,7 +15,7 @@ export function materials() {
   const M = {
     paint: paint(), hood: paint(), hoop: std('#1a1c1e', .55), bumper: std('#1a1c1e', .6, 0, bump(grain, .25)), mirrorShell: std('#17191b', .55),
     trim: std('#1a1c1e', .62, 0, bump(hide, 1.2)), rubber: std('#0d0e0f', .7), black: std('#111213', .5), under: std('#0c0d0d', .95), gap: std('#101112', .9),
-    chrome: std('#e6e8ea', .12, 1), steelDark: std('#6b6e70', .4, .9), rim: std('#c9ccce', .28, .85), tyre: std('#232426', .86), whitewall: std('#ece9df', .7),
+    chrome: std('#e6e8ea', .12, 1), steelDark: std('#6b6e70', .4, .9), rim: std('#c9ccce', .28, .85), rimPolish: std('#eceff1', .045, 1), rimCast: std('#e6e9eb', .11, 1), tyre: std('#232426', .86), whitewall: std('#ece9df', .7),
     white: std('#f4f4f2', .5), glass: glassy('#a9c0c4', .2), lens: glassy('#ffffff', .22), lensSmoke: glassy('#d8cfae', .12), lensYellow: glassy('#ffc400', .62), smoke: std('#2a2b2a', .3, .5), ringBlack: std('#0c0d0e', .32), vinyl: glassy('#dfe5df', .42, { roughness: .3, clearcoat: .6 }),
     lampWhite: lamp('#e9edf0', '#ffffff'), lampYellow: lamp('#ffd23c', '#ffc400'), lampFog: lamp('#b9c0bf', '#fff6df'), lampClear: std('#d3d2d0', .2, .35), lampReverse: std('#d3d2d0', .2, .35, { emissive: '#ffffff', emissiveIntensity: 0 }), lampDrl: lamp('#d9d2b4', '#fff6e0'), lampRim: std('#e9eaea', .22, .45), lampRed: lamp('#c5161d', '#ff1a1a'), lampAmber: lamp('#e8821a', '#ff8a00'),
     mirror: std('#cfd8dc', .03, 1), carpet: std('#1b1c1d', .97, 0, bump(fur, 3)), tread: std('#2e3032', .88, 0, { ...bump(band, 6), map: band }), seat: std('#26282a', .52, 0, bump(hide, 1.6)), seatSeam: std('#1a1b1c', .6), thread: std('#d8d4c8', .7), panel: std('#eceeed', .4),
@@ -61,6 +61,7 @@ export class Car extends THREE.Group {
     const finish = { brilho: [.4, 0, 1], fosco: [.8, 0, 0], metal: [.36, .6, 1] }[c.finish];
     for (const [m, col] of [[M.paint, body], [M.hood, c.hood === 'igual' ? body : c.hood]]) { m.color.set(col); [m.roughness, m.metalness, m.clearcoat] = finish; }
     const metalRim = ['#c9ccce', '#b8924a'].includes(c.rimColor); M.rim.color.set(c.rimColor); M.rim.metalness = metalRim ? .85 : .15; M.rim.roughness = metalRim ? .28 : .4;
+    { const own = c.rimColor !== '#c9ccce'; M.rimCast.color.set(own ? c.rimColor : '#e6e9eb'); M.rimCast.metalness = own && !metalRim ? .15 : 1; M.rimCast.roughness = own && !metalRim ? .3 : .11; } // gaúcha: cromada; com outra cor, pinta os braços e a aba continua cromada
     M.stripe.color.set(c.stripeColor); M.seat.color.set(c.seat); M.seatSeam.color.set(c.seat).multiplyScalar(.6); M.trim.color.set(c.trim); M.canvas.color.set(c.roofColor); M.canvasSeam.color.set(c.roofColor).multiplyScalar(.75);
     const l = M.seat.color.getHSL({}).l; M.thread.color.set(c.seat).lerp(new THREE.Color(l > .5 ? '#3a3128' : '#f2ead8'), .55); // linha que contrasta com o banco
     M.panel.color.set(c.panel === 'corpo' ? body : c.panel); M.panel.metalness = c.panel === '#aeb3b6' ? .8 : 0;

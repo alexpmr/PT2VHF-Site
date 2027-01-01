@@ -30,6 +30,17 @@ function studio() {
   add(9, 3.2, 7, [0, 7, 0]); add(8, 1.1, 5, [1, 3.4, 8], [0, 1, 0], '#fff4e4'); add(8, .8, 3, [-1, 3, -8.5], [0, 1, 0], '#e4efff'); add(1.2, 4, 4, [9, 3, 3]); add(1.2, 4, 3, [-9, 3, -2]);
   return s;
 }
+/** O que o cromado vê em volta do carro: céu claro, a linha escura do horizonte, o piso escolhido e a sombra embaixo do carro. */
+function street(ground) {
+  const s = studio(), m = s.children[0].material; m.uniforms = { g: { value: new THREE.Color(ground) } };
+  m.vertexShader = 'varying vec3 d;void main(){d=normalize(position);gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}';
+  m.fragmentShader = `varying vec3 d;uniform vec3 g;void main(){vec3 n=normalize(d);float h=n.y,a=atan(n.z,n.x),top=.055+.03*sin(a*3.)+.02*sin(a*7.+1.);
+    vec3 sky=mix(vec3(1.25,1.28,1.3),vec3(.20,.31,.48),smoothstep(.05,.75,h)),far=vec3(.045,.05,.055),o;
+    if(h>0.)o=mix(far,sky,smoothstep(top-.02,top+.02,h));else {vec3 q=mix(vec3(dot(g,vec3(.33))),g,.55);o=mix(far,q*mix(1.25,.2,smoothstep(.12,.8,-h))*(1.+.16*sin(a*5.+h*9.)),smoothstep(0.,.05,-h));}
+    gl_FragColor=vec4(o,1.);}`;
+  return s;
+}
+const GROUND = { estudio: '#c3c9cf', asfalto: '#5d6063', concreto: '#b3b1ab', pedra: '#6f6a63', terra: '#9a7a62', areia: '#dcc59a', grama: '#66774a' };
 const radical = (i, b) => { let f = 1, r = 0; while (i > 0) { f /= b; r += f * (i % b); i = Math.floor(i / b); } return r; };
 const SAMPLES = 64, IDLE = globalThis.matchMedia?.('(pointer: coarse)').matches ? 32 : SAMPLES; // no celular a tela parada refina menos, para poupar bateria
 
@@ -78,7 +89,7 @@ export class Viewer {
     { // Reflexos do estúdio: o programa que borra a imagem é o mais demorado, então é compilado antes, em segundo plano
       const pm = new THREE.PMREMGenerator(r), ahead = new THREE.Scene(); let blur;
       if (pm._setSize && pm._allocateTargets) { pm._setSize(256); const t = pm._allocateTargets(); blur = pm._blurMaterial.clone(); ahead.add(new THREE.Mesh(new THREE.PlaneGeometry(1, 1), blur), new THREE.Mesh(new THREE.PlaneGeometry(1, 1), new THREE.MeshBasicMaterial({ side: THREE.BackSide, depthWrite: false, depthTest: false }))); r.setRenderTarget(t); const ready = r.compileAsync(ahead, this.camera); r.setRenderTarget(null); await Promise.race([ready, pause(30000)]); t.dispose(); }
-      this.scene.environment = pm.fromScene(studio(), .008).texture; pm.dispose(); blur?.dispose(); await drawn(); this.changed = true;
+      this.scene.environment = pm.fromScene(studio(), .008).texture; this.pm = pm; this.reflect(); blur?.dispose(); await drawn(); this.changed = true;
     }
     this.camera.layers.set(1); r.setRenderTarget(this.frame); r.shadowMap.needsUpdate = true;
     try {
@@ -120,11 +131,18 @@ export class Viewer {
   lights(power) {
     const key = JSON.stringify(power); if (key === this.powerKey) return; this.powerKey = key; const on = !!power.noite, k = on ? 1 : .12;
     this.phase = 0; this.beat = performance.now(); this.car.setLights(power, true); this.floor.uniforms.w.value.set(power.farol ? .3 * k : 0, power.milha ? .3 * k : 0, power.freio ? .28 * k : power.tras ? .1 * k : 0, power.re ? .2 * k : 0);
-    this.sun.intensity = on ? .35 : 1.5; this.dome.intensity = on ? .35 : 1.9; this.scene.environmentIntensity = on ? .22 : 1;
+    this.sun.intensity = on ? .35 : 1.5; this.dome.intensity = on ? .35 : 1.9; this.scene.environmentIntensity = on ? .22 : 1; this.glow();
     this.sky.set(on ? '#26364d' : '#a9bdd3'); this.floor.uniforms.c.value.set(on ? '#3a4a61' : '#dfe5ea'); this.mood(); this.dirty = true;
   }
+  /** Refaz o que o cromado reflete; o piso escolhido aparece nele. */
+  reflect() {
+    if (!this.pm) return; const old = this.shine, M = this.car.M, s = street(GROUND[this.floorKind] ?? GROUND.estudio);
+    this.shine = this.pm.fromScene(s, 0); s.traverse(o => { o.geometry?.dispose(); o.material?.dispose(); });
+    for (const m of [M.chrome, M.rimPolish, M.rimCast]) m.envMap = this.shine.texture; old?.dispose(); this.glow();
+  }
+  glow() { const M = this.car.M; for (const m of [M.chrome, M.rimPolish, M.rimCast]) m.envMapIntensity = this.scene.environmentIntensity; }
   apply(c) {
-    if (this.floorKind !== c.floor) { this.floorKind = c.floor; const u = this.floor.uniforms, size = FLOOR_SIZE[c.floor]; u.t.value?.dispose(); u.t.value = size ? floorTexture(c.floor) : null; u.m.value = u.t.value ? size : 0; }
+    if (this.floorKind !== c.floor) { this.floorKind = c.floor; const u = this.floor.uniforms, size = FLOOR_SIZE[c.floor]; u.t.value?.dispose(); u.t.value = size ? floorTexture(c.floor) : null; u.m.value = u.t.value ? size : 0; this.reflect(); }
     this.car.apply(c); this.changed = this.dirty = true; }
 
   get count() { return this.sums[this.phase].count; }
