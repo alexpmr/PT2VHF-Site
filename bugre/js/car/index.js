@@ -1,7 +1,7 @@
 // Monta o carro e troca apenas as peças afetadas por cada mudança.
 import * as THREE from 'three';
 import { compact } from './geom.js';
-import { WHEEL, buildBody, buildHoop, buildTub, buildWindshield } from './body.js';
+import { WHEEL, archRoom, widen, buildBody, buildHoop, buildTub, buildWindshield } from './body.js';
 import * as P from './parts.js';
 import { amberLens, dialTexture, leather, pile, plateTexture, speckle, tread, weave } from './textures.js';
 
@@ -54,6 +54,9 @@ export class Car extends THREE.Group {
       if (old) { old.g.removeFromParent(); old.g.traverse(o => o.geometry?.dispose()); }
       const g = build(this.M, c); if (this.joined) compact(g); g.name = name; (name === 'wheels' ? this : this.shell).add(g); this.slots[name] = { g, key };
     }
+    // Para-lamas: só se alargam quando a lateral do pneu (12 mm além da roda) passaria da aba, com 6 mm de sobra
+    const need = axle => Math.max(0, Math.round((.006 - archRoom(axle, P.wheelOut(c, axle === 'front') + .012)) * 1e4) / 1e4); this.fenders = { front: need('front'), rear: need('rear') };
+    for (const name of ['body', 'bumpers', 'tub', 'hoop', 'extras', 'windshield']) { const s = this.slots[name], k = this.fenders.front + '|' + this.fenders.rear; if ((s.wide ?? '0|0') !== k) { s.wide = k; widen(s.g, this.fenders.front, this.fenders.rear, name === 'tub' ? .42 : -1); } }
   }
 
   paintAll(c) {

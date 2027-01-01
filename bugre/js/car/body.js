@@ -108,6 +108,32 @@ function sideOut(x, y, nz = 1) {
   return o - .012 * (1 - smooth(.27, .4, y));
 }
 
+const ARCH = { front: [1.112, .343], rear: [-1.09, .352] };
+/** Folga entre a aba do para-lama e o plano z: o menor valor em volta do arco da roda. */
+export const archRoom = (axle, z) => Math.min(...[-.9, -.45, 0, .45, .9].map(a => { const [wx, r] = ARCH[axle], x = wx + (r + .012) * Math.sin(a), y = .29 + (r + .012) * Math.cos(a); return halfWidth(x) + sideOut(x, y) - z; }));
+/** Alargamento dos para-lamas em (x, y), em metros: inteiro na aba e some em curva suave; quanto maior, mais longe se espalha. */
+function spread(x, y, front, rear) {
+  const at = (g, wx, fore, aft) => g && g * (1 - smooth(.37, .58 + .8 * g, Math.hypot((x - wx) * (x > wx ? fore : aft), y - .29)));
+  return (at(front, ARCH.front[0], .92, .8) + at(rear, ARCH.rear[0], .8, .62) * (1 - smooth(-1.45, -1.82, x))) * smooth(.10, .24, y);
+}
+/** Puxa para fora os pontos já prontos de uma peça da carroceria, junto com a direção da luz. Guarda a forma original: com zero, volta a ela. */
+export function widen(root, front, rear, low = -1) { // low: altura abaixo da qual a peça não mexe
+  root.updateMatrixWorld(true); const back = new THREE.Matrix4().copy(root.parent?.matrixWorld ?? new THREE.Matrix4()).invert(), E = .002, v = new THREE.Vector3(), n = new THREE.Vector3();
+  root.traverse(o => {
+    if (!o.isMesh || o.isInstancedMesh) return; const g = o.geometry, P = g.attributes.position, N = g.attributes.normal;
+    const base = g.userData.base ??= { p: P.array.slice(), n: N.array.slice() }, m = new THREE.Matrix4().multiplyMatrices(back, o.matrixWorld), inv = m.clone().invert(), nm = new THREE.Matrix3().getNormalMatrix(m), ni = new THREE.Matrix3().getNormalMatrix(inv);
+    P.array.set(base.p); N.array.set(base.n);
+    if (front || rear) for (let i = 0; i < P.count; i++) {
+      v.fromBufferAttribute(P, i).applyMatrix4(m); const a = Math.abs(v.z); if (a < .5) continue;
+      const s = Math.sign(v.z), k = smooth(.5, .72, a), f = v.y < low ? 0 : spread(v.x, v.y, front, rear); if (!f) continue;
+      const dx = s * k * (spread(v.x + E, v.y, front, rear) - f) / E, dy = s * k * (spread(v.x, v.y + E, front, rear) - f) / E, dz = f * (smooth(.5, .72, a + E) - k) / E;
+      n.fromBufferAttribute(N, i).applyMatrix3(nm); n.z /= 1 + dz; n.x -= dx * n.z; n.y -= dy * n.z; n.applyMatrix3(ni).normalize(); N.setXYZ(i, n.x, n.y, n.z);
+      v.z += s * k * f; v.applyMatrix4(inv); P.setXYZ(i, v.x, v.y, v.z);
+    }
+    P.needsUpdate = N.needsUpdate = true; g.boundingSphere = g.boundingBox = null;
+  });
+}
+
 /** Painel traseiro rebaixado sob uma aba que acompanha a tampa e desce pelos cantos até o para-choque. */
 const RECESS = .026;
 function tailRecess(o, y, top) {
