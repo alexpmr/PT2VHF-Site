@@ -30,8 +30,10 @@ function scanned(G, x, v, v0, dv) {
   for (let p = 0; p < 4; p++) { const row = G[at(i + p, G.length)]; for (let q = 0; q < 4; q++) o += a[p] * b[q] * row[at(j + q, row.length)]; }
   return o / 1000;
 }
-/** Altura do capô, para-lamas e tampa traseira em um ponto da planta. */
-export function deckY(x, z) {
+/** Largura do rebaixo do farol a f metros à frente do aro: a borda de dentro e a de fora, medidas do centro do farol. */
+const well = f => { const g = Math.max(0, f), out = plan(HEAD.x + f) - .014 - HEAD.z; return [-.126 + .018 * smooth(.16, .28, g), (out + .108 - Math.hypot(out - .108, .012)) / 2]; };
+/** Altura do capô, para-lamas e tampa traseira em um ponto da planta. filled: como se o rebaixo do farol não existisse. */
+export function deckY(x, z, filled) {
   const a = Math.min(1, Math.abs(z) / .68);
   let y = centre(x) + (edge(x) - centre(x)) * a * a;
   if (x < -.9 || x > .6) y += scanned(SCAN_DECK, x, Math.abs(z), -.12, .12) * (x < 0 ? smooth(-.9, -1.1, x) : smooth(.6, .8, x));
@@ -49,9 +51,9 @@ export function deckY(x, z) {
     if (f > -.36 && f < .2) { const w = d > 0 ? .40 : .48, cap = HEAD.y + .130 * (1 - w + w * Math.exp(-((Math.abs(d) / .1) ** 2.5))), o = y - cap; y -= (o + Math.hypot(o, .016)) / 2 * smooth(-.36, -.03, f) * (1 - smooth(.04, .2, f)) * smooth(-.18, -.10, d); }
     // A borda de fora começa a descer antes do farol e chega à frente da lente já abaixo dela, numa curva só
     y -= .030 * smooth(-.10, .12, f) * (1 - smooth(.12, .34, f)) * smooth(.01, .09, d);
-    if (f > -.05) {
+    if (f > -.05 && !filled) {
       // Gota: por dentro e por fora a parede desce quase reta; a de fora acompanha a quina do carro, sempre com um filete de chapa entre as duas
-      const g = Math.max(0, f), out = plan(x) - .014 - HEAD.z, outer = (out + .108 - Math.hypot(out - .108, .012)) / 2, inner = -.126 + .018 * smooth(.16, .28, g), half = Math.max(.012, (outer - inner) / 2);
+      const g = Math.max(0, f), [inner, outer] = well(f), half = Math.max(.012, (outer - inner) / 2);
       const e = d - (outer + inner) / 2, q = Math.abs(e) / half, steep = e < 0 ? 2.8 : 4.4 - 1.6 * smooth(0, .16, f), floor = HEAD.y - .140 - .07 * f + .165 * q ** steep, over = y - floor;
       y -= (over + Math.hypot(over, .040 - .020 * smooth(-.05, .05, e) + .030 * smooth(.14, .25, g))) / 2 * smooth(-.022, .016, f - .018 * smooth(.7, 1, q));
     }
@@ -62,6 +64,25 @@ export function deckY(x, z) {
     }
   }
   return y;
+}
+
+/**
+ * Bolha que fecha o rebaixo do farol, do lado direito: rim é a borda, apoiada na chapa e sem cair nos cantos do rebaixo;
+ * at(r, i) vai do meio, r = 0, até o ponto i da borda, r = 1, continuando a linha do para-lama como se o rebaixo não existisse.
+ */
+export function bubble(N) {
+  const P = 2 / 2.4, F = .118, sq = v => Math.sign(v) * Math.abs(v) ** P, K = [-3, -2, -1, 0, 1, 2, 3].map(k => Math.exp(-k * k / 5)), sum = K.reduce((a, b) => a + b);
+  const even = l => l.map((_, i) => K.reduce((t, k, n) => t + k * l[(i + n - 3 + N) % N], 0) / sum), lamp = (f, d) => Math.abs(f) < .05 && Math.abs(d) < .116 ? HEAD.y + Math.sqrt(.116 ** 2 - d * d) + .004 : 0;
+  const side = (f, w) => { const [i, o] = well(f), a = i - .010, b = Math.min(o + .008, plan(HEAD.x + f) - corner(HEAD.x + f) - .001 - HEAD.z); return (a + b) / 2 + w * (b - a) / 2; };
+  let f = [], d = []; for (let i = 0; i < N; i++) { const a = i / N * Math.PI * 2; f.push(F + .168 * sq(Math.cos(a))); d.push(side(f[i], sq(Math.sin(a)))); }
+  f = even(even(f)); d = even(even(d));
+  const low = f.map((v, i) => Math.max(deckY(HEAD.x + v, HEAD.z + d[i]) + .002, lamp(v, d[i]))); let y = low;
+  for (let k = 0; k < 40; k++) y = even(y).map((v, i) => Math.max(v, low[i])); y = even(y);
+  const fill = (v, e) => deckY(HEAD.x + v, HEAD.z + e, true), d0 = side(F, 0), gap = y.map((v, i) => v - fill(f[i], d[i]));
+  return {
+    rim: y.map((v, i) => [HEAD.x + f[i], v, HEAD.z + d[i]]), foot: y.map((v, i) => { const a = f[i] - F, b = d[i] - d0, k = .018 / Math.hypot(a, b), x = HEAD.x + f[i] + a * k, z = Math.min(HEAD.z + d[i] + b * k, plan(x) - corner(x) - .001); return [x, deckY(x, z) - .003, z]; }),
+    at: (r, i) => { const v = F + (f[i] - F) * r, e = d0 + (d[i] - d0) * r; return [HEAD.x + v, fill(v, e) + .038 * (1 - r ** 2.5) + gap[i] * r ** 4, HEAD.z + e]; },
+  };
 }
 
 /** Contorno externo visto de cima: lado direito, da frente para trás, com a normal. */
