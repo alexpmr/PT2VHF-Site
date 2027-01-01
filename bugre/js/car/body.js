@@ -8,9 +8,9 @@ export const WHEEL = { front: 1.131, rear: -1.131, y: 0.31, z: 0.785, r: 0.31 };
 export const HEAD = { x: 1.41, y: 0.565, z: 0.565 };
 
 const NOSE = 1.855, TAIL = -1.92;
-const halfWidth = curve([[-1.92, .755], [-1.13, .785], [-.4, .76], [.15, .745], [.7, .755], [1.07, .77], [1.855, .765]]);
+const halfWidth = curve([[-1.92, .700], [-1.7, .724], [-1.5, .756], [-1.13, .785], [-.4, .76], [.15, .745], [.7, .755], [1.07, .77], [1.855, .765]]);
 const centre = curve([[-1.92, .868], [-1.6, .895], [-1.3, .905], [-1.0, .91], [.7, .85], [.889, .815], [1.2, .72], [1.59, .55], [1.75, .475], [1.855, .425]]);
-export const edge = curve([[-1.92, .846], [-1.6, .876], [-1.1, .892], [-.75, .855], [-.42, .815], [-.31, .775], [-.2, .69], [-.08, .59], [.05, .535], [.2, .52],
+export const edge = curve([[-1.92, .802], [-1.75, .842], [-1.6, .864], [-1.1, .892], [-.75, .855], [-.42, .815], [-.31, .775], [-.2, .69], [-.08, .59], [.05, .535], [.2, .52],
   [.34, .54], [.43, .61], [.49, .72], [.55, .80], [.66, .835], [.85, .835], [1.07, .80], [1.26, .74], [1.43, .65], [1.58, .56], [1.74, .475], [1.855, .425]]);
 const podTop = curve([[.75, .80], [.96, .812], [1.2, .762], [1.41, .672]]);
 
@@ -18,6 +18,8 @@ const podTop = curve([[.75, .80], [.96, .812], [1.2, .762], [1.41, .672]]);
 export function deckY(x, z) {
   const a = Math.min(1, Math.abs(z) / .68);
   let y = centre(x) + (edge(x) - centre(x)) * a * a;
+  // Canto de cima da traseira: a tampa cai em arco até a lateral
+  if (x < -1.35) { const d = Math.max(0, Math.abs(z) - .50) / .17; y -= smooth(-1.35, -1.86, x) * .05 * d * d * d; }
   const dz = (Math.abs(z) - HEAD.z) / .135;
   const soft = .012 + .34 * smooth(.72, 1.05, dz); // o degrau existe só na boca do farol; o flanco externo desce suave
   if (x > .75 && x < HEAD.x + soft && Math.abs(dz) < 1.6) {
@@ -39,11 +41,13 @@ export function deckY(x, z) {
 function outline(step) {
   const raw = [];
   const end = (x, x0, x1, n) => Math.pow(Math.max(0, 1 - Math.pow(Math.max(0, (x - x0) / (x1 - x0)), n)), 1 / n);
-  const xs = [], K = 1500, nf = 3.2, nr = 4, LR = .13; // LR: quanto a quina traseira avança; o painel entre as quinas é plano
+  const xs = [], K = 1500, nf = 3.2, LR = .125, BOW = .008; // LR: raio da quina traseira; o painel entre as quinas é quase plano
   for (let i = 0; i <= K; i++) xs.push(NOSE - .75 * (i / K) ** nf);
-  for (let i = 1; i < K; i++) xs.push(1.105 - (1.105 - TAIL - LR) * i / K);
-  for (let i = 0; i <= K; i++) xs.push(TAIL + LR * (1 - i / K) ** nr);
-  for (const x of xs) raw.push([x, halfWidth(x) * end(x, 1.105, NOSE, nf) * end(x, TAIL + LR, TAIL, nr)]);
+  for (let i = 1; i < K; i++) xs.push(1.105 - (1.105 - TAIL - BOW - LR) * i / K);
+  for (const x of xs) raw.push([x, halfWidth(x) * end(x, 1.105, NOSE, nf)]);
+  for (let i = 0; i <= K; i++) { const a = Math.PI / 2 * i / K, x = TAIL + BOW + LR * (1 - Math.sin(a)); raw.push([x, halfWidth(x) - LR * (1 - Math.cos(a))]); }
+  const face = halfWidth(TAIL + BOW) - LR;
+  for (let i = 1; i <= K; i++) { const z = face * (1 - i / K); raw.push([TAIL + BOW * (z / face) ** 2, z]); }
   const N = raw.length - 1;
   const out = [raw[0]]; let acc = 0;
   for (let i = 1; i <= N; i++) {
@@ -58,22 +62,27 @@ function outline(step) {
   });
 }
 
-const bottom = curve([[-1.92, .325], [-1.5, .30], [-1.4, .295], [-.8, .262], [.8, .255], [1.35, .262], [1.855, .238]]);
+const bottom = curve([[-1.92, .36], [-1.43, .358], [-1.36, .295], [-.8, .262], [.8, .255], [1.35, .262], [1.855, .238]]);
+// Saia traseira: mais baixa no meio, atrás da placa, e sobe para os lados
+const skirt = o => bottom(o.x) - .034 * smooth(-1.5, -1.8, o.x) * (1 - smooth(.18, .46, o.z));
 const corner = x => .016 + .06 * smooth(-1.94, -1.5, x) * (1 - .45 * smooth(1.44, 1.82, x));
 
 /** Deslocamento lateral da parede: volume dos para-lamas, vinco e recuo inferior. */
 const sillLine = x => .465 + .036 * (x + .56) / 1.27;
-function sideOut(x, y) {
+function sideOut(x, y, nz = 1) {
   let o = 0;
   const flare = (wx, amp, wide) => { const r = Math.hypot(x - wx, y - .3); return amp * Math.exp(-(((r - .37) / (r < .37 ? .2 : wide)) ** 2)) * smooth(.24, .42, y); };
   o += flare(WHEEL.rear, .02, .085) + flare(WHEEL.front, .022, .11);
   // Aba do para-lama dianteiro: faixa em volta do arco que sai para cobrir o pneu
   o += .046 * (1 - smooth(.385, .485, Math.hypot(x - 1.112, y - .29))) * smooth(.12, .26, y);
+  o += .034 * (1 - smooth(.385, .475, Math.hypot(x + 1.09, y - .29))) * smooth(.12, .26, y); // e a da roda traseira, mais discreta
   // Sulco lateral: nasce raso junto à roda dianteira, afunda para trás e termina num corte inclinado
   const line = sillLine(x), cut = -.53 - (line - y) * .5;
   o -= (.002 + .03 * smooth(.72, -.5, x)) * (1 - smooth(line - .012, line, y)) * smooth(cut - .008, cut + .026, x) * (1 - smooth(.70, .76, x));
   o -= .03 * (1 - smooth(.22, .36, y)) * smooth(1.33, 1.56, x);
-  o -= .05 * (1 - smooth(.36, .5, y)) * smooth(-1.5, -1.75, x);
+  // Traseira vista de trás: mais larga no para-choque, fecha para cima e mais ainda para baixo, com o canto redondo
+  const t = Math.max(0, .5 - y) / .14;
+  o -= smooth(-1.36, -1.6, x) * (.034 * t + .065 * t ** 3) * (.55 + .45 * nz * nz) + smooth(-1.3, -1.75, x) * ((.022 * smooth(.56, .84, y) + .034 * Math.max(0, (y - .56) / .24) ** 2) * nz * nz);
   return o - .012 * (1 - smooth(.27, .4, y));
 }
 
@@ -81,7 +90,7 @@ function sideOut(x, y) {
 const RECESS = .026;
 function tailRecess(o, y, top) {
   if (o.x > -1.6) return 0;
-  const r = .085, a = y - top + .03 + r, b = o.z - .722 + r, d = Math.hypot(Math.max(a, 0), Math.max(b, 0)) + Math.min(Math.max(a, b), 0) - r;
+  const r = .06, a = y - top + .034 + r, b = o.z - .664 + .055 * smooth(.58, .82, y) + r, d = Math.hypot(Math.max(a, 0), Math.max(b, 0)) + Math.min(Math.max(a, b), 0) - r;
   return RECESS * (1 - smooth(-.016, .002, d)) * smooth(.555, .575, y);
 }
 
@@ -114,25 +123,25 @@ const outlines = {};
 /** Linha da carroceria na altura y; usada também pelos para-choques. */
 export function contour(y, off, filter, step = .03) {
   const half = (outlines[step] ??= outline(step)).filter(filter);
-  const p = (o, s) => [o.x + o.nx * (sideOut(o.x, y) + off), y, s * (o.z + o.nz * (sideOut(o.x, y) + off))];
+  const p = (o, s) => { const d = sideOut(o.x, y, o.nz) + off; return [o.x + o.nx * d, y, s * (o.z + o.nz * d)]; };
   return [half, p];
 }
 
 const HOOD = [[.862, -.43], [1.635, -.36], [1.635, .36], [.862, .43]];
-const LID = [[-2.1, -.5], [-1.275, -.43], [-1.275, .43], [-2.1, .5]];
-export const EXH = { y: .378, z: .43, r: .062 };
+const LID = [[-2.1, -.475], [-1.275, -.43], [-1.275, .43], [-2.1, .475]];
+export const EXH = { y: .366, z: .45, r: .052 };
 const cowlX = z => .80 - .17 * (z / .66) ** 2;
 
 export function buildBody(M) {
   const half = outline(.0115), n = half.length, C = 76, V = 64;
   const pos = [], idx = [];
-  const inner = half.map(o => { const r = corner(o.x); return [o.x - o.nx * r, Math.max(0, o.z - o.nz * r), r]; });
+  const inner = half.map(o => { const r = corner(o.x) + .03 * smooth(-1.4, -1.75, o.x) * o.nz ** 2; return [o.x - o.nx * r, Math.max(0, o.z - o.nz * r), r]; });
   inner.forEach(([x, z]) => { for (let j = 0; j <= C; j++) { const b = (j / C) * 2 - 1; pos.push(x, deckY(x, z * b), z * b); } });
   for (let i = 0; i < n - 1; i++) for (let j = 0; j < C; j++) { const a = i * (C + 1) + j; idx.push(a, a + 1, a + C + 1, a + 1, a + C + 2, a + C + 1); }
   for (const s of [1, -1]) {
     const base = pos.length / 3;
     half.forEach((o, i) => {
-      const [x, z, r] = inner[i], top = deckY(x, z), yb = bottom(o.x);
+      const [x, z, r] = inner[i], top = deckY(x, z), yb = skirt(o);
       for (let v = 1; v <= V; v++) {
         let off, y;
         if (v <= 8) { const a = v / 8 * Math.PI / 2; off = r * Math.sin(a); y = top - r * .9 * (1 - Math.cos(a)); }
@@ -141,7 +150,7 @@ export function buildBody(M) {
           off = r; y = y0 + (yb - y0) * t;
           if (w) y += w * ((t < k ? y0 + (line - y0) * t / k : line + (yb - line) * (t - k) / (1 - k)) - y);
         }
-        off += sideOut(o.x, y) * Math.min(1, v / 8) - tailRecess(o, y, top);
+        off += sideOut(o.x, y, o.nz) * Math.min(1, v / 8) - tailRecess(o, y, top);
         pos.push(x + o.nx * off, y, s * (z + o.nz * off));
       }
     });
@@ -154,7 +163,7 @@ export function buildBody(M) {
   let shell = geometry(pos, idx);
   for (const [wx, r] of [[1.112, .343], [-1.09, .352]]) shell = split(shell, (x, y) => Math.hypot(x - wx, y - .29) - r)[0];
   // Sulco na fibra por onde sai cada escapamento
-  shell = split(shell, (x, y, z) => x < -1.6 ? Math.hypot(Math.abs(z) - EXH.z, y - EXH.y) - EXH.r : 1)[0];
+  shell = split(shell, (x, y, z) => x < -1.6 ? Math.hypot(Math.abs(z) - EXH.z, Math.max(0, y - EXH.y)) - EXH.r : 1)[0];
   // Abertura da cabine
   const open = roundPoly([[-1.075, -2], [2, -2], [2, 2], [-1.075, 2]], .001);
   shell = split(shell, (x, y, z) => {
@@ -179,9 +188,19 @@ export function buildBody(M) {
   });
   g.add(mesh(tube(dense(roundPolyPath(HOOD, .075), true).map(on), .0028, { closed: true, seg: 260, radial: 5 }), M.gap));
   const tailX = z => half.reduce((a, b) => b.x < 0 && Math.abs(b.z - Math.abs(z)) < Math.abs(a.z - Math.abs(z)) ? b : a, half[n - 1]).x + .024;
-  const lidPath = dense([[-1.895, -.482], ...roundPolyPath(LID, .02).slice(9, 27), [-1.895, .482]], false).filter(p => p[0] > tailX(p[1]) - .004);
+  const lidPath = dense([[-1.87, -.462], ...roundPolyPath(LID, .02).slice(9, 27), [-1.87, .462]], false).filter(p => p[0] > tailX(p[1]) - .004);
   g.add(mesh(tube(lidPath.map(on), .0032, { seg: 200, radial: 5 }), M.gap));
-  g.add(mesh(tube(Array.from({ length: 15 }, (_, i) => { const z = -.482 + i * .964 / 14; const x = tailX(z); return [x, deckY(x, z) + .001, z]; }), .0032, { radial: 5 }), M.gap));
+  // Aba da tampa do motor: avança sobre o painel, com uma fresta escura e o trinco embaixo
+  const LIP = .462, prof = [[.075, -.004], [.05, .0045], [.01, .011], [-.014, .0105], [-.0225, .006], [-.026, -.002], [-.025, -.036], [-.021, -.043], [-.012, -.046], [.03, -.046]];
+  const lip = Array.from({ length: 53 }, (_, i) => {
+    const q = i / 26 - 1, z = LIP * Math.sign(q) * (1 - (1 - Math.abs(q)) ** 1.6), e = Math.sqrt(1 - Math.max(0, 1 - (LIP - Math.abs(z)) / .012) ** 2), x = tailX(z) - .024;
+    return prof.map(([d, h]) => [x + .03 + (d - .03) * (.72 + .28 * e), deckY(Math.max(x + d, x + .01), z) - .018 + (h + .018) * (.45 + .55 * e), z]);
+  });
+  const cap = k => { const r = lip[k], c = r.reduce((a, b) => a.map((v, n) => v + b[n] / r.length), [0, 0, 0]); return r.map(() => c); };
+  const flap = mesh(grid([cap(0), ...lip, cap(52)], { flip: true }), M.paint); flap.name = 'Aba da tampa'; g.add(flap);
+  const slot = [-.040, -.060].map(h => Array.from({ length: 41 }, (_, i) => { const z = (i / 20 - 1) * (LIP - .03), x = tailX(z) - .024; return [x + RECESS - .0035, deckY(x + .01, z) + h, z]; }));
+  g.add(mesh(grid(slot, { flip: true }), M.gap));
+  { const x = tailX(0) - .024, y = deckY(x + .01, 0) - .056; g.add(mesh(new RoundedBoxGeometry(.012, .008, .07, 3, .003), M.steelDark, x + .016, y, 0), mesh(new THREE.CylinderGeometry(.007, .007, .016, 18).rotateZ(Math.PI / 2), M.steelDark, x + .012, y + .006, 0)); }
   for (const z of [-.3, .3]) { // dobradiças
     const y = deckY(-1.285, z);
     for (const [x, w] of [[-1.318, .05], [-1.25, .05]]) { // duas abas parafusadas e o pino no meio
@@ -197,8 +216,8 @@ export function buildBody(M) {
   // Bujão preto atrás do sulco lateral, como no carro
   for (const s of [1, -1]) { const x = -.665, y = .312, o = half.reduce((a, b) => Math.abs(b.x - x) < Math.abs(a.x - x) ? b : a), b = mesh(new THREE.CylinderGeometry(.013, .013, .008, 20).rotateX(Math.PI / 2), M.black, x, y, s * (o.z + sideOut(x, y))); g.add(b); }
   for (const s of [-1, 1]) { // forro do sulco de cada escapamento
-    const half = Array.from({ length: 15 }, (_, i) => Math.PI * i / 14), at = d => half.map(a => { const y = EXH.y + EXH.r * Math.sin(a), z = s * EXH.z + EXH.r * Math.cos(a); return [onNose(Math.max(y, .385), z, 0, true).pos[0] + d, y, z]; });
-    g.add(mesh(grid([at(.016), at(.1), at(.3)]), M.paint));
+    const half = [[1, -.02], ...Array.from({ length: 15 }, (_, i) => [Math.cos(Math.PI * i / 14), EXH.r * Math.sin(Math.PI * i / 14)]), [-1, -.02]], at = d => half.map(([c, h]) => { const y = EXH.y + h, z = s * EXH.z + EXH.r * c; return [onNose(y, z, 0, true).pos[0] + d, y, z]; });
+    g.add(mesh(grid([at(0), at(.006), at(.05)]), M.paint), mesh(grid([at(.05), at(.3)]), M.under));
   }
   return g;
 }
