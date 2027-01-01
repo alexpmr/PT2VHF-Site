@@ -6,6 +6,7 @@ const pick = (id, label, list, part, thumb) => ({ id, label, type: 'pick', part,
 
 const range = (id, label, min, max, step, unit, ends) => ({ id, label, type: 'range', min, max, step, unit, ends });
 
+const RIMS = [['13', 'Aro 13'], ['14', 'Aro 14'], ['15', 'Aro 15', 'estimado pelas fotos'], ['16', 'Aro 16'], ['17', 'Aro 17']];
 const WIDTHS = [['165', '165 mm'], ['195', '195 mm', 'estimada pelas fotos'], ['225', '225 mm'], ['255', '255 mm']];
 
 // Para-choques, laterais e santantônio são de fibra, parte da carroceria: não entram como opção.
@@ -21,6 +22,8 @@ export const CATALOG = [
     pick('wheel', 'Modelo', [['original', 'Liga 5 janelas', 'a do carro'], ['fuchs', '5 pétalas'], ['oito', 'Aço 8 raios'], ['fusca', 'Aço com calota'], ['raiada', '12 raios'], ['gaucha', 'Gaúcha', 'offset negativo']], 'wheel', true),
     color('rimColor', 'Cor da roda', [['#c9ccce', 'Alumínio'], ['#eef0ef', 'Branco'], ['#2a2c2e', 'Grafite'], ['#b8924a', 'Dourado'], ['#b3202a', 'Vermelho'], ['#121314', 'Preto']]),
     pick('tyre', 'Pneu', [['cidade', 'Asfalto', 'o do carro'], ['terra', 'Lameiro'], ['branca', 'Faixa branca']]),
+    pick('rimF', 'Aro das rodas da frente', RIMS),
+    pick('rimR', 'Aro das rodas de trás', RIMS),
     pick('tyreF', 'Largura dos pneus dianteiros', WIDTHS),
     pick('tyreR', 'Largura dos pneus traseiros', WIDTHS),
     range('dropF', 'Rebaixamento da frente', 0, 9, .5, 'cm', ['Original', 'Mais baixo']),
@@ -35,6 +38,7 @@ export const CATALOG = [
   ] },
   { id: 'lanternas', label: 'Lanternas', view: 'tras34', fields: [
     pick('tail', 'Modelo', [['kombi', 'Kombi deitada', 'a padrão'], ['led', 'LED redonda', 'a do carro das fotos'], ['redonda', 'Redondas', 'âmbar e vermelha'], ['classica', 'Clássica'], ['fume', 'Anel fumê'], ['afterburner', 'Turbina']], 'taillight', true),
+    pick('tailFit', 'Montagem', [['saliente', 'Saliente', 'como no carro'], ['embutida', 'Embutida', 'rente à fibra, com uma folga em volta']]),
   ] },
   { id: 'eletrica', label: 'Elétrica', view: 'frente34', fields: [] }, // liga e desliga as luzes: ver CIRCUITS
   { id: 'escapamento', label: 'Escapamento', view: 'escape', fields: [
@@ -60,6 +64,9 @@ export const CATALOG = [
   { id: 'bagagem', label: 'Bicicleta', view: 'bagagem', fields: [
     pick('rack', 'Suporte de bicicleta', [['sem', 'Sem suporte'], ['suporte', 'Só o suporte'], ['bicicleta', 'Com bicicleta']]),
   ] },
+  { id: 'cenario', label: 'Cenário', view: 'frente34', fields: [
+    pick('floor', 'Piso', [['estudio', 'Estúdio'], ['asfalto', 'Asfalto'], ['concreto', 'Concreto'], ['pedra', 'Bloquete'], ['terra', 'Terra'], ['areia', 'Areia'], ['grama', 'Grama']]),
+  ] },
 ];
 
 /** Circuitos do painel elétrico: [nome, título, observação, condição para existir no carro montado]. Não fazem parte da configuração salva. */
@@ -80,9 +87,9 @@ export const wired = (power, c) => ({ ...power, ...Object.fromEntries(CIRCUITS.f
 /** Configuração padrão: o carro das fotos, com a lanterna original da Kombi. */
 export const DEFAULTS = {
   paint: '#f1f3f2', finish: 'brilho', hood: 'igual', stripe: 'sem', stripeColor: '#1f5fa8',
-  wheel: 'original', rimColor: '#c9ccce', tyre: 'cidade', tyreF: '195', tyreR: '195', dropF: '0', dropR: '0', trackF: '0', trackR: '0', head: 'led', fog: 'com', aux: 'sem', tail: 'kombi', pipe: 'media', pipeFinish: 'aco',
+  wheel: 'original', rimColor: '#c9ccce', tyre: 'cidade', tyreF: '195', tyreR: '195', rimF: '15', rimR: '15', dropF: '0', dropR: '0', trackF: '0', trackR: '0', head: 'led', fog: 'com', aux: 'sem', tail: 'kombi', tailFit: 'saliente', pipe: 'media', pipeFinish: 'aco',
   dial: 'branco', panel: '#eceeed', steering: 'esporte', steerD: '36', seat: '#26282a', trim: '#1a1c1e',
-  roof: 'sem', roofColor: '#1c1e20', mirror: 'original', rack: 'sem', plate: 'BUGRE',
+  roof: 'sem', roofColor: '#1c1e20', mirror: 'original', rack: 'sem', floor: 'estudio', plate: 'BUGRE',
 };
 
 export const PRESETS = [

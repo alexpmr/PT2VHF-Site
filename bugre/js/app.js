@@ -137,7 +137,7 @@ $('copy').onclick = async () => { try { await navigator.clipboard.writeText(summ
 // A fonte da placa precisa estar pronta antes de desenhar a textura
 await Promise.race([document.fonts?.load('700 40px "Barlow Condensed"').catch(() => {}), new Promise(r => setTimeout(r, 1500))]);
 try {
-  viewer = new Viewer($('view')); viewer.apply(config); $('loading').remove();
+  viewer = new Viewer($('view')); viewer.apply(config); await viewer.start(k => { $('loading').textContent = `Montando o carro… ${Math.round(k * 100)}%`; }); $('loading').remove();
   $('view').addEventListener('pointerdown', () => { viewer.touched = true; });
 } catch (e) {
   console.error(e); $('loading').textContent = 'Este navegador não conseguiu abrir o 3D. Tente ativar a aceleração gráfica (WebGL) ou usar outro navegador.';

@@ -5,17 +5,17 @@ import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.j
 import { curve, metric, smooth, roundPoly, roundPolyPath, geometry, split, grid, tube, mesh, group } from './geom.js';
 
 export const WHEEL = { front: 1.131, rear: -1.131, y: 0.31, z: 0.785, r: 0.31 };
-export const HEAD = { x: 1.55, y: 0.612, z: 0.595 };
+export const HEAD = { x: 1.595, y: 0.608, z: 0.572 };
 
-export const NOSE = 1.99;
-const TAIL = -1.92, ROUND = 3; // ROUND: curva do bico visto de cima, 2 é elipse e valores maiores deixam a frente reta
-const halfWidth = curve([[-1.92, .700], [-1.7, .738], [-1.5, .766], [-1.13, .788], [-.4, .76], [.15, .745], [.7, .755], [1.07, .77], [1.99, .77]]);
-const centre = curve([[-1.92, .862], [-1.6, .879], [-1.3, .894], [-1.0, .908], [.7, .85], [.889, .805], [1.2, .727], [1.5, .647], [1.755, .566], [1.88, .512], [1.99, .455]]);
+export const NOSE = 1.96;
+const TAIL = -1.92, ROUND = 4; // ROUND: curva do bico visto de cima, 2 é elipse e valores maiores deixam a frente reta
+const halfWidth = curve([[-1.92, .700], [-1.7, .738], [-1.5, .766], [-1.13, .788], [-.5, .762], [.1, .728], [.5, .702], [.7, .698], [1.07, .706], [NOSE, .715]]);
+const centre = curve([[-1.92, .862], [-1.6, .879], [-1.3, .894], [-1.0, .908], [.7, .85], [.889, .815], [1.2, .732], [1.5, .645], [1.78, .556], [1.88, .512], [NOSE, .462]]);
 export const edge = curve([[-1.92, .838], [-1.65, .856], [-1.38, .873], [-1.1, .889], [-.75, .855], [-.42, .815], [-.31, .775], [-.2, .69], [-.08, .59], [.05, .535], [.2, .52],
-  [.34, .54], [.43, .61], [.49, .72], [.55, .80], [.66, .834], [.85, .806], [1.07, .768], [1.3, .720], [1.55, .655], [1.72, .575], [1.88, .500], [1.99, .455]]);
+  [.34, .54], [.43, .61], [.49, .72], [.55, .80], [.66, .834], [.85, .803], [1.07, .756], [1.3, .698], [1.55, .632], [1.70, .562], [1.79, .508], [1.88, .470], [NOSE, .445]]);
 /** Meia largura da carroceria vista de cima, já com a frente arredondada. */
 const plan = x => halfWidth(x) * Math.max(0, 1 - Math.max(0, (x - 1.105) / (NOSE - 1.105)) ** ROUND) ** (1 / ROUND);
-const corner = x => .016 + .06 * smooth(-1.94, -1.5, x) * (1 - .62 * smooth(HEAD.x - .14, HEAD.x + .01, x));
+const corner = x => (.016 + .06 * smooth(-1.94, -1.5, x)) * (1 - .84 * smooth(HEAD.x - .30, HEAD.x - .02, x));
 
 /** Quanto da forma da traseira já apareceu: cresce por igual do santantônio até a quina, para a aresta de cima correr sem afundar. */
 const rearward = x => Math.min(1, Math.max(0, (-1.0 - x) / .92)) ** 1.35;
@@ -26,16 +26,21 @@ export function deckY(x, z) {
   let y = centre(x) + (edge(x) - centre(x)) * a * a;
   // Canto de cima da traseira: a tampa cai em arco até a lateral
   if (x < -1) { const d = Math.max(0, Math.abs(z) - .46) / .2; y -= rearward(x) * .016 * d * d; }
-  // Farol: um lombo largo corre pelo para-lama e termina no aro. Adiante dele a chapa desce lisa até o para-choque,
-  // com uma crista suave do lado do capô e a parede do para-lama por fora, que baixa aos poucos
+  // Farol: uma crista larga nasce no para-brisa, cresce até o aro e desce em rampa até o bico. Nela se abre um rebaixo de uma forma só,
+  // um canal em U que começa no aro e acaba redondo pouco antes do para-choque; a borda é onde as duas superfícies se encontram
   if (x > .6) {
-    const az = Math.abs(z), d = az - HEAD.z, f = x - HEAD.x, out = Math.abs(d);
-    const near = smooth(1.05, HEAD.x, x), e = Math.exp(-((d / (.16 - .042 * near)) ** 2)), grow = Math.min(1, Math.max(0, (x - .66) / (HEAD.x - .66))) * (1 - smooth(HEAD.x + .01, HEAD.x + .36, x)); // a crista nasce no para-brisa e cresce por igual até o aro
-    y += grow * (.074 * e - .016 * smooth(-.44, -.16, d) * (1 - e));
-    const rim = (plan(x) - az) / Math.hypot(1, (plan(x + .004) - plan(x - .004)) / .008) - corner(x); // distância até a borda, medida de través
-    // Fundo redondo que abraça o aro; por fora a parede nasce na altura do meio do farol e baixa até o para-choque
-    const floor = HEAD.y - .118 - .026 * smooth(0, .36, f) + .10 * smooth(.03, .135, out) * (1 - smooth(-.02, .27, f)) + .05 * (1 - smooth(0, .045, rim)) * (1 - smooth(.04, .32, f));
-    const far = smooth(.045, .12, d), w = smooth(-.016 - .006 * far, -.004 + (d < 0 ? .20 * smooth(.066, .17, out) : .10 * far), f) * /* por fora a queda começa antes do aro, para a borda descer sem degrau */ smooth(-.245, -.07, d); y -= (y - floor + Math.hypot(y - floor, .022 * smooth(.02, .2, f))) / 2 * w; // encontro macio com o bico, sem vinco
+    const az = Math.abs(z), f = x - HEAD.x, d = az - HEAD.z;
+    const grow = f < 0 ? Math.max(0, (x - .66) / (HEAD.x - .66)) : Math.max(0, 1 - f / .31);
+    y += .088 * grow * Math.exp(-((d / (d < 0 ? .125 : .15 + .16 * smooth(1.15, HEAD.x, x))) ** 2));
+    if (f > -.05) {
+      const g = Math.max(0, f), q = Math.abs(d + .15 * g) / .104, floor = HEAD.y - .108 - .135 * f + 2 * Math.max(0, g - .2) ** 2 + .165 * q ** (4.6 - 2.1 * smooth(0, .14, f)), over = y - floor;
+      y -= (over + Math.hypot(over, .024)) / 2 * smooth(-.022, -.002, f);
+    }
+    // Borda acima do para-choque: uma linha só, paralela a ele de ponta a ponta, que sobe suave para o para-lama depois da quina
+    if (x > NOSE - .27) {
+      const u = (Math.max(0, (x - 1.105) / (NOSE - 1.105)) ** ROUND + (az / halfWidth(x)) ** ROUND) ** (1 / ROUND), h = NOSE - .15 - x;
+      y += (.460 + .4 * (h + Math.hypot(h, .05)) - y) * smooth(.93, .99, u) * smooth(NOSE - .27, NOSE - .17, x);
+    }
   }
   return y;
 }
@@ -55,7 +60,7 @@ function outline(step) {
   const out = [raw[0]]; let acc = 0;
   for (let i = 1; i <= N; i++) {
     acc += Math.hypot(raw[i][0] - raw[i - 1][0], raw[i][1] - raw[i - 1][1]);
-    if (acc >= step * (step < .012 && raw[i][0] > HEAD.x - .19 && raw[i][0] < HEAD.x + .17 ? .45 : 1)) { /* malha mais fina em volta do farol */ out.push(raw[i]); acc = 0; }
+    if (acc >= step * (step < .012 && raw[i][0] > HEAD.x - .19 && raw[i][0] < HEAD.x + .36 ? .45 : 1)) { /* malha mais fina em volta do farol */ out.push(raw[i]); acc = 0; }
   }
   if (acc > step / 3) out.push(raw[N]); else out[out.length - 1] = raw[N];
   return out.map((p, i) => {
@@ -65,7 +70,7 @@ function outline(step) {
   });
 }
 
-const bottom = curve([[-1.92, .36], [-1.43, .358], [-1.36, .295], [-.8, .262], [.8, .255], [1.3, .262], [1.45, .264], [1.7, .248], [1.99, .226]]); // a saia da frente é uma faixa baixa, um pouco mais funda no meio, até a linha da placa
+const bottom = curve([[-1.92, .36], [-1.43, .358], [-1.36, .295], [-.8, .262], [.8, .255], [1.3, .262], [1.45, .264], [1.7, .248], [NOSE, .226]]); // a saia da frente é uma faixa baixa, um pouco mais funda no meio, até a linha da placa
 // Saia traseira: mais baixa no meio, atrás da placa, e sobe para os lados
 const skirt = o => bottom(o.x) - .034 * smooth(-1.5, -1.8, o.x) * (1 - smooth(.18, .46, o.z));
 
@@ -76,12 +81,14 @@ function sideOut(x, y, nz = 1) {
   const flare = (wx, amp, wide, r = Math.hypot(x - wx, y - .3)) => amp * Math.exp(-(((r - .37) / (r < .37 ? .2 : wide)) ** 2)) * smooth(.24, .42, y);
   // Atrás da roda traseira o arco do para-lama se alonga e some aos poucos, para a lateral seguir quase reta até a quina
   const back = (cy, k) => Math.hypot((x + 1.09) * (x < -1.09 ? k : 1), y - cy), fade = 1 - Math.min(1, Math.max(0, -1.18 - x) / .64) ** 1.15;
-  o += flare(WHEEL.rear, .030, .15, back(.3, .62)) * fade + flare(WHEEL.front, .022, .11);
+  o += flare(WHEEL.rear, .030, .15, back(.3, .62)) * fade + flare(WHEEL.front, .030, .09);
   // Aba do para-lama dianteiro: faixa em volta do arco que sai para cobrir o pneu
-  o += .046 * (1 - smooth(.385, .485, Math.hypot(x - 1.112, y - .29))) * smooth(.12, .26, y);
+  o += .060 * (1 - smooth(.385, .485, Math.hypot(x - 1.112, y - .29))) * smooth(.12, .26, y);
   o += .060 * fade * (1 - smooth(.375, .55, back(.29, .62))) * smooth(.12, .26, y); // e a da roda traseira
   // Entre o arco traseiro e a aresta de cima a chapa é abaulada para fora: preenche o vale que as duas formas deixavam
   o += .007 * Math.exp(-(((y - .735) / .06) ** 2) - ((x + 1.42) / .2) ** 2);
+  // Da cabine para a frente a lateral continua a linha do para-brisa: estreita em cima e abrindo para baixo
+  o += .052 * (1 - smooth(.44, .82, y)) * smooth(-.3, .5, x);
   // Sulco lateral: nasce raso junto à roda dianteira, afunda para trás e termina num corte inclinado
   const line = sillLine(x), cut = -.53 - (line - y) * .5;
   o -= (.002 + .03 * smooth(.72, -.5, x)) * (1 - smooth(line - .012, line, y)) * smooth(cut - .008, cut + .026, x) * (1 - smooth(.70, .76, x));
@@ -89,6 +96,8 @@ function sideOut(x, y, nz = 1) {
   // Traseira vista de trás: mais larga no para-choque, fecha para cima e mais ainda para baixo, com o canto redondo
   const t = Math.max(0, .5 - y) / .14;
   o -= smooth(-1.36, -1.6, x) * (.034 * t + .065 * t ** 3) * (.55 + .45 * nz * nz) + rearward(x) * .046 * (Math.max(0, y - .46) / .34) ** 1.7 * nz * nz;
+  // Encaixe do farolete dianteiro: um rebaixo na quina, encostado no para-choque
+  if (x > NOSE - .2) o -= .012 * smooth(NOSE - .186, NOSE - .178, x) * (1 - smooth(NOSE - .054, NOSE - .046, x)) * smooth(.252, .296, y) * (1 - smooth(.37, .39, y));
   return o - .012 * (1 - smooth(.27, .4, y));
 }
 
@@ -96,7 +105,7 @@ function sideOut(x, y, nz = 1) {
 const RECESS = .026;
 function tailRecess(o, y, top) {
   if (o.x > -1.6) return 0;
-  const r = .06, a = y - top + .034 + r, b = o.z - .664 + .055 * smooth(.58, .82, y) + r, d = Math.hypot(Math.max(a, 0), Math.max(b, 0)) + Math.min(Math.max(a, b), 0) - r;
+  const r = .085, a = y - top + .034 + r, b = o.z - .664 + .055 * smooth(.58, .82, y) + r, d = Math.hypot(Math.max(a, 0), Math.max(b, 0)) + Math.min(Math.max(a, b), 0) - r;
   return RECESS * (1 - smooth(-.016, .002, d)) * smooth(.555, .575, y);
 }
 
@@ -125,6 +134,17 @@ export function onTail(side, y, zIn, zOut) {
   return { pos: [(a[0] + b[0]) / 2 + n[0] * out, y, side * ((a[2] + b[2]) / 2 + n[1] * out)], turn: Math.atan2(n[0], side * n[1]) };
 }
 
+/** Lugar de cada lanterna traseira: [lado, é a de dentro, centro, giro] e, para as embutidas, o recorte da fibra em coordenadas da peça. */
+export function tailSeats(c) {
+  const k = c.tail === 'kombi', list = [];
+  for (const s of [1, -1]) for (const z of k ? [0] : [.398, .550]) {
+    const { pos, turn } = k ? onTail(s, .682, .322, .632) : onNose(.682, s * z, 0, true);
+    list.push({ s, inner: z === .398, pos, turn: k ? turn : turn + Math.PI / 2 });
+  }
+  const box = [[-.153, -.0585], [.153, -.0585], [.153, .0585], [-.153, .0585]], inside = roundPoly(box, .034);
+  return { list, rim: k ? roundPolyPath(box, .034, 14) : Array.from({ length: 64 }, (_, i) => [.0735 * Math.cos(i * Math.PI / 32), .0735 * Math.sin(i * Math.PI / 32)]), inside: k ? inside : (x, y) => .0735 - Math.hypot(x, y) };
+}
+
 const outlines = {};
 /** Linha da carroceria na altura y; usada também pelos para-choques. */
 export function contour(y, off, filter, step = .03) {
@@ -133,15 +153,16 @@ export function contour(y, off, filter, step = .03) {
   return [half, p];
 }
 
-const HOOD = [[.862, -.455], [1.755, -.388], [1.755, .388], [.862, .455]];
+const HOOD = [[.862, -.455], [1.775, -.375], [1.775, .375], [.862, .455]];
 const LID = [[-2.1, -.475], [-1.275, -.43], [-1.275, .43], [-2.1, .475]];
 export const EXH = { y: .366, z: .45, r: .052 };
-const cowlX = z => .80 - .17 * (z / .66) ** 2;
+const cowlX = z => .797 - .170 * (z / .66) ** 2;
 
-export function buildBody(M) {
-  const half = outline(.0115), n = half.length, C = 136, V = 64;
+export function buildBody(M, c = {}) {
+  const half = outline(.0115), n = half.length, C = 136, V = 76, A = 20; // A: fileiras do canto redondo entre o topo e a lateral
   const pos = [], idx = [];
-  const inner = half.map(o => { const c = corner(o.x), r = c + (o.x < -1 ? Math.max(0, .076 - .028 * rearward(o.x) - c) * o.nz ** 2 : 0); return [o.x - o.nx * r, Math.max(0, o.z - o.nz * r), r]; });
+  // Raio do canto entre o topo e a lateral: abre atrás da cabine e, na quina, fica menor que a curva vista de cima, para a chapa não dobrar sobre si
+  const inner = half.map(o => { const c = corner(o.x), R = .076 + .104 * smooth(-1.04, -1.42, o.x) - .064 * smooth(-1.52, -1.79, o.x), r = c + (o.x < -1 ? Math.max(0, R - c) * Math.abs(o.nz) ** 1.5 : 0); return [o.x - o.nx * r, Math.max(0, o.z - o.nz * r), r]; });
   inner.forEach(([x, z]) => { for (let j = 0; j <= C; j++) { const t = (j / C) * 2 - 1, b = Math.sign(t) * (1 - (1 - Math.abs(t)) ** 1.95); pos.push(x, deckY(x, z * b), z * b); } });
   for (let i = 0; i < n - 1; i++) for (let j = 0; j < C; j++) { const a = i * (C + 1) + j; idx.push(a, a + 1, a + C + 1, a + 1, a + C + 2, a + C + 1); }
   for (const s of [1, -1]) {
@@ -150,13 +171,13 @@ export function buildBody(M) {
       const [x, z, r] = inner[i], top = deckY(x, z), yb = skirt(o);
       for (let v = 1; v <= V; v++) {
         let off, y;
-        if (v <= 8) { const a = v / 8 * Math.PI / 2; off = r * Math.sin(a); y = top - r * .9 * (1 - Math.cos(a)); }
+        if (v <= A) { const a = v / A * Math.PI / 2; off = r * Math.sin(a); y = top - r * .9 * (1 - Math.cos(a)); }
         else { // uma fileira da malha acompanha a linha do sulco, para o vinco sair nítido
-          const y0 = top - r * .9, t = (v - 8) / (V - 8), k = .62, line = sillLine(o.x), w = smooth(-.95, -.75, o.x) * (1 - smooth(.8, .95, o.x));
+          const y0 = top - r * .9, t = (v - A) / (V - A), k = .62, line = sillLine(o.x), w = smooth(-.95, -.75, o.x) * (1 - smooth(.8, .95, o.x));
           off = r; y = y0 + (yb - y0) * t;
           if (w) y += w * ((t < k ? y0 + (line - y0) * t / k : line + (yb - line) * (t - k) / (1 - k)) - y);
         }
-        off += sideOut(o.x, y, o.nz) * Math.min(1, v / 8) - tailRecess(o, y, top);
+        off += sideOut(o.x, y, o.nz) * Math.min(1, v / A) - tailRecess(o, y, top);
         pos.push(x + o.nx * off, y, s * (z + o.nz * off));
       }
     });
@@ -170,6 +191,9 @@ export function buildBody(M) {
   for (const [wx, r] of [[1.112, .343], [-1.09, .352]]) shell = split(shell, (x, y) => Math.hypot(x - wx, y - .29) - r)[0];
   // Sulco na fibra por onde sai cada escapamento
   shell = split(shell, (x, y, z) => x < -1.6 ? Math.hypot(Math.abs(z) - EXH.z, Math.max(0, y - EXH.y)) - EXH.r : 1)[0];
+  // Lanternas embutidas: a fibra é recortada um pouco maior que a peça e dobra para dentro
+  const seats = c.tailFit === 'embutida' ? tailSeats(c) : null;
+  if (seats) for (const { pos: [px, py, pz], turn } of seats.list) shell = split(shell, (x, y, z) => x > -1.8 ? 1 : -seats.inside((x - px) * Math.cos(turn) - (z - pz) * Math.sin(turn), y - py))[0];
   // Abertura da cabine
   const open = roundPoly([[-1.075, -2], [2, -2], [2, 2], [-1.075, 2]], .001);
   shell = split(shell, (x, y, z) => {
@@ -184,6 +208,10 @@ export function buildBody(M) {
   const [hood, rest] = split(shell, upper(inHood));
   const g = group(mesh(rest, M.paint), mesh(hood, M.hood));
   g.children.forEach((c, i) => { c.name = ['Carroceria', 'Capô'][i]; });
+  if (seats) for (const { pos, turn } of seats.list) {
+    const loop = [...seats.rim, seats.rim[0]], cup = group(mesh(grid(loop.map(([x, y]) => [[x, y, .002], [x * .995, y * .995, -.004], [x * .99, y * .99, -.034]]), { flip: true }), M.paint), mesh(grid(loop.map(([x, y]) => [[x, y, -.033], [0, 0, -.033]]), { flip: true }), M.under));
+    cup.position.set(...pos); cup.rotation.y = turn; g.add(cup);
+  }
 
   // Frestas do capô e da tampa do motor
   const on = ([x, z]) => [x, deckY(x, z) + .0005, z];
@@ -218,6 +246,11 @@ export function buildBody(M) {
   // Fundo escuro para fechar as caixas de roda e o assoalho
   g.add(mesh(new THREE.BoxGeometry(1.6, .05, .98), M.under, 0, .27, 0));
   for (const wx of [WHEEL.front, WHEEL.rear]) g.add(mesh(new THREE.BoxGeometry(.56, .36, .96), M.under, wx, .42, 0));
+  // Forro preto em arco por dentro de cada para-lama, da caixa de roda até perto da aba
+  for (const [wx, r] of [[1.112, .350], [-1.09, .359]]) for (const s of [1, -1]) {
+    const arc = Array.from({ length: 41 }, (_, i) => { const a = Math.PI * (i / 40 * 1.04 - .02), x = wx + r * Math.cos(a), y = .29 + r * Math.sin(a), o = half.reduce((p, q) => Math.abs(q.x - x) < Math.abs(p.x - x) ? q : p); return [[x, y, s * .46], [x, y, s * (o.z + sideOut(o.x, y, o.nz) - .014)]]; });
+    const liner = mesh(grid(arc), M.under); liner.name = 'Forro do para-lama'; liner.castShadow = false; g.add(liner);
+  }
   // Bujão preto atrás do sulco lateral, como no carro
   for (const s of [1, -1]) { const x = -.665, y = .312, o = half.reduce((a, b) => Math.abs(b.x - x) < Math.abs(a.x - x) ? b : a), b = mesh(new THREE.CylinderGeometry(.013, .013, .008, 20).rotateX(Math.PI / 2), M.black, x, y, s * (o.z + sideOut(x, y))); g.add(b); }
   for (const s of [-1, 1]) { // forro do sulco de cada escapamento
@@ -228,40 +261,69 @@ export function buildBody(M) {
 }
 
 // ---- Para-brisa ----------------------------------------------------------
-const glassL = t => [.634 - .40 * t, .822 + .325 * t, .662 - .087 * t];
+// As quinas de cima são arredondadas: SHIELD.r é o raio, SHIELD.len o comprimento do vidro ao longo da inclinação
+const SHIELD = { r: .075, len: .515 };
+/** Borda do vidro: ponto em t (0 base, 1 topo), recuo da quina e a direção de fora, que gira da lateral para cima. */
+function glassL(t) {
+  const c = Math.max(0, 1 - (1 - t) * SHIELD.len / SHIELD.r), cos = Math.sqrt(1 - c * c);
+  return { x: .634 - .40 * t, y: .822 + .325 * t, z: .662 - .087 * t - SHIELD.r * (1 - cos), inset: SHIELD.r * (1 - cos), cos, sin: c };
+}
 export function glassPoint(u, t) { // u de -1 a 1, t de 0 (base) a 1 (topo)
-  const [x, y, z] = glassL(t), bow = 1 - u * u;
+  const { x, y, z } = glassL(t), bow = 1 - u * u;
   return [x + bow * (.145 - .075 * t), y + bow * (.022 + .035 * t), z * u];
 }
+/** Borda de cima do quadro, de uma quina à outra, descendo um pouco pelo canto redondo: é onde a capota se apoia. */
+export function frameTop(u) {
+  const flat = glassL(1).z, z = Math.abs(u) * (flat + SHIELD.r * .9); if (z <= flat) return glassPoint(Math.sign(u) * z / flat, 1);
+  let t = 1; while (glassL(t).z < z) t -= .002; return glassPoint(Math.sign(u), t);
+}
 export function buildWindshield(M) {
-  const g = group(), U = 28, T = 12;
-  const rows = []; for (let i = 0; i <= T; i++) rows.push(Array.from({ length: U + 1 }, (_, j) => glassPoint(j / U * 2 - 1, i / T)));
+  const g = group(), U = 28, T = 24, dense = k => 1 - (1 - k) ** 2; // mais pontos perto do topo, onde está a curva
+  const rows = []; for (let i = 0; i <= T; i++) rows.push(Array.from({ length: U + 1 }, (_, j) => glassPoint(j / U * 2 - 1, dense(i / T))));
   const glass = mesh(grid(rows), M.glass); glass.castShadow = false; glass.name = 'Vidro'; g.add(glass);
-  const loop = roundPolyPath([[-1, 0], [1, 0], [1, 1], [-1, 1]], .09, 6);
-  const path = loop.flatMap((a, i) => { const b = loop[(i + 1) % loop.length], k = Math.hypot(a[0] - b[0], a[1] - b[1]) > .3 ? 8 : 1; return Array.from({ length: k }, (_, j) => glassPoint(a[0] + (b[0] - a[0]) * j / k, a[1] + (b[1] - a[1]) * j / k)); });
-  g.add(mesh(tube(path, .013, { closed: true, seg: 220 }), M.rubber));
-  // Colunas: superfície entre o vidro e a linha preta da cabine
+  const rest = (u, t) => glassPoint(u, t + .034 * smooth(.45, .8, Math.abs(u)) * (1 - smooth(.05, .2, t))); // a borracha assenta na chapa, que sobe para os lados
+  const up = s => rows.slice(4).map(r => r[s > 0 ? U : 0]), foot = roundPolyPath([[-1, 0], [1, 0], [1, 1], [-1, 1]], .09, 6).filter(p => p[1] < .2).sort((a, b) => a[0] - b[0]).map(p => rest(...p));
+  const path = [...foot.slice(0, 7), ...Array.from({ length: 7 }, (_, i) => rest(-.78 + .26 * i, 0)), ...foot.slice(-7), ...up(1), ...rows[T].slice(1, -1).reverse(), ...up(-1).reverse()];
+  const clean = path.filter((p, i) => !i || Math.hypot(...p.map((v, n) => v - path[i - 1][n])) > .002);
+  g.add(mesh(tube(clean, .013, { closed: true, seg: 260 }), M.rubber));
+  // Moldura: uma faixa só, que sobe por uma coluna, faz a quina redonda, atravessa o topo e desce pela outra
   const back = curve([[0, .50], [.12, .485], [.35, .40], [.7, .285], [1, .165]]);
-  for (const s of [-1, 1]) {
-    const R = [];
-    for (let i = 0; i <= 20; i++) {
-      const t = i / 20, [x, y, z] = glassL(t), xb = back(t), yb = .70 + (1.150 - .70) * Math.pow(t, .8), zb = .705 - .125 * Math.pow(t, .9);
-      R.push(Array.from({ length: 9 }, (_, j) => { const k = j / 8; return [x + .012 + (xb - x - .012) * k, y + (yb - y) * k, s * (z + .004 + (zb - z - .004) * k + .02 * Math.sin(k * Math.PI))]; }));
-    }
-    g.add(mesh(grid(R, { flip: s < 0 }), M.paint));
-    g.add(mesh(metric(tube(R.map(r => { const p = r[8]; return [p[0] - .008, p[1], p[2] - s * .008]; }), .017, { radial: 16 }), .09), M.trim));
+  const side = (t, s) => {
+    const { x, y, z, inset, cos, sin } = glassL(t), xb = back(t), yb = .70 + (1.150 - .70) * Math.pow(t, .8), zb = .705 - .125 * Math.pow(t, .9) - inset;
+    return Array.from({ length: 9 }, (_, j) => { const k = j / 8, o = .004 * (1 - k) + .02 * Math.sin(k * Math.PI), f = (1 - smooth(0, .15, t)) * (1 - k) ** 2; return [x + .012 + (xb - x - .012) * k + .04 * f, y + (yb - y) * k + o * sin, s * (z + (zb - z) * k + o * cos)]; }); // f: no pé, a coluna abre para a frente e se funde com a chapa
+  };
+  const K = 30, rail = Array.from({ length: K + 1 }, (_, i) => dense(i / K)), end = side(1, 1), e = glassPoint(1, 1);
+  const across = Array.from({ length: 23 }, (_, i) => { const p = glassPoint(1 - (i + 1) / 12, 1); return end.map(q => [p[0] + q[0] - e[0], p[1] + q[1] - e[1], p[2]]); });
+  const sunk = s => side(0, s).map(([x, y, z]) => [x - .004, y - .05, z + s * .004]); // o pé da coluna entra na carroceria
+  const frame = [sunk(1), ...rail.map(t => side(t, 1)), ...across, ...rail.slice().reverse().map(t => side(t, -1)), sunk(-1)];
+  const band = mesh(grid(frame), M.paint); band.name = 'Moldura do para-brisa'; g.add(band);
+  g.add(mesh(metric(tube(frame.slice(1, -1).map(r => { const p = r[8], a = glassL(Math.min(1, Math.max(0, (p[1] - .70) / .45) ** 1.25)); return [p[0] - .008, p[1] - .008 * a.sin, p[2] - Math.sign(p[2]) * .008 * a.cos]; }), .0175, { radial: 16, seg: 240 }), .09), M.trim));
+  for (let i = 1; i < 10; i++) { const p = glassPoint((i / 5 - 1) * 1.02, 1); g.add(mesh(new THREE.SphereGeometry(.006, 8, 6), M.chrome, p[0] - .022, p[1] + .022, p[2])); }
+  // Limpadores parados na base do vidro: eixo redondo, braço afilado e palheta com suporte e borracha, que segue a curva do vidro
+  const V = (a, b) => new THREE.Vector3(a[0] - b[0], a[1] - b[1], a[2] - b[2]), normal = (u, t) => V(glassPoint(u + .01, t), glassPoint(u - .01, t)).cross(V(glassPoint(u, t + .01), glassPoint(u, t - .01))).normalize().multiplyScalar(-1);
+  const facing = normal(0, .3).x > 0 ? 1 : -1, on = (u, t, d) => new THREE.Vector3(...glassPoint(u, t)).addScaledVector(normal(u, t), d * facing);
+  // Barra de seção arredondada ao longo de uma curva: largura e espessura em metros, de 0 a 1 no comprimento
+  const bar = (at, up, w, h, n = 28) => {
+    const c = Array.from({ length: n + 1 }, (_, i) => at(i / n)), R = c.map((p, i) => {
+      const t = c[Math.min(n, i + 1)].clone().sub(c[Math.max(0, i - 1)]).normalize(), N = up(i / n).clone().addScaledVector(t, -up(i / n).dot(t)).normalize(), B = t.clone().cross(N), k = i / n;
+      return Array.from({ length: 13 }, (_, j) => { const a = j / 12 * Math.PI * 2, q = v => Math.sign(v) * Math.abs(v) ** .5; return p.clone().addScaledVector(B, q(Math.cos(a)) * w(k) / 2).addScaledVector(N, q(Math.sin(a)) * h(k) / 2).toArray(); });
+    });
+    const tip = (r, p) => r.map(() => p.toArray()); return grid([tip(R[0], c[0]), ...R, tip(R[n], c[n])], { flip: true });
+  };
+  for (const pivot of [-.06, .60]) {
+    const uv = k => [pivot - .03 - .58 * k, .085 + .05 * k], nor = k => normal(...uv(k)).multiplyScalar(facing), along = d => k => on(...uv(k), typeof d === 'function' ? d(k) : d), wiper = group(); wiper.name = 'Limpador';
+    const arch = (a, b, lo, hi) => k => on(...uv(a + (b - a) * k), lo + (hi - lo) * Math.sin(Math.PI * k) ** .6);
+    wiper.add(mesh(bar(along(.0045), nor, () => .0032, () => .0085, 48), M.rubber), mesh(bar(along(.0098), nor, () => .0075, () => .0026, 48), M.steelDark));
+    for (const [a, b] of [[.05, .36], [.64, .95]]) wiper.add(mesh(bar(arch(a, b, .0105, .0165), k => nor(a + (b - a) * k), () => .0062, () => .003), M.black));
+    wiper.add(mesh(bar(arch(.2, .8, .0165, .0235), k => nor(.2 + .6 * k), k => .0062 + .003 * Math.sin(Math.PI * k), () => .0034), M.black));
+    // Eixo na chapa, ao pé do vidro
+    const base = glassPoint(pivot, 0), px = base[0] + .045, foot = new THREE.Vector3(px, deckY(px, base[2]), base[2]), lean = new THREE.Vector3(.3, 1, 0).normalize();
+    const hub = mesh(new THREE.LatheGeometry([[.021, -.004], [.021, .003], [.016, .006], [.0125, .008], [.0125, .020], [.0145, .021], [.0145, .031], [.0115, .0355], [.005, .0375], [0, .038]].map(p => new THREE.Vector2(...p)), 32), M.black, ...foot.toArray()); hub.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), lean);
+    const mid = on(...uv(.5), .0265), start = foot.clone().addScaledVector(lean, .027), arm = new THREE.CatmullRomCurve3([start, start.clone().lerp(mid, .3).addScaledVector(nor(.2), .010), start.clone().lerp(mid, .7).addScaledVector(nor(.4), .012), mid]);
+    wiper.add(hub, mesh(bar(k => arm.getPointAt(k), k => lean.clone().lerp(nor(.3), k), k => .0165 - .0095 * k, k => .0085 - .004 * k, 36), M.black), mesh(new THREE.SphereGeometry(.0055, 14, 10), M.steelDark, ...mid.toArray()));
+    g.add(wiper);
   }
-  const top = (dx, dy) => Array.from({ length: 17 }, (_, i) => { const p = glassPoint(i / 8 - 1, 1); return [p[0] + dx, p[1] + dy, p[2]]; });
-  g.add(mesh(grid([top(.012, .006), top(-.005, .024), top(-.04, .026), top(-.07, .012)]), M.paint));
-  g.add(mesh(metric(tube(top(-.066, .002), .018, { radial: 16 }), .09), M.trim));
-  for (let i = 1; i < 10; i++) { const p = glassPoint(i / 5 - 1, 1); g.add(mesh(new THREE.SphereGeometry(.006, 8, 6), M.chrome, p[0] - .022, p[1] + .028, p[2])); }
-  // Limpadores e retrovisor interno
-  for (const [u, to] of [[-.62, -.1], [.12, .66]]) {
-    const a = glassPoint(to, .0), b = glassPoint(u - .12, .16), c = glassPoint(to - .05, .17), up = .022;
-    g.add(mesh(tube([[a[0] + .04, a[1] + .012, a[2]], [(a[0] + b[0]) / 2 + .02, (a[1] + b[1]) / 2 + up, (a[2] + b[2]) / 2], [b[0] + .012, b[1] + .012, b[2]]], .005), M.rubber));
-    g.add(mesh(tube([[b[0] + .008, b[1] + .006, b[2] - .02], [(b[0] + c[0]) / 2 + .016, (b[1] + c[1]) / 2 + .008, (b[2] + c[2]) / 2], [c[0] + .01, c[1] + .008, c[2] - .06]], .004), M.rubber));
-    g.add(mesh(new THREE.CylinderGeometry(.013, .016, .03, 14), M.rubber, a[0] + .04, a[1] + .012, a[2]));
-  }
+  // Retrovisor interno
   const m = glassPoint(0, .86);
   const pill = (h, w, r) => new THREE.Shape(roundPolyPath([[-w, -h], [w, -h], [w, h], [-w, h]], r, 14).map(([z, y]) => new THREE.Vector2(z, y * (1 + .07 * (1 - (z / w) ** 2)))));
   const mir = mesh(new THREE.ExtrudeGeometry(pill(.026, .097, .019), { depth: .010, bevelSize: .005, bevelThickness: .005, bevelSegments: 5 }).translate(0, 0, -.005).rotateY(-Math.PI / 2), M.rubber, m[0] - .085, m[1] - .02, 0); mir.rotation.z = -.15; g.add(mir);

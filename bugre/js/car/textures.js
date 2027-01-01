@@ -52,8 +52,43 @@ export const weave = () => relief(128, 128, (x, y) => { const p = 8, u = x % p /
 /** Pelo curto de carpete. */
 export const pile = () => relief(128, 128, (x, y) => .35 * rand(x, y, 3) + .65 * rand(Math.floor(x / 2), Math.floor(y / 2), 4));
 /** Desenho da banda de rodagem: u ao redor do pneu, v na largura. */
-export const tread = () => relief(128, 256, (x, y) => {
-  const v = y / 256, u = x / 128, m = Math.abs(v - .5) * 2, groove = [.14, .5].some(g => Math.abs(m - g) < .035);
-  const slant = (u * 2 + m * .7) % 1, cut = m > .56 ? slant < .13 : m > .2 ? (slant + .4) % 1 < .07 : false;
-  return groove || cut ? .05 : .9;
+export const TREAD = [.20, .40, .60, .80]; // sulcos que correm em volta do pneu, na largura de 0 a 1
+export const tread = () => relief(256, 512, (x, y) => { // um passo do desenho: nervura central, blocos com cortes finos e ombros abertos
+  const v = y / 512, u = x / 256, side = Math.abs(v - .5), m = (a, n) => { const k = (a * n) % 1; return Math.abs((k + 1) % 1 - .5) * 2; }; // m: 1 no centro do corte
+  for (const g of TREAD) if (Math.abs(v - g) < .024) return .04;
+  const bend = u + (v < .5 ? 1 : -1) * side * .9, cut = (a, n, w) => m(a, n) > 1 - w;
+  if (side > .32) return cut(u + side * .5, 2, .16) ? .06 : cut(u + side * .5 + .25, 2, .035) ? .25 : .92;
+  if (side > .12) return cut(bend, 2, .12) ? .08 : cut(bend + .17, 2, .035) || cut(bend + .33, 2, .035) ? .25 : .92;
+  return side > .045 && cut(bend, 4, .07) ? .2 : .92;
 });
+/** Lateral do pneu: meia volta com letras em relevo, frisos e a faixa serrilhada junto ao ombro. */
+export function sidewall(size) {
+  const W = 2048, H = 256, c = canvas(W, H); if (!c) return null; const g = c.getContext('2d'), n = v => `rgb(${v},${v},${v})`;
+  g.fillStyle = n(150); g.fillRect(0, 0, W, H);
+  for (let x = 0; x < W; x += 8) { g.fillStyle = n(x % 16 ? 105 : 195); g.fillRect(x, 14, 8, 34); } // y = 0 é o ombro
+  for (const [y, h, v] of [[8, 5, 225], [50, 5, 225], [178, 4, 205], [186, 4, 205], [224, 8, 220]]) { g.fillStyle = n(v); g.fillRect(0, y, W, h); }
+  g.textBaseline = 'middle'; g.textAlign = 'center'; g.fillStyle = n(250); g.strokeStyle = n(70); g.lineJoin = 'round';
+  const put = (t, x, y, px, space = 4) => { g.font = `900 ${px}px "Arial Black", Arial, sans-serif`; g.letterSpacing = space + 'px'; g.lineWidth = px * .1; g.strokeText(t, x, y); g.fillText(t, x, y); };
+  put('BUGRE', 420, 116, 88, 22); put(size, 1240, 104, 58, 8); put('RADIAL  TUBELESS', 1240, 154, 24, 6); put('M+S', 1800, 116, 44, 6);
+  for (let i = 0; i < 26; i++) { g.fillStyle = n(200); g.fillRect(760 + i * 7, 104, 3, 26); }
+  const t = new THREE.CanvasTexture(c); t.wrapS = THREE.RepeatWrapping; t.anisotropy = 8; return t;
+}
+
+/** Pisos do cenário: um quadrado que se repete, pintado uma vez e guardado. Medida do lado em metros em FLOOR_SIZE. */
+export const FLOOR_SIZE = { asfalto: 2, concreto: 3, pedra: 2.4, terra: 3, areia: 3, grama: 2 };
+export function floorTexture(kind) {
+  const S = 1024, c = canvas(S, S); if (!c) return null; const g = c.getContext('2d'); let seed = 7; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+  const base = { asfalto: '#5d6063', concreto: '#b3b1ab', pedra: '#6f6a63', terra: '#9a7a62', areia: '#dcc59a', grama: '#66774a' }[kind];
+  g.fillStyle = base; g.fillRect(0, 0, S, S);
+  // Desenha também nas bordas opostas, para a emenda não aparecer
+  const near = (a, r) => a < r ? [0, S] : a > S - r ? [0, -S] : [0], tile = (x, y, r, f) => { for (const dx of near(x, r)) for (const dy of near(y, r)) f(x + dx, y + dy); };
+  const blot = (n, r0, r1, colors, a) => { for (let i = 0; i < n; i++) { const x = rnd() * S, y = rnd() * S, r = r0 + rnd() * (r1 - r0), col = colors[i % colors.length]; tile(x, y, r, (u, v) => { const k = g.createRadialGradient(u, v, 0, u, v, r); k.addColorStop(0, col + a); k.addColorStop(1, col + '00'); g.fillStyle = k; g.fillRect(u - r, v - r, r * 2, r * 2); }); } };
+  const grit = (n, r0, r1, colors) => { for (let i = 0; i < n; i++) { const x = rnd() * S, y = rnd() * S, r = r0 + rnd() * (r1 - r0); g.fillStyle = colors[i % colors.length]; tile(x, y, r, (u, v) => { g.beginPath(); g.ellipse(u, v, r, r * (.6 + rnd() * .4), rnd() * 3, 0, 7); g.fill(); }); } };
+  if (kind === 'asfalto') { blot(40, 90, 240, ['#4a4d50', '#73767a'], '30'); grit(26000, .8, 2.6, ['#3f4245', '#808387', '#55585b', '#9a9c9d', '#484b4e']); }
+  if (kind === 'concreto') { blot(60, 80, 260, ['#9a9790', '#c9c7c1'], '38'); grit(9000, .5, 1.4, ['#9b9993', '#c4c2bc', '#8c8a85']); g.strokeStyle = '#7d7b76'; g.lineWidth = 5; g.strokeRect(0, 0, S, S); }
+  if (kind === 'pedra') { const n = 12, w = S / n, h = w / 2; for (let j = 0; j < n * 2; j++) for (let i = 0; i < n; i++) { const x = i * w + (j % 2) * w / 2, y = j * h, l = 44 + rnd() * 14; for (const dx of [0, -S]) { g.fillStyle = `hsl(30 7% ${l}%)`; g.beginPath(); g.roundRect(x + dx + 3, y + 3, w - 6, h - 6, 8); g.fill(); } } grit(16000, .6, 1.8, ['#5e5a54', '#9a958c', '#7f7a72']); }
+  if (kind === 'terra') { blot(70, 60, 240, ['#7d6350', '#b39a84', '#8d7059'], '48'); grit(14000, .7, 2.6, ['#78604d', '#b09a86', '#8f735d', '#c0ac98']); grit(240, 3, 8, ['#8d7358', '#a98d70', '#7b6049']); }
+  if (kind === 'areia') { blot(70, 60, 220, ['#c9ae7e', '#eddcb8'], '50'); grit(24000, .5, 1.5, ['#c4a878', '#f0e2c2', '#b59a6c', '#e6d3aa']); }
+  if (kind === 'grama') { blot(60, 60, 200, ['#505f3a', '#80905c'], '60'); g.lineCap = 'round'; for (let i = 0; i < 30000; i++) { const x = rnd() * S, y = rnd() * S, a = rnd() * 7, l = 7 + rnd() * 13; g.strokeStyle = ['#52643c', '#748656', '#8a9a68', '#44542f', '#a0aa78'][i % 5]; g.lineWidth = 1 + rnd() * 1.3; tile(x, y, 22, (u, v) => { g.beginPath(); g.moveTo(u, v); g.lineTo(u + Math.cos(a) * l, v + Math.sin(a) * l); g.stroke(); }); } }
+  const t = new THREE.CanvasTexture(c); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; return t;
+}
