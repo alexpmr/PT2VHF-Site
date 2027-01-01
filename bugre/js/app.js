@@ -1,5 +1,5 @@
 // Interface do configurador.
-import { CATALOG, DEFAULTS, FIELDS, PRESETS, describe, sanitize, summary } from './catalog.js';
+import { CATALOG, CIRCUITS, DEFAULTS, FIELDS, PRESETS, TURNS, describe, sanitize, summary, wired } from './catalog.js';
 import { Viewer } from './viewer.js';
 
 const $ = id => document.getElementById(id), KEY = 'bugre-config';
@@ -15,8 +15,12 @@ function set(change, remember = true) {
   const next = sanitize({ ...config, ...change });
   if (JSON.stringify(next) === JSON.stringify(config)) return;
   if (remember) history = [...history.slice(-49), config];
-  config = next; viewer?.apply(config); save(); sync();
+  config = next; viewer?.apply(config); viewer?.lights(wired(power, config)); save(); sync();
 }
+
+// Elétrica: o que está ligado vale só para a visita, não entra na configuração salva
+const ALL = { noite: true, farol: true, drl: true, farolete: true, milha: true, tras: true, painel: true }; let power = {};
+function setPower(next) { power = next; viewer?.lights(wired(power, config)); sync(); }
 
 /** Atualiza só o estado marcado, para não perder o foco de quem usa teclado. */
 function sync() {
@@ -30,7 +34,12 @@ function sync() {
   });
   document.querySelectorAll('#panel [data-now]').forEach(s => { const f = CATALOG.flatMap(c => c.fields).find(x => x.id === s.dataset.now); s.textContent = describe(f, config[f.id]); });
   document.querySelectorAll('#panel [data-preset]').forEach(b => b.setAttribute('aria-pressed', JSON.stringify(sanitize({ ...PRESETS[b.dataset.preset].set, plate: config.plate })) === JSON.stringify(config)));
-  $('undo').disabled = !history.length; $('reset').disabled = JSON.stringify(config) === JSON.stringify(DEFAULTS);
+  document.querySelectorAll('#panel [data-p]').forEach(b => {
+    const [id, , note, has, missing] = CIRCUITS.flatMap(g => g.items).find(i => i[0] === b.dataset.p) ?? [], ok = !has || has(config);
+    b.setAttribute('aria-pressed', b.dataset.turn ? power.pisca === b.dataset.turn : ok && !!power[b.dataset.p]); b.disabled = !ok; const s = b.querySelector('small'); if (id && s) s.textContent = ok ? note : missing;
+  });
+  $('lights').setAttribute('aria-pressed', !!power.noite);
+  $('undo').disabled = !history.length; $('reset').disabled = JSON.stringify(config) === JSON.stringify(DEFAULTS) && !Object.values(power).some(Boolean);
 }
 
 function field(f) {
@@ -73,6 +82,19 @@ function field(f) {
   return el('fieldset', {}, legend, box);
 }
 
+/** Painel elétrico: um interruptor por circuito. Ao ligar, a câmera vai para onde a luz aparece. */
+function electrics() {
+  const sw = (id, name, note, view, turn) => {
+    const b = el('button', { type: 'button', className: 'opt' }, el('span', { textContent: name })); b.dataset.p = id; if (turn) b.dataset.turn = turn; if (note !== undefined) b.append(el('small'));
+    b.onclick = () => { const on = b.getAttribute('aria-pressed') !== 'true'; setPower({ ...power, [id]: turn ? (on ? turn : '') : on }); if (on && view && viewer?.viewName !== view) viewer?.go(view); };
+    return b;
+  };
+  const box = (label, ...kids) => el('fieldset', {}, el('legend', {}, label), el('div', { className: 'grid' }, ...kids));
+  const all = el('button', { type: 'button', className: 'opt', textContent: 'Ligar tudo' }), none = el('button', { type: 'button', className: 'opt', textContent: 'Desligar tudo' });
+  all.onclick = () => setPower({ ...power, ...ALL }); none.onclick = () => setPower({});
+  return [box('Geral', sw('noite', 'Ambiente noturno'), all, none), ...CIRCUITS.map(g => box(g.label, ...g.items.map(([id, name, note, has]) => sw(id, name, has ? note : undefined, g.view)))), box('Pisca, na frente e atrás', ...TURNS.map(([v, name]) => sw('pisca', name, undefined, '', v)))];
+}
+
 function show(id, focus) {
   tab = id; const cat = CATALOG.find(c => c.id === id), panel = $('panel'); panel.replaceChildren();
   for (const b of $('tabs').children) { const on = b.dataset.id === id; b.setAttribute('aria-selected', on); b.tabIndex = on ? 0 : -1; if (on) { b.scrollIntoView({ block: 'nearest', inline: 'center' }); if (focus) b.focus(); } }
@@ -81,7 +103,7 @@ function show(id, focus) {
     PRESETS.forEach((p, i) => { const b = el('button', { type: 'button', className: 'opt', textContent: p.name }); b.dataset.preset = i; b.onclick = () => set({ ...DEFAULTS, ...p.set, plate: config.plate }); box.append(b); });
     panel.append(el('fieldset', {}, el('legend', {}, 'Ponto de partida'), box));
   }
-  panel.append(...cat.fields.map(field)); panel.scrollTop = 0; panel.setAttribute('aria-labelledby', 'tab-' + id); sync();
+  panel.append(...(id === 'eletrica' ? electrics() : cat.fields.map(field))); panel.scrollTop = 0; panel.setAttribute('aria-labelledby', 'tab-' + id); sync();
 }
 
 for (const c of CATALOG) {
@@ -93,12 +115,12 @@ $('tabs').onkeydown = e => {
   const i = (CATALOG.findIndex(c => c.id === tab) + d + CATALOG.length) % CATALOG.length; show(CATALOG[i].id, true); viewer?.go(CATALOG[i].view);
 };
 const toggle = (id, f) => { $(id).onclick = () => { const on = $(id).getAttribute('aria-pressed') !== 'true'; $(id).setAttribute('aria-pressed', on); f(on); }; };
-toggle('lights', on => viewer?.lights(on)); toggle('spin', on => viewer?.spin(on));
+$('lights').onclick = () => setPower(power.noite ? {} : { ...power, ...ALL }); toggle('spin', on => viewer?.spin(on));
 $('home').onclick = () => viewer?.go(config.rack === 'bicicleta' ? 'bagagem' : 'frente34');
-$('undo').onclick = () => { config = history.pop() ?? config; viewer?.apply(config); save(); sync(); };
+$('undo').onclick = () => { config = history.pop() ?? config; viewer?.apply(config); viewer?.lights(wired(power, config)); save(); sync(); };
 $('reset').onclick = () => {
   set(DEFAULTS); say('Carro como no primeiro acesso. Use Desfazer para voltar atrás.');
-  for (const id of ['lights', 'spin']) if ($(id).getAttribute('aria-pressed') === 'true') $(id).click();
+  setPower({}); if ($('spin').getAttribute('aria-pressed') === 'true') $('spin').click();
   viewer?.go('frente34');
 };
 $('photo').onclick = async () => {

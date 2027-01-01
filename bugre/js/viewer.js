@@ -41,21 +41,26 @@ export class Viewer {
     const lamp = color => { const l = new THREE.DirectionalLight(color, 1); l.castShadow = true; l.shadow.mapSize.set(2048, 2048); l.shadow.bias = -.0013; l.shadow.radius = 3; Object.assign(l.shadow.camera, { left: -2.6, right: 2.6, top: 2.6, bottom: -2.6, near: 1, far: 14 }); s.add(l); return l; };
     this.sun = lamp('#fff1de'); this.dome = lamp('#eaf1fb');
     // Fundo infinito: o chão clareia sob a luz e some na cor da parede, sem horizonte
-    const mat = this.floor = new THREE.ShaderMaterial({ transparent: true, depthWrite: false, uniforms: { c: { value: new THREE.Color() } },
+    const mat = this.floor = new THREE.ShaderMaterial({ transparent: true, depthWrite: false, uniforms: { c: { value: new THREE.Color() }, w: { value: new THREE.Vector4() } },
       vertexShader: 'varying vec2 p;void main(){p=position.xz;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',
-      fragmentShader: 'varying vec2 p;uniform vec3 c;void main(){float d=length(p*vec2(.75,1.1));gl_FragColor=vec4(c,.9*(1.-smoothstep(.6,4.6,d)));}' });
+      fragmentShader: // w: força do farol, do milha, da lanterna e da ré, que clareiam o chão à noite
+        `varying vec2 p;uniform vec3 c;uniform vec4 w;
+        float cone(float x,float z,float a,float far){return smoothstep(-.1,2.4,x)*exp(-x*x/(far*far))*exp(-z*z/pow(.16+x*a,2.));}
+        void main(){float d=length(p*vec2(.75,1.1)),f=p.x-1.85,b=-1.95-p.x;
+        float h=w.x*(cone(f,p.y-.56,.3,3.2)+cone(f,p.y+.56,.3,3.2))+w.y*(cone(f,p.y-.31,.62,1.5)+cone(f,p.y+.31,.62,1.5)),v=cone(b,p.y-.5,.6,.9)+cone(b,p.y+.5,.6,.9);
+        vec3 l=vec3(1.,.95,.84)*h+vec3(1.,.07,.05)*w.z*v+vec3(1.)*w.w*v;
+        float a=.9*(1.-smoothstep(.6,4.6,d)),k=clamp(1.6*max(l.r,l.g),0.,.9);gl_FragColor=vec4(c+l,max(a,k));}` });
     const plane = new THREE.PlaneGeometry(16, 16).rotateX(-Math.PI / 2), floor = new THREE.Mesh(plane, mat); floor.position.y = -.002; floor.renderOrder = -2; s.add(floor);
     const shade = new THREE.Mesh(plane, new THREE.ShadowMaterial({ opacity: .8, color: '#0b1017' })); shade.receiveShadow = true; shade.renderOrder = -1; s.add(shade);
     // A imagem parada vai somando quadros com a luz e a câmera um pouco deslocadas: sombra macia, vãos escuros e bordas lisas
-    const rt = o => new THREE.WebGLRenderTarget(4, 4, { type: THREE.HalfFloatType, ...o }); this.frame = rt({ samples: 4 }); this.sum = rt({ depthBuffer: false });
+    const rt = o => new THREE.WebGLRenderTarget(4, 4, { type: THREE.HalfFloatType, ...o }); this.frame = rt({ samples: 4 }); this.sums = [0, 1].map(() => ({ rt: rt({ depthBuffer: false }), count: 0 })); this.phase = 0; // uma soma para o pisca aceso e outra para o apagado
     const vs = 'varying vec2 v;void main(){v=uv;gl_Position=vec4(position.xy,0.,1.);}', quad = (tex, body, o) => new FullScreenQuad(new THREE.ShaderMaterial({ uniforms: { t: { value: tex }, k: { value: 1 } }, vertexShader: vs, fragmentShader: `varying vec2 v;uniform sampler2D t;uniform float k;void main(){gl_FragColor=vec4(${body},1.);\n${o.show ? '#include <tonemapping_fragment>\n#include <colorspace_fragment>\n' : ''}}`, depthTest: false, depthWrite: false, blending: o.show ? THREE.NoBlending : THREE.CustomBlending, blendSrc: THREE.OneFactor, blendDst: THREE.OneFactor }));
-    this.adder = quad(this.frame.texture, 'min(texture2D(t,v).rgb,vec3(24.))', {}); this.shower = quad(this.sum.texture, 'texture2D(t,v).rgb*k', { show: true });
-    this.count = 0;
+    this.adder = quad(this.frame.texture, 'min(texture2D(t,v).rgb,vec3(24.))', {}); this.shower = quad(this.sums[0].rt.texture, 'texture2D(t,v).rgb*k', { show: true });
     this.camera = new THREE.PerspectiveCamera(32, 1, .05, 60);
     const o = this.orbit = new OrbitControls(this.camera, canvas); o.enablePan = false; o.enableDamping = true; o.minDistance = .5; o.maxDistance = 11; o.maxPolarAngle = Math.PI / 2 - .02; o.autoRotateSpeed = 1.4;
     o.addEventListener('start', () => { this.move = null; }); o.addEventListener('change', () => { this.dirty = true; });
     canvas.addEventListener('keydown', e => this.key(e));
-    this.car = new Car({ joined: true }); s.add(this.car); this.lights(false);
+    this.car = new Car({ joined: true }); s.add(this.car); this.lights({});
     new ResizeObserver(() => this.resize()).observe(canvas.parentElement); this.resize();
     this.go('frente34', true);
     r.setAnimationLoop(t => this.tick(t));
@@ -84,14 +89,19 @@ export class Viewer {
   }
   spin(on) { this.orbit.autoRotate = on; this.dirty = true; }
   /** Clareia o título quando o fundo está escuro. */
-  mood() { this.renderer.domElement.parentElement.classList.toggle('dark', this.car.lit || this.viewName === 'painel'); }
-  lights(on) {
-    this.car.setLights(on); this.sun.intensity = on ? .35 : 1.5; this.dome.intensity = on ? .35 : 1.9; this.scene.environmentIntensity = on ? .22 : 1;
+  mood() { this.renderer.domElement.parentElement.classList.toggle('dark', this.car.power.noite || this.viewName === 'painel'); }
+  /** Recebe os circuitos ligados; 'noite' escurece o estúdio. */
+  lights(power) {
+    const key = JSON.stringify(power); if (key === this.powerKey) return; this.powerKey = key; const on = !!power.noite, k = on ? 1 : .12;
+    this.phase = 0; this.beat = performance.now(); this.car.setLights(power, true); this.floor.uniforms.w.value.set(power.farol ? .3 * k : 0, power.milha ? .3 * k : 0, power.freio ? .28 * k : power.tras ? .1 * k : 0, power.re ? .2 * k : 0);
+    this.sun.intensity = on ? .35 : 1.5; this.dome.intensity = on ? .35 : 1.9; this.scene.environmentIntensity = on ? .22 : 1;
     this.sky.set(on ? '#26364d' : '#a9bdd3'); this.floor.uniforms.c.value.set(on ? '#3a4a61' : '#dfe5ea'); this.mood(); this.dirty = true;
   }
   apply(c) { this.car.apply(c); this.changed = this.dirty = true; }
 
-  buffers() { const v = this.renderer.getDrawingBufferSize(new THREE.Vector2()); this.frame.setSize(v.x, v.y); this.sum.setSize(v.x, v.y); this.count = 0; }
+  get count() { return this.sums[this.phase].count; }
+  set count(n) { if (n) this.sums[this.phase].count = n; else for (const s of this.sums) s.count = 0; }
+  buffers() { const v = this.renderer.getDrawingBufferSize(new THREE.Vector2()); this.frame.setSize(v.x, v.y); for (const s of this.sums) s.rt.setSize(v.x, v.y); this.count = 0; }
   /** Soma mais um quadro à imagem. O primeiro usa a luz no centro e serve também para quando o carro está girando. */
   sample() {
     const r = this.renderer, i = this.count++, a = radical(i, 2), b = radical(i, 3), { width: w, height: h } = this.frame;
@@ -101,13 +111,14 @@ export class Viewer {
     if (i || this.lampAt !== 0 || this.changed) r.shadowMap.needsUpdate = true; this.lampAt = i; this.changed = false;
     this.camera.setViewOffset(w, h, e * (a - .5), e * (b - .5), w, h);
     r.setRenderTarget(this.frame); r.render(this.scene, this.camera);
-    r.setRenderTarget(this.sum); r.autoClear = !i; if (!i) r.clear(); this.adder.render(r); r.autoClear = true; r.setRenderTarget(null);
+    r.setRenderTarget(this.sums[this.phase].rt); r.autoClear = !i; if (!i) r.clear(); this.adder.render(r); r.autoClear = true; r.setRenderTarget(null);
     this.camera.clearViewOffset();
   }
-  present() { this.shower.material.uniforms.k.value = 1 / this.count; this.shower.render(this.renderer); }
+  present() { this.shower.material.uniforms.t.value = this.sums[this.phase].rt.texture; this.shower.material.uniforms.k.value = 1 / this.count; this.shower.render(this.renderer); }
   /** Foto do carro como está na tela, em tamanho grande. */
   async photo(long = 2400) {
     const r = this.renderer, a = this.camera.aspect, ratio = r.getPixelRatio(), size = r.getSize(new THREE.Vector2()); this.busy = true;
+    this.phase = 0; this.car.setLights(this.car.power, true); // foto com o pisca aceso
     try {
       r.setPixelRatio(1); r.setSize(Math.round(a > 1 ? long : long * a), Math.round(a > 1 ? long / a : long), false); this.buffers();
       while (this.count < SAMPLES) { for (let k = 0; k < 4; k++) this.sample(); this.present(); await new Promise(f => setTimeout(f)); }
@@ -125,8 +136,10 @@ export class Viewer {
       this.orbit.target.lerpVectors(m.ta, m.tb, e); this.camera.position.setFromSpherical(s).add(this.orbit.target); this.dirty = true;
       if (k === 1) this.move = null;
     }
+    let flip = false; // pisca a 90 vezes por minuto; quem prefere menos movimento vê a luz fixa
+    if (this.car.power.pisca && !still.matches) { const n = Math.floor((t - this.beat) / 333) & 1; if (n !== this.phase) { this.phase = n; this.car.setLights(this.car.power, !n); flip = true; } }
     if (this.orbit.update() || this.orbit.autoRotate) this.dirty = true;
-    if (this.dirty) { this.dirty = false; this.count = 0; this.sample(); this.present(); } else if (this.count < IDLE) { this.sample(); if (this.count > 7) this.present(); }
+    if (this.dirty) { this.dirty = false; this.count = 0; this.sample(); this.present(); } else if (this.count < IDLE) { this.sample(); if (flip || this.car.power.pisca || this.count > 7) this.present(); } else if (flip) this.present();
   }
 
   /** Foto de uma peça isolada, para o botão da opção. */

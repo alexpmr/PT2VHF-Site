@@ -3,12 +3,13 @@ import * as THREE from 'three';
 const canvas = (w, h) => { if (typeof document === 'undefined') return null; const c = document.createElement('canvas'); c.width = w; c.height = h; return c; };
 const wrap = c => { const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; return t; };
 
-export function plateTexture(text) {
-  const c = canvas(800, 260); if (!c) return null; const g = c.getContext('2d');
-  g.fillStyle = '#f5f5f3'; g.fillRect(0, 0, 800, 260); g.fillStyle = '#123f94'; g.fillRect(0, 0, 800, 58);
-  g.fillStyle = '#fff'; g.font = '600 38px Arial, sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText('BRASIL', 400, 31);
-  g.strokeStyle = '#1b1b1b'; g.lineWidth = 8; g.strokeRect(4, 4, 792, 252);
-  g.fillStyle = '#161616'; g.font = '700 168px "Barlow Condensed", "Arial Narrow", Arial, sans-serif'; g.letterSpacing = '12px'; g.fillText(text, 406, 164, 740);
+/** Placa de 400 mm de largura e h de altura, em milímetros. */
+export function plateTexture(text, h = 130) {
+  const H = h * 2, top = H * .223, c = canvas(800, H); if (!c) return null; const g = c.getContext('2d');
+  g.fillStyle = '#f5f5f3'; g.fillRect(0, 0, 800, H); g.fillStyle = '#123f94'; g.fillRect(0, 0, 800, top);
+  g.fillStyle = '#fff'; g.font = `600 ${Math.round(H * .146)}px Arial, sans-serif`; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText('BRASIL', 400, top * .54);
+  g.strokeStyle = '#1b1b1b'; g.lineWidth = 8; g.strokeRect(4, 4, 792, H - 8);
+  g.fillStyle = '#161616'; g.font = `700 ${Math.round(H * .646)}px "Barlow Condensed", "Arial Narrow", Arial, sans-serif`; g.letterSpacing = '12px'; g.fillText(text, 406, H * .63, 740);
   return wrap(c);
 }
 const SCALE = { speed: ['0', '20', '40', '60', '80', '100', '120', '140', '160'], fuel: ['R', '½', '1'], amp: ['-30', '0', '30'], oil: ['0', '4', '8'], temp: ['50', '100', '150'], volt: ['8', '12', '16'] };
