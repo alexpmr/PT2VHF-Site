@@ -6,7 +6,7 @@ import { axles, chassis, stance } from './chassis.js';
 import { cord, engine, tank } from './engine.js';
 import { Ghost } from './ghost.js';
 import * as P from './parts.js';
-import { amberLens, dialTexture, leather, lining, pile, plateTexture, speckle, tread, weave } from './textures.js';
+import { amberLens, badgeTexture, dialTexture, leather, lining, pile, plateTexture, speckle, tread, weave } from './textures.js';
 
 const std = (color, roughness, metalness = 0, more = {}) => new THREE.MeshStandardMaterial({ color, roughness, metalness, side: THREE.DoubleSide, ...more });
 const glassy = (color, opacity, more = {}) => new THREE.MeshPhysicalMaterial({ color, opacity, transparent: true, roughness: .06, metalness: 0, clearcoat: 1, depthWrite: false, side: THREE.DoubleSide, ...more });
@@ -24,7 +24,7 @@ export function materials() {
     lampWhite: lamp('#e9edf0', '#ffffff'), lampYellow: lamp('#ffd23c', '#ffc400'), lampFog: lamp('#b9c0bf', '#fff6df'), lampClear: std('#d3d2d0', .2, .35), lampReverse: std('#d3d2d0', .2, .35, { emissive: '#ffffff', emissiveIntensity: 0 }), lampDrl: lamp('#d9d2b4', '#fff6e0'), lampRim: std('#e9eaea', .22, .45), lampRed: lamp('#c5161d', '#ff1a1a'), lampAmber: lamp('#e8821a', '#ff8a00'),
     mirror: std('#cfd8dc', .03, 1), carpet: std('#1b1c1d', .97, 0, bump(fur, 3)), tread: std('#2e3032', .88, 0, { ...bump(band, 6), map: band }), seat: std('#26282a', .52, 0, bump(hide, 1.6)), seatIn: std('#26282a', .52, 0, { ...bump(hide, 1.6), map: hide }), seatSeam: std('#1a1b1c', .6), thread: std('#d8d4c8', .7), panel: std('#eceeed', .4),
     grip: std('#151617', .6, 0, bump(hide, .8)), dialGlass: glassy('#ffffff', .1), red: std('#a3161c', .3), green: lamp('#1d7a3a', '#2bff6a'), spoke: std('#1c1d1f', .4, .3), horn: std('#8d7a49', .35, .7), knob: std('#1a1b1c', .3), canvas: std('#1c1e20', .92, 0, bump(cloth, 1.4)), canvasSeam: std('#1c1e20', .8), stripe: std('#1f5fa8', .35, 0, { polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -2 }),
-    bike: std('#17191c', .35), bikeRed: std('#c02032', .35), plate: std('#ffffff', .45, 0, { emissive: '#fff1d6', emissiveIntensity: 0 }), lampPlate: lamp('#dfe0dc', '#fff1d6'), plateLow: std('#ffffff', .45), dials: {},
+    bike: std('#17191c', .35), bikeRed: std('#c02032', .35), plate: std('#ffffff', .45, 0, { emissive: '#fff1d6', emissiveIntensity: 0 }), lampPlate: lamp('#dfe0dc', '#fff1d6'), plateLow: std('#ffffff', .45), badge: (map => std('#ffffff', .42, .12, { map, bumpMap: badgeTexture(true), bumpScale: 1.5, emissive: '#ffffff', emissiveMap: map, emissiveIntensity: map ? .16 : 0 }))(badgeTexture()), dials: {},
   };
   const wavy = amberLens(); M.lampBase = std('#e6dfce', .55);
   for (const s of ['R', 'L']) {
@@ -38,7 +38,7 @@ export function materials() {
 
 /** Cada peça e os campos da configuração que mudam a sua geometria. */
 const SLOTS = {
-  body: [buildBody, c => c.tailFit === 'embutida' && (c.tail === 'kombi' ? 'kombi' : 'redonda')], windshield: [buildWindshield], hoop: [buildHoop], tub: [buildTub], small: [P.smallLamps, 'fog'], plates: [P.plates], seats: [P.seats, 'seatKind', 'seatSew'],
+  body: [buildBody, c => c.tailFit === 'embutida' && (c.tail === 'kombi' ? 'kombi' : 'redonda')], windshield: [buildWindshield], hoop: [buildHoop], tub: [buildTub], small: [P.smallLamps, 'fog'], plates: [P.plates], badge: [P.badge], seats: [P.seats, 'seatKind', 'seatSew'],
   wheels: [P.wheels, 'wheel', 'tyre', 'tyreF', 'tyreR', 'rimF', 'rimR', 'trackF', 'trackR'], head: [P.headlights, 'head'], cover: [P.covers, 'cover', 'head'], tail: [P.taillights, 'tail', 'tailFit'], bumpers: [P.bumpers],
   mirrors: [P.mirrors, 'mirror'], dash: [P.dash, 'dial', 'steering', 'steerD'], roof: [P.roof, 'roof'],
   rack: [P.rack, 'rack'], exhaust: [P.exhaust, 'pipe', 'pipeFinish'],
@@ -46,7 +46,7 @@ const SLOTS = {
   chassis: [chassis, c => c.engine === 'fusca'], axles: [axles, 'dropF', 'dropR', 'trackF', 'trackR', 'tyreF', 'tyreR', c => c.wheel === 'gaucha'],
 };
 /** O que fica transparente para mostrar a mecânica: tudo o que é carroceria. Do painel, só a cobertura e a chapa; volante, relógios, alavancas e pedais ficam. */
-const SKIN = ['body', 'bumpers', 'tub', 'seats', 'hoop', 'roof', 'extras', 'lid', 'bonnet', 'windshield', 'mirrors', 'cover'], FASCIA = ['trim', 'under', 'panel', 'thread'];
+const SKIN = ['body', 'bumpers', 'tub', 'seats', 'hoop', 'roof', 'extras', 'lid', 'bonnet', 'windshield', 'mirrors', 'cover', 'badge'], FASCIA = ['trim', 'under', 'panel', 'thread'];
 
 /** Cada tampa: ângulo aberta, em radianos, e a peça que aparece embaixo, montada só quando ela abre pela primeira vez. */
 const LIDS = { lid: { open: 1.99, under: 'engine', seen: 'opened' }, bonnet: { open: 1.27, under: 'tank', seen: 'openedFront' } };
