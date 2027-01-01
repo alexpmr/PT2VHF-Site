@@ -119,13 +119,19 @@ export function headlights(M, c) {
 // ---- Lanternas (luz para +Z) -----------------------------------------------
 export function taillight(M, style, inner) {
   if (style === 'kombi') return kombiLight(M);
-  const R = .068, cup = m => mesh(lathe([[R - .002, -.02], [R + .004, -.018], [R + .005, .012], [R, .018], [R - .005, .014]]), m), g = group();
+  const R = style === 'redonda' ? .061 : .068, cup = m => mesh(lathe([[R - .002, -.02], [R + .004, -.018], [R + .005, .012], [R, .018], [R - .005, .014]]), m), g = group();
   const disk = (r, z, m) => mesh(lathe([[r, z - .004], [r * .96, z], [0, z + .002]]), m);
   if (style === 'led') {
     g.add(cup(M.chrome), disk(R - .004, .006, M.lampClear), mesh(lathe([[R - .024, .008], [R - .022, .013], [R - .006, .013], [R - .004, .008]]), M.lampRed));
     for (let y = -2; y <= 2; y++) for (let x = -2; x <= 2; x++) if (x * x + y * y < 7) g.add(mesh(new THREE.SphereGeometry(.0052, 8, 6), y === 0 ? M.lampAmber : M.chrome, x * .015, y * .015, .009));
   }
   if (style === 'classica') g.add(cup(M.chrome), mesh(lathe([[R - .004, .008], [R * .7, .024], [R * .3, .032], [0, .034]]), inner ? M.lampRed : M.lampAmber), ring(R * .55, .0025, .027, M.chrome));
+  if (style === 'redonda') { // âmbar por fora, vermelha por dentro: aro preto, prismas em círculos e dois parafusos
+    const lens = inner ? M.lampRed : M.lampAmber, wave = Array.from({ length: 25 }, (_, i) => { const r = (R - .005) * (1 - i / 24); return [r, .012 + .012 * (1 - (r / R) ** 2) + (i % 2 ? .0012 : 0) - .010 * Math.exp(-((r / .014) ** 2))]; });
+    g.add(cup(M.black), mesh(lathe([[R - .004, .004], ...wave]), lens));
+    for (const r of [.030, .036, .042, .048]) { const n = Math.round(TAU * r / .0062); g.add(...around(n, a => mesh(new THREE.SphereGeometry(.0026, 6, 4), lens, ...polar(r, a), .0125 + .012 * (1 - (r / R) ** 2)))); }
+    for (const k of [1, -1]) g.add(mesh(new THREE.SphereGeometry(.0042, 14, 8).scale(1, 1, .6), M.chrome, k * .050, 0, .0175));
+  }
   if (style === 'fume') { g.add(cup(M.black), disk(R - .004, .006, M.smoke), ring(R - .016, .0045, .01, M.lampRed), ring(R - .036, .004, .01, inner ? M.lampRed : M.lampAmber)); }
   if (style === 'afterburner') { g.add(cup(M.black), mesh(lathe([[R - .004, .01], [R - .012, .016], [R - .02, .01], [R - .03, -.004], [.02, -.01], [.018, .006], [0, .01]]), M.lampRed), ring(R - .026, .002, .001, M.chrome)); }
   return g;
@@ -160,11 +166,11 @@ function kombiLight(M) {
 export function taillights(M, c) {
   const g = group();
   if (c.tail === 'kombi') {
-    for (const s of [1, -1]) { const t = kombiLight(M), { pos, turn } = onTail(s, .69, .345, .655); t.scale.set(s > 0 ? -1.07 : 1.07, 1.07, 1); t.position.set(...pos); t.rotation.y = turn; g.add(t); }
+    for (const s of [1, -1]) { const t = kombiLight(M), { pos, turn } = onTail(s, .682, .322, .632); t.scale.set(s > 0 ? -1.07 : 1.07, 1.07, 1); t.position.set(...pos); t.rotation.y = turn; g.add(t); }
     return g;
   }
-  for (const s of [1, -1]) for (const [z, inner] of [[.415, true], [.568, false]]) {
-    const t = taillight(M, c.tail, inner); const { pos, turn } = onNose(.692, s * z, .012, true); t.position.set(...pos); t.rotation.y = turn + Math.PI / 2; g.add(t);
+  for (const s of [1, -1]) for (const [z, inner] of [[.398, true], [.550, false]]) {
+    const t = taillight(M, c.tail, inner); const { pos, turn } = onNose(.682, s * z, .012, true); t.position.set(...pos); t.rotation.y = turn + Math.PI / 2; g.add(t);
   }
   return g;
 }
@@ -376,7 +382,7 @@ export function roof(M, c) {
 /** Ponteiras dos dois escapamentos, saindo pelos sulcos da fibra. */
 export function exhaust(M, c) {
   const r = { fina: .023, media: .034, grossa: .047 }[c.pipe], m = { aco: M.steelDark, preto: M.black, cromado: M.chrome }[c.pipeFinish], g = group();
-  for (const s of [1, -1]) { const e = mesh(lathe([[r - .004, 0], [r - .004, .196], [r - .002, .2], [r, .197], [r, 0]]), m, -1.80, .378 - Math.max(0, r - .034) * .4, s * EXH.z); e.rotation.y = -Math.PI / 2; g.add(e, mesh(new THREE.CircleGeometry(r - .003, 24).rotateY(-Math.PI / 2), M.under, -1.845, e.position.y, s * EXH.z)); }
+  for (const s of [1, -1]) { const e = mesh(lathe([[r - .004, 0], [r - .004, .196], [r - .002, .2], [r, .197], [r, 0]]), m, -1.80, EXH.y - .024 - Math.max(0, r - .034) * .3, s * EXH.z); e.rotation.y = -Math.PI / 2; g.add(e, mesh(new THREE.CircleGeometry(r - .003, 24).rotateY(-Math.PI / 2), M.under, -1.845, e.position.y, s * EXH.z)); }
   return g;
 }
 

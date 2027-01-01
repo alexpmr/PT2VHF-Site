@@ -33,7 +33,7 @@ export const CATALOG = [
     pick('aux', 'Farol auxiliar', [['sem', 'Sem auxiliar'], ['milha', 'Par no para-choque'], ['santo', 'Quatro sobre o santantônio'], ['barra', 'Barra de LED']]),
   ] },
   { id: 'lanternas', label: 'Lanternas', view: 'tras34', fields: [
-    pick('tail', 'Modelo', [['kombi', 'Kombi deitada', 'a padrão'], ['led', 'LED redonda', 'a do carro das fotos'], ['classica', 'Clássica'], ['fume', 'Anel fumê'], ['afterburner', 'Turbina']], 'taillight', true),
+    pick('tail', 'Modelo', [['kombi', 'Kombi deitada', 'a padrão'], ['led', 'LED redonda', 'a do carro das fotos'], ['redonda', 'Redondas', 'âmbar e vermelha'], ['classica', 'Clássica'], ['fume', 'Anel fumê'], ['afterburner', 'Turbina']], 'taillight', true),
   ] },
   { id: 'escapamento', label: 'Escapamento', view: 'escape', fields: [
     pick('pipe', 'Ponteira', [['fina', 'Fina'], ['media', 'Média', 'a do carro'], ['grossa', 'Grossa']]),
