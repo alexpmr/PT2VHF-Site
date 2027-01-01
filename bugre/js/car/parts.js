@@ -184,7 +184,12 @@ export function bumpers(M) { // de fibra, junto da carroceria: não é opção
   const band = (y, f, taper) => {
     const [half, p] = contour(y, 0, f), [r, l] = run(half), pts = [...r.map(o => [o, 1]), ...l.map(o => [o, -1])].filter((q, i, a) => !i || q[0] !== a[i - 1][0] || Math.abs(q[0].z) > 1e-6);
     const prof = [[-.02, -.036], [.012, -.036], [.03, -.024], [.034, -.004], [.026, .003], [.034, .010], [.03, .028], [.012, .038], [-.02, .038]];
-    return pts.map(([o, s], i) => { const a = p(o, s), e = taper ? Math.min(1, .55 + .45 * Math.min(i, pts.length - 1 - i) / 3) : 1; return prof.map(([d, h]) => [a[0] + o.nx * d * e, y + h * e * 1.15, a[2] + s * o.nz * d * e]); });
+    // A peça passa reto pelas ondulações da chapa: só a distância média até o contorno liso conta
+    const near = y < .5 ? [-.04, 0, .03, .055].map(h => contour(y + h, 0, f)[1]) : [p]; // na frente, a parte mais saliente de toda a altura da peça
+    let off = pts.map(([o, s]) => { return Math.max(...near.map(q => { const a = q(o, s); return (a[0] - o.x) * o.nx + (a[2] - s * o.z) * s * o.nz; })); });
+    const raw = off; for (let k = 0; k < 8; k++) off = (k === 6 ? off.map((v, i) => Math.max(v, raw[i] - .010)) : off).map((v, i) => { const w = off.slice(Math.max(0, i - 3), i + 4); return w.reduce((m, q) => m + q, 0) / w.length; });
+    off = off.map((v, i) => Math.max(v, raw[i] - .010));
+    return pts.map(([o, s], i) => { const a = [o.x + o.nx * off[i], 0, s * (o.z + o.nz * off[i])], e = taper ? Math.min(1, .75 + .25 * Math.min(i, pts.length - 1 - i) / 3) : 1; return prof.map(([d, h]) => [a[0] + o.nx * d * e, y + h * e * 1.15, a[2] + s * o.nz * d * e]); });
   };
   const front = o => o.x > 1.38, rear = o => o.x < -1.47;
   for (const [y, f] of [[.39, front], [.512, rear]]) { const r = band(y, f, true); g.add(mesh(grid(r, { flip: y < .5 }), M.bumper)); }

@@ -5,33 +5,36 @@ import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.j
 import { curve, metric, smooth, roundPoly, roundPolyPath, geometry, split, grid, tube, mesh, group } from './geom.js';
 
 export const WHEEL = { front: 1.131, rear: -1.131, y: 0.31, z: 0.785, r: 0.31 };
-export const HEAD = { x: 1.41, y: 0.565, z: 0.565 };
+export const HEAD = { x: 1.41, y: 0.565, z: 0.595 };
 
-const NOSE = 1.855, TAIL = -1.92;
+const NOSE = 1.855, TAIL = -1.92, ROUND = 2.75; // ROUND: curva do bico visto de cima, 2 é elipse e valores maiores deixam a frente reta
 const halfWidth = curve([[-1.92, .700], [-1.7, .738], [-1.5, .766], [-1.13, .788], [-.4, .76], [.15, .745], [.7, .755], [1.07, .77], [1.855, .765]]);
-const centre = curve([[-1.92, .868], [-1.6, .895], [-1.3, .905], [-1.0, .91], [.7, .85], [.889, .815], [1.2, .72], [1.59, .55], [1.75, .475], [1.855, .425]]);
-export const edge = curve([[-1.92, .802], [-1.75, .842], [-1.6, .864], [-1.1, .892], [-.75, .855], [-.42, .815], [-.31, .775], [-.2, .69], [-.08, .59], [.05, .535], [.2, .52],
-  [.34, .54], [.43, .61], [.49, .72], [.55, .80], [.66, .835], [.85, .835], [1.07, .80], [1.26, .74], [1.43, .65], [1.58, .56], [1.74, .475], [1.855, .425]]);
+const centre = curve([[-1.92, .868], [-1.6, .895], [-1.3, .905], [-1.0, .91], [.7, .85], [.889, .815], [1.2, .72], [1.59, .553], [1.75, .488], [1.855, .452]]);
+export const edge = curve([[-1.92, .815], [-1.65, .843], [-1.38, .869], [-1.1, .890], [-.75, .855], [-.42, .815], [-.31, .775], [-.2, .69], [-.08, .59], [.05, .535], [.2, .52],
+  [.34, .54], [.43, .61], [.49, .72], [.55, .80], [.66, .835], [.85, .835], [1.07, .80], [1.26, .74], [1.43, .65], [1.58, .563], [1.74, .488], [1.855, .452]]);
 /** Meia largura da carroceria vista de cima, já com a frente arredondada. */
-const plan = x => halfWidth(x) * Math.max(0, 1 - Math.max(0, (x - 1.105) / (NOSE - 1.105)) ** 3.2) ** (1 / 3.2);
+const plan = x => halfWidth(x) * Math.max(0, 1 - Math.max(0, (x - 1.105) / (NOSE - 1.105)) ** ROUND) ** (1 / ROUND);
 const corner = x => .016 + .06 * smooth(-1.94, -1.5, x) * (1 - .62 * smooth(1.27, 1.42, x));
+
+/** Quanto da forma da traseira já apareceu: cresce por igual do santantônio até a quina, para a aresta de cima correr sem afundar. */
+const rearward = x => Math.min(1, Math.max(0, (-1.0 - x) / .92)) ** 1.35;
 
 /** Altura do capô, para-lamas e tampa traseira em um ponto da planta. */
 export function deckY(x, z) {
   const a = Math.min(1, Math.abs(z) / .68);
   let y = centre(x) + (edge(x) - centre(x)) * a * a;
   // Canto de cima da traseira: a tampa cai em arco até a lateral
-  if (x < -1.35) { const d = Math.max(0, Math.abs(z) - .50) / .17; y -= smooth(-1.35, -1.86, x) * .05 * d * d * d; }
-  // Farol: um volume liso sobe no para-lama e termina no aro. Adiante dele, uma concha limpa desce até o para-choque:
-  // para dentro ela se abre para o capô; para fora a parede do para-lama continua e protege o farol.
-  if (x > .8) {
-    const az = Math.abs(z), d = az - HEAD.z, f = x - HEAD.x;
-    // O lombo tem o mesmo arco do aro, com um vale raso de cada lado; o degrau existe só atrás do farol e em volta a chapa desce aos poucos
-    const e = Math.exp(-((d / .082) ** 2)), grow = smooth(.95, 1.38, x) * (1 - smooth(1.40, 1.74, x)), valley = d < 0 ? .017 * (smooth(-.5, -.1, d) + smooth(-.27, -.09, d)) : .026;
-    const step = smooth(0, .010 + .20 * smooth(.066, .19, Math.abs(d)), f);
+  if (x < -1) { const d = Math.max(0, Math.abs(z) - .46) / .2; y -= rearward(x) * .026 * d * d; }
+  // Farol: um lombo largo corre pelo para-lama e termina no aro. Adiante dele a chapa desce lisa até o para-choque,
+  // com uma crista suave do lado do capô e a parede do para-lama por fora, que baixa aos poucos
+  if (x > .6) {
+    const az = Math.abs(z), d = az - HEAD.z, f = x - HEAD.x, out = Math.abs(d);
+    const near = smooth(1.05, 1.38, x), e = Math.exp(-((d / (.15 - .062 * near)) ** 2)), grow = smooth(.6, 1.38, x) * (1 - smooth(1.42, 1.80, x)); // perto do aro o lombo fica com o arco dele
+    y += grow * (.024 * e - .024 * smooth(-.44, -.16, d) * (1 - e));
     const rim = (plan(x) - az) / Math.hypot(1, (plan(x + .004) - plan(x - .004)) / .008) - corner(x); // distância até a borda, medida de través
-    const open = (1 - smooth(.035 + .1 * f, .165 + .3 * f, -d)) * smooth(.008, .075 + .12 * Math.max(0, f - .05), rim);
-    y += grow * (.022 * e * (1 - step) - valley * (1 - e * (1 - step))) - .152 * (1 - smooth(1.42, 1.79, x)) * open * step;
+    // Fundo redondo que abraça o aro; por fora a parede nasce na altura do meio do farol e baixa até o para-choque
+    const floor = .458 - .006 * smooth(0, .30, f) + .10 * smooth(.03, .135, out) * (1 - smooth(-.02, .27, f)) + .05 * (1 - smooth(0, .045, rim)) * (1 - smooth(.04, .32, f));
+    const far = smooth(.045, .12, d), w = smooth(-.06 * far, .010 + (d < 0 ? .20 * smooth(.066, .17, out) : .10 * far), f) * /* por fora a queda começa antes do aro, para a borda descer sem degrau */ smooth(-.245, -.07, d); if (y > floor) y += (floor - y) * w;
   }
   return y;
 }
@@ -40,7 +43,7 @@ export function deckY(x, z) {
 function outline(step) {
   const raw = [];
   const end = (x, x0, x1, n) => Math.pow(Math.max(0, 1 - Math.pow(Math.max(0, (x - x0) / (x1 - x0)), n)), 1 / n);
-  const xs = [], K = 1500, nf = 3.2, LR = .125, BOW = .008; // LR: raio da quina traseira; o painel entre as quinas é quase plano
+  const xs = [], K = 1500, nf = ROUND, LR = .125, BOW = .008; // LR: raio da quina traseira; o painel entre as quinas é quase plano
   for (let i = 0; i <= K; i++) xs.push(NOSE - .75 * (i / K) ** nf);
   for (let i = 1; i < K; i++) xs.push(1.105 - (1.105 - TAIL - BOW - LR) * i / K);
   for (const x of xs) raw.push([x, halfWidth(x) * end(x, 1.105, NOSE, nf)]);
@@ -72,17 +75,19 @@ function sideOut(x, y, nz = 1) {
   const flare = (wx, amp, wide, r = Math.hypot(x - wx, y - .3)) => amp * Math.exp(-(((r - .37) / (r < .37 ? .2 : wide)) ** 2)) * smooth(.24, .42, y);
   // Atrás da roda traseira o arco do para-lama se alonga e some aos poucos, para a lateral seguir quase reta até a quina
   const back = (cy, k) => Math.hypot((x + 1.09) * (x < -1.09 ? k : 1), y - cy), fade = 1 - Math.min(1, Math.max(0, -1.18 - x) / .64) ** 1.15;
-  o += flare(WHEEL.rear, .02, .11, back(.3, .62)) * fade + flare(WHEEL.front, .022, .11);
+  o += flare(WHEEL.rear, .030, .15, back(.3, .62)) * fade + flare(WHEEL.front, .022, .11);
   // Aba do para-lama dianteiro: faixa em volta do arco que sai para cobrir o pneu
   o += .046 * (1 - smooth(.385, .485, Math.hypot(x - 1.112, y - .29))) * smooth(.12, .26, y);
-  o += .050 * fade * (1 - smooth(.375, .50, back(.29, .62))) * smooth(.12, .26, y); // e a da roda traseira
+  o += .060 * fade * (1 - smooth(.375, .55, back(.29, .62))) * smooth(.12, .26, y); // e a da roda traseira
+  // Entre o arco traseiro e a aresta de cima a chapa é abaulada para fora: preenche o vale que as duas formas deixavam
+  o += .007 * Math.exp(-(((y - .735) / .06) ** 2) - ((x + 1.42) / .2) ** 2);
   // Sulco lateral: nasce raso junto à roda dianteira, afunda para trás e termina num corte inclinado
   const line = sillLine(x), cut = -.53 - (line - y) * .5;
   o -= (.002 + .03 * smooth(.72, -.5, x)) * (1 - smooth(line - .012, line, y)) * smooth(cut - .008, cut + .026, x) * (1 - smooth(.70, .76, x));
   o -= .03 * (1 - smooth(.22, .36, y)) * smooth(1.33, 1.56, x);
   // Traseira vista de trás: mais larga no para-choque, fecha para cima e mais ainda para baixo, com o canto redondo
   const t = Math.max(0, .5 - y) / .14;
-  o -= smooth(-1.36, -1.6, x) * (.034 * t + .065 * t ** 3) * (.55 + .45 * nz * nz) + smooth(-1.3, -1.75, x) * ((.022 * smooth(.56, .84, y) + .034 * Math.max(0, (y - .56) / .24) ** 2) * nz * nz);
+  o -= smooth(-1.36, -1.6, x) * (.034 * t + .065 * t ** 3) * (.55 + .45 * nz * nz) + rearward(x) * .046 * (Math.max(0, y - .46) / .34) ** 1.7 * nz * nz;
   return o - .012 * (1 - smooth(.27, .4, y));
 }
 
@@ -127,16 +132,16 @@ export function contour(y, off, filter, step = .03) {
   return [half, p];
 }
 
-const HOOD = [[.862, -.43], [1.635, -.36], [1.635, .36], [.862, .43]];
+const HOOD = [[.862, -.44], [1.635, -.378], [1.635, .378], [.862, .44]];
 const LID = [[-2.1, -.475], [-1.275, -.43], [-1.275, .43], [-2.1, .475]];
 export const EXH = { y: .366, z: .45, r: .052 };
 const cowlX = z => .80 - .17 * (z / .66) ** 2;
 
 export function buildBody(M) {
-  const half = outline(.0115), n = half.length, C = 124, V = 64;
+  const half = outline(.0115), n = half.length, C = 136, V = 64;
   const pos = [], idx = [];
-  const inner = half.map(o => { const r = corner(o.x) + .03 * smooth(-1.4, -1.75, o.x) * o.nz ** 2; return [o.x - o.nx * r, Math.max(0, o.z - o.nz * r), r]; });
-  inner.forEach(([x, z]) => { for (let j = 0; j <= C; j++) { const t = (j / C) * 2 - 1, b = Math.sign(t) * (1 - (1 - Math.abs(t)) ** 1.5); pos.push(x, deckY(x, z * b), z * b); } });
+  const inner = half.map(o => { const c = corner(o.x), r = c + (o.x < -1 ? Math.max(0, .076 - .028 * rearward(o.x) - c) * o.nz ** 2 : 0); return [o.x - o.nx * r, Math.max(0, o.z - o.nz * r), r]; });
+  inner.forEach(([x, z]) => { for (let j = 0; j <= C; j++) { const t = (j / C) * 2 - 1, b = Math.sign(t) * (1 - (1 - Math.abs(t)) ** 1.95); pos.push(x, deckY(x, z * b), z * b); } });
   for (let i = 0; i < n - 1; i++) for (let j = 0; j < C; j++) { const a = i * (C + 1) + j; idx.push(a, a + 1, a + C + 1, a + 1, a + C + 2, a + C + 1); }
   for (const s of [1, -1]) {
     const base = pos.length / 3;
