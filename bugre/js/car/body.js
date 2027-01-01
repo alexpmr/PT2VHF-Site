@@ -8,10 +8,11 @@ export const WHEEL = { front: 1.131, rear: -1.131, y: 0.31, z: 0.785, r: 0.31 };
 export const HEAD = { x: 1.595, y: 0.608, z: 0.572 };
 
 export const NOSE = 1.96;
-const TAIL = -1.92, ROUND = 4; // ROUND: curva do bico visto de cima, 2 é elipse e valores maiores deixam a frente reta
+const TAIL = -1.92, ROUND = 4.8; // ROUND: curva do bico visto de cima, 2 é elipse e valores maiores deixam a frente reta
 const halfWidth = curve([[-1.92, .700], [-1.7, .738], [-1.5, .766], [-1.13, .788], [-.5, .762], [.1, .728], [.5, .702], [.7, .698], [1.07, .706], [NOSE, .715]]);
-const centre = curve([[-1.92, .862], [-1.6, .879], [-1.3, .894], [-1.0, .908], [.7, .85], [.889, .815], [1.2, .732], [1.5, .645], [1.78, .556], [1.88, .512], [NOSE, .462]]);
-export const edge = curve([[-1.92, .838], [-1.65, .856], [-1.38, .873], [-1.1, .889], [-.75, .855], [-.42, .815], [-.31, .775], [-.2, .69], [-.08, .59], [.05, .535], [.2, .52],
+// Atrás do santantônio o topo desce em linha reta até a ponta, cerca de 7 graus, medido em três fotos
+const centre = curve([[-1.92, .812], [-1.6, .852], [-1.3, .888], [-1.0, .908], [.7, .85], [.889, .815], [1.2, .732], [1.5, .645], [1.78, .556], [1.88, .512], [NOSE, .462]]);
+export const edge = curve([[-1.92, .784], [-1.65, .819], [-1.38, .854], [-1.1, .884], [-.75, .855], [-.42, .815], [-.31, .775], [-.2, .69], [-.08, .59], [.05, .535], [.2, .52],
   [.34, .54], [.43, .61], [.49, .72], [.55, .80], [.66, .834], [.85, .803], [1.07, .756], [1.3, .698], [1.55, .632], [1.70, .562], [1.79, .508], [1.88, .470], [NOSE, .445]]);
 /** Meia largura da carroceria vista de cima, já com a frente arredondada. */
 const plan = x => halfWidth(x) * Math.max(0, 1 - Math.max(0, (x - 1.105) / (NOSE - 1.105)) ** ROUND) ** (1 / ROUND);
@@ -31,15 +32,18 @@ export function deckY(x, z) {
   if (x > .6) {
     const az = Math.abs(z), f = x - HEAD.x, d = az - HEAD.z;
     const grow = f < 0 ? Math.max(0, (x - .66) / (HEAD.x - .66)) : Math.max(0, 1 - f / .31);
-    y += .088 * grow * Math.exp(-((d / (d < 0 ? .125 : .15 + .16 * smooth(1.15, HEAD.x, x))) ** 2));
+    y += .104 * grow * Math.exp(-((d / (d < 0 ? .125 : .15 + .16 * smooth(1.15, HEAD.x, x))) ** 2));
     if (f > -.05) {
-      const g = Math.max(0, f), q = Math.abs(d + .15 * g) / .104, floor = HEAD.y - .108 - .135 * f + 2 * Math.max(0, g - .2) ** 2 + .165 * q ** (4.6 - 2.1 * smooth(0, .14, f)), over = y - floor;
-      y -= (over + Math.hypot(over, .024)) / 2 * smooth(-.022, -.002, f);
+      // Gota: por dentro e por fora a parede desce quase reta; a de fora acompanha a quina do carro, sempre com um filete de chapa entre as duas
+      y -= .064 * smooth(.02, .11, f) * (1 - smooth(.17, .30, f)) * smooth(.01, .07, d); // a borda de fora desce antes de chegar à frente da lente
+      const g = Math.max(0, f), out = plan(x) - .014 - HEAD.z, outer = (out + .108 - Math.hypot(out - .108, .012)) / 2, inner = -.126 + .018 * smooth(.16, .28, g), half = Math.max(.012, (outer - inner) / 2);
+      const e = d - (outer + inner) / 2, q = Math.abs(e) / half, steep = e < 0 ? 2.8 : 4.4 - 1.6 * smooth(0, .16, f), floor = HEAD.y - .112 - .22 * f + 12 * Math.max(0, g - .20) ** 2 + .165 * q ** steep, over = y - floor;
+      y -= (over + Math.hypot(over, .032 - .014 * smooth(-.05, .05, e))) / 2 * smooth(-.022, .016, f);
     }
     // Borda acima do para-choque: uma linha só, paralela a ele de ponta a ponta, que sobe suave para o para-lama depois da quina
     if (x > NOSE - .27) {
       const u = (Math.max(0, (x - 1.105) / (NOSE - 1.105)) ** ROUND + (az / halfWidth(x)) ** ROUND) ** (1 / ROUND), h = NOSE - .15 - x;
-      y += (.460 + .4 * (h + Math.hypot(h, .05)) - y) * smooth(.93, .99, u) * smooth(NOSE - .27, NOSE - .17, x);
+      y += (.460 + .4 * (h + Math.hypot(h, .05)) - y) * smooth(.95, .995, u) * smooth(NOSE - .27, NOSE - .17, x);
     }
   }
   return y;
@@ -159,7 +163,7 @@ export const EXH = { y: .366, z: .45, r: .052 };
 const cowlX = z => .797 - .170 * (z / .66) ** 2;
 
 export function buildBody(M, c = {}) {
-  const half = outline(.0115), n = half.length, C = 136, V = 76, A = 20; // A: fileiras do canto redondo entre o topo e a lateral
+  const half = outline(.0115), n = half.length, C = 184, V = 76, A = 20; // A: fileiras do canto redondo entre o topo e a lateral
   const pos = [], idx = [];
   // Raio do canto entre o topo e a lateral: abre atrás da cabine e, na quina, fica menor que a curva vista de cima, para a chapa não dobrar sobre si
   const inner = half.map(o => { const c = corner(o.x), R = .076 + .104 * smooth(-1.04, -1.42, o.x) - .064 * smooth(-1.52, -1.79, o.x), r = c + (o.x < -1 ? Math.max(0, R - c) * Math.abs(o.nz) ** 1.5 : 0); return [o.x - o.nx * r, Math.max(0, o.z - o.nz * r), r]; });
@@ -194,6 +198,8 @@ export function buildBody(M, c = {}) {
   // Lanternas embutidas: a fibra é recortada um pouco maior que a peça e dobra para dentro
   const seats = c.tailFit === 'embutida' ? tailSeats(c) : null;
   if (seats) for (const { pos: [px, py, pz], turn } of seats.list) shell = split(shell, (x, y, z) => x > -1.8 ? 1 : -seats.inside((x - px) * Math.cos(turn) - (z - pz) * Math.sin(turn), y - py))[0];
+  // Furo por onde entra cada farol, inclinado como ele, para a parede do fundo não aparecer atrás da lente
+  shell = split(shell, (x, y, z) => { const f = x - HEAD.x, h = y - HEAD.y; return Math.abs(f) > .06 || y > deckY(HEAD.x - .024, z) - .006 ? 1 : Math.max(Math.hypot(h, Math.abs(z) - HEAD.z) - .095, f - .017); })[0];
   // Abertura da cabine
   const open = roundPoly([[-1.075, -2], [2, -2], [2, 2], [-1.075, 2]], .001);
   shell = split(shell, (x, y, z) => {
@@ -335,7 +341,8 @@ export function buildWindshield(M) {
 // ---- Santantônio e acabamento preto da cabine ----------------------------
 export const hoopFront = curve([[.80, -.355], [1.0, -.42], [1.15, -.45], [1.2, -.465], [1.23, -.472]]);
 export function buildHoop(M) {
-  const path = [[.712, .80], [.700, .88], [.683, .97], [.663, 1.06], [.640, 1.13], [.60, 1.178], [.53, 1.200], [.36, 1.213], [.18, 1.220], [0, 1.223]];
+  // A barra de cima é um arco leve, mais alto no centro, como a moldura do para-brisa
+  const path = [[.712, .80], [.700, .88], [.683, .97], [.663, 1.06], [.640, 1.126], [.60, 1.170], [.53, 1.194], [.36, 1.219], [.18, 1.233], [0, 1.238]];
   const full = [...path, ...path.slice(0, -1).reverse().map(([z, y]) => [-z, y])];
   const c = new THREE.CatmullRomCurve3(full.map(([z, y]) => new THREE.Vector3(0, y, z)), false, 'centripetal');
   const xr = curve([[.80, -1.07], [.885, -.98], [.92, -.79], [1.0, -.675], [1.08, -.622], [1.15, -.603], [1.2, -.597], [1.23, -.595]]);
