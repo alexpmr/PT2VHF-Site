@@ -30,7 +30,7 @@ function sync() {
     else if (b.type === 'range') { b.value = v; b.setAttribute('aria-valuetext', describe(FIELDS.find(f => f.id === b.dataset.f), v)); }
     else if (b.type === 'text') { if (b !== document.activeElement) b.value = v; }
     else b.setAttribute('aria-pressed', b.dataset.v === v);
-    if (b.dataset.v === 'igual' || b.dataset.v === 'corpo') b.style.setProperty('--c', config.paint);
+    if (b.dataset.v === 'igual' || b.dataset.v === 'corpo') b.style.setProperty('--c', b.dataset.f === 'seatIn' ? config.seat : config.paint);
   });
   for (const b of document.querySelectorAll('#panel [data-bare]')) { b.setAttribute('aria-pressed', isOpen('bare')); b.querySelector('small').textContent = isOpen('bare') ? 'transparente' : 'normal'; }
   document.querySelectorAll('#panel [data-lid]').forEach(b => { const on = isOpen(b.dataset.lid); b.setAttribute('aria-pressed', on); b.querySelector('small').textContent = on ? 'aberta' : 'fechada'; });

@@ -284,44 +284,99 @@ export function mirrors(M, c) {
 }
 
 // ---- Interior -------------------------------------------------------------------
-/** Banco concha: gomos no miolo, abas laterais, vivo na emenda e costura dupla. */
-export function seats(M) {
-  const g = group(), J = 96, SEAM = .60;
+/** Desenho do miolo do banco: relevo em (a, b), a de -1 a 1 na largura e b de 0 a 1 no comprimento, e as linhas de costura. n: gomos no comprimento. */
+const QUILT = {
+  deitados: n => ({ rise: (a, b) => Math.abs(Math.sin(Math.PI * b * n)) ** .45, lines: Array.from({ length: n + 1 }, (_, i) => [[-1, i / n], [1, i / n]]) }),
+  empe: () => ({ rise: a => Math.abs(Math.sin(Math.PI * (a + 1) * 2.5)) ** .45, lines: [-.6, -.2, .2, .6].map(a => [[a, 0], [a, 1]]) }),
+  losango: (n, m) => { // três losangos na largura
+    const lines = [], cut = (b0, b1) => { const at = b => [-1 + 2 * (b - b0) / (b1 - b0), b], lim = b => Math.min(1, Math.max(0, b)); if (Math.max(b0, b1) > 1e-6 && Math.min(b0, b1) < 1 - 1e-6) lines.push([at(lim(b0)), at(lim(b1))]); };
+    for (let k = -1; 2 * k - 3 < m; k++) { cut((2 * k - 3) / m, (2 * k + 3) / m); cut((2 * k + 3) / m, (2 * k - 3) / m); }
+    return { rise: (a, b) => Math.abs(Math.sin(Math.PI * (b * m - 3 * a) / 2) * Math.sin(Math.PI * (b * m + 3 * a) / 2)) ** .4, lines };
+  },
+  liso: () => ({ rise: (a, b) => .55 + .45 * (1 - a * a), lines: [] }),
+};
+export function seats(M, c) {
+  const g = group(), s = c.seatKind === 'encosto' ? highBack(M, c) : bucket(M, c);
+  for (const z of [-.315, .315]) { const k = s.clone(); k.position.z = z; g.add(k); }
+  return g;
+}
+/** Banco concha inteiriço, o do carro, com as medidas do escaneamento: uma peça só, da ponta do assento ao apoio de cabeça, abas altas dos lados e miolo afundado. */
+function bucket(M, c) {
+  // De baixo da ponta do assento até o alto: face da frente (x, y), face de trás (x, y), meia largura e altura das abas
+  const T = [[.190, .350, .165, .345, .200, 0], [.201, .385, .150, .325, .220, 0], [.188, .425, .120, .316, .230, .004], [.150, .447, .090, .311, .233, .010], [.090, .449, .040, .307, .234, .020], [0, .424, -.02, .304, .235, .036], [-.10, .374, -.11, .301, .236, .054], [-.19, .347, -.20, .300, .236, .064],
+    [-.27, .358, -.30, .304, .237, .068], [-.345, .425, -.400, .370, .237, .066], [-.44, .56, -.512, .520, .233, .056], [-.51, .69, -.592, .662, .222, .042], [-.545, .80, -.645, .782, .196, .024], [-.558, .87, -.670, .862, .170, .009], [-.571, .93, -.684, .932, .158, 0], [-.594, .975, -.680, .978, .146, 0], [-.628, .998, -.660, .996, .122, 0]];
+  const len = [0]; for (let i = 1; i < T.length; i++) len.push(len[i - 1] + Math.hypot(T[i][0] - T[i - 1][0], T[i][1] - T[i - 1][1]));
+  const L = len.at(-1), [fx, fy, kx, ky, wide, wing] = [0, 1, 2, 3, 4, 5].map(k => curve(T.map((r, i) => [len[i] / L, r[k]]))), t0 = len[4] / L - .02, t1 = (len[12] + .035) / L, n = 11, quilt = QUILT[c.seatSew](n, 20);
+  const half = t => .148 - .022 * smooth(.62, t1, t); // meia largura do miolo
+  // Altura da face da frente a s do meio, em metros
+  const lift = (t, s) => {
+    const w = wide(t), b = wing(t), a = Math.abs(s), p = half(t), th = Math.hypot(fx(t) - kx(t), fy(t) - ky(t)), eq = -th * .42, in01 = smooth(t0 - .012, t0 + .006, t) * (1 - smooth(t1 - .006, t1 + .012, t));
+    const q = Math.max(0, (a - p) / (w - p)), side = q < .48 ? b * smooth(0, .48, q) : eq + (b - eq) * Math.sqrt(Math.max(0, 1 - ((q - .48) / .52) ** 2));
+    const fold = .0022 * Math.sin(t * L * 2 * Math.PI / .021) * Math.exp(-(((t - len[8] / L) / .07) ** 2)) * smooth(.08, .3, q) * (1 - smooth(.5, .8, q)); // pregas da aba na dobra
+    const dip = -.005 * Math.exp(-(((a - p) / .007) ** 2)) * in01, u = Math.min(1, a / p);
+    return side + fold + dip + (a < p ? in01 * (-.006 + .012 * quilt.rise(s / p, (t - t0) / (t1 - t0)) * (1 - u ** 10)) : 0);
+  };
+  const point = (t, s, h) => { const a = fx(t), b = fy(t), dx = a - kx(t), dy = b - ky(t), l = Math.hypot(dx, dy); return [a + dx / l * h, b + dy / l * h, s]; };
+  const on = (t, s, up = 0) => point(t, s, lift(t, s) + up), N = 220, J = 60;
+  const ringAt = t => {
+    const w = wide(t), th = Math.hypot(fx(t) - kx(t), fy(t) - ky(t)), eq = -th * .42, r = [];
+    for (let j = 0; j <= J; j++) { const s = w * Math.sin(Math.PI * (j / J - .5)); r.push(on(t, s, -.010 * (1 - smooth(half(t) - .012, half(t) - .002, Math.abs(s))) * smooth(t0 - .006, t0 + .003, t) * (1 - smooth(t1 - .003, t1 + .006, t)))); } // a espuma fica abaixo do forro
+    for (let j = 1; j <= 32; j++) { const s = w * Math.cos(Math.PI * j / 32); r.push(point(t, s, eq - (th + eq) * (1 - Math.abs(s / w) ** 3.5) ** .5)); }
+    return r;
+  };
+  const rows = Array.from({ length: N + 1 }, (_, i) => ringAt(i / N)), shut = r => { const m = r[J / 2].map((v, k) => (v + r.at(-17)[k]) / 2); return [r.map(() => m), r.map(p => p.map((v, k) => m[k] + (v - m[k]) * .6))]; };
+  const all = [...shut(rows[0]), ...rows, ...shut(rows[N]).reverse()], s = group(mesh(unroll(grid(all), all, .075), M.seat));
+  // Forro do miolo, um milímetro acima da espuma
+  const pad = Array.from({ length: 265 }, (_, i) => { const t = t0 + (t1 - t0) * i / 264; return Array.from({ length: 61 }, (_, j) => on(t, (half(t) - .028 + Math.sqrt(.028 ** 2 - Math.max(0, .028 - Math.min(t - t0, t1 - t) * L) ** 2)) * (j / 30 - 1), .0012)); });
+  s.add(mesh(unroll(grid(pad), pad, .075), M.seatIn));
+  const at = (a, b, up) => { const t = t0 + (t1 - t0) * b; return on(t, half(t) * a, up); }, run = (f, k) => Array.from({ length: k + 1 }, (_, i) => f(i / k));
+  const border = d => { const q = .148 + d, a = t0 - d / L, b = t1 + d / L, r = .030; // volta do miolo, d para fora, de cantos redondos
+    return roundPolyPath([[-1, a], [1, a], [1, b], [-1, b]].map(([x, t]) => [x * q, t * L]), r, 8).flatMap((p, i, l) => { const e = l[(i + 1) % l.length], k = Math.max(1, Math.round(Math.hypot(e[0] - p[0], e[1] - p[1]) / .02)); return Array.from({ length: k }, (_, m) => [p[0] + (e[0] - p[0]) * m / k, (p[1] + (e[1] - p[1]) * m / k) / L]); }).map(([x, t]) => [Math.sign(x) * Math.min(Math.abs(x) * half(t) / .148, wide(t) * .97), t]); };
+  s.add(mesh(tube(border(.0005).map(([x, t]) => on(t, x, .0042)), .0036, { closed: true, seg: 520, radial: 8 }), M.seatSeam));
+  for (const d of [.013, .020]) s.add(stitches(border(d).map(([x, t]) => on(t, x, .0010)), M.thread, { closed: true }));
+  for (const [[a0, b0], [a1, b1]] of quilt.lines) { if (Math.abs(a0) === 1 && a0 === a1) continue; s.add(stitches(run(k => at((a0 + (a1 - a0) * k) * .955, b0 + (b1 - b0) * k, .0042), b0 === b1 ? 12 : 60), M.thread)); }
+  // Vivo na quina das abas e trilhos no assoalho
+  for (const k of [1, -1]) s.add(mesh(tube(run(v => { const t = .02 + .96 * v, w = wide(t), th = Math.hypot(fx(t) - kx(t), fy(t) - ky(t)); return point(t, k * (w + .0008), -th * .42); }, 90), .0028, { seg: 200, radial: 7 }), M.seatSeam), mesh(soft(.46, .016, .028), M.steelDark, -.07, .300, k * .14));
+  return s;
+}
+/** Assento e encosto alto separados, com abas, vivo na emenda e costura dupla. */
+function highBack(M, c) {
+  const J = 96, SEAM = .60;
   // Perfil arredondado: ângulo a, com o miolo da frente (v > 0) deprimido entre as abas e cortado em gomos
   const ringAt = a => { const c = Math.cos(a), s = Math.sin(a), e = .5; return [Math.sign(c) * Math.abs(c) ** e, Math.sign(s) * Math.abs(s) ** (e + .2)]; };
-  const relief = (u, v, t, ribs, [t0, t1]) => {
+  const relief = (u, v, t, quilt, [t0, t1]) => {
     if (v <= 0) return 0;
     const inside = 1 - smooth(SEAM - .05, SEAM + .02, Math.abs(u)), zone = smooth(t0 - .015, t0 + .015, t) * (1 - smooth(t1 - .015, t1 + .015, t));
-    const k = (t - t0) / (t1 - t0) * ribs, rib = Math.abs(Math.sin(Math.PI * k)) ** .45;
+    const rib = quilt.rise(Math.max(-1, Math.min(1, u / SEAM)), (t - t0) / (t1 - t0));
     const seam = Math.exp(-(((Math.abs(u) - SEAM) / .035) ** 2)) * smooth(.02, .06, t) * (1 - smooth(.93, .98, t));
     return -.012 * inside * smooth(.02, .1, t) * (1 - smooth(.9, .98, t)) + .009 * rib * inside * zone + .012 * smooth(SEAM, .8, Math.abs(u)) * (1 - smooth(.85, 1, Math.abs(u))) * smooth(.05, .2, t) * (1 - smooth(.6, .78, t)) - .005 * seam;
   };
-  const shell = (N, at, ribs, zone) => {
+  const shell = (N, at, quilt, zone) => {
     // at(t) devolve centro [x, y], normal para a frente [nx, ny], espessura e meia largura
-    const point = (t, u, v, up = 0) => { const [x, y, nx, ny, th, w] = at(t), d = th * v + relief(u, v, t, ribs, zone) * Math.min(1, th / .03) + up; return [x + nx * d, y + ny * d, u * w]; };
-    const rows = Array.from({ length: N + 1 }, (_, i) => Array.from({ length: J + 1 }, (_, j) => { const [u, v] = ringAt(j / J * TAU - Math.PI / 2); return point(i / N, u, v); }));
+    const point = (t, u, v, up = 0) => { const [x, y, nx, ny, th, w] = at(t), d = th * v + relief(u, v, t, quilt, zone) * Math.min(1, th / .03) + up; return [x + nx * d, y + ny * d, u * w]; };
+    const rows = Array.from({ length: N + 1 }, (_, i) => Array.from({ length: J + 1 }, (_, j) => { const [u, v] = ringAt(j / J * TAU - Math.PI / 2); const t = i / N, hide = v > 0 ? -.008 * (1 - smooth(SEAM - .07, SEAM - .01, Math.abs(u))) * smooth(zone[0] - .02, zone[0], t) * (1 - smooth(zone[1], zone[1] + .02, t)) : 0; return point(t, u, v, hide); }));
     const front = (t, u, up) => point(t, u, Math.max(.001, (1 - Math.abs(u) ** 4) ** .175), up);
-    return [mesh(unroll(grid(rows), rows, .075), M.seat), front];
+    const pad = Array.from({ length: N + 1 }, (_, i) => Array.from({ length: 41 }, (_, j) => front(zone[0] - .02 + (zone[1] - zone[0] + .04) * i / N, SEAM * (j / 20 - 1), .0012))); // forro do miolo
+    return [group(mesh(unroll(grid(rows), rows, .075), M.seat), mesh(unroll(grid(pad), pad, .075), M.seatIn)), front];
   };
   const bw = curve([[0, .185], [.12, .215], [.35, .228], [.6, .205], [.70, .150], [.78, .132], [.92, .13], [.975, .112], [1, .07]]), bt = curve([[0, .03], [.05, .058], [.15, .068], [.7, .054], [.9, .046], [.97, .032], [1, .003]]);
   const back = t => { const l = Math.hypot(.66, .2 + .08 * t); return [-.30 - .2 * t - .04 * t * t, .42 + .66 * t, .66 / l, (.2 + .08 * t) / l, bt(t), bw(t)]; };
   const kt = curve([[0, .003], [.03, .032], [.1, .056], [.6, .07], [.95, .06], [1, .02]]), kw = curve([[0, .17], [.04, .205], [.12, .224], [1, .198]]);
   const base = t => [.24 - .56 * t, .47 - .055 * t, -.0977, .9952, kt(t), kw(t)];
-  const [B, onB] = shell(150, back, 7, [.13, .66]), [S, onS] = shell(130, base, 6, [.10, .86]);
+  const qb = QUILT[c.seatSew](7, 9), qs = QUILT[c.seatSew](6, 9), [B, onB] = shell(150, back, qb, [.13, .66]), [S, onS] = shell(130, base, qs, [.10, .86]);
   const s = group(B, S);
   const line = (on, u, up, a, b, n = 26) => Array.from({ length: n }, (_, i) => on(a + (b - a) * i / (n - 1), u, up));
-  for (const [on, a, b, zone, ribs] of [[onB, .05, .95, [.13, .66], 7], [onS, .06, .94, [.10, .86], 6]]) {
+  for (const [on, a, b, zone, quilt] of [[onB, .05, .95, [.13, .66], qb], [onS, .06, .94, [.10, .86], qs]]) {
     for (const k of [1, -1]) {
       s.add(mesh(tube(line(on, k * SEAM, .0022, a, b), .0028, { radial: 7 }), M.seatSeam)); // vivo
       for (const d of [.055, .11]) s.add(stitches(line(on, k * (SEAM + d), .0012, a + .01, b - .01, 40), M.thread));
     }
-    for (let i = 0; i <= ribs; i++) { const t = zone[0] + (zone[1] - zone[0]) * i / ribs; s.add(stitches(Array.from({ length: 13 }, (_, j) => on(t, -SEAM * .88 + SEAM * 1.76 * j / 12, .0022)), M.thread)); }
+    for (const [[a0, b0], [a1, b1]] of quilt.lines) s.add(stitches(Array.from({ length: 41 }, (_, j) => on(zone[0] + (zone[1] - zone[0]) * (b0 + (b1 - b0) * j / 40), SEAM * .88 * (a0 + (a1 - a0) * j / 40), .0024)), M.thread));
   }
   // Base, trilhos e regulagem do encosto
   s.add(mesh(soft(.42, .085, .3, .02), M.black, -.03, .35, 0));
   for (const k of [1, -1]) s.add(mesh(soft(.50, .014, .026), M.steelDark, -.03, .302, k * .13), mesh(new THREE.CylinderGeometry(.026, .028, .02, 28).rotateX(Math.PI / 2), M.black, -.285, .455, k * .212), mesh(new THREE.CylinderGeometry(.009, .009, .024, 16).rotateX(Math.PI / 2), M.steelDark, -.285, .455, k * .214));
-  for (const z of [-.33, .33]) { const c = s.clone(); c.position.z = z; g.add(c); }
-  return g;
+  return s;
 }
 
 /** Volante de frente para +Z. Aro, raios e miolo mudam com o modelo. */
