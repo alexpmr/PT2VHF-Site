@@ -1,7 +1,7 @@
 // Peças trocáveis. Cada função devolve um THREE.Group pronto para montar no carro.
 import * as THREE from 'three';
-import { EXH, HEAD, bubble, NOSE, WHEEL, contour, deckY, edge, frameTop, hoopFront, onCorner, onNose, tailSeats } from './body.js';
-import { TREAD, sidewall } from './textures.js';
+import { EXH, HEAD, bubble, NOSE, WHEEL, contour, deckY, edge, frameTop, hoopFront, onCorner, onNose, onTail, tailSeats } from './body.js';
+import { BADGE, TREAD, sidewall } from './textures.js';
 import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
 import { curve, grid, group, lathe, mesh, metric, roundPoly, roundPolyPath, smooth, split, stitches, tube, unroll } from './geom.js';
 
@@ -259,6 +259,16 @@ export function plates(M) {
   g.add(f, r); // e a luz da placa de trás: duas lâmpadas pequenas logo acima dela
   for (const s of [1, -1]) { const l = group(mesh(soft(.024, .016, .05, .005), M.black), mesh(soft(.018, .004, .036, .0015), M.lampPlate, 0, -.0085, 0)); l.name = 'Luz da placa'; l.position.set(-1.968, .489, s * .09); g.add(l); }
   return g;
+}
+
+/** Plaquinha "M150 BUGRE", a original: no painel de trás, do lado direito, logo acima da lanterna e com um parafuso em cada ponta. */
+export function badge(M) {
+  const k = .140 / BADGE.w, T = .0014, at = ([x, y]) => [(x - BADGE.w / 2) * k, (BADGE.h / 2 - y) * k], { pos, turn } = onTail(1, .7485, .31, .45), g = group();
+  const geo = new THREE.ExtrudeGeometry(shapeOf(BADGE.edge.map(at)), { depth: T, bevelEnabled: false }), face = new THREE.ShapeGeometry(shapeOf(BADGE.edge.map(at))), P = face.attributes.position, uv = face.attributes.uv;
+  for (let i = 0; i < P.count; i++) uv.setXY(i, P.getX(i) / (BADGE.w * k) + .5, P.getY(i) / (BADGE.h * k) + .5);
+  const p = group(mesh(geo, M.steelDark), mesh(face, M.badge, 0, 0, T + .0002));
+  for (const s of BADGE.screws) { const [x, y] = at(s); p.add(mesh(new THREE.SphereGeometry(.0033, 20, 12).scale(1, 1, .5), M.chrome, x, y, T), mesh(new THREE.CylinderGeometry(.0010, .0010, .0006, 12).rotateX(Math.PI / 2), M.black, x, y, T + .0015)); }
+  p.position.set(...pos); p.rotation.y = turn; g.add(p); return g;
 }
 
 // ---- Retrovisores -------------------------------------------------------------

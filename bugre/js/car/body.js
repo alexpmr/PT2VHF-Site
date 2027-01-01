@@ -228,7 +228,7 @@ export function onTail(side, y, zIn, zOut) {
 }
 
 /** Lugar de cada lanterna traseira: [lado, é a de dentro, centro, giro] e, para as embutidas, o recorte da fibra em coordenadas da peça. */
-const LAMP_Y = c => c.tailFit === 'embutida' ? .674 : .682; // embutida, desce um pouco para a folga aparecer também em cima
+const LAMP_Y = c => c.tailFit === 'embutida' ? .648 : .652; // como no escaneamento, baixas no painel; acima delas fica a plaquinha
 export function tailSeats(c) {
   const k = c.tail === 'kombi', list = [];
   for (const s of [1, -1]) for (const z of k ? [0] : [.398, .550]) {

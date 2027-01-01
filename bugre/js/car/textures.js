@@ -12,6 +12,23 @@ export function plateTexture(text, h = 130) {
   g.fillStyle = '#161616'; g.font = `700 ${Math.round(H * .646)}px "Barlow Condensed", "Arial Narrow", Arial, sans-serif`; g.letterSpacing = '12px'; g.fillText(text, 406, H * .63, 740);
   return wrap(c);
 }
+/** Plaquinha original da traseira: dois paralelogramos em degrau, com M150 em cima e BUGRE embaixo. Contorno e parafusos na medida do desenho, 1515 por 380. */
+export const BADGE = { w: 1515, h: 380, edge: [[250, 0], [930, 0], [790, 172], [1515, 172], [1420, 372], [440, 380], [535, 270], [0, 270]], screws: [[187, 132], [1422, 270]] };
+/** raised: só o relevo das letras, em branco sobre preto. */
+export function badgeTexture(raised) {
+  const c = canvas(2048, 514); if (!c) return null; const g = c.getContext('2d'), line = (w, ...paths) => { g.lineWidth = w; for (const p of paths) { g.beginPath(); p.forEach(([x, y], i) => i ? g.lineTo(x, y) : g.moveTo(x, y)); g.stroke(); } }, fill = p => { g.beginPath(); p.forEach(([x, y]) => g.lineTo(x, y)); g.fill(); };
+  g.scale(2048 / BADGE.w, 514 / BADGE.h); g.fillStyle = raised ? '#000' : '#7d7f87'; g.fillRect(0, 0, BADGE.w, BADGE.h); let s = 11; const rnd = () => (s = s * 16807 % 2147483647) / 2147483647;
+  if (!raised) { // alumínio escovado e a beirada clara
+    for (let i = 0; i < 900; i++) { g.strokeStyle = `rgba(${rnd() < .5 ? '255,255,255' : '20,22,30'},${.05 + .07 * rnd()})`; const x = rnd() * 1600 - 200, y = rnd() * BADGE.h; line(.8, [[x, y], [x + 100 + 400 * rnd(), y]]); }
+    g.strokeStyle = '#d5d6d8'; line(11, [...BADGE.edge, BADGE.edge[0]]);
+  }
+  g.fillStyle = g.strokeStyle = raised ? '#fff' : '#ecd9a2'; g.lineJoin = 'miter'; g.translate(-70, -100);
+  for (const p of [[[240, 350], [418, 150], [472, 150], [284, 350]], [[432, 150], [472, 150], [434, 264], [398, 304]], [[398, 304], [416, 304], [600, 150], [562, 150]], [[562, 150], [616, 150], [468, 350], [424, 350]]]) fill(p);
+  line(17, [[620, 162], [656, 146], [606, 258]], [[580, 259], [634, 259]], [[782, 148], [722, 148], [694, 188]]);
+  g.beginPath(); g.moveTo(694, 188); g.bezierCurveTo(770, 172, 752, 262, 688, 258); g.quadraticCurveTo(668, 256, 664, 240); g.stroke(); g.beginPath(); g.ellipse(836, 202, 33, 62, .55, 0, 7); g.stroke();
+  line(33, [[656, 326], [744, 326], [754, 336], [754, 424], [744, 434], [656, 434], [656, 310]], [[656, 380], [750, 380]], [[831, 310], [831, 434], [924, 434], [924, 310]], [[1105, 326], [997, 326], [997, 434], [1089, 434], [1089, 388], [1040, 388]], [[1161, 450], [1161, 326], [1244, 326], [1244, 392], [1161, 392]], [[1205, 392], [1246, 450]], [[1425, 326], [1326, 326], [1326, 434], [1425, 434]], [[1326, 380], [1412, 380]]);
+  return raised ? new THREE.CanvasTexture(c) : wrap(c);
+}
 const SCALE = { speed: ['0', '20', '40', '60', '80', '100', '120', '140', '160'], fuel: ['R', '½', '1'], amp: ['-30', '0', '30'], oil: ['0', '4', '8'], temp: ['50', '100', '150'], volt: ['8', '12', '16'] };
 const NAME = { speed: 'km/h', fuel: 'COMB', amp: 'AMP', oil: 'ÓLEO', temp: '°C', volt: 'VOLT' };
 export function dialTexture(kind, style) {
