@@ -3,6 +3,7 @@ import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { FullScreenQuad } from 'three/addons/postprocessing/Pass.js';
 import { Car } from './car/index.js';
+import { FLOOR_SIZE, floorTexture } from './car/textures.js';
 import { headlight, taillight, wheel } from './car/parts.js';
 
 // [posição da câmera, ponto para onde olha]
@@ -11,6 +12,8 @@ export const VIEWS = {
   frente: [[3.9, 1.05, .95], [.9, .55, 0]], escape: [[-3.7, .8, 1.5], [-1.5, .5, 0]], tras34: [[-3.9, 1.35, 1.9], [-.9, .6, 0]],
   painel: [[-.42, 1.2, -.13], [.46, .67, -.17]], cima: [[-1.5, 3.3, 1.7], [-.15, .5, 0]], bagagem: [[2.6, 1.9, 6.2], [-.05, 1.0, 0]],
 };
+/** Abertura da lente: mais longa por fora, como numa foto tirada de longe, para a frente não parecer mais larga; aberta dentro da cabine. */
+const LENS = 22, INSIDE = 32, BACK = Math.tan(INSIDE * Math.PI / 360) / Math.tan(LENS * Math.PI / 360);
 const still = matchMedia('(prefers-reduced-motion: reduce)');
 
 // O brilho vem só do estúdio refletido; a luz difusa vem quase toda das luzes com sombra, que por isso escurecem os vãos.
@@ -36,34 +39,56 @@ export class Viewer {
     r.setPixelRatio(Math.min(devicePixelRatio, 2)); r.shadowMap.enabled = true; r.shadowMap.type = THREE.PCFSoftShadowMap;
     r.toneMapping = THREE.NeutralToneMapping; r.toneMappingExposure = 1; r.shadowMap.autoUpdate = false;
     const s = this.scene = new THREE.Scene();
-    const pm = new THREE.PMREMGenerator(r); s.environment = pm.fromScene(studio(), .008).texture; pm.dispose();
     this.sky = new THREE.Color(); s.background = this.sky;
     const lamp = color => { const l = new THREE.DirectionalLight(color, 1); l.castShadow = true; l.shadow.mapSize.set(2048, 2048); l.shadow.bias = -.0013; l.shadow.radius = 3; Object.assign(l.shadow.camera, { left: -2.6, right: 2.6, top: 2.6, bottom: -2.6, near: 1, far: 14 }); s.add(l); return l; };
     this.sun = lamp('#fff1de'); this.dome = lamp('#eaf1fb');
     // Fundo infinito: o chão clareia sob a luz e some na cor da parede, sem horizonte
-    const mat = this.floor = new THREE.ShaderMaterial({ transparent: true, depthWrite: false, uniforms: { c: { value: new THREE.Color() }, w: { value: new THREE.Vector4() } },
+    const mat = this.floor = new THREE.ShaderMaterial({ transparent: true, depthWrite: false, uniforms: { c: { value: new THREE.Color() }, w: { value: new THREE.Vector4() }, t: { value: null }, m: { value: 0 } },
       vertexShader: 'varying vec2 p;void main(){p=position.xz;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',
+      // m: lado do piso em metros; zero é o chão do estúdio
       fragmentShader: // w: força do farol, do milha, da lanterna e da ré, que clareiam o chão à noite
-        `varying vec2 p;uniform vec3 c;uniform vec4 w;
+        `varying vec2 p;uniform vec3 c;uniform vec4 w;uniform sampler2D t;uniform float m;
         float cone(float x,float z,float a,float far){return smoothstep(-.1,2.4,x)*exp(-x*x/(far*far))*exp(-z*z/pow(.16+x*a,2.));}
         void main(){float d=length(p*vec2(.75,1.1)),f=p.x-1.98,b=-1.95-p.x;
         float h=w.x*(cone(f,p.y-.56,.3,3.2)+cone(f,p.y+.56,.3,3.2))+w.y*(cone(f,p.y-.31,.62,1.5)+cone(f,p.y+.31,.62,1.5)),v=cone(b,p.y-.5,.6,.9)+cone(b,p.y+.5,.6,.9);
         vec3 l=vec3(1.,.95,.84)*h+vec3(1.,.07,.05)*w.z*v+vec3(1.)*w.w*v;
-        float a=.9*(1.-smoothstep(.6,4.6,d)),k=clamp(1.6*max(l.r,l.g),0.,.9);gl_FragColor=vec4(c+l,max(a,k));}` });
+        float a=.9*(1.-smoothstep(.6,4.6,d)),k=clamp(1.6*max(l.r,l.g),0.,.9);vec3 o=c+l;
+        if(m>0.){vec3 q=texture2D(t,p/m).rgb;q=mix(q,q*q.g/.28,.25);o=q*(c*1.35+l*2.);a=1.-smoothstep(2.2,6.6,length(p));k=0.;}
+        gl_FragColor=vec4(o,max(a,k));}` });
     const plane = new THREE.PlaneGeometry(16, 16).rotateX(-Math.PI / 2), floor = new THREE.Mesh(plane, mat); floor.position.y = -.002; floor.renderOrder = -2; s.add(floor);
     const shade = new THREE.Mesh(plane, new THREE.ShadowMaterial({ opacity: .8, color: '#0b1017' })); shade.receiveShadow = true; shade.renderOrder = -1; s.add(shade);
     // A imagem parada vai somando quadros com a luz e a câmera um pouco deslocadas: sombra macia, vãos escuros e bordas lisas
     const rt = o => new THREE.WebGLRenderTarget(4, 4, { type: THREE.HalfFloatType, ...o }); this.frame = rt({ samples: 4 }); this.sums = [0, 1].map(() => ({ rt: rt({ depthBuffer: false }), count: 0 })); this.phase = 0; // uma soma para o pisca aceso e outra para o apagado
     const vs = 'varying vec2 v;void main(){v=uv;gl_Position=vec4(position.xy,0.,1.);}', quad = (tex, body, o) => new FullScreenQuad(new THREE.ShaderMaterial({ uniforms: { t: { value: tex }, k: { value: 1 } }, vertexShader: vs, fragmentShader: `varying vec2 v;uniform sampler2D t;uniform float k;void main(){gl_FragColor=vec4(${body},1.);\n${o.show ? '#include <tonemapping_fragment>\n#include <colorspace_fragment>\n' : ''}}`, depthTest: false, depthWrite: false, blending: o.show ? THREE.NoBlending : THREE.CustomBlending, blendSrc: THREE.OneFactor, blendDst: THREE.OneFactor }));
     this.adder = quad(this.frame.texture, 'min(texture2D(t,v).rgb,vec3(24.))', {}); this.shower = quad(this.sums[0].rt.texture, 'texture2D(t,v).rgb*k', { show: true });
-    this.camera = new THREE.PerspectiveCamera(32, 1, .05, 60);
-    const o = this.orbit = new OrbitControls(this.camera, canvas); o.enablePan = false; o.enableDamping = true; o.minDistance = .5; o.maxDistance = 11; o.maxPolarAngle = Math.PI / 2 - .02; o.autoRotateSpeed = 1.4;
+    this.camera = new THREE.PerspectiveCamera(LENS, 1, .05, 60);
+    const o = this.orbit = new OrbitControls(this.camera, canvas); o.enablePan = false; o.enableDamping = true; o.minDistance = .5; o.maxDistance = 18; o.maxPolarAngle = Math.PI / 2 - .02; o.autoRotateSpeed = 1.4;
     o.addEventListener('start', () => { this.move = null; }); o.addEventListener('change', () => { this.dirty = true; });
     canvas.addEventListener('keydown', e => this.key(e));
     this.car = new Car({ joined: true }); s.add(this.car); this.lights({});
     new ResizeObserver(() => this.resize()).observe(canvas.parentElement); this.resize();
     this.go('frente34', true);
-    r.setAnimationLoop(t => this.tick(t));
+  }
+  /** Prepara os materiais um a um, esperando a placa de vídeo entre eles: a página não trava e mostra quanto falta. */
+  async start(progress) {
+    const r = this.renderer, gl = r.getContext(), list = new Map(), pause = ms => new Promise(f => setTimeout(f, ms)), t0 = performance.now();
+    this.scene.traverse(o => { if (o.isLight) o.layers.enable(1); else if (o.isMesh) for (const m of [o.material].flat()) { const k = [m.type, !!m.map, !!m.bumpMap, !!m.transparent, m.clearcoat > 0, m.side, !!o.isInstancedMesh, m.isShaderMaterial && m.uuid].join(); if (!list.has(k)) list.set(k, o); } });
+    const parts = [...new Set(list.values())];
+    const drawn = async () => { const s = gl.fenceSync(gl.SYNC_GPU_COMMANDS_COMPLETE, 0); gl.flush(); while (gl.getSyncParameter(s, gl.SYNC_STATUS) !== gl.SIGNALED && !gl.isContextLost()) await pause(8); gl.deleteSync(s); };
+    { // Reflexos do estúdio: o programa que borra a imagem é o mais demorado, então é compilado antes, em segundo plano
+      const pm = new THREE.PMREMGenerator(r), ahead = new THREE.Scene(); let blur;
+      if (pm._setSize && pm._allocateTargets) { pm._setSize(256); const t = pm._allocateTargets(); blur = pm._blurMaterial.clone(); ahead.add(new THREE.Mesh(new THREE.PlaneGeometry(1, 1), blur), new THREE.Mesh(new THREE.PlaneGeometry(1, 1), new THREE.MeshBasicMaterial({ side: THREE.BackSide, depthWrite: false, depthTest: false }))); r.setRenderTarget(t); const ready = r.compileAsync(ahead, this.camera); r.setRenderTarget(null); await Promise.race([ready, pause(30000)]); t.dispose(); }
+      this.scene.environment = pm.fromScene(studio(), .008).texture; pm.dispose(); blur?.dispose(); await drawn(); this.changed = true;
+    }
+    this.camera.layers.set(1); r.setRenderTarget(this.frame); r.shadowMap.needsUpdate = true;
+    try {
+      await Promise.race([r.compileAsync(this.scene, this.camera), pause(20000)]);
+      for (const [i, o] of parts.entries()) {
+        if (performance.now() - t0 > 60000) break; // depois disso, abre do jeito que estiver
+        progress?.(i / parts.length); const cull = o.frustumCulled; o.frustumCulled = false; o.layers.enable(1); r.setRenderTarget(this.frame); r.render(this.scene, this.camera); o.layers.disable(1); o.frustumCulled = cull; await drawn();
+      }
+    } finally { this.camera.layers.set(0); r.setRenderTarget(null); this.changed = this.dirty = true; }
+    this.tick(performance.now()); await drawn(); r.setAnimationLoop(t => this.tick(t));
   }
 
   resize() {
@@ -71,20 +96,21 @@ export class Viewer {
     this.renderer.setSize(w, h, false); this.buffers(); this.camera.aspect = w / h; this.camera.updateProjectionMatrix(); this.dirty = true;
     if (this.viewName && !this.touched) this.go(this.viewName, true);
   }
+  zoom(fov) { this.camera.fov = fov; this.camera.updateProjectionMatrix(); }
   go(name, now = false) {
     const [p, t] = VIEWS[name], to = new THREE.Vector3(...t), pos = new THREE.Vector3(...p);
     // Em telas estreitas a câmera recua para o carro caber inteiro
     const need = { painel: 1.15, lado: 1.62 }[name] ?? 1.4, k = Math.max(1, need / this.camera.aspect);
-    pos.sub(to).multiplyScalar(name === 'painel' ? Math.min(k, 1.25) : k).add(to);
+    pos.sub(to).multiplyScalar(name === 'painel' ? Math.min(k, 1.25) : k * BACK).add(to); const fov = name === 'painel' ? INSIDE : LENS;
     this.viewName = name; this.touched = false; this.mood();
-    if (now || still.matches) { this.camera.position.copy(pos); this.orbit.target.copy(to); this.orbit.update(); this.move = null; this.dirty = true; return; }
-    this.move = { t0: performance.now(), a: this.camera.position.clone().sub(this.orbit.target), b: pos.sub(to), ta: this.orbit.target.clone(), tb: to };
+    if (now || still.matches) { this.zoom(fov); this.camera.position.copy(pos); this.orbit.target.copy(to); this.orbit.update(); this.move = null; this.dirty = true; return; }
+    this.move = { t0: performance.now(), fa: this.camera.fov, fb: fov, a: this.camera.position.clone().sub(this.orbit.target), b: pos.sub(to), ta: this.orbit.target.clone(), tb: to };
   }
   key(e) {
     const s = new THREE.Spherical().setFromVector3(this.camera.position.clone().sub(this.orbit.target));
     const f = { ArrowLeft: () => s.theta -= .12, ArrowRight: () => s.theta += .12, ArrowUp: () => s.phi -= .08, ArrowDown: () => s.phi += .08, '+': () => s.radius *= .9, '=': () => s.radius *= .9, '-': () => s.radius *= 1.1 }[e.key];
     if (!f) return; e.preventDefault(); f(); this.move = null; this.touched = true;
-    s.phi = Math.min(Math.PI / 2 - .02, Math.max(.1, s.phi)); s.radius = Math.min(11, Math.max(.5, s.radius));
+    s.phi = Math.min(Math.PI / 2 - .02, Math.max(.1, s.phi)); s.radius = Math.min(18, Math.max(.5, s.radius));
     this.camera.position.setFromSpherical(s).add(this.orbit.target); this.orbit.update(); this.dirty = true;
   }
   spin(on) { this.orbit.autoRotate = on; this.dirty = true; }
@@ -97,7 +123,9 @@ export class Viewer {
     this.sun.intensity = on ? .35 : 1.5; this.dome.intensity = on ? .35 : 1.9; this.scene.environmentIntensity = on ? .22 : 1;
     this.sky.set(on ? '#26364d' : '#a9bdd3'); this.floor.uniforms.c.value.set(on ? '#3a4a61' : '#dfe5ea'); this.mood(); this.dirty = true;
   }
-  apply(c) { this.car.apply(c); this.changed = this.dirty = true; }
+  apply(c) {
+    if (this.floorKind !== c.floor) { this.floorKind = c.floor; const u = this.floor.uniforms, size = FLOOR_SIZE[c.floor]; u.t.value?.dispose(); u.t.value = size ? floorTexture(c.floor) : null; u.m.value = u.t.value ? size : 0; }
+    this.car.apply(c); this.changed = this.dirty = true; }
 
   get count() { return this.sums[this.phase].count; }
   set count(n) { if (n) this.sums[this.phase].count = n; else for (const s of this.sums) s.count = 0; }
@@ -133,7 +161,7 @@ export class Viewer {
       const A = new THREE.Spherical().setFromVector3(m.a), B = new THREE.Spherical().setFromVector3(m.b);
       let d = B.theta - A.theta; d -= Math.round(d / (Math.PI * 2)) * Math.PI * 2;
       const s = new THREE.Spherical(A.radius + (B.radius - A.radius) * e, A.phi + (B.phi - A.phi) * e, A.theta + d * e);
-      this.orbit.target.lerpVectors(m.ta, m.tb, e); this.camera.position.setFromSpherical(s).add(this.orbit.target); this.dirty = true;
+      this.zoom(m.fa + (m.fb - m.fa) * e); this.orbit.target.lerpVectors(m.ta, m.tb, e); this.camera.position.setFromSpherical(s).add(this.orbit.target); this.dirty = true;
       if (k === 1) this.move = null;
     }
     let flip = false; // pisca a 90 vezes por minuto, mesmo com as animações do sistema reduzidas: é uma luz pequena que a pessoa ligou e pode desligar
