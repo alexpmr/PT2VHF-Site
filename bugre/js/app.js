@@ -117,10 +117,16 @@ $('tabs').onkeydown = e => {
 const toggle = (id, f) => { $(id).onclick = () => { const on = $(id).getAttribute('aria-pressed') !== 'true'; $(id).setAttribute('aria-pressed', on); f(on); }; };
 $('lights').onclick = () => setPower(power.noite ? {} : { ...power, ...ALL }); toggle('spin', on => viewer?.spin(on));
 $('home').onclick = () => viewer?.go(config.rack === 'bicicleta' ? 'bagagem' : 'frente34');
+const AIR = 'Aproximação em câmera lenta. Não é medição.';
+toggle('wind', on => {
+  $('tunnel').hidden = !on;
+  viewer?.tunnel(on, config, k => { $('windmsg').textContent = k === null ? 'Não deu para calcular o ar neste navegador.' : k < 1 ? `Calculando o ar em volta do carro… ${Math.round(k * 100)}%` : AIR; });
+});
+$('speed').oninput = () => { const v = $('speed').value; $('kmh').textContent = v + ' km/h'; if (viewer) viewer.wind.speed = +v; };
 $('undo').onclick = () => { config = history.pop() ?? config; viewer?.apply(config); viewer?.lights(wired(power, config)); save(); sync(); };
 $('reset').onclick = () => {
   set(DEFAULTS); say('Carro como no primeiro acesso. Use Desfazer para voltar atrás.');
-  setPower({}); if ($('spin').getAttribute('aria-pressed') === 'true') $('spin').click();
+  setPower({}); if ($('spin').getAttribute('aria-pressed') === 'true') $('spin').click(); if ($('wind').getAttribute('aria-pressed') === 'true') $('wind').click();
   viewer?.go('frente34');
 };
 $('photo').onclick = async () => {

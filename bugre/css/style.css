@@ -19,6 +19,12 @@ header h1, header p { transition: color .3s; }
 .tools { position: absolute; left: 28px; bottom: 24px; display: flex; flex-wrap: wrap; gap: 8px; }
 .tools button { min-height: 44px; padding: 0 18px; border: 0; border-radius: 22px; background: var(--deep); color: #fff; }
 .tools button[aria-pressed=true] { background: #ffd23c; color: var(--ink); }
+#tunnel { position: absolute; left: 28px; bottom: 80px; width: 300px; padding: 12px 16px; border-radius: 12px; background: var(--kerb); }
+#tunnel[hidden] { display: none; }
+#tunnel label { font-weight: 500; }
+#tunnel input { height: 36px; }
+#tunnel .scale { height: 8px; border-radius: 4px; background: linear-gradient(90deg, #1a38a8, #05858c 42%, #e68005 72%, #cc1a12); }
+#tunnel p { margin: 4px 0 0; font-size: 14px; line-height: 1.35; color: var(--soft); }
 aside { display: flex; flex-direction: column; background: var(--kerb); min-height: 0; }
 #tabs { display: flex; overflow-x: auto; flex: none; background: var(--deep); scrollbar-width: thin; scrollbar-color: #6d8fbb transparent; }
 #tabs button { flex: none; min-height: 52px; padding: 0 16px; border: 0; background: none; color: #dfe9f6; }
@@ -57,10 +63,17 @@ footer button:disabled { opacity: .4; cursor: default; }
   header p { display: none; }
   h1 { font-size: 32px; }
   .tools { left: 12px; bottom: 10px; gap: 6px; }
-  .tools button { padding: 0 14px; }
+  .tools button { padding: 0 10px; font-size: 15px; }
+  #tunnel { left: 12px; right: 12px; bottom: 62px; width: auto; padding: 4px 12px 6px; display: grid; grid-template-columns: auto 1fr; column-gap: 12px; align-items: center; }
+  #tunnel .scale, #tunnel .ends, #tunnel p { grid-column: 1 / -1; }
+  #tunnel .scale { height: 6px; }
+  #tunnel .ends { line-height: 1.2; }
+  #tunnel input { height: 30px; }
+  #tunnel p { margin: 0; font-size: 13px; }
   #panel { padding: 16px 16px 20px; }
   footer { padding: 8px 16px; }
 }
 @media (max-width: 1000px) and (max-height: 500px) and (orientation: landscape) {
   main { grid-template-columns: minmax(0, 1fr) 320px; grid-template-rows: minmax(0, 1fr); }
+  #tunnel { right: auto; width: 300px; }
 }

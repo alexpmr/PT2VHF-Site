@@ -3,6 +3,7 @@ import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { FullScreenQuad } from 'three/addons/postprocessing/Pass.js';
 import { Car } from './car/index.js';
+import { Wind } from './wind.js';
 import { FLOOR_SIZE, floorTexture } from './car/textures.js';
 import { headlight, taillight, wheel } from './car/parts.js';
 
@@ -10,7 +11,7 @@ import { headlight, taillight, wheel } from './car/parts.js';
 export const VIEWS = {
   frente34: [[4.3, 1.75, 3.3], [0, .55, 0]], lado: [[1.5, .95, 5.5], [.03, .52, 0]], capota: [[-3.9, 2.2, 3.9], [-.1, .6, 0]],
   frente: [[3.9, 1.05, .95], [.9, .55, 0]], escape: [[-3.7, .8, 1.5], [-1.5, .5, 0]], tras34: [[-3.9, 1.35, 1.9], [-.9, .6, 0]],
-  painel: [[-.42, 1.2, -.13], [.46, .67, -.17]], cima: [[-1.5, 3.3, 1.7], [-.15, .5, 0]], bagagem: [[2.6, 1.9, 6.2], [-.05, 1.0, 0]],
+  painel: [[-.42, 1.2, -.13], [.46, .67, -.17]], cima: [[-1.5, 3.3, 1.7], [-.15, .5, 0]], bagagem: [[2.6, 1.9, 6.2], [-.05, 1.0, 0]], vento: [[2.6, 1.5, 6.2], [-.5, .45, 0]],
 };
 /** Abertura da lente: mais longa por fora, como numa foto tirada de longe, para a frente não parecer mais larga; aberta dentro da cabine. */
 const LENS = 22, INSIDE = 32, BACK = Math.tan(INSIDE * Math.PI / 360) / Math.tan(LENS * Math.PI / 360);
@@ -76,7 +77,7 @@ export class Viewer {
     const o = this.orbit = new OrbitControls(this.camera, canvas); o.enablePan = false; o.enableDamping = true; o.minDistance = .5; o.maxDistance = 18; o.maxPolarAngle = Math.PI / 2 - .02; o.autoRotateSpeed = 1.4;
     o.addEventListener('start', () => { this.move = null; }); o.addEventListener('change', () => { this.dirty = true; });
     canvas.addEventListener('keydown', e => this.key(e));
-    this.car = new Car({ joined: true }); s.add(this.car); this.lights({});
+    this.car = new Car({ joined: true }); s.add(this.car); this.wind = new Wind(this.car); this.ground = [floor, shade]; this.lights({});
     new ResizeObserver(() => this.resize()).observe(canvas.parentElement); this.resize();
     this.go('frente34', true);
   }
@@ -111,7 +112,7 @@ export class Viewer {
   go(name, now = false) {
     const [p, t] = VIEWS[name], to = new THREE.Vector3(...t), pos = new THREE.Vector3(...p);
     // Em telas estreitas a câmera recua para o carro caber inteiro
-    const need = { painel: 1.15, lado: 1.62 }[name] ?? 1.4, k = Math.max(1, need / this.camera.aspect);
+    const need = { painel: 1.15, lado: 1.62, vento: 1.6 }[name] ?? 1.4, k = Math.max(1, need / this.camera.aspect);
     pos.sub(to).multiplyScalar(name === 'painel' ? Math.min(k, 1.25) : k * BACK).add(to); const fov = name === 'painel' ? INSIDE : LENS;
     this.viewName = name; this.touched = false; this.mood();
     if (now || still.matches) { this.zoom(fov); this.camera.position.copy(pos); this.orbit.target.copy(to); this.orbit.update(); this.move = null; this.dirty = true; return; }
@@ -143,7 +144,7 @@ export class Viewer {
   glow() { const M = this.car.M; for (const m of [M.chrome, M.rimPolish, M.rimCast]) m.envMapIntensity = this.scene.environmentIntensity; }
   apply(c) {
     if (this.floorKind !== c.floor) { this.floorKind = c.floor; const u = this.floor.uniforms, size = FLOOR_SIZE[c.floor]; u.t.value?.dispose(); u.t.value = size ? floorTexture(c.floor) : null; u.m.value = u.t.value ? size : 0; this.reflect(); }
-    this.car.apply(c); this.changed = this.dirty = true; }
+    this.car.apply(c); this.wind.update(c); this.changed = this.dirty = true; }
 
   get count() { return this.sums[this.phase].count; }
   set count(n) { if (n) this.sums[this.phase].count = n; else for (const s of this.sums) s.count = 0; }
@@ -160,7 +161,9 @@ export class Viewer {
     r.setRenderTarget(this.sums[this.phase].rt); r.autoClear = !i; if (!i) r.clear(); this.adder.render(r); r.autoClear = true; r.setRenderTarget(null);
     this.camera.clearViewOffset();
   }
-  present() { this.shower.material.uniforms.t.value = this.sums[this.phase].rt.texture; this.shower.material.uniforms.k.value = 1 / this.count; this.shower.render(this.renderer); }
+  present() { this.shower.material.uniforms.t.value = this.sums[this.phase].rt.texture; this.shower.material.uniforms.k.value = 1 / this.count; this.shower.render(this.renderer); if (this.wind.shown) this.wind.render(this.renderer, this.scene, this.camera, this.ground, !!this.car.power.noite); }
+  /** Liga ou desliga o túnel de vento. say recebe a porcentagem do cálculo, 1 quando termina e null se falhar. */
+  tunnel(on, c, say) { this.wind.on = on; this.wind.say = say; if (on) { this.wind.update(c); this.go('vento'); } else this.wind.stop(); this.dirty = true; }
   /** Foto do carro como está na tela, em tamanho grande. */
   async photo(long = 2400) {
     const r = this.renderer, a = this.camera.aspect, ratio = r.getPixelRatio(), size = r.getSize(new THREE.Vector2()); this.busy = true;
@@ -185,6 +188,7 @@ export class Viewer {
     let flip = false; // pisca a 90 vezes por minuto, mesmo com as animações do sistema reduzidas: é uma luz pequena que a pessoa ligou e pode desligar
     if (this.car.power.pisca) { const n = Math.floor((t - this.beat) / 333) & 1; if (n !== this.phase) { this.phase = n; this.car.setLights(this.car.power, !n); flip = true; } }
     if (this.orbit.update() || this.orbit.autoRotate) this.dirty = true;
+    if (this.wind.shown) { if (!still.matches) this.wind.step(t); flip = true; } // a fumaça anda sobre a imagem parada do carro
     if (this.dirty) { this.dirty = false; this.count = 0; this.sample(); this.present(); } else if (this.count < IDLE) { this.sample(); if (flip || this.car.power.pisca || this.count > 7) this.present(); } else if (flip) this.present();
   }
 
