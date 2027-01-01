@@ -196,21 +196,23 @@ export function taillights(M, c) {
 }
 
 // ---- Para-choques -----------------------------------------------------------
+const FRONTBUMP = curve([[0, .053], [.24, .046], [.40, .037], [.53, .039], [.62, .038], [.655, .032], [.69, .016], [.72, .008], [.75, .014]]); // afastamento da peça até o contorno da carroceria, pela lateral
 export function bumpers(M) { // de fibra, junto da carroceria: não é opção
   const g = group();
   const run = h => (h[0].x > 0 ? [h.slice().reverse(), h] : [h, h.slice().reverse()]); // de ponta a ponta, passando pelo centro
   const band = (y, f, taper) => {
     const [half, p] = contour(y, 0, f), [r, l] = run(half), pts = [...r.map(o => [o, 1]), ...l.map(o => [o, -1])].filter((q, i, a) => !i || q[0] !== a[i - 1][0] || Math.abs(q[0].z) > 1e-6);
-    const prof = [[-.02, -.036], [.012, -.036], [.03, -.024], [.034, -.004], [.026, .003], [.034, .010], [.03, .028], [.012, .038], [-.02, .038]];
+    const back = y < .5 ? -.07 : -.02, prof = [[back, -.036], [.012, -.036], [.03, -.024], [.034, -.004], [.026, .003], [.034, .010], [.03, .028], [.012, .038], [back, .038]];
     // A peça passa reto pelas ondulações da chapa: só a distância média até o contorno liso conta
     const near = y < .5 ? [-.04, 0, .03, .055].map(h => contour(y + h, 0, f)[1]) : [p]; // na frente, a parte mais saliente de toda a altura da peça
     let off = pts.map(([o, s]) => { return Math.max(...near.map(q => { const a = q(o, s); return (a[0] - o.x) * o.nx + (a[2] - s * o.z) * s * o.nz; })); });
+    if (y < .5) off = pts.map(([o], i) => Math.max(FRONTBUMP(o.z), o.x > 1.6 ? off[i] - .012 : -1)); // na frente, a distância medida no escaneamento
     const raw = off; for (let k = 0; k < 8; k++) off = (k === 6 ? off.map((v, i) => Math.max(v, raw[i] - .010)) : off).map((v, i) => { const w = off.slice(Math.max(0, i - 3), i + 4); return w.reduce((m, q) => m + q, 0) / w.length; });
     off = off.map((v, i) => Math.max(v, raw[i] - .010));
     return pts.map(([o, s], i) => { const a = [o.x + o.nx * off[i], 0, s * (o.z + o.nz * off[i])], e = taper ? Math.min(1, .75 + .25 * Math.min(i, pts.length - 1 - i) / 3) : 1; return prof.map(([d, h]) => [a[0] + o.nx * d * e, y + h * e * 1.15, a[2] + s * o.nz * d * e]); });
   };
-  const front = o => o.x > 1.45, rear = o => o.x < -1.47;
-  for (const [y, f] of [[.39, front], [.512, rear]]) { const r = band(y, f, true); g.add(mesh(grid(r, { flip: y < .5 }), M.bumper)); }
+  const front = o => o.x > 1.49, rear = o => o.x < -1.47;
+  for (const [y, f] of [[.382, front], [.512, rear]]) { const r = band(y, f, true), cap = (a, b) => { const mid = q => q[1].map((v, n) => (v + q[2][n] + q.at(-2)[n] + q.at(-3)[n]) / 4), m = mid(a), t = m.map((v, n) => v - mid(b)[n]), e = Math.hypot(...t), at = (k, d) => a.map(p => p.map((v, n) => m[n] + (v - m[n]) * k + t[n] / e * d)); return [at(.001, .012), at(.55, .0115), at(.85, .008), at(.96, .004)]; }; /* ponta arredondada e fechada */ r.unshift(...cap(r[0], r[1])); r.push(...cap(r.at(-1), r.at(-2)).reverse()); g.add(mesh(grid(r, { flip: y < .5 }), M.bumper)); }
   return g;
 }
 /** Luzes sob o para-choque dianteiro, centralizadas na faixa de fibra: farolete laranja da Variant, rente à fibra num encaixe da quina e encostado no para-choque, e o farol de milha opcional ao lado da placa. */
@@ -261,9 +263,9 @@ export function mirrors(M, c) {
       const glass = new THREE.ShapeGeometry(shapeOf(at(.94, .036))).rotateY(-Math.PI / 2).scale(1, 1, s);
       m.add(mesh(grid(rows), shell), mesh(glass, M.mirror, -.0105, 0, 0), mesh(tube([...at(.97, .0375)].map(([x, y]) => [-.011, y, x * s]), .0032, { closed: true, seg: 120 }), M.rubber));
     }
-    m.scale.setScalar(.78); m.position.set(.60, .872, s * .81); g.add(m);
-    g.add(mesh(tube([[.61, .80, s * .725], [.615, .83, s * .745], [.605, .85, s * .765]], .010, { radial: 14, seg: 24 }), c.mirror === 'redondo' ? M.chrome : M.mirrorShell));
-    g.add(mesh(new THREE.CylinderGeometry(.019, .023, .012, 28), c.mirror === 'redondo' ? M.chrome : M.mirrorShell, .61, .803, s * .724));
+    m.scale.setScalar(.78); m.position.set(.53, .865, s * .825); g.add(m);
+    g.add(mesh(tube([[.572, .770, s * .722], [.570, .808, s * .745], [.540, .842, s * .775]], .010, { radial: 14, seg: 24 }), c.mirror === 'redondo' ? M.chrome : M.mirrorShell));
+    g.add(mesh(new THREE.CylinderGeometry(.019, .023, .012, 28), c.mirror === 'redondo' ? M.chrome : M.mirrorShell, .572, .784, s * .722));
   }
   return g;
 }
@@ -380,31 +382,31 @@ export function roof(M, c) {
   const g = group(); if (c.roof === 'sem') return g;
   const ahead = c.roof !== 'traseira', behind = c.roof !== 'dianteira'; // a completa tem as duas partes
   // Traseira fechada: a lona cobre o santantônio inteiro e desce até a borda da cabine, com janela de plástico atrás
-  const top = curve([[-1.095, .925], [-1.0, 1.02], [-.86, 1.15], [-.74, 1.234], [-.62, 1.270], [-.46, 1.276], [-.33, 1.276]]), N = 60, S = 72;
+  const top = curve([[-1.095, .918], [-1.0, 1.005], [-.88, 1.115], [-.77, 1.190], [-.65, 1.224], [-.50, 1.231], [-.33, 1.231]]), N = 60, S = 72;
   // Seção da lona: o mesmo desenho do arco, um pouco maior para passar por fora dele (altura e meia largura de 0 a 1)
-  const arc = new THREE.CatmullRomCurve3([[1.03, 0], [1.015, .2], [.99, .42], [.965, .64], [.94, .79], [.885, .892], [.78, .938], [.53, .972], [.26, .992], [0, 1]].map(([z, y]) => new THREE.Vector3(z, y, 0)), false, 'centripetal');
+  const arc = new THREE.CatmullRomCurve3([[1.03, 0], [1.015, .2], [.98, .42], [.942, .64], [.905, .79], [.845, .892], [.745, .938], [.51, .972], [.26, .992], [0, 1]].map(([z, y]) => new THREE.Vector3(z, y, 0)), false, 'centripetal');
   const sec = Array.from({ length: S + 1 }, (_, j) => { const p = arc.getPointAt(1 - Math.abs(1 - 2 * j / S)); return [j > S / 2 ? -p.x : p.x, p.y]; });
   const kAt = z => { z = Math.abs(z) / .722; const i = Math.max(1, sec.findIndex(p => p[0] <= z)), [a, b] = [sec[i - 1], sec[i]]; return a[1] + (b[1] - a[1]) * (a[0] - z) / (a[0] - b[0]); };
   const yAt = (x, k) => { const y0 = deckY(x, .69) + .014; return y0 + (top(x) - y0) * k; };
-  const front = k => { let x = -.45; for (let i = 0; i < 6; i++) x = hoopFront(yAt(x, k)) + .022; return x; }; // passa à frente do arco, que fica escondido
+  const front = k => { let x = -.50; for (let i = 0; i < 6; i++) x = hoopFront(yAt(x, k)) + .022; return x; }; // passa à frente do arco, que fica escondido
   const rows = Array.from({ length: N + 1 }, (_, i) => sec.map(([z, k]) => { const a = front(k), x = a + (-1.095 - a) * i / N; return [x, yAt(x, k), .722 * z]; }));
   if (ahead) {
     // Teto esticado: retas do quadro do para-brisa até o arco, sem barriga
     const U = 32, row = f => Array.from({ length: U + 1 }, (_, j) => f(j / U * 2 - 1));
     const lip = row(u => { const p = frameTop(u); return [p[0] + .01, p[1] + .018, p[2] * 1.02]; }), A = row(u => { const p = frameTop(u); return [p[0] - .06, p[1] + .034, p[2] * 1.03]; });
-    const B = row(u => { const z = .668 * u, k = kAt(z), x = front(k) - .03; return [x, yAt(x, k) + .003, z]; });
+    const B = row(u => { const z = .640 * u, k = kAt(z), x = front(k) - .03; return [x, yAt(x, k) + .003, z]; });
     const R = [lip, ...Array.from({ length: 13 }, (_, i) => A.map((a, j) => a.map((v, n) => v + (B[j][n] - v) * i / 12)))];
     g.add(mesh(metric(grid(R, { flip: true }), .03), M.canvas));
     for (const s of [0, U]) { const t = mesh(tube(R.slice(1).map(r => r[s]), .007), M.canvas); t.name = 'Borda do teto'; g.add(t); }
     if (!behind) { // sozinha, a lona passa por cima do arco e prende atrás dele, com barra e botões
-      const wrap = d => B.map(([, y, z]) => { const k = kAt(z), a = front(k) - .03, x = a + (-.622 - a) * Math.min(1, d); return [x, yAt(x, k) + .003 - .030 * (1 - .85 * (z / .668) ** 6) * Math.max(0, d - 1), z]; }), W = [0, .2, .4, .6, .8, .95, 1, 1.5, 2].map(wrap);
+      const wrap = d => B.map(([, y, z]) => { const k = kAt(z), a = front(k) - .03, x = a + (-.657 - a) * Math.min(1, d); return [x, yAt(x, k) + .003 - .030 * (1 - .85 * (z / .640) ** 6) * Math.max(0, d - 1), z]; }), W = [0, .2, .4, .6, .8, .95, 1, 1.5, 2].map(wrap);
       const strap = mesh(metric(grid(W, { flip: true }), .03), M.canvas); strap.name = 'Barra sobre o arco'; g.add(strap, mesh(tube(W[8], .005), M.canvas), stitches(wrap(.9).map(([x, y, z]) => [x, y + .0012, z]), M.thread), stitches(wrap(.82).map(([x, y, z]) => [x, y + .0012, z]), M.thread));
       for (const s of [0, U]) g.add(mesh(tube(W.map(r => r[s]), .006), M.canvas));
       for (let j = 2; j < U; j += 4) { const [x, y, z] = W[7][j]; g.add(mesh(new THREE.SphereGeometry(.0062, 16, 10).scale(.5, 1, 1), M.chrome, x - .001, y, z)); }
     }
   }
   if (behind) {
-    const hem = rows[0].map(([x, y, z]) => [x - .004, y - .035 * smooth(.95, 1.2, y), z * (1 - .045 * (1 - smooth(1.2, 1.26, y)))]);
+    const hem = rows[0].map(([x, y, z]) => [x - .004, y - .035 * smooth(.95, 1.155, y), z * (1 - .045 * (1 - smooth(1.155, 1.215, y)))]);
     g.add(mesh(metric(grid([hem, rows[0]], { flip: true }), .03), M.canvas));
     const pane = roundPoly([[-1.035, -.50], [-.79, -.45], [-.79, .45], [-1.035, .50]], .05), high = x => deckY(x, .69) + (top(x) - deckY(x, .69)) * .55;
     const [win, cloth] = split(grid(rows, { flip: true }), (x, y, z) => y > high(x) ? pane(x, z) : -1);
@@ -437,7 +439,7 @@ export function rack(M, c) {
   const R = .37, hubR = [-.80, Y + .006 + R, 0], hubF = [.32, Y + .006 + R, 0], bb = [-.36, Y + .006 + R - .05, 0];
   // Trilho em U, com pés nos dois apoios
   g.add(box(1.42, .008, .062, M.black, -.25, Y, 0)); for (const s of [1, -1]) g.add(box(1.42, .026, .006, M.black, -.25, Y + .012, s * .031));
-  for (const [x, y0] of [[.27, 1.222], [-.575, 1.253]]) { g.add(box(.07, Y - y0, .05, M.black, x, (Y + y0) / 2, 0), box(.09, .014, .16, M.rubber, x, y0 + .006, 0)); for (const s of [1, -1]) g.add(mesh(new THREE.CylinderGeometry(.009, .009, .018, 6), M.chrome, x, y0 + .02, s * .06)); }
+  for (const [x, y0] of [[.30, 1.198], [-.575, 1.208]]) { g.add(box(.07, Y - y0, .05, M.black, x, (Y + y0) / 2, 0), box(.09, .014, .16, M.rubber, x, y0 + .006, 0)); for (const s of [1, -1]) g.add(mesh(new THREE.CylinderGeometry(.009, .009, .018, 6), M.chrome, x, y0 + .02, s * .06)); }
   // Braço que segura o quadro e cintas das rodas
   const arm = [[.20, Y + .01, .055], [-.02, Y + .30, .055], [-.155, Y + .475, .05]];
   g.add(bar(arm, .014, M.black), mesh(new THREE.CylinderGeometry(.018, .018, .09, 20).rotateX(Math.PI / 2), M.steelDark, .20, Y + .014, .035), box(.075, .06, .085, M.black, -.165, Y + .485, .012), mesh(new THREE.CylinderGeometry(.02, .02, .03, 20).rotateX(Math.PI / 2), M.knob, -.165, Y + .485, .07));
@@ -472,15 +474,15 @@ const stripeOn = (x0, len) => (M, c) => {
   if (c.stripe === 'dupla') { strip(-.17, -.04); strip(.04, .17); } if (c.stripe === 'central') strip(-.14, .14);
   return g;
 };
-export const lidStripe = stripeOn(-1.278, .622), bonnetStripe = stripeOn(1.772, .907);
+export const lidStripe = stripeOn(-1.278, .622), bonnetStripe = stripeOn(1.725, .907);
 export function extras(M, c) {
   const g = group();
   const lamp = (r, x, y, z) => { const l = group(mesh(lathe([[0, -.06], [r * .7, -.05], [r, -.01], [r * 1.05, .004], [r * .95, .01]]), M.black), mesh(lathe([[r * .95, .004], [r * .6, .012], [0, .015]]), M.lampFog)); l.position.set(x, y, z); l.rotation.y = Math.PI / 2; return l; };
   if (c.aux === 'milha') for (const s of [1, -1]) { g.add(lamp(.075, NOSE + .04, .52, s * .22), mesh(tube([[NOSE + .01, .42, s * .22], [NOSE + .01, .475, s * .22]], .009), M.black)); }
-  if (c.aux === 'santo') { const y = c.roof === 'sem' ? 1.31 : 1.335; for (const z of [-.39, -.13, .13, .39]) g.add(lamp(.075, -.5, y, z), mesh(tube([[-.54, y - .1, z], [-.54, y - .05, z]], .009), M.black)); }
-  if (c.aux === 'barra') { const y = c.roof === 'sem' ? 1.277 : 1.298; for (const z of [-.34, .34]) g.add(mesh(new THREE.BoxGeometry(.04, .05, .03), M.black, -.52, y - .035, z)); g.add(mesh(new THREE.BoxGeometry(.06, .05, .9), M.black, -.52, y, 0), mesh(new THREE.BoxGeometry(.006, .036, .87), M.lampFog, -.488, y, 0)); }
+  if (c.aux === 'santo') { const y = c.roof === 'sem' ? 1.265 : 1.290; for (const z of [-.39, -.13, .13, .39]) g.add(lamp(.075, -.53, y, z), mesh(tube([[-.57, y - .1, z], [-.57, y - .05, z]], .009), M.black)); }
+  if (c.aux === 'barra') { const y = c.roof === 'sem' ? 1.232 : 1.253; for (const z of [-.34, .34]) g.add(mesh(new THREE.BoxGeometry(.04, .05, .03), M.black, -.52, y - .035, z)); g.add(mesh(new THREE.BoxGeometry(.06, .05, .9), M.black, -.52, y, 0), mesh(new THREE.BoxGeometry(.006, .036, .87), M.lampFog, -.488, y, 0)); }
   if (c.stripe !== 'sem') {
-    const strip = (z0, z1) => { for (const [a, b] of [[NOSE - .02, 1.778], [.859, .80], [-1.085, -1.272]]) { const rows = []; for (let i = 0; i <= 90; i++) { const x = a + (b - a) * i / 90; rows.push(Array.from({ length: 7 }, (_, j) => { const z = z0 + (z1 - z0) * j / 6; return [x, deckY(x, z) + .0022, z]; })); } g.add(mesh(grid(rows, { flip: false }), M.stripe)); } };
+    const strip = (z0, z1) => { for (const [a, b] of [[NOSE - .02, 1.731], [.859, .80], [-1.085, -1.272]]) { const rows = []; for (let i = 0; i <= 90; i++) { const x = a + (b - a) * i / 90; rows.push(Array.from({ length: 7 }, (_, j) => { const z = z0 + (z1 - z0) * j / 6; return [x, deckY(x, z) + .0022, z]; })); } g.add(mesh(grid(rows, { flip: false }), M.stripe)); } };
     if (c.stripe === 'dupla') { strip(-.17, -.04); strip(.04, .17); }
     if (c.stripe === 'central') strip(-.14, .14);
     if (c.stripe === 'lateral') for (const s of [1, -1]) {
