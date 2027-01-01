@@ -33,12 +33,15 @@ export function deckY(x, z) {
     const az = Math.abs(z), f = x - HEAD.x, d = az - HEAD.z;
     const grow = f < 0 ? Math.max(0, (x - .66) / (HEAD.x - .66)) : Math.max(0, 1 - f / .31);
     y += .104 * grow * Math.exp(-((d / (d < 0 ? .125 : .15 + .16 * smooth(1.15, HEAD.x, x))) ** 2));
+    // Logo atrás do farol a chapa vira um arco em volta do aro, com a mesma folga em cima e dos dois lados
+    if (f > -.36 && f < .2) { const w = d > 0 ? .54 : .48, cap = HEAD.y + .130 * (1 - w + w * Math.exp(-((Math.abs(d) / .1) ** 2.5))), o = y - cap; y -= (o + Math.hypot(o, .016)) / 2 * smooth(-.36, -.03, f) * (1 - smooth(.04, .2, f)) * smooth(-.18, -.10, d); }
+    // A borda de fora começa a descer antes do farol e chega à frente da lente já abaixo dela, numa curva só
+    y -= .062 * smooth(-.10, .12, f) * (1 - smooth(.12, .34, f)) * smooth(.01, .09, d);
     if (f > -.05) {
       // Gota: por dentro e por fora a parede desce quase reta; a de fora acompanha a quina do carro, sempre com um filete de chapa entre as duas
-      y -= .064 * smooth(.02, .11, f) * (1 - smooth(.17, .30, f)) * smooth(.01, .07, d); // a borda de fora desce antes de chegar à frente da lente
       const g = Math.max(0, f), out = plan(x) - .014 - HEAD.z, outer = (out + .108 - Math.hypot(out - .108, .012)) / 2, inner = -.126 + .018 * smooth(.16, .28, g), half = Math.max(.012, (outer - inner) / 2);
       const e = d - (outer + inner) / 2, q = Math.abs(e) / half, steep = e < 0 ? 2.8 : 4.4 - 1.6 * smooth(0, .16, f), floor = HEAD.y - .112 - .22 * f + 12 * Math.max(0, g - .20) ** 2 + .165 * q ** steep, over = y - floor;
-      y -= (over + Math.hypot(over, .032 - .014 * smooth(-.05, .05, e))) / 2 * smooth(-.022, .016, f);
+      y -= (over + Math.hypot(over, .040 - .020 * smooth(-.05, .05, e) + .030 * smooth(.14, .25, g))) / 2 * smooth(-.022, .016, f - .018 * smooth(.7, 1, q));
     }
     // Borda acima do para-choque: uma linha só, paralela a ele de ponta a ponta, que sobe suave para o para-lama depois da quina
     if (x > NOSE - .27) {
@@ -64,7 +67,7 @@ function outline(step) {
   const out = [raw[0]]; let acc = 0;
   for (let i = 1; i <= N; i++) {
     acc += Math.hypot(raw[i][0] - raw[i - 1][0], raw[i][1] - raw[i - 1][1]);
-    if (acc >= step * (step < .012 && raw[i][0] > HEAD.x - .19 && raw[i][0] < HEAD.x + .36 ? .45 : 1)) { /* malha mais fina em volta do farol */ out.push(raw[i]); acc = 0; }
+    if (acc >= step * (step < .012 && raw[i][0] > HEAD.x - .19 && raw[i][0] < HEAD.x + .36 ? Math.abs(raw[i][0] - HEAD.x) < .04 ? .22 : .45 : 1)) { /* malha mais fina em volta do farol */ out.push(raw[i]); acc = 0; }
   }
   if (acc > step / 3) out.push(raw[N]); else out[out.length - 1] = raw[N];
   return out.map((p, i) => {
@@ -87,7 +90,7 @@ function sideOut(x, y, nz = 1) {
   const back = (cy, k) => Math.hypot((x + 1.09) * (x < -1.09 ? k : 1), y - cy), fade = 1 - Math.min(1, Math.max(0, -1.18 - x) / .64) ** 1.15;
   o += flare(WHEEL.rear, .030, .15, back(.3, .62)) * fade + flare(WHEEL.front, .030, .09);
   // Aba do para-lama dianteiro: faixa em volta do arco que sai para cobrir o pneu
-  o += .060 * (1 - smooth(.385, .485, Math.hypot(x - 1.112, y - .29))) * smooth(.12, .26, y);
+  o += .060 * (1 - smooth(.375, .56, Math.hypot(x - 1.112, y - .29))) * smooth(.12, .26, y);
   o += .060 * fade * (1 - smooth(.375, .55, back(.29, .62))) * smooth(.12, .26, y); // e a da roda traseira
   // Entre o arco traseiro e a aresta de cima a chapa é abaulada para fora: preenche o vale que as duas formas deixavam
   o += .007 * Math.exp(-(((y - .735) / .06) ** 2) - ((x + 1.42) / .2) ** 2);
@@ -163,11 +166,12 @@ export const EXH = { y: .366, z: .45, r: .052 };
 const cowlX = z => .797 - .170 * (z / .66) ** 2;
 
 export function buildBody(M, c = {}) {
-  const half = outline(.0115), n = half.length, C = 184, V = 76, A = 20; // A: fileiras do canto redondo entre o topo e a lateral
+  const half = outline(.0115), n = half.length, C = 200, V = 76, A = 20; // A: fileiras do canto redondo entre o topo e a lateral
   const pos = [], idx = [];
   // Raio do canto entre o topo e a lateral: abre atrás da cabine e, na quina, fica menor que a curva vista de cima, para a chapa não dobrar sobre si
   const inner = half.map(o => { const c = corner(o.x), R = .076 + .104 * smooth(-1.04, -1.42, o.x) - .064 * smooth(-1.52, -1.79, o.x), r = c + (o.x < -1 ? Math.max(0, R - c) * Math.abs(o.nz) ** 1.5 : 0); return [o.x - o.nx * r, Math.max(0, o.z - o.nz * r), r]; });
-  inner.forEach(([x, z]) => { for (let j = 0; j <= C; j++) { const t = (j / C) * 2 - 1, b = Math.sign(t) * (1 - (1 - Math.abs(t)) ** 1.95); pos.push(x, deckY(x, z * b), z * b); } });
+  inner.forEach(([x, z]) => { for (let j = 0; j <= C; j++) { const t = (j / C) * 2 - 1, a = Math.abs(t), b = Math.sign(t) * (a < .28 ? a * 1.96 : .549 + (a - .28) * .6264); // colunas juntas na faixa dos faróis, para a borda do rebaixo sair lisa
+    pos.push(x, deckY(x, z * b), z * b); } });
   for (let i = 0; i < n - 1; i++) for (let j = 0; j < C; j++) { const a = i * (C + 1) + j; idx.push(a, a + 1, a + C + 1, a + 1, a + C + 2, a + C + 1); }
   for (const s of [1, -1]) {
     const base = pos.length / 3;
@@ -192,6 +196,12 @@ export function buildBody(M, c = {}) {
     }
   }
   let shell = geometry(pos, idx);
+  // No topo a direção da luz sai da própria forma, não dos triângulos: é o que deixa as paredes do rebaixo do farol lisas
+  const nor = shell.attributes.normal, E = .0015;
+  for (let i = 1; i < n - 1; i++) for (let j = 2; j < C - 1; j++) {
+    const k = i * (C + 1) + j, x = pos[3 * k], z = pos[3 * k + 2], dx = (deckY(x + E, z) - deckY(x - E, z)) / (2 * E), dz = (deckY(x, z + E) - deckY(x, z - E)) / (2 * E), l = Math.hypot(dx, 1, dz);
+    nor.setXYZ(k, dx / l, -1 / l, dz / l); // a malha do topo é virada para baixo e a pintura vale dos dois lados
+  }
   for (const [wx, r] of [[1.112, .343], [-1.09, .352]]) shell = split(shell, (x, y) => Math.hypot(x - wx, y - .29) - r)[0];
   // Sulco na fibra por onde sai cada escapamento
   shell = split(shell, (x, y, z) => x < -1.6 ? Math.hypot(Math.abs(z) - EXH.z, Math.max(0, y - EXH.y)) - EXH.r : 1)[0];

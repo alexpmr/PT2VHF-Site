@@ -92,3 +92,22 @@ export function floorTexture(kind) {
   if (kind === 'grama') { blot(60, 60, 200, ['#505f3a', '#80905c'], '60'); g.lineCap = 'round'; for (let i = 0; i < 30000; i++) { const x = rnd() * S, y = rnd() * S, a = rnd() * 7, l = 7 + rnd() * 13; g.strokeStyle = ['#52643c', '#748656', '#8a9a68', '#44542f', '#a0aa78'][i % 5]; g.lineWidth = 1 + rnd() * 1.3; tile(x, y, 22, (u, v) => { g.beginPath(); g.moveTo(u, v); g.lineTo(u + Math.cos(a) * l, v + Math.sin(a) * l); g.stroke(); }); } }
   const t = new THREE.CanvasTexture(c); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; return t;
 }
+
+/** Lente laranja do farolete dianteiro: ondas deitadas cruzadas por colunas, frisos finos na borda de baixo e, acesa, quatro lâmpadas atrás do relevo. */
+export function amberLens() {
+  const w = 1024, h = 272; if (!canvas(1, 1)) return null;
+  const wave = (u, v) => { // u de ponta a ponta, v de baixo para cima
+    if (v < .15) return .45 + .45 * Math.cos(u * 150 * Math.PI);
+    const col = u * 15, n = Math.floor(col), x = col - n - .5, row = (v - .15) * 13 + .22 * Math.sin(n * 2.4) + .5 * x * x;
+    return .5 + .36 * Math.cos(row * 2 * Math.PI) - .22 * (2 * Math.abs(x)) ** 6;
+  };
+  const draw = f => { const c = canvas(w, h), g = c.getContext('2d'), d = g.createImageData(w, h); for (let y = 0, i = 0; y < h; y++) for (let x = 0; x < w; x++, i += 4) { const p = f(x / w, 1 - y / h); d.data[i] = p[0]; d.data[i + 1] = p[1]; d.data[i + 2] = p[2]; d.data[i + 3] = 255; } g.putImageData(d, 0, 0); return c; };
+  const mix = (a, b, t) => a.map((q, i) => q + (b[i] - q) * Math.min(1, Math.max(0, t)));
+  const map = wrap(draw((u, v) => { const k = wave(u, v), edge = Math.min(u * 24, (1 - u) * 24, v * 9, (1 - v) * 9, 1); return mix(mix([214, 88, 8], [255, 150, 40], k), [214, 84, 6], (1 - edge) * .8); }));
+  const glow = wrap(draw((u, v) => {
+    let s = .16; for (const q of [.26, .43, .60, .77]) s += .95 * Math.exp(-(((u - q) / .026) ** 2) - ((v - .42) / .20) ** 2) + .30 * Math.exp(-(((u - q) / .085) ** 2) - ((v - .46) / .42) ** 2);
+    s *= .62 + .55 * wave(u, v); return s < .5 ? mix([40, 8, 0], [255, 108, 8], s * 2) : mix([255, 108, 8], [255, 244, 205], (s - .5) * 1.7);
+  }));
+  const bump = new THREE.CanvasTexture(draw((u, v) => { const k = 255 * Math.min(1, Math.max(0, wave(u, v))); return [k, k, k]; })); bump.anisotropy = 8;
+  return { map, glow, bump };
+}
