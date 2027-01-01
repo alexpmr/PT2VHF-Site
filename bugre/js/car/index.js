@@ -39,7 +39,7 @@ export function materials() {
 /** Cada peça e os campos da configuração que mudam a sua geometria. */
 const SLOTS = {
   body: [buildBody, c => c.tailFit === 'embutida' && (c.tail === 'kombi' ? 'kombi' : 'redonda')], windshield: [buildWindshield], hoop: [buildHoop], tub: [buildTub], small: [P.smallLamps, 'fog'], plates: [P.plates], seats: [P.seats, 'seatKind', 'seatSew'],
-  wheels: [P.wheels, 'wheel', 'tyre', 'tyreF', 'tyreR', 'rimF', 'rimR', 'trackF', 'trackR'], head: [P.headlights, 'head'], cover: [P.covers, 'cover'], tail: [P.taillights, 'tail', 'tailFit'], bumpers: [P.bumpers],
+  wheels: [P.wheels, 'wheel', 'tyre', 'tyreF', 'tyreR', 'rimF', 'rimR', 'trackF', 'trackR'], head: [P.headlights, 'head'], cover: [P.covers, 'cover', 'head'], tail: [P.taillights, 'tail', 'tailFit'], bumpers: [P.bumpers],
   mirrors: [P.mirrors, 'mirror'], dash: [P.dash, 'dial', 'steering', 'steerD'], roof: [P.roof, 'roof'],
   rack: [P.rack, 'rack'], exhaust: [P.exhaust, 'pipe', 'pipeFinish'],
   extras: [P.extras, 'aux', 'stripe', 'roof'], lidStripe: [P.lidStripe, 'stripe'], bonnetStripe: [P.bonnetStripe, 'stripe'], tank: [tank], engine: [engine, 'engine', c => c.engine !== 'fusca' && c.turbo],

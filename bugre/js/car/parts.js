@@ -138,7 +138,7 @@ export function headlights(M, c) {
 /** Bolha transparente em gota sobre cada farol, rente à carroceria, com um friso em volta. */
 export function covers(M, c) {
   const g = group(); if (c.cover === 'sem') return g;
-  const N = 96, R = 20, { rim, foot, at } = bubble(N), ring = Array.from({ length: N + 1 }, (_, i) => i % N);
+  const N = 96, R = 20, { rim, foot, at } = bubble(N, c.head === 'grade' ? .026 : .005), ring = Array.from({ length: N + 1 }, (_, i) => i % N);
   for (const s of [1, -1]) {
     const flip = ([x, y, z]) => [x, y, s * z], glass = mesh(grid(ring.map(i => Array.from({ length: R + 1 }, (_, j) => flip(at(Math.sin(j / R * Math.PI / 2), i)))), { flip: s < 0 }), M.cover);
     glass.castShadow = false; glass.renderOrder = 3;
