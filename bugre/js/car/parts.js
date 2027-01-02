@@ -1,6 +1,6 @@
 // Peças trocáveis. Cada função devolve um THREE.Group pronto para montar no carro.
 import * as THREE from 'three';
-import { EXH, HEAD, bubble, NOSE, WHEEL, contour, deckY, edge, frameTop, hoopFront, onCorner, onNose, onTail, tailSeats } from './body.js';
+import { EXH, HEAD, bubble, NOSE, WHEEL, contour, deckY, edge, frameTop, hoopFront, onCorner, onNose, onTail, pillar, rimPath, tailSeats } from './body.js';
 import { BADGE, TREAD, sidewall } from './textures.js';
 import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
 import { clamp, curve, geometry, grid, group, lathe, mesh, metric, roundPoly, roundPolyPath, smooth, split, stitches, tube, unroll } from './geom.js';
@@ -501,6 +501,41 @@ export function roof(M, c) {
     // Botões de pressão na borda de baixo
     for (const j of [1, S - 1]) for (let i = 4; i < N; i += 7) { const [x, y, z] = rows[i][j]; g.add(mesh(new THREE.SphereGeometry(.0062, 16, 10).scale(1, 1, .5), M.chrome, x, y + .014, z * 1.004)); }
   }
+  if (c.roof === 'fechada') {
+    const U = 32, edgeAt = f => { const a = front(kAt(.640)) - .03, k = kAt(.640), p = frameTop(1), A = [p[0] - .06, p[1] + .034, p[2] * 1.03], B = [a, yAt(a, k) + .003, .640]; return A.map((v, n) => v + (B[n] - v) * f); };
+    for (const s of [1, -1]) g.add(sideCurtain(M, s, edgeAt, rows[0].slice(0, S / 2 + 1).filter(p => p[2] >= .640)));
+  }
+  return g;
+}
+/**
+ * Fechamento da porta: pano com a janela grande de plástico transparente. Preso na coluna do para-brisa, no teto,
+ * no arco e, com botões, por fora da borda da cabine. top(f): beira do teto da frente para trás; hind: beira da lona de trás, de baixo para cima.
+ */
+function sideCurtain(M, s, top, hind) {
+  const g = group(), line = pts => { const c = new THREE.CatmullRomCurve3(pts.map(p => new THREE.Vector3(...p)), false, 'centripetal'); c.arcLengthDivisions = 300; return f => c.getPointAt(f).toArray(); };
+  const A = 72, B = 44, mix = (a, b, f) => a.map((v, n) => v + (b[n] - v) * f), add = (a, b, f) => a.map((v, n) => v + b[n] * f), sub = (a, b) => a.map((v, n) => v - b[n]);
+  const back = line(hind.map(([x, y, z]) => [x - .010, y, z + .005])), post = line(Array.from({ length: 12 }, (_, i) => { const [x, y, z] = pillar(.03 + .955 * i / 11, .62); return [x, y, z + .006]; }));
+  const sill = line(rimPath().filter(p => p[2] > 0 && p[0] < .485 && p[0] > back(0)[0]).map(([x, y, z]) => [x, y + .004, z + .031 + .034 * smooth(.30, .47, x)])), roof = f => { const [x, y, z] = top(f); return [x, y - .002, z + .007]; };
+  // As quatro beiras se encontram nas quinas: a de baixo e a de cima cedem até as laterais
+  const tied = (c, a, b) => { const da = sub(a, c(0)), db = sub(b, c(1)); return f => add(add(c(f), da, (1 - f) ** 3), db, f ** 3); }, low = tied(sill, post(0), back(0)), high = tied(roof, post(1), back(1));
+  const over = ([x, y, z]) => [x, y, z + .024 * Math.exp(-(((x - .50) / .06) ** 2) - ((y - .69) / .08) ** 2)]; // por fora do pé da coluna, que é mais saliente
+  const at = (u, v) => { const p = mix(low(u), high(u), v), q = mix(post(v), back(v), u), r = mix(mix(low(0), low(1), u), mix(high(0), high(1), u), v), n = p.map((a, i) => a + q[i] - r[i]); n[2] += .010 * Math.sin(Math.PI * u) * Math.sin(Math.PI * v); return over(n); };
+  const R = Array.from({ length: B + 1 }, (_, j) => Array.from({ length: A + 1 }, (_, i) => at(i / A, j / B))), rim = [...Array.from({ length: 49 }, (_, i) => low(i / 48)), ...Array.from({ length: 25 }, (_, i) => back(i / 24)).slice(1), ...Array.from({ length: 49 }, (_, i) => high(1 - i / 48)).slice(1), ...Array.from({ length: 25 }, (_, i) => post(1 - i / 24)).slice(1, -1)];
+  // Distância até a beira, vista de lado; a janela começa onde sobra a largura da barra, com as quinas arredondadas
+  const sides = [[0, 49], [48, 73], [72, 121], [120, 145]].map(([a, b]) => rim.slice(a, b).concat(b > rim.length ? [rim[0]] : [])), far = (p, x, y) => { let d = 9; for (let i = 1; i < p.length; i++) { const [ax, ay] = p[i - 1], ex = p[i][0] - ax, ey = p[i][1] - ay, t = clamp(((x - ax) * ex + (y - ay) * ey) / (ex * ex + ey * ey || 1), 0, 1); d = Math.min(d, Math.hypot(x - ax - ex * t, y - ay - ey * t)); } return d; };
+  const band = [.058, .050, .050, .046], inside = (x, y) => { const d = sides.map((p, i) => far(p, x, y) - band[i]), r = .022; return -r * Math.log(d.reduce((t, v) => t + Math.exp(-v / r), 0)) + r * .35; };
+  const turn = geo => { if (s < 0) { const p = geo.attributes.position, n = geo.attributes.normal; for (let i = 0; i < p.count; i++) { p.setZ(i, -p.getZ(i)); n.setZ(i, -n.getZ(i)); } const ix = geo.index; if (ix) for (let i = 0; i < ix.count; i += 3) { const a = ix.getX(i); ix.setX(i, ix.getX(i + 1)); ix.setX(i + 1, a); } else for (const b of Object.values(geo.attributes)) for (let i = 0; i < b.count; i += 3) for (let k = 0; k < b.itemSize; k++) { const a = b.getComponent(i, k); b.setComponent(i, k, b.getComponent(i + 1, k)); b.setComponent(i + 1, k, a); } } return geo; }, flip = p => p.map(([x, y, z]) => [x, y, s * z]);
+  const [win, cloth] = split(grid(R), (x, y) => inside(x, y)), pane = mesh(turn(win), M.clearVinyl); pane.castShadow = false; pane.name = 'Janela da porta'; const hem = mesh(metric(turn(cloth), .03), M.canvas); hem.name = 'Pano da porta'; g.add(hem, pane);
+  for (const c of [low, high, back, post]) g.add(mesh(tube(flip(Array.from({ length: 33 }, (_, i) => over(c(i / 32)))), .0045, { seg: 90 }), M.canvas));
+  // Contorno da janela: anda do meio do pano para fora até achar a borda; recebe o vivo e duas costuras
+  const ring = (d, o) => flip(Array.from({ length: 150 }, (_, i) => {
+    const a = i / 150 * TAU, du = Math.cos(a), dv = Math.sin(a), end = Math.min(.5 / Math.max(1e-6, Math.abs(du)), .5 / Math.max(1e-6, Math.abs(dv))) * .999; let lo = 0, hi = end;
+    for (let k = 0; k < 14; k++) { const m = (lo + hi) / 2, p = at(.5 + m * du, .5 + m * dv); if (inside(p[0], p[1]) > -d) lo = m; else hi = m; }
+    const p = at(.5 + lo * du, .5 + lo * dv); return [p[0], p[1], p[2] + o];
+  }));
+  g.add(mesh(tube(ring(.002, .001), .0036, { closed: true, seg: 220 }), M.canvas));
+  for (const d of [.011, .018]) g.add(stitches(ring(d, .0016), M.thread, { closed: true }));
+  for (let i = 1; i < 9; i++) { const p = at(i / 9, .035); g.add(mesh(new THREE.SphereGeometry(.0068, 16, 10).scale(1, 1, .5), M.chrome, p[0], p[1], s * (p[2] + .001))); }
   return g;
 }
 /** Ponteiras dos dois escapamentos, saindo pelos sulcos da fibra. */

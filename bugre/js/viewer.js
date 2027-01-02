@@ -114,7 +114,7 @@ export class Viewer {
   }
   zoom(fov) { this.camera.fov = fov; this.camera.updateProjectionMatrix(); }
   go(name, now = false) {
-    const [p, t] = VIEWS[name], to = new THREE.Vector3(...t), pos = new THREE.Vector3(...p);
+    const [p, t] = VIEWS[name], to = new THREE.Vector3(...t), pos = new THREE.Vector3(...p); if (name === 'vento' && this.camera.aspect < 1.2) for (const v of [to, pos]) v.y -= .8; // no celular o painel do túnel cobre a parte de baixo
     // Em telas estreitas a câmera recua para o carro caber inteiro
     const need = { painel: 1.15, lado: 1.62, vento: 1.6 }[name] ?? 1.4, k = Math.max(1, need / this.camera.aspect);
     pos.sub(to).multiplyScalar(name === 'painel' ? Math.min(k, 1.25) : k * BACK).add(to); const fov = name === 'painel' ? INSIDE : LENS;

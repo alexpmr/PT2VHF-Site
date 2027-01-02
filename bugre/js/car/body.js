@@ -393,6 +393,13 @@ export function frameTop(u) {
   const flat = glassL(1).z, z = Math.abs(u) * (flat + SHIELD.r * .9); if (z <= flat) return glassPoint(Math.sign(u) * z / flat, 1);
   let t = 1; while (glassL(t).z < z) t -= .002; return glassPoint(Math.sign(u), t);
 }
+const pillarBack = curve([[0, .50], [.12, .487], [.35, .408], [.7, .300], [1, .200]]);
+/** Face de fora da coluna do para-brisa: t de 0 (pé) a 1 (topo), k de 0 (vidro) a 1 (cabine), s o lado. */
+export function pillar(t, k, s = 1) {
+  const { x, y, z, inset, cos, sin } = glassL(t), xb = pillarBack(t), yb = .70 + (1.127 - .70) * Math.pow(t, .8), zb = .705 - .125 * Math.pow(t, .9) - inset;
+  const o = .004 * (1 - k) + .02 * Math.sin(k * Math.PI), f = (1 - smooth(0, .15, t)) * (1 - k) ** 2; // f: no pé, a coluna abre para a frente e se funde com a chapa
+  return [x + .012 + (xb - x - .012) * k + .04 * f, y + (yb - y) * k + o * sin - .024 * f, s * (z + (zb - z) * k + o * cos)];
+}
 export function buildWindshield(M) {
   const g = group(), U = 28, T = 24, dense = k => 1 - (1 - k) ** 2; // mais pontos perto do topo, onde está a curva
   const rows = []; for (let i = 0; i <= T; i++) rows.push(Array.from({ length: U + 1 }, (_, j) => glassPoint(j / U * 2 - 1, dense(i / T))));
@@ -403,11 +410,7 @@ export function buildWindshield(M) {
   const clean = path.filter((p, i) => !i || Math.hypot(...p.map((v, n) => v - path[i - 1][n])) > .002);
   g.add(mesh(tube(clean, .013, { closed: true, seg: 260 }), M.rubber));
   // Moldura: uma faixa só, que sobe por uma coluna, faz a quina redonda, atravessa o topo e desce pela outra
-  const back = curve([[0, .50], [.12, .487], [.35, .408], [.7, .300], [1, .200]]);
-  const side = (t, s) => {
-    const { x, y, z, inset, cos, sin } = glassL(t), xb = back(t), yb = .70 + (1.127 - .70) * Math.pow(t, .8), zb = .705 - .125 * Math.pow(t, .9) - inset;
-    return Array.from({ length: 9 }, (_, j) => { const k = j / 8, o = .004 * (1 - k) + .02 * Math.sin(k * Math.PI), f = (1 - smooth(0, .15, t)) * (1 - k) ** 2; return [x + .012 + (xb - x - .012) * k + .04 * f, y + (yb - y) * k + o * sin - .024 * f, s * (z + (zb - z) * k + o * cos)]; }); // f: no pé, a coluna abre para a frente e se funde com a chapa
-  };
+  const side = (t, s) => Array.from({ length: 9 }, (_, j) => pillar(t, j / 8, s));
   const K = 30, rail = Array.from({ length: K + 1 }, (_, i) => dense(i / K)), end = side(1, 1), e = glassPoint(1, 1);
   const across = Array.from({ length: 23 }, (_, i) => { const p = glassPoint(1 - (i + 1) / 12, 1); return end.map(q => [p[0] + q[0] - e[0], p[1] + q[1] - e[1], p[2]]); });
   const sunk = s => side(0, s).map(([x, y, z]) => [x - .004, y - .07, z + s * .004]); // o pé da coluna entra na carroceria
@@ -535,7 +538,7 @@ function engineLid(M, skin, g, { path, shoulder, JOINT, seamY }) {
 }
 
 /** Contorno da cabine: [x, y, z, normal x, normal z] começando na coluna direita. */
-function rimPath() {
+export function rimPath() {
   const w = x => halfWidth(x) - corner(x) - .012, P = [];
   for (let x = .74; x > -.985; x -= .015) P.push([x, edge(x) - .05 * smooth(.52, .57, x), w(x)]);
   const z0 = w(-.985);
