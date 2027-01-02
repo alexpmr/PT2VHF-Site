@@ -12,22 +12,25 @@ export function plateTexture(text, h = 130) {
   g.fillStyle = '#161616'; g.font = `700 ${Math.round(H * .646)}px "Barlow Condensed", "Arial Narrow", Arial, sans-serif`; g.letterSpacing = '12px'; g.fillText(text, 406, H * .63, 740);
   return wrap(c);
 }
-/** Plaquinha original da traseira: dois paralelogramos em degrau, com M150 em cima e BUGRE embaixo. Contorno e parafusos na medida do desenho, 1515 por 380. */
-export const BADGE = { w: 1515, h: 380, edge: [[250, 0], [930, 0], [790, 172], [1515, 172], [1420, 372], [440, 380], [535, 270], [0, 270]], screws: [[187, 132], [1422, 270]] };
-/** raised: só o relevo das letras, em branco sobre preto. */
-export function badgeTexture(raised) {
-  const c = canvas(2048, 514); if (!c) return null; const g = c.getContext('2d'), line = (w, ...paths) => { g.lineWidth = w; for (const p of paths) { g.beginPath(); p.forEach(([x, y], i) => i ? g.lineTo(x, y) : g.moveTo(x, y)); g.stroke(); } }, fill = p => { g.beginPath(); p.forEach(([x, y]) => g.lineTo(x, y)); g.fill(); };
-  g.scale(2048 / BADGE.w, 514 / BADGE.h); g.fillStyle = raised ? '#000' : '#7d7f87'; g.fillRect(0, 0, BADGE.w, BADGE.h); let s = 11; const rnd = () => (s = s * 16807 % 2147483647) / 2147483647;
-  if (!raised) { // alumínio escovado e a beirada clara
-    for (let i = 0; i < 900; i++) { g.strokeStyle = `rgba(${rnd() < .5 ? '255,255,255' : '20,22,30'},${.05 + .07 * rnd()})`; const x = rnd() * 1600 - 200, y = rnd() * BADGE.h; line(.8, [[x, y], [x + 100 + 400 * rnd(), y]]); }
-    g.strokeStyle = '#d5d6d8'; line(11, [...BADGE.edge, BADGE.edge[0]]);
-  }
-  g.fillStyle = g.strokeStyle = raised ? '#fff' : '#ecd9a2'; g.lineJoin = 'miter'; g.translate(-70, -100);
-  for (const p of [[[240, 350], [418, 150], [472, 150], [284, 350]], [[432, 150], [472, 150], [434, 264], [398, 304]], [[398, 304], [416, 304], [600, 150], [562, 150]], [[562, 150], [616, 150], [468, 350], [424, 350]]]) fill(p);
-  line(17, [[620, 162], [656, 146], [606, 258]], [[580, 259], [634, 259]], [[782, 148], [722, 148], [694, 188]]);
-  g.beginPath(); g.moveTo(694, 188); g.bezierCurveTo(770, 172, 752, 262, 688, 258); g.quadraticCurveTo(668, 256, 664, 240); g.stroke(); g.beginPath(); g.ellipse(836, 202, 33, 62, .55, 0, 7); g.stroke();
-  line(33, [[656, 326], [744, 326], [754, 336], [754, 424], [744, 434], [656, 434], [656, 310]], [[656, 380], [750, 380]], [[831, 310], [831, 434], [924, 434], [924, 310]], [[1105, 326], [997, 326], [997, 434], [1089, 434], [1089, 388], [1040, 388]], [[1161, 450], [1161, 326], [1244, 326], [1244, 392], [1161, 392]], [[1205, 392], [1246, 450]], [[1425, 326], [1326, 326], [1326, 434], [1425, 434]], [[1326, 380], [1412, 380]]);
-  return raised ? new THREE.CanvasTexture(c) : wrap(c);
+/** Plaquinha da traseira: dois paralelogramos em degrau, com M150 em cima e BUGRE embaixo. Contorno, letras e parafusos nas medidas da arte original, 890 por 222. */
+export const BADGE = { w: 890, h: 222, edge: [[127, 0], [556, 0], [470, 105], [890, 105], [821, 222], [274, 222], [320, 157], [0, 157]], screws: [[94, 82], [842, 163]] };
+/** Nova: chapa preta escovada, com letras e beirada prateadas e lisas. */
+export function badgeTexture() {
+  const c = canvas(2048, 511); if (!c) return null; const g = c.getContext('2d'), path = p => { g.beginPath(); p.forEach(([x, y]) => g.lineTo(x, y)); g.closePath(); }, fill = p => { path(p); g.fill(); };
+  const bar = (x, y, w, h, r = 1) => { g.beginPath(); g.moveTo(x + r, y); g.arcTo(x + w, y, x + w, y + h, r); g.arcTo(x + w, y + h, x, y + h, r); g.arcTo(x, y + h, x, y, r); g.arcTo(x, y, x + w, y, r); g.fill(); };
+  g.scale(2048 / BADGE.w, 511 / BADGE.h); g.fillStyle = '#0c0d0f'; g.fillRect(0, 0, BADGE.w, BADGE.h); let s = 11; const rnd = () => (s = s * 16807 % 2147483647) / 2147483647;
+  for (let i = 0; i < 700; i++) { g.fillStyle = `rgba(255,255,255,${.015 + .03 * rnd()})`; g.fillRect(rnd() * 940 - 120, rnd() * BADGE.h, 60 + 240 * rnd(), .5); }
+  g.strokeStyle = g.fillStyle = '#eef0f4'; g.lineWidth = 7; path(BADGE.edge); g.stroke(); g.translate(-36, -115);
+  fill([[133, 263], [238, 136], [267, 136], [255, 199], [345, 136], [374, 136], [269, 263], [241, 263], [322, 168], [228, 235], [238, 171], [162, 263]]); // M
+  fill([[366, 153], [401, 134], [363, 202], [344, 202], [379, 152]]); bar(340, 200, 36, 5); // 1
+  fill([[422, 136], [478, 136], [471, 149], [420, 148], [411, 168], [407, 168]]); g.beginPath(); g.moveTo(407, 168); g.bezierCurveTo(425, 154, 449, 160, 444, 178); g.bezierCurveTo(439, 200, 410, 212, 389, 203); g.bezierCurveTo(411, 204, 427, 194, 430, 177); g.bezierCurveTo(431, 165, 420, 163, 407, 168); g.fill(); g.beginPath(); g.arc(394, 197, 6, 0, 7); g.fill(); // 5
+  g.beginPath(); for (const [a, b] of [[30, 36], [17, 32]]) for (let i = 0; i <= 60; i++) { const t = i * Math.PI / 30; g[i ? 'lineTo' : 'moveTo'](489 + a * Math.cos(t) - .8 * b * Math.sin(t), 170 + b * Math.sin(t)); } g.fill('evenodd'); // 0
+  const V = 22, H = 18, T = 236, F = 322, box = (l, r, cut = 7) => { path([[l, T], [r - cut, T], [r, T + cut], [r, F - cut], [r - cut, F], [l + cut, F], [l, F - cut]]); g.fill(); }, hole = (x, y, w, h) => { g.fillStyle = '#0c0d0f'; g.fillRect(x, y, w, h); g.fillStyle = '#eef0f4'; };
+  box(378, 459); hole(378 + V, T + H, 81 - 2 * V, 17); hole(378 + V, F - H - 17, 81 - 2 * V, 17); bar(378, F - 12, 12, 12); hole(454, 276, 6, 5); // B
+  box(483, 565); hole(483 + V, T - 1, 82 - 2 * V, F - H - T + 1); bar(483, T, V, 12); bar(565 - V, T, V, 12); // U
+  box(583, 659); bar(648, T, 11, 12); hole(583 + V, T + H, 76 - 2 * V, F - T - 2 * H); hole(636, T + H, 24, 15); bar(622, 269, 37, 17); // G
+  box(682, 759); hole(682 + V, T + H, 77 - 2 * V, 18); hole(682 + V, 290, 60, 34); bar(682, F - 12, V, 12); fill([[716, 288], [740, 288], [753, F], [729, F]]); hole(745, 284, 16, 8); // R
+  for (const b of [[774, T, V, F - T], [774, T, 75, H], [774, 270, 71, H], [774, F - H, 75, H]]) bar(...b); return wrap(c); // E
 }
 const SCALE = { speed: ['0', '20', '40', '60', '80', '100', '120', '140', '160'], fuel: ['R', '½', '1'], amp: ['-30', '0', '30'], oil: ['0', '4', '8'], temp: ['50', '100', '150'], volt: ['8', '12', '16'] };
 const NAME = { speed: 'km/h', fuel: 'COMB', amp: 'AMP', oil: 'ÓLEO', temp: '°C', volt: 'VOLT' };

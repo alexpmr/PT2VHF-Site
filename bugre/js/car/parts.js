@@ -132,7 +132,7 @@ export function headlight(M, style) {
   return g;
 }
 export function headlights(M, c) {
-  return group(...[1, -1].map(s => { const h = headlight(M, c.head); h.position.set(HEAD.x + .006, HEAD.y, s * HEAD.z); h.scale.setScalar(1.1); h.rotation.order = 'YXZ'; h.rotation.y = Math.PI / 2 - s * .05; h.rotation.x = -.16; return h; }));
+  return group(...[1, -1].map(s => { const h = headlight(M, c.head); h.position.set(HEAD.x + .016, HEAD.y - .016, s * HEAD.z); h.rotation.order = 'YXZ'; h.rotation.y = Math.PI / 2 - s * .05; h.rotation.x = -.16; return h; }));
 }
 
 /** Bolha transparente em gota sobre cada farol, rente à carroceria, com um friso em volta. */
@@ -267,7 +267,7 @@ export function badge(M) {
   const geo = new THREE.ExtrudeGeometry(shapeOf(BADGE.edge.map(at)), { depth: T, bevelEnabled: false }), face = new THREE.ShapeGeometry(shapeOf(BADGE.edge.map(at))), P = face.attributes.position, uv = face.attributes.uv;
   for (let i = 0; i < P.count; i++) uv.setXY(i, P.getX(i) / (BADGE.w * k) + .5, P.getY(i) / (BADGE.h * k) + .5);
   const p = group(mesh(geo, M.steelDark), mesh(face, M.badge, 0, 0, T + .0002));
-  for (const s of BADGE.screws) { const [x, y] = at(s); p.add(mesh(new THREE.SphereGeometry(.0033, 20, 12).scale(1, 1, .5), M.chrome, x, y, T), mesh(new THREE.CylinderGeometry(.0010, .0010, .0006, 12).rotateX(Math.PI / 2), M.black, x, y, T + .0015)); }
+  for (const s of BADGE.screws) { const [x, y] = at(s); p.add(mesh(new THREE.SphereGeometry(.0029, 20, 12).scale(1, 1, .55), M.chrome, x, y, T), ...[0, 1].map(q => mesh(new THREE.BoxGeometry(q ? .0007 : .0032, q ? .0032 : .0007, .0006), M.black, x, y, T + .0015))); }
   p.position.set(...pos); p.rotation.y = turn; g.add(p); return g;
 }
 
