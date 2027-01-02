@@ -28,7 +28,9 @@ const ALL = { noite: true, farol: true, drl: true, farolete: true, milha: true, 
 function setPower(next) { power = next; viewer?.lights(wired(power, config)); sync(); }
 
 /** Endereço que abre este carro do jeito que está na tela. */
-const link = () => location.origin + location.pathname + toLink(config, { power: wired(power, config), open: ['lid', 'bonnet', 'bare'].filter(isOpen) });
+const link = cam => location.origin + location.pathname + toLink(config, { cam, power: wired(power, config), open: ['lid', 'bonnet', 'bare'].filter(isOpen) });
+/** Carro vindo de link abre na posição em que foi salvo; sem posição guardada, inteiro na tela. */
+const frame = from => from?.cam ? viewer?.place(from.cam) : viewer?.go(from?.open.includes('lid') ? 'tras34' : 'frente34');
 let keeping; const setUrl = url => { try { window.history.replaceState({ from: origin }, '', url); } catch { /* endereço preso: segue sem atualizar */ } };
 
 /** Atualiza só o estado marcado, para não perder o foco de quem usa teclado. */
@@ -155,7 +157,7 @@ $('undo').onclick = () => { config = history.pop() ?? config; viewer?.apply(conf
 $('reset').onclick = () => {
   set(arrived ? arrived.config : DEFAULTS); say(`Carro como ${arrived ? 'chegou no link' : 'no primeiro acesso'}. Use Desfazer para voltar atrás.`);
   setPower(arrived ? arrived.power : {}); if ($('spin').getAttribute('aria-pressed') === 'true') $('spin').click(); if ($('wind').getAttribute('aria-pressed') === 'true') $('wind').click(); for (const id of ['lid', 'bonnet']) lid(!!arrived?.open.includes(id), id); bare(!!arrived?.open.includes('bare'));
-  viewer?.go(arrived?.open.includes('lid') ? 'tras34' : 'frente34');
+  frame(arrived);
 };
 $('photo').onclick = async () => {
   const b = $('photo'); if (!viewer || b.disabled) return; b.disabled = true; say('Preparando a imagem…');
@@ -175,7 +177,7 @@ const ready = (url, note) => { $('linkform').hidden = true; $('linkdone').hidden
 $('share').onclick = () => { $('linkform').hidden = false; $('linkdone').hidden = true; $('linkmsg').textContent = ''; showName(); $('linkbox').showModal(); $('linkname').focus(); };
 $('linkname').oninput = () => { $('linkmsg').textContent = ''; showName(); };
 $('linkform').onsubmit = async e => {
-  e.preventDefault(); const nome = slug($('linkname').value), long = link(); if (nome.length < 3 || $('linkmake').disabled) return;
+  e.preventDefault(); const nome = slug($('linkname').value), long = link(viewer?.pose()); if (nome.length < 3 || $('linkmake').disabled) return;
   $('linkmake').disabled = true; $('linkmsg').textContent = 'Criando o link…'; let r = {}, ok = false;
   try { const a = await fetch('projeto.php', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ nome, projeto: long.split('#')[1] }), signal: AbortSignal.timeout?.(15000) }); ok = a.ok; r = await a.json(); ok &&= r.nome === nome; } catch { ok = false; }
   showName(); if (!$('linkbox').open) return;
@@ -199,5 +201,5 @@ try {
 } catch (e) {
   console.error(e); $('loading').textContent = 'Este navegador não conseguiu abrir o 3D. Tente ativar a aceleração gráfica (WebGL) ou usar outro navegador.';
 }
-if (shared && !hot?.data?.config) { power = shared.power; viewer?.lights(wired(power, config)); for (const id of shared.open) id === 'bare' ? bare(true) : lid(true, id); viewer?.go(shared.open.includes('lid') ? 'tras34' : 'frente34'); } // começa com o carro inteiro na tela
+if (shared && !hot?.data?.config) { power = shared.power; viewer?.lights(wired(power, config)); for (const id of shared.open) id === 'bare' ? bare(true) : lid(true, id); frame(shared); }
 show(tab);

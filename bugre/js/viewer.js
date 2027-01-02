@@ -131,6 +131,13 @@ export class Viewer {
   }
   spin(on) { this.orbit.autoRotate = on; this.dirty = true; }
   /** Clareia o título quando o fundo está escuro. */
+  /** Posição atual da câmera, para guardar no link. */
+  pose() { const c = this.camera; return [...c.position.toArray(), ...this.orbit.target.toArray(), c.aspect, c.fov === INSIDE ? 1 : 0]; }
+  /** Abre na posição guardada. Em tela mais estreita que a de quem criou o link, recua para caber o mesmo pedaço do carro. */
+  place([x, y, z, a, b, c, aspect, inside]) {
+    const to = new THREE.Vector3(a, b, c), k = Math.max(1, Math.min(aspect, inside ? 1.15 : 1.6) / this.camera.aspect - .01), pos = new THREE.Vector3(x, y, z).sub(to).multiplyScalar(inside ? Math.min(k, 1.25) : k).add(to);
+    this.viewName = inside ? 'painel' : 'link'; this.touched = true; this.move = null; this.mood(); this.zoom(inside ? INSIDE : LENS); this.camera.position.copy(pos); this.orbit.target.copy(to); this.orbit.update(); this.dirty = true;
+  }
   mood() { this.renderer.domElement.parentElement.classList.toggle('dark', this.car.power.noite || this.viewName === 'painel'); }
   /** Recebe os circuitos ligados; 'noite' escurece o estúdio. */
   lights(power) {
