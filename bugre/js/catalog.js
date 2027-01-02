@@ -153,6 +153,8 @@ export const LINK_BASE = Object.freeze({
   roof: 'sem', roofColor: '#1c1e20', scoops: 'com', mirror: 'original', rack: 'sem', floor: 'estudio', plate: 'BUGRE',
   susp: 'original', // versão 36
 });
+/** Nome do link curto a partir do que a pessoa digitou: "Bugre do Zé" vira bugre-do-ze. */
+export const slug = text => String(text ?? '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').slice(0, 40).replace(/^-+|-+$/g, '');
 const SWITCHES = ['noite', ...CIRCUITS.flatMap(g => g.items.map(i => i[0]))], OPENS = ['lid', 'bonnet', 'bare'];
 /** Escreve o carro, as luzes ligadas e o que está aberto (tampas e carroceria transparente) no formato do link. */
 export function toLink(config, { power = {}, open = [] } = {}) {

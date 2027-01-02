@@ -68,7 +68,12 @@ dialog h2 { margin: 0 0 8px; font-size: 22px; font-weight: 500; }
 dialog p { margin: 0 0 14px; }
 dialog input { width: 100%; height: 48px; margin-bottom: 12px; padding: 0 14px; border: 1px solid #8794a6; border-radius: 8px; background: #fff; font-size: 16px; }
 dialog div { display: flex; flex-wrap: wrap; gap: 8px; }
-dialog #linkcopy { background: var(--iron); border-color: var(--iron); color: #fff; }
+dialog #linkname { text-transform: none; }
+dialog label { display: block; margin-bottom: 6px; font-weight: 500; }
+dialog #linkshow { overflow-wrap: anywhere; color: var(--soft); font-size: 15px; }
+dialog [hidden] { display: none; }
+dialog button:disabled { opacity: .5; }
+dialog #linkmake, dialog #linkcopy { background: var(--iron); border-color: var(--iron); color: #fff; }
 dialog #linksend[hidden] { display: none; }
 dialog #linkmsg { min-height: 1.45em; margin: 12px 0 0; font-size: 14px; color: var(--soft); }
 @media (max-width: 820px) {
