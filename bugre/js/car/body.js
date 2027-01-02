@@ -75,8 +75,8 @@ export function deckY(x, z, filled) {
 export function bubble(N, dome = .005) {
   const F = .12, D = -.02, K = [-3, -2, -1, 0, 1, 2, 3].map(k => Math.exp(-k * k / 5)), sum = K.reduce((a, b) => a + b);
   const even = l => l.map((_, i) => K.reduce((t, k, n) => t + k * l[(i + n - 3 + N) % N], 0) / sum), fill = (f, d) => deckY(HEAD.x + f, HEAD.z + d, true);
-  const ring = Array.from({ length: N }, (_, i) => { const a = Math.cos(i / N * Math.PI * 2), b = Math.sin(i / N * Math.PI * 2); let lo = .02, hi = .4; while (hi - lo > 1e-5) { const q = (lo + hi) / 2; if (oval(F + a * q, D + b * q, fill(F + a * q, D + b * q), true) < 1) lo = q; else hi = q; } return [F + a * (lo + .010), D + b * (lo + .010), a, b]; });
-  const top = ring.map(([f, d]) => Math.max(fill(f, d), deckY(HEAD.x + f, HEAD.z + d)) + .0015), y = even(even(top).map((v, i) => Math.max(v, top[i]))).map((v, i) => Math.max(v, top[i] - .001)), gap = y.map((v, i) => v - fill(ring[i][0], ring[i][1]));
+  const ring = Array.from({ length: N }, (_, i) => { const a = Math.cos(i / N * Math.PI * 2), b = Math.sin(i / N * Math.PI * 2); let lo = .02, hi = .4; while (hi - lo > 1e-5) { const q = (lo + hi) / 2; if (oval(F + a * q, D + b * q, fill(F + a * q, D + b * q), true) < 1) lo = q; else hi = q; } lo += .006 + .006 * b * b * (1 - Math.max(0, a)); return [F + a * lo, D + b * lo, a, b]; });
+  const top = ring.map(([f, d]) => Math.max(fill(f, d), deckY(HEAD.x + f, HEAD.z + d)) + .003), y = even(even(top).map((v, i) => Math.max(v, top[i]))).map((v, i) => Math.max(v, top[i] - .001)), gap = y.map((v, i) => v - fill(ring[i][0], ring[i][1]));
   return {
     rim: y.map((v, i) => [HEAD.x + ring[i][0], v, HEAD.z + ring[i][1]]), foot: ring.map(([f, d, a, b]) => { const x = HEAD.x + f + a * .008, z = HEAD.z + d + b * .008; return [x, deckY(x, z) - .003, z]; }),
     at: (r, i) => { const f = F + (ring[i][0] - F) * r, d = D + (ring[i][1] - D) * r; return [HEAD.x + f, fill(f, d) + dome * (1 - r ** 6) + gap[i] * r ** 4, HEAD.z + d]; },
