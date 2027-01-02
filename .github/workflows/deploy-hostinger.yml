@@ -60,7 +60,8 @@ jobs:
           if [ "${{ github.event_name }}" = pull_request ] || { [ "${{ github.event_name }}" = workflow_dispatch ] && [ "${{ inputs.dry_run }}" = true ]; }; then
             extra=(--dry-run); echo "::notice::Simulação: nada será gravado"
           fi
-          rsync -rlc --chmod=D755,F644 --itemize-changes --stats "${extra[@]}" \
+          # --delay-updates: envia tudo antes e troca os arquivos juntos no fim; ninguém abre página nova com código antigo
+          rsync -rlc --delay-updates --chmod=D755,F644 --itemize-changes --stats "${extra[@]}" \
             --exclude=.git/ --exclude=.github/ \
             -e "ssh -p $SSH_PORT -o StrictHostKeyChecking=yes" \
             ./ "$SSH_USER@$SSH_HOST:$REMOTE_DIR"
