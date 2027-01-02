@@ -26,6 +26,7 @@ export const CATALOG = [
     pick('rimR', 'Aro das rodas de trás', RIMS),
     pick('tyreF', 'Largura dos pneus dianteiros', WIDTHS),
     pick('tyreR', 'Largura dos pneus traseiros', WIDTHS),
+    pick('susp', 'Suspensão', [['mekatron', 'Mekatron', 'molas reguláveis na frente e atrás'], ['original', 'Original', 'barras de torção']]),
     range('dropF', 'Rebaixamento da frente', 0, 9, .5, 'cm', ['Original', 'Mais baixo']),
     range('dropR', 'Rebaixamento de trás', 0, 9, .5, 'cm', ['Original', 'Mais baixo']),
     range('trackF', 'Distância lateral das rodas da frente', -30, 80, 5, 'mm', ['Para dentro', 'Para fora']),
@@ -102,7 +103,7 @@ export const wired = (power, c) => ({ ...power, ...Object.fromEntries(CIRCUITS.f
 /** Configuração padrão: o carro das fotos, com a lanterna original da Kombi. */
 export const DEFAULTS = {
   paint: '#f1f3f2', finish: 'brilho', hood: 'igual', stripe: 'sem', stripeColor: '#1f5fa8',
-  wheel: 'original', rimColor: '#c9ccce', tyre: 'cidade', tyreF: '195', tyreR: '195', rimF: '15', rimR: '15', dropF: '0', dropR: '0', trackF: '0', trackR: '0', pokeF: '0', pokeR: '0', head: 'led', cover: 'sem', fog: 'com', aux: 'sem', tail: 'kombi', tailFit: 'saliente', engine: 'fusca', engineColor: '#15171a', turbo: 'sem', hoseColor: '#17181a', pipe: 'media', pipeFinish: 'aco',
+  wheel: 'original', rimColor: '#c9ccce', tyre: 'cidade', tyreF: '195', tyreR: '195', rimF: '15', rimR: '15', susp: 'mekatron', dropF: '0', dropR: '0', trackF: '0', trackR: '0', pokeF: '0', pokeR: '0', head: 'led', cover: 'sem', fog: 'com', aux: 'sem', tail: 'kombi', tailFit: 'saliente', engine: 'fusca', engineColor: '#15171a', turbo: 'sem', hoseColor: '#17181a', pipe: 'media', pipeFinish: 'aco',
   dial: 'branco', panel: '#eceeed', steering: 'esporte', steerD: '36', seat: '#26282a', seatKind: 'concha', seatMat: 'couro', seatIn: 'igual', seatSew: 'deitados', seatThread: 'auto', trim: '#1a1c1e',
   roof: 'sem', roofColor: '#1c1e20', scoops: 'com', mirror: 'original', rack: 'sem', floor: 'estudio', plate: 'BUGRE',
 };
@@ -150,6 +151,7 @@ export const LINK_BASE = Object.freeze({
   wheel: 'original', rimColor: '#c9ccce', tyre: 'cidade', tyreF: '195', tyreR: '195', rimF: '15', rimR: '15', dropF: '0', dropR: '0', trackF: '0', trackR: '0', pokeF: '0', pokeR: '0', head: 'led', cover: 'sem', fog: 'com', aux: 'sem', tail: 'kombi', tailFit: 'saliente', engine: 'fusca', engineColor: '#15171a', turbo: 'sem', hoseColor: '#17181a', pipe: 'media', pipeFinish: 'aco',
   dial: 'branco', panel: '#eceeed', steering: 'esporte', steerD: '36', seat: '#26282a', seatKind: 'concha', seatMat: 'couro', seatIn: 'igual', seatSew: 'deitados', seatThread: 'auto', trim: '#1a1c1e',
   roof: 'sem', roofColor: '#1c1e20', scoops: 'com', mirror: 'original', rack: 'sem', floor: 'estudio', plate: 'BUGRE',
+  susp: 'original', // versão 36
 });
 const SWITCHES = ['noite', ...CIRCUITS.flatMap(g => g.items.map(i => i[0]))], OPENS = ['lid', 'bonnet', 'bare'];
 /** Escreve o carro, as luzes ligadas e o que está aberto (tampas e carroceria transparente) no formato do link. */
