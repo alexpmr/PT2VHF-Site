@@ -157,17 +157,19 @@ export const LINK_BASE = Object.freeze({
 export const slug = text => String(text ?? '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').slice(0, 40).replace(/^-+|-+$/g, '');
 const SWITCHES = ['noite', ...CIRCUITS.flatMap(g => g.items.map(i => i[0]))], OPENS = ['lid', 'bonnet', 'bare'];
 /** Escreve o carro, as luzes ligadas e o que está aberto (tampas e carroceria transparente) no formato do link. */
-export function toLink(config, { power = {}, open = [] } = {}) {
+export function toLink(config, { power = {}, open = [], cam } = {}) {
   const q = new URLSearchParams({ v: '1' }), c = sanitize(config);
   for (const { id } of FIELDS) if (c[id] !== LINK_BASE[id]) q.set(id, c[id].replace(/^#/, '').toLowerCase().replace(/ /g, '_'));
   const on = SWITCHES.filter(k => power[k]); if (TURNS.some(([t]) => t === power.pisca)) on.push(power.pisca);
   if (on.length) q.set('luz', on.join('.')); const out = OPENS.filter(k => open.includes(k)); if (out.length) q.set('aberto', out.join('.'));
-  return '#' + q;
+  if (cam) q.set('cam', cam.map(v => +v.toFixed(2)).join('_')); return '#' + q;
 }
+/** Posição de quem criou o link: câmera (x, y, z), ponto para onde olha (x, y, z), proporção da tela e 1 se a lente é a de dentro. Nula se não veio ou não serve. */
+function readCam(s) { const n = (s ?? '').split('_').map(v => v.trim() === '' ? NaN : Number(v)); return n.length === 8 && n.every(v => Number.isFinite(v) && Math.abs(v) <= 40) && Math.hypot(n[0] - n[3], n[1] - n[4], n[2] - n[5]) >= .3 && n[1] > 0 && n[6] > .1 && n[6] < 10 ? n : null; }
 /** Lê um link; devolve null se o endereço não traz um projeto. Valores desconhecidos são ignorados. */
 export function fromLink(hash) {
   const q = new URLSearchParams(String(hash ?? '').replace(/^#/, '')); if (q.get('v') !== '1') return null;
   const src = { ...LINK_BASE }; for (const { id, type } of FIELDS) if (q.has(id)) { const v = q.get(id); src[id] = type === 'color' && hex.test('#' + v) ? '#' + v : type === 'text' ? v.replace(/_/g, ' ') : v; }
   const on = (q.get('luz') ?? '').split('.'), power = Object.fromEntries(SWITCHES.filter(k => on.includes(k)).map(k => [k, true])), turn = TURNS.find(([t]) => on.includes(t)); if (turn) power.pisca = turn[0];
-  return { config: sanitize(src, LINK_BASE), power, open: OPENS.filter(k => (q.get('aberto') ?? '').split('.').includes(k)) };
+  return { config: sanitize(src, LINK_BASE), power, open: OPENS.filter(k => (q.get('aberto') ?? '').split('.').includes(k)), cam: readCam(q.get('cam')) };
 }
