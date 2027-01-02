@@ -11,25 +11,25 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700&family=Kanit:ital,wght@0,400;0,500;1,700&display=swap">
-<link rel="stylesheet" href="css/style.css?v=34">
+<link rel="stylesheet" href="css/style.css?v=35">
 <!-- A CDN do site guarda arquivos por dias: aumente o número de versão (v=) em todos a cada publicação. -->
 <script type="importmap">
 {
   "imports": {
     "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
     "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/",
-    "./js/catalog.js": "./js/catalog.js?v=34",
-    "./js/viewer.js": "./js/viewer.js?v=34",
-    "./js/wind.js": "./js/wind.js?v=34",
-    "./js/flow.js": "./js/flow.js?v=34",
-    "./js/car/index.js": "./js/car/index.js?v=34",
-    "./js/car/body.js": "./js/car/body.js?v=34",
-    "./js/car/chassis.js": "./js/car/chassis.js?v=34",
-    "./js/car/engine.js": "./js/car/engine.js?v=34",
-    "./js/car/ghost.js": "./js/car/ghost.js?v=34",
-    "./js/car/geom.js": "./js/car/geom.js?v=34",
-    "./js/car/parts.js": "./js/car/parts.js?v=34",
-    "./js/car/textures.js": "./js/car/textures.js?v=34"
+    "./js/catalog.js": "./js/catalog.js?v=35",
+    "./js/viewer.js": "./js/viewer.js?v=35",
+    "./js/wind.js": "./js/wind.js?v=35",
+    "./js/flow.js": "./js/flow.js?v=35",
+    "./js/car/index.js": "./js/car/index.js?v=35",
+    "./js/car/body.js": "./js/car/body.js?v=35",
+    "./js/car/chassis.js": "./js/car/chassis.js?v=35",
+    "./js/car/engine.js": "./js/car/engine.js?v=35",
+    "./js/car/ghost.js": "./js/car/ghost.js?v=35",
+    "./js/car/geom.js": "./js/car/geom.js?v=35",
+    "./js/car/parts.js": "./js/car/parts.js?v=35",
+    "./js/car/textures.js": "./js/car/textures.js?v=35"
   }
 }
 </script>
@@ -59,17 +59,26 @@
   </section>
   <aside aria-label="Opções">
     <nav id="tabs" role="tablist" aria-label="Partes do carro"></nav>
+    <div id="guest" hidden><p>Este carro veio de um link. Pode mexer à vontade: o link original não muda.</p><button id="mine" type="button">Abrir o meu</button></div>
     <div id="panel" role="tabpanel" tabindex="-1"></div>
     <footer>
       <button id="undo" type="button" disabled>Desfazer</button>
       <button id="reset" type="button">Voltar ao original</button>
       <button id="copy" type="button">Copiar ficha</button>
+      <button id="share" type="button">Salvar por link</button>
       <button id="photo" type="button">Salvar imagem</button>
       <span id="msg" role="status"></span>
     </footer>
   </aside>
 </main>
+<dialog id="linkbox" aria-labelledby="linktitle">
+  <h2 id="linktitle">Link deste carro</h2>
+  <p>Quem abrir o link vê o carro do jeito que está agora, com as luzes e as tampas como você deixou. Se você mudar algo depois, salve um link novo.</p>
+  <input id="linkurl" type="url" readonly aria-label="Endereço do projeto">
+  <div><button id="linkcopy" type="button">Copiar link</button><button id="linksend" type="button">Enviar</button><button id="linkclose" type="button">Fechar</button></div>
+  <p id="linkmsg" role="status"></p>
+</dialog>
 <noscript>Esta página precisa de JavaScript para mostrar o carro em 3D.</noscript>
-<script type="module" src="js/app.js?v=34"></script>
+<script type="module" src="js/app.js?v=35"></script>
 </body>
 </html>

@@ -1,14 +1,16 @@
 // Interface do configurador.
-import { CATALOG, CIRCUITS, DEFAULTS, FIELDS, PRESETS, TURNS, describe, sanitize, summary, wired } from './catalog.js';
+import { CATALOG, CIRCUITS, DEFAULTS, FIELDS, PRESETS, TURNS, describe, fromLink, sanitize, summary, toLink, wired } from './catalog.js';
 import { Viewer } from './viewer.js';
 
 const $ = id => document.getElementById(id), KEY = 'bugre-config';
 const el = (tag, props = {}, ...kids) => { const e = Object.assign(document.createElement(tag), props); e.append(...kids); return e; };
 const load = () => { try { return JSON.parse(localStorage.getItem(KEY)); } catch { return null; } };
-const save = () => { try { localStorage.setItem(KEY, JSON.stringify(config)); } catch { /* navegação privada: segue sem salvar */ } };
+const save = () => { if (shared) return; try { localStorage.setItem(KEY, JSON.stringify(config)); } catch { /* navegação privada: segue sem salvar */ } };
 
 const hot = window.claude?.hot;
-let config = sanitize(hot?.data?.config ?? load()), tab = CATALOG[0].id, history = [], viewer; const thumbs = {};
+// Projeto aberto por link: não mexe no carro salvo neste navegador; o que a pessoa mudar fica só no endereço da página
+const shared = fromLink(location.hash);
+let config = hot?.data?.config ? sanitize(hot.data.config) : shared?.config ?? sanitize(load()), tab = CATALOG[0].id, history = [], viewer; const thumbs = {};
 hot?.snapshot?.(() => ({ config }));
 
 function set(change, remember = true) {
@@ -21,6 +23,10 @@ function set(change, remember = true) {
 // Elétrica: o que está ligado vale só para a visita, não entra na configuração salva
 const ALL = { noite: true, farol: true, drl: true, farolete: true, milha: true, tras: true, painel: true }; let power = {};
 function setPower(next) { power = next; viewer?.lights(wired(power, config)); sync(); }
+
+/** Endereço que abre este carro do jeito que está na tela. */
+const link = () => location.origin + location.pathname + toLink(config, { power: wired(power, config), open: ['lid', 'bonnet', 'bare'].filter(isOpen) });
+let keeping; const setUrl = url => { try { window.history.replaceState(null, '', url); } catch { /* endereço preso: segue sem atualizar */ } };
 
 /** Atualiza só o estado marcado, para não perder o foco de quem usa teclado. */
 function sync() {
@@ -41,6 +47,7 @@ function sync() {
     const [id, , note, has, missing] = CIRCUITS.flatMap(g => g.items).find(i => i[0] === b.dataset.p) ?? [], ok = !has || has(config);
     b.setAttribute('aria-pressed', b.dataset.turn ? power.pisca === b.dataset.turn : ok && !!power[b.dataset.p]); b.disabled = !ok; const s = b.querySelector('small'); if (id && s) s.textContent = ok ? note : missing;
   });
+  if (shared) { clearTimeout(keeping); keeping = setTimeout(() => setUrl(link()), 400); }
   $('lights').setAttribute('aria-pressed', !!power.noite);
   $('undo').disabled = !history.length; $('reset').disabled = JSON.stringify(config) === JSON.stringify(DEFAULTS) && !Object.values(power).some(Boolean);
 }
@@ -156,6 +163,16 @@ $('photo').onclick = async () => {
 let timer; const say = t => { $('msg').textContent = t; clearTimeout(timer); timer = setTimeout(() => { $('msg').textContent = ''; }, 4000); };
 $('copy').onclick = async () => { try { await navigator.clipboard.writeText(summary(config)); say('Ficha copiada.'); } catch { say('O navegador não deixou copiar.'); } };
 
+$('share').onclick = async () => {
+  const url = link(); $('linkurl').value = url; $('linkmsg').textContent = ''; $('linksend').hidden = !navigator.share; $('linkbox').showModal(); $('linkurl').select(); $('linkurl').scrollLeft = 0; await copyLink();
+};
+const copyLink = async () => { try { await navigator.clipboard.writeText($('linkurl').value); $('linkmsg').textContent = 'Link copiado. É só colar na conversa.'; } catch { $('linkurl').select(); $('linkmsg').textContent = 'O navegador não deixou copiar. Selecione o endereço acima e copie.'; } };
+$('linkcopy').onclick = copyLink; $('linkclose').onclick = () => $('linkbox').close();
+$('linksend').onclick = () => navigator.share({ title: 'Meu Bugre M150', url: $('linkurl').value }).catch(() => {}); // a pessoa pode desistir de enviar
+$('linkbox').onclick = e => { if (e.target === $('linkbox')) $('linkbox').close(); };
+$('guest').hidden = !shared; $('mine').onclick = () => { clearTimeout(keeping); location.assign(location.pathname); };
+window.addEventListener('hashchange', () => { if (fromLink(location.hash)) location.reload(); }); // outro link colado na mesma aba
+
 // A fonte da placa precisa estar pronta antes de desenhar a textura
 await Promise.race([document.fonts?.load('700 40px "Barlow Condensed"').catch(() => {}), new Promise(r => setTimeout(r, 1500))]);
 try {
@@ -164,4 +181,5 @@ try {
 } catch (e) {
   console.error(e); $('loading').textContent = 'Este navegador não conseguiu abrir o 3D. Tente ativar a aceleração gráfica (WebGL) ou usar outro navegador.';
 }
+if (shared && !hot?.data?.config) { power = shared.power; viewer?.lights(wired(power, config)); for (const id of shared.open) id === 'bare' ? bare(true) : lid(true, id); viewer?.go(shared.open.includes('lid') ? 'tras34' : 'frente34'); } // começa com o carro inteiro na tela
 show(tab);
