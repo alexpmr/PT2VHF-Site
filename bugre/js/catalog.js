@@ -72,6 +72,7 @@ export const CATALOG = [
   { id: 'exterior', label: 'Capota e espelhos', view: 'capota', fields: [
     pick('roof', 'Capota', [['sem', 'Aberto', 'como nas fotos'], ['completa', 'Completa', 'do para-brisa até atrás'], ['dianteira', 'Dianteira', 'do santantônio ao para-brisa'], ['traseira', 'Traseira', 'do santantônio até atrás']]),
     color('roofColor', 'Cor da capota', [['#1c1e20', 'Preta'], ['#c9b58e', 'Areia'], ['#6b2025', 'Vinho'], ['#26456b', 'Azul']]),
+    pick('scoops', 'Tampa do motor', [['com', 'Com entradas de ar', 'duas, viradas para a frente'], ['sem', 'Lisa']]),
     pick('mirror', 'Retrovisores', [['original', 'Retangular preto', 'os do carro'], ['corpo', 'Retangular na cor do carro'], ['redondo', 'Redondo cromado']]),
     { id: 'plate', label: 'Texto da placa', type: 'text', max: 7 },
   ] },
@@ -103,7 +104,7 @@ export const DEFAULTS = {
   paint: '#f1f3f2', finish: 'brilho', hood: 'igual', stripe: 'sem', stripeColor: '#1f5fa8',
   wheel: 'original', rimColor: '#c9ccce', tyre: 'cidade', tyreF: '195', tyreR: '195', rimF: '15', rimR: '15', dropF: '0', dropR: '0', trackF: '0', trackR: '0', pokeF: '0', pokeR: '0', head: 'led', cover: 'sem', fog: 'com', aux: 'sem', tail: 'kombi', tailFit: 'saliente', engine: 'fusca', engineColor: '#15171a', turbo: 'sem', hoseColor: '#17181a', pipe: 'media', pipeFinish: 'aco',
   dial: 'branco', panel: '#eceeed', steering: 'esporte', steerD: '36', seat: '#26282a', seatKind: 'concha', seatMat: 'couro', seatIn: 'igual', seatSew: 'deitados', seatThread: 'auto', trim: '#1a1c1e',
-  roof: 'sem', roofColor: '#1c1e20', mirror: 'original', rack: 'sem', floor: 'estudio', plate: 'BUGRE',
+  roof: 'sem', roofColor: '#1c1e20', scoops: 'com', mirror: 'original', rack: 'sem', floor: 'estudio', plate: 'BUGRE',
 };
 
 export const PRESETS = [
