@@ -76,7 +76,7 @@ function field(f) {
   }
   const box = el('div', { className: f.type === 'color' ? 'swatches' : 'grid' });
   for (const o of f.options) {
-    const b = el('button', { type: 'button' }); b.dataset.f = f.id; b.dataset.v = o.v; b.onclick = () => { set({ [f.id]: o.v }); if (f.id === 'susp') bare(true); }; // a suspensão só se vê com a carroceria transparente
+    const b = el('button', { type: 'button' }); b.dataset.f = f.id; b.dataset.v = o.v; b.onclick = () => { set({ [f.id]: o.v }); if (f.id === 'susp') bare(true); if (f.see && o.v !== 'sem' && viewer?.viewName !== f.see) viewer?.go(f.see); }; // a suspensão só se vê com a carroceria transparente
     if (f.type === 'color') {
       b.className = /^#/.test(o.v) ? 'sw' : 'sw same'; b.title = o.name; b.ariaLabel = o.name; b.style.setProperty('--c', /^#/.test(o.v) ? o.v : config.paint);
     } else {

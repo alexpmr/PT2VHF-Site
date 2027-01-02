@@ -70,6 +70,15 @@ export const CATALOG = [
     color('seatThread', 'Cor da linha', [['auto', 'Combinando'], ['#efece4', 'Branca'], ['#c4161d', 'Vermelha'], ['#e8b411', 'Amarela'], ['#2b62b8', 'Azul'], ['#17181a', 'Preta']]),
     color('trim', 'Acabamento da cabine', [['#1a1c1e', 'Preto'], ['#4a4d50', 'Cinza'], ['#5b3a24', 'Marrom'], ['#d9cdb0', 'Areia']]),
   ] },
+  { id: 'som', label: 'Som e antena', view: 'som', fields: [
+    { see: 'som', ...pick('deck', 'Toca-fitas', [['sem', 'Sem toca-fitas', 'como o carro'], ['cromado', 'Antigo, cromado', 'embaixo dos três relógios'], ['preto', 'Antigo, preto']]) },
+    { see: 'falante', ...pick('speaker', 'Alto-falantes nas laterais', [['sem', 'Sem alto-falantes'], ['cinco', '5 polegadas'], ['seis', '6 polegadas'], ['oval', '6x9, ovais']]) },
+    { ...pick('grille', 'Tela e aro', [['preto', 'Pretos'], ['cromado', 'Cromados']]), when: c => c.speaker !== 'sem' || c.sub === 'com' },
+    { see: 'caixa', ...pick('sub', 'Subwoofer', [['sem', 'Sem subwoofer'], ['com', 'Caixa atrás dos bancos']]) },
+    { see: 'antena', ...pick('antenna', 'Antena', [['sem', 'Sem antena'], ['telescopica', 'Telescópica cromada', 'no para-lama da frente'], ['chicote', 'Chicote preta', 'longa, atrás'], ['curta', 'Curtinha', 'no para-lama da frente']]) },
+    { see: 'antena', ...pick('antSide', 'Lado da antena', [['esq', 'Do motorista'], ['dir', 'Do passageiro']]), when: c => c.antenna !== 'sem' },
+    { see: 'som', ...pick('ht', 'Rádio HT no painel', [['sem', 'Sem rádio'], ['preto', 'ID-51A Plus2 preto'], ['verde', 'ID-51A Plus2 verde'], ['azul', 'ID-51A Plus2 azul']]) },
+  ] },
   { id: 'exterior', label: 'Capota e espelhos', view: 'capota', fields: [
     pick('roof', 'Capota', [['sem', 'Aberto', 'como nas fotos'], ['completa', 'Completa', 'do para-brisa até atrás'], ['fechada', 'Completa, com portas', 'janelas transparentes dos lados'], ['dianteira', 'Dianteira', 'do santantônio ao para-brisa'], ['traseira', 'Traseira', 'do santantônio até atrás']]),
     color('roofColor', 'Cor da capota', [['#1c1e20', 'Preta'], ['#c9b58e', 'Areia'], ['#6b2025', 'Vinho'], ['#26456b', 'Azul']]),
@@ -105,7 +114,7 @@ export const DEFAULTS = {
   paint: '#f1f3f2', finish: 'brilho', hood: 'igual', stripe: 'sem', stripeColor: '#1f5fa8',
   wheel: 'original', rimColor: '#c9ccce', tyre: 'cidade', tyreF: '195', tyreR: '195', rimF: '15', rimR: '15', susp: 'mekatron', dropF: '0', dropR: '0', trackF: '0', trackR: '0', pokeF: '0', pokeR: '0', head: 'led', cover: 'sem', fog: 'com', aux: 'sem', tail: 'kombi', tailFit: 'saliente', engine: 'fusca', engineColor: '#15171a', turbo: 'sem', hoseColor: '#17181a', pipe: 'media', pipeFinish: 'aco',
   dial: 'branco', panel: '#eceeed', steering: 'esporte', steerD: '36', seat: '#26282a', seatKind: 'concha', seatMat: 'couro', seatIn: 'igual', seatSew: 'deitados', seatThread: 'auto', trim: '#1a1c1e',
-  roof: 'sem', roofColor: '#1c1e20', scoops: 'com', mirror: 'original', rack: 'sem', floor: 'estudio', plate: 'BUGRE',
+  roof: 'sem', roofColor: '#1c1e20', scoops: 'com', mirror: 'original', rack: 'sem', deck: 'sem', speaker: 'sem', grille: 'preto', sub: 'sem', antenna: 'sem', antSide: 'esq', ht: 'sem', floor: 'estudio', plate: 'BUGRE',
 };
 
 export const PRESETS = [
@@ -150,7 +159,7 @@ export const LINK_BASE = Object.freeze({
   paint: '#f1f3f2', finish: 'brilho', hood: 'igual', stripe: 'sem', stripeColor: '#1f5fa8',
   wheel: 'original', rimColor: '#c9ccce', tyre: 'cidade', tyreF: '195', tyreR: '195', rimF: '15', rimR: '15', dropF: '0', dropR: '0', trackF: '0', trackR: '0', pokeF: '0', pokeR: '0', head: 'led', cover: 'sem', fog: 'com', aux: 'sem', tail: 'kombi', tailFit: 'saliente', engine: 'fusca', engineColor: '#15171a', turbo: 'sem', hoseColor: '#17181a', pipe: 'media', pipeFinish: 'aco',
   dial: 'branco', panel: '#eceeed', steering: 'esporte', steerD: '36', seat: '#26282a', seatKind: 'concha', seatMat: 'couro', seatIn: 'igual', seatSew: 'deitados', seatThread: 'auto', trim: '#1a1c1e',
-  roof: 'sem', roofColor: '#1c1e20', scoops: 'com', mirror: 'original', rack: 'sem', floor: 'estudio', plate: 'BUGRE',
+  roof: 'sem', roofColor: '#1c1e20', scoops: 'com', mirror: 'original', rack: 'sem', deck: 'sem', speaker: 'sem', grille: 'preto', sub: 'sem', antenna: 'sem', antSide: 'esq', ht: 'sem', floor: 'estudio', plate: 'BUGRE',
   susp: 'original', // versão 36
 });
 /** Nome do link curto a partir do que a pessoa digitou: "Bugre do Zé" vira bugre-do-ze. */

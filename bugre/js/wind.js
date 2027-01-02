@@ -113,7 +113,7 @@ export class Wind {
   constructor(car) { this.car = car; this.on = false; this.speed = 80; this.scene = new THREE.Scene(); this.grid = tunnel(.1); }
   get shown() { return this.on && !!this.mesh && !this.stale; }
   /** Peças e alturas que mudam o caminho do ar; cor não entra. */
-  shape(c) { return Object.entries(this.car.slots).filter(([n]) => n !== 'chassis' && n !== 'axles').map(([, s]) => s.key).join() + [c.dropF, c.dropR, c.pokeF, c.pokeR, this.car.lid > 0, this.car.bonnet > 0].join('/'); }
+  shape(c) { return Object.entries(this.car.slots).filter(([n]) => !['chassis', 'axles', 'audio', 'ht', 'antenna'].includes(n)).map(([, s]) => s.key).join() + [c.dropF, c.dropR, c.pokeF, c.pokeR, this.car.lid > 0, this.car.bonnet > 0].join('/'); }
   /** Recalcula se o carro mudou de forma. say recebe a porcentagem, 1 quando termina e null se falhar. */
   update(c) {
     if (!this.on) return; const say = k => this.say?.(k), key = this.shape(c); if (key === this.key) { if (!this.worker && this.mesh) say(1); return; } this.stop(); this.key = key; this.busy = this.stale = true; say(0); // os fios do carro anterior atravessariam a forma nova
