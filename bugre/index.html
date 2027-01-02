@@ -11,25 +11,25 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700&family=Kanit:ital,wght@0,400;0,500;1,700&display=swap">
-<link rel="stylesheet" href="css/style.css?v=38">
+<link rel="stylesheet" href="css/style.css?v=39">
 <!-- A CDN do site guarda arquivos por dias: aumente o número de versão (v=) em todos a cada publicação. -->
 <script type="importmap">
 {
   "imports": {
     "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
     "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/",
-    "./js/catalog.js": "./js/catalog.js?v=38",
-    "./js/viewer.js": "./js/viewer.js?v=38",
-    "./js/wind.js": "./js/wind.js?v=38",
-    "./js/flow.js": "./js/flow.js?v=38",
-    "./js/car/index.js": "./js/car/index.js?v=38",
-    "./js/car/body.js": "./js/car/body.js?v=38",
-    "./js/car/chassis.js": "./js/car/chassis.js?v=38",
-    "./js/car/engine.js": "./js/car/engine.js?v=38",
-    "./js/car/ghost.js": "./js/car/ghost.js?v=38",
-    "./js/car/geom.js": "./js/car/geom.js?v=38",
-    "./js/car/parts.js": "./js/car/parts.js?v=38",
-    "./js/car/textures.js": "./js/car/textures.js?v=38"
+    "./js/catalog.js": "./js/catalog.js?v=39",
+    "./js/viewer.js": "./js/viewer.js?v=39",
+    "./js/wind.js": "./js/wind.js?v=39",
+    "./js/flow.js": "./js/flow.js?v=39",
+    "./js/car/index.js": "./js/car/index.js?v=39",
+    "./js/car/body.js": "./js/car/body.js?v=39",
+    "./js/car/chassis.js": "./js/car/chassis.js?v=39",
+    "./js/car/engine.js": "./js/car/engine.js?v=39",
+    "./js/car/ghost.js": "./js/car/ghost.js?v=39",
+    "./js/car/geom.js": "./js/car/geom.js?v=39",
+    "./js/car/parts.js": "./js/car/parts.js?v=39",
+    "./js/car/textures.js": "./js/car/textures.js?v=39"
   }
 }
 </script>
@@ -54,7 +54,9 @@
       <input id="speed" type="range" min="20" max="140" step="10" value="80">
       <div class="scale" aria-hidden="true"></div>
       <div class="ends"><small>ar mais lento</small><small>ar mais rápido</small></div>
+      <dl id="drag" hidden><div><dt>Arrasto (Cx)</dt><dd id="cx"></dd></div><div><dt>Área frontal</dt><dd id="area"></dd></div><div><dt>Força do ar</dt><dd id="force"></dd></div><div><dt>Potência gasta</dt><dd id="power"></dd></div></dl>
       <p id="windmsg" role="status"></p>
+      <p class="more">O Cx quase não muda com a velocidade. A força e a potência para vencer o ar, sim.</p>
     </section>
   </section>
   <aside aria-label="Opções">
@@ -65,7 +67,7 @@
       <button id="undo" type="button" disabled>Desfazer</button>
       <button id="reset" type="button">Voltar ao original</button>
       <button id="copy" type="button">Copiar ficha</button>
-      <button id="share" type="button">Salvar por link</button>
+      <button id="share" type="button">Criar link</button>
       <button id="photo" type="button">Salvar imagem</button>
       <span id="msg" role="status"></span>
     </footer>
@@ -87,6 +89,6 @@
   <p id="linkmsg" role="status"></p>
 </dialog>
 <noscript>Esta página precisa de JavaScript para mostrar o carro em 3D.</noscript>
-<script type="module" src="js/app.js?v=38"></script>
+<script type="module" src="js/app.js?v=39"></script>
 </body>
 </html>

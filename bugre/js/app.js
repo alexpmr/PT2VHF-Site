@@ -143,12 +143,14 @@ for (const id of ['lid', 'bonnet']) $(id).onclick = () => lid(!isOpen(id), id);
 // Carroceria transparente, para ver a mecânica
 const bare = on => { if (isOpen('bare') === on) return; const b = $('bare'); b.setAttribute('aria-pressed', on); b.textContent = on ? 'Ver carroceria' : 'Ver mecânica'; viewer?.bare(on, config); sync(); };
 $('bare').onclick = () => bare(!isOpen('bare'));
-const AIR = 'Aproximação em câmera lenta. Não é medição.';
+const AIR = 'Estimativa por carros parecidos, com erro de uns 15%. Não é medição.';
+const num = (v, d = 0) => v.toLocaleString('pt-BR', { minimumFractionDigits: d, maximumFractionDigits: d });
+const drag = () => { const f = viewer?.wind.figures(config); $('drag').hidden = !f; if (f) { $('cx').textContent = num(f.cx, 2); $('area').textContent = num(f.area, 2) + ' m²'; $('force').textContent = `${num(f.force)} N (${num(f.force / 9.81)} kgf)`; $('power').textContent = num(f.power, f.power < 10 ? 1 : 0) + ' cv'; } };
 toggle('wind', on => {
   $('tunnel').hidden = !on;
-  viewer?.tunnel(on, config, k => { $('windmsg').textContent = k === null ? 'Não deu para calcular o ar neste navegador.' : k < 1 ? `Calculando o ar em volta do carro… ${Math.round(k * 100)}%` : AIR; });
+  viewer?.tunnel(on, config, k => { $('windmsg').textContent = k === null ? 'Não deu para calcular o ar neste navegador.' : k < 1 ? `Calculando o ar em volta do carro… ${Math.round(k * 100)}%` : AIR; drag(); });
 });
-$('speed').oninput = () => { const v = $('speed').value; $('kmh').textContent = v + ' km/h'; if (viewer) viewer.wind.speed = +v; };
+$('speed').oninput = () => { const v = $('speed').value; $('kmh').textContent = v + ' km/h'; if (viewer) viewer.wind.speed = +v; drag(); };
 $('undo').onclick = () => { config = history.pop() ?? config; viewer?.apply(config); viewer?.lights(wired(power, config)); save(); sync(); };
 $('reset').onclick = () => {
   set(arrived ? arrived.config : DEFAULTS); say(`Carro como ${arrived ? 'chegou no link' : 'no primeiro acesso'}. Use Desfazer para voltar atrás.`);
