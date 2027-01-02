@@ -1,5 +1,5 @@
 // Interface do configurador.
-import { CATALOG, CIRCUITS, DEFAULTS, FIELDS, PRESETS, TURNS, describe, fromLink, sanitize, summary, toLink, wired } from './catalog.js';
+import { CATALOG, CIRCUITS, DEFAULTS, FIELDS, PRESETS, TURNS, describe, fromLink, sanitize, slug, summary, toLink, wired } from './catalog.js';
 import { Viewer } from './viewer.js';
 
 const $ = id => document.getElementById(id), KEY = 'bugre-config';
@@ -166,11 +166,24 @@ $('photo').onclick = async () => {
 let timer; const say = t => { $('msg').textContent = t; clearTimeout(timer); timer = setTimeout(() => { $('msg').textContent = ''; }, 4000); };
 $('copy').onclick = async () => { try { await navigator.clipboard.writeText(summary(config)); say('Ficha copiada.'); } catch { say('O navegador não deixou copiar.'); } };
 
-$('share').onclick = async () => {
-  const url = link(); $('linkurl').value = url; $('linkmsg').textContent = ''; $('linksend').hidden = !navigator.share; $('linkbox').showModal(); $('linkurl').select(); $('linkurl').scrollLeft = 0; await copyLink();
+// Link curto: o servidor guarda o projeto com o nome escolhido (projeto.php) e nunca troca um nome já usado
+const short = name => location.host.replace(/^www\./, '') + location.pathname.replace(/[^/]*$/, '') + name;
+const showName = () => { const n = slug($('linkname').value); $('linkshow').textContent = n ? short(n) : 'De 3 a 40 letras e números.'; $('linkmake').disabled = n.length < 3; };
+const ready = (url, note) => { $('linkform').hidden = true; $('linkdone').hidden = false; $('linkurl').value = url; $('linksend').hidden = !navigator.share; $('linkurl').select(); $('linkurl').scrollLeft = 0; return copyLink(note); };
+$('share').onclick = () => { $('linkform').hidden = false; $('linkdone').hidden = true; $('linkmsg').textContent = ''; showName(); $('linkbox').showModal(); $('linkname').focus(); };
+$('linkname').oninput = () => { $('linkmsg').textContent = ''; showName(); };
+$('linkform').onsubmit = async e => {
+  e.preventDefault(); const nome = slug($('linkname').value), long = link(); if (nome.length < 3 || $('linkmake').disabled) return;
+  $('linkmake').disabled = true; $('linkmsg').textContent = 'Criando o link…'; let r = {}, ok = false;
+  try { const a = await fetch('projeto.php', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ nome, projeto: long.split('#')[1] }), signal: AbortSignal.timeout?.(15000) }); ok = a.ok; r = await a.json(); ok &&= r.nome === nome; } catch { ok = false; }
+  showName(); if (!$('linkbox').open) return;
+  if (ok) return ready(location.protocol + '//' + short(nome), '');
+  if (r.erro === 'usado') { if (r.livre) $('linkname').value = r.livre; showName(); $('linkname').focus(); $('linkmsg').textContent = `O nome ${nome} já está em uso.` + (r.livre ? ' Troque o nome ou aceite a sugestão acima.' : ' Escolha outro.'); return; }
+  if (r.erro === 'nome') { $('linkmsg').textContent = 'Este nome não serve. Use letras e números.'; return; }
+  await ready(long, (r.erro === 'limite' ? 'O limite de links curtos por hoje acabou.' : 'Não deu para criar o link curto agora.') + ' Este, comprido, abre o mesmo carro. ');
 };
-const copyLink = async () => { try { await navigator.clipboard.writeText($('linkurl').value); $('linkmsg').textContent = 'Link copiado. É só colar na conversa.'; } catch { $('linkurl').select(); $('linkmsg').textContent = 'O navegador não deixou copiar. Selecione o endereço acima e copie.'; } };
-$('linkcopy').onclick = copyLink; $('linkclose').onclick = () => $('linkbox').close();
+const copyLink = async note => { try { await navigator.clipboard.writeText($('linkurl').value); $('linkmsg').textContent = note + 'Link copiado. É só colar na conversa.'; } catch { $('linkurl').select(); $('linkmsg').textContent = note + 'Link pronto. Se o botão Copiar não funcionar, selecione o endereço acima e copie.'; } };
+$('linkcopy').onclick = () => copyLink(''); for (const b of document.querySelectorAll('.linkclose')) b.onclick = () => $('linkbox').close();
 $('linksend').onclick = () => navigator.share({ title: 'Meu Bugre M150', url: $('linkurl').value }).catch(() => {}); // a pessoa pode desistir de enviar
 $('linkbox').onclick = e => { if (e.target === $('linkbox')) $('linkbox').close(); };
 $('guest').hidden = !shared; $('mine').onclick = () => { clearTimeout(keeping); location.assign(location.pathname); };

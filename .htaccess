@@ -56,6 +56,12 @@ RewriteRule ^speed-ios(/|\.html)?$ /speedalert#ios [R=301,L,NC,NE]
 # Painel de estatísticas do mantenedor (sem link no site, sem senha, noindex)
 RewriteRule ^stats/?$ stats.php [END,NC]
 
+# Configurador do Bugre: /bugre/<nome> abre o projeto salvo com esse nome (bugre/projeto.php).
+# Só vale para endereços que não são arquivo nem pasta.
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteRule ^bugre/([a-z0-9-]{3,40})/?$ bugre/projeto.php?nome=$1 [END,NC]
+
 # Estas páginas funcionam sem extensão e com barra final opcional.
 # A condição THE_REQUEST limita o redirecionamento a requisições .html externas.
 RewriteCond %{THE_REQUEST} "^[A-Z]+[ ]/+(aprs|prop|mesh|sat|sdr|prog|qsl|contato|sobre|privacidade|support)[.]html([ ?]|$)" [NC]
