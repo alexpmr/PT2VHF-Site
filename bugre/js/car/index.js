@@ -42,7 +42,7 @@ const SLOTS = {
   wheels: [P.wheels, 'wheel', 'tyre', 'tyreF', 'tyreR', 'rimF', 'rimR', 'trackF', 'trackR'], head: [P.headlights, 'head'], cover: [P.covers, 'cover', 'head'], tail: [P.taillights, 'tail', 'tailFit'], bumpers: [P.bumpers],
   mirrors: [P.mirrors, 'mirror'], dash: [P.dash, 'dial', 'steering', 'steerD'], roof: [P.roof, 'roof'],
   rack: [P.rack, 'rack'], exhaust: [P.exhaust, 'pipe', 'pipeFinish'],
-  extras: [P.extras, 'aux', 'stripe', 'roof'], lidStripe: [P.lidStripe, 'stripe'], bonnetStripe: [P.bonnetStripe, 'stripe'], tank: [tank], engine: [engine, 'engine', c => c.engine !== 'fusca' && c.turbo],
+  extras: [P.extras, 'aux', 'stripe', 'roof'], lidStripe: [P.lidStripe, 'stripe', 'scoops'], lidScoops: [P.scoops, 'scoops'], bonnetStripe: [P.bonnetStripe, 'stripe'], tank: [tank], engine: [engine, 'engine', c => c.engine !== 'fusca' && c.turbo],
   chassis: [chassis, c => c.engine === 'fusca'], axles: [axles, 'dropF', 'dropR', 'trackF', 'trackR', 'tyreF', 'tyreR', c => c.wheel === 'gaucha'],
 };
 /** O que fica transparente para mostrar a mecânica: tudo o que é carroceria. Do painel, só a cobertura e a chapa; volante, relógios, alavancas e pedais ficam. */
@@ -66,7 +66,7 @@ export class Car extends THREE.Group {
       for (const id of Object.keys(LIDS)) { const lid = g.userData[id]; if (!lid) continue; this.slots[id]?.g.removeFromParent(); this.slots[id]?.g.traverse(o => o.geometry?.dispose()); if (this.joined) compact(lid); this.shell.add(lid); this.slots[id] = { g: lid, key: '' }; }
       if (this.joined) compact(g); g.name = name; (name === 'wheels' || name === 'axles' ? this : this.shell).add(g); this.slots[name] = { g, key };
     }
-    for (const id of Object.keys(LIDS)) { const s = this.slots[id + 'Stripe'].g, l = this.slots[id].g; s.position.copy(l.position).negate(); l.add(s); this.setLid(this[id] ?? 0, id); }
+    for (const id of Object.keys(LIDS)) { const l = this.slots[id].g; for (const on of ['Stripe', 'Scoops']) { const s = this.slots[id + on]?.g; if (s) { s.position.copy(l.position).negate(); l.add(s); } } this.setLid(this[id] ?? 0, id); }
     // Para-lamas: só se alargam quando a lateral do pneu (12 mm além da roda) passaria da aba, com 6 mm de sobra.
     // Com folga escolhida (pokeF, pokeR), o pneu pode passar da aba até esse tanto, e a chapa só cobre o resto.
     // Rebaixado, o pneu sobe por trás da chapa: ou ela passa por fora dele, ou o arco sobe para ele caber na abertura.

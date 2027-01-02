@@ -3,7 +3,7 @@ import * as THREE from 'three';
 import { EXH, HEAD, bubble, NOSE, WHEEL, contour, deckY, edge, frameTop, hoopFront, onCorner, onNose, onTail, tailSeats } from './body.js';
 import { BADGE, TREAD, sidewall } from './textures.js';
 import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
-import { curve, grid, group, lathe, mesh, metric, roundPoly, roundPolyPath, smooth, split, stitches, tube, unroll } from './geom.js';
+import { clamp, curve, geometry, grid, group, lathe, mesh, metric, roundPoly, roundPolyPath, smooth, split, stitches, tube, unroll } from './geom.js';
 
 const TAU = Math.PI * 2;
 const soft = (w, h, d, r = .004) => new RoundedBoxGeometry(w, h, d, 3, Math.min(r, w * .49, h * .49, d * .49)); // caixa de cantos arredondados
@@ -548,11 +548,42 @@ export function rack(M, c) {
 }
 /** Parte da faixa que fica em uma tampa e anda com ela: de x0, no comprimento len. */
 const stripeOn = (x0, len) => (M, c) => {
-  const g = group(), strip = (z0, z1) => g.add(mesh(grid(Array.from({ length: 61 }, (_, i) => { const x = x0 - len * i / 60; return Array.from({ length: 7 }, (_, j) => { const z = z0 + (z1 - z0) * j / 6; return [x, deckY(x, z) + .0022, z]; }); })), M.stripe));
+  const up = c.scoops === 'com' && x0 < 0 ? scoopUp : () => 0, run = (a, b, n) => Array.from({ length: n }, (_, i) => a + (b - a) * i / (n - 1)), x1 = x0 - len;
+  const parts = c.scoops === 'com' && x0 < 0 ? [run(x0, SCOOP.x + .001, 9), run(SCOOP.x - SCOOP.lean - .004, x1, 55)] : [run(x0, x1, 61)]; // nas entradas de ar, a faixa para na face das bocas e segue por cima
+  const g = group(), strip = (z0, z1) => parts.forEach(rows => g.add(mesh(grid(rows.map(x => Array.from({ length: 7 }, (_, j) => { const z = z0 + (z1 - z0) * j / 6; return [x, deckY(x, z) + up(x, z) + .0022, z]; }))), M.stripe)));
   if (c.stripe === 'dupla') { strip(-.17, -.04); strip(.04, .17); } if (c.stripe === 'central') strip(-.14, .14);
   return g;
 };
 export const lidStripe = stripeOn(-1.278, .622), bonnetStripe = stripeOn(1.725, .907);
+
+/** Ressalto das entradas de ar: começa logo atrás das dobradiças, com H de altura, e some na tampa L adiante. */
+export const SCOOP = { x: -1.354, H: .035, L: .36, lean: .010, slot: [.112, .374], low: .006, high: .0285 };
+/** Altura do ressalto sobre a tampa em (x, z); zero à frente dele. */
+export const scoopUp = (x, z) => { const { x: x0, H, L, lean } = SCOOP; return H * clamp((x0 - x) / lean, 0, 1) * (1 - smooth(0, 1, (x0 - lean - x) / (L - lean))) * (1 - smooth(.384, .418, Math.abs(z))); };
+/** Duas entradas de ar na frente da tampa do motor, com tela colmeia preta no fundo; andam com a tampa. */
+export function scoops(M, c) {
+  const g = group(); if (c.scoops !== 'com') return g;
+  const { x: x0, H, L, lean, slot: [za, zb], low, high } = SCOOP, mid = (low + high) / 2, half = (high - low) / 2, Z = .420;
+  // Colunas de um lado ao outro, mais juntas nas pontas redondas de cada boca
+  const end = Array.from({ length: 9 }, (_, i) => half * (1 - Math.cos(i / 8 * Math.PI / 2))), one = [...Array.from({ length: 9 }, (_, i) => za * i / 9), ...end.map(d => za + d), ...Array.from({ length: 9 }, (_, i) => za + half + (zb - za - 2 * half) * (i + 1) / 10), ...end.map(d => zb - d).reverse(), .376, .380, .384, .388, .392, .396, .400, .404, .408, .412, .416, Z];
+  const cols = [...one.slice(1).map(z => -z).reverse(), ...one], open = z => { const d = Math.min(Math.abs(z) - za, zb - Math.abs(z)); return d <= 0 ? 0 : Math.sqrt(Math.max(0, half * half - Math.max(0, half - d) ** 2)); };
+  const tall = z => 1 - smooth(.384, .418, Math.abs(z)), at = (z, h, back = 0) => { const k = tall(z), x = x0 - lean * h / H - back; return [x, deckY(x, z) + h * k - .0008 * (1 - k), z]; }, r = .007;
+  const lid = Array.from({ length: 33 }, (_, i) => { const x = x0 - lean - r - (L - lean - r) * i / 32; return z => [x, deckY(x, z) + scoopUp(x, z) - .0008 * Math.max(1 - tall(z), smooth(.8, 1, i / 32)), z]; });
+  const brow = Array.from({ length: 6 }, (_, i) => { const a = (i + 1) / 6 * Math.PI / 2; return z => at(z, H - r + r * Math.sin(a), r * (1 - Math.cos(a))); });
+  const lip = (h, s) => [at2(h, .0025, 0), at2(h, .0007, .0007), at2(h, 0, .003)].map(f => z => f(z, s));
+  function at2(h, d, back) { return (z, s) => { const k = Math.min(1, open(z) / .003); return at(z, h(z) + s * d * k, back * k); }; }
+  const top = z => mid + open(z), bottom = z => mid - open(z);
+  const paint = (rows, name) => { const m = mesh(grid(cols.map(z => rows.map(f => f(z))), { flip: true }), M.paint); m.name = name; g.add(m); };
+  paint([...lip(top, 1).reverse(), ...brow, ...lid], 'Ressalto da tampa'); paint([z => at(z, -.002), ...lip(bottom, -1)], 'Base das entradas de ar');
+  for (const s of [1, -1]) {
+    const zs = one.filter(z => z >= za && z <= zb).map(z => s * z), edge = [...zs.map(z => [z, top(z)]), ...[...zs].reverse().map(z => [z, bottom(z)])], box = mesh(grid([...edge, edge[0]].map(([z, h]) => [at(z, h, .002), at(z, h, .030), at(z, mid, .030)])), M.under); box.name = 'Entrada de ar'; g.add(box);
+    // Tela colmeia: três fileiras de hexágonos, cortadas pela borda da boca
+    const R = .0052, w = R * Math.sqrt(3), P = [], I = []; for (let row = -2; row <= 2; row++) for (let z = za - w; z < zb + w; z += w) { const cz = z + (row & 1 ? w / 2 : 0), cy = mid + row * R * 1.5; for (let k = 0; k < 3; k++) { const a = Math.PI / 6 + k * Math.PI / 3, b = a + Math.PI / 3, p = [[cz + R * Math.cos(a), cy + R * Math.sin(a)], [cz + R * Math.cos(b), cy + R * Math.sin(b)]]; if (p.some(([q, h]) => Math.abs(h - mid) > open(Math.min(zb - .0005, Math.max(za + .0005, q))) + .004 || q < za - .003 || q > zb + .003)) continue; const nx = Math.cos((a + b) / 2) * .0007, ny = Math.sin((a + b) / 2) * .0007, o = P.length / 3; for (const [q, h] of p) for (const e of [1, -1]) for (const back of [.0075, .0105]) P.push(...at(s * (q + e * nx), h + e * ny, back)); I.push(o, o + 2, o + 4, o + 2, o + 6, o + 4, o, o + 4, o + 1, o + 1, o + 4, o + 5, o + 2, o + 3, o + 6, o + 3, o + 7, o + 6); } }
+    const below = mesh(grid(zs.map(z => [-.012, 0, .012].map(d => { const x = x0 - .010 + d * open(z) / half; return [x, deckY(x, z) - .0112, z]; }))), M.under); below.name = 'Saída por baixo da tampa'; g.add(below);
+    const net = mesh(geometry(P, I), M.black); net.name = 'Tela da entrada de ar'; g.add(net);
+  }
+  return g;
+}
 export function extras(M, c) {
   const g = group();
   const lamp = (r, x, y, z) => { const l = group(mesh(lathe([[0, -.06], [r * .7, -.05], [r, -.01], [r * 1.05, .004], [r * .95, .01]]), M.black), mesh(lathe([[r * .95, .004], [r * .6, .012], [0, .015]]), M.lampFog)); l.position.set(x, y, z); l.rotation.y = Math.PI / 2; return l; };
