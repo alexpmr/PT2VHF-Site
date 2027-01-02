@@ -30,8 +30,11 @@ function scanned(G, x, v, v0, dv) {
   for (let p = 0; p < 4; p++) { const row = G[at(i + p, G.length)]; for (let q = 0; q < 4; q++) o += a[p] * b[q] * row[at(j + q, row.length)]; }
   return o / 1000;
 }
-/** Largura do rebaixo do farol a f metros à frente do aro: a borda de dentro e a de fora, medidas do centro do farol. */
-const well = f => { const g = Math.max(0, f), out = plan(HEAD.x + f) - .014 - HEAD.z; return [-.126 + .018 * smooth(.16, .28, g) + .030 * Math.max(0, (g - .16) / .18) ** 2, (out + .108 - Math.hypot(out - .108, .012)) / 2]; };
+/**
+ * Borda do rebaixo do farol: 0 no meio, 1 na borda. f é a distância à frente do aro, d a distância do centro do farol para fora e y, a altura da carroceria como se não houvesse rebaixo.
+ * É o que um tubo apontado para a frente corta numa chapa em rampa: visto de frente, redondo em volta da lente; de cima, comprido até o para-choque. closed: fecha também atrás do aro.
+ */
+const oval = (f, d, y, closed) => Math.hypot((d + .002) / .124, Math.max(0, HEAD.y - .006 - y) / .119, closed ? (Math.max(0, .12 - f) / .182) ** 1.7 : 0);
 /** Altura do capô, para-lamas e tampa traseira em um ponto da planta. filled: como se o rebaixo do farol não existisse. */
 export function deckY(x, z, filled) {
   const a = Math.min(1, Math.abs(z) / .68);
@@ -48,39 +51,35 @@ export function deckY(x, z, filled) {
     const grow = f < 0 ? Math.max(0, (x - .66) / (HEAD.x - .66)) : Math.max(0, 1 - f / .31);
     y += .104 * grow * Math.exp(-((d / (d < 0 ? .125 : .15 + .16 * smooth(1.15, HEAD.x, x))) ** 2));
     // Logo atrás do farol a chapa vira um arco em volta do aro, com a mesma folga em cima e dos dois lados
-    if (f > -.36 && f < .2) { const w = d > 0 ? .40 : .48, cap = HEAD.y + .130 * (1 - w + w * Math.exp(-((Math.abs(d) / .1) ** 2.5))), o = y - cap; y -= (o + Math.hypot(o, .016)) / 2 * smooth(-.36, -.03, f) * (1 - smooth(.04, .2, f)) * smooth(-.18, -.10, d); }
+    if (f > -.36 && f < .2) { const w = d > 0 ? .40 : .48, cap = HEAD.y + .130 * (1 - w + w * Math.exp(-((Math.abs(d) / .1) ** 2.5))) + .38 * Math.max(0, -f - .02), o = y - cap; y -= (o + Math.hypot(o, .016)) / 2 * smooth(-.36, -.03, f) * (1 - smooth(.04, .2, f)) * smooth(-.22, -.06, d); }
     // A borda de fora começa a descer antes do farol e chega à frente da lente já abaixo dela, numa curva só
     y -= (.030 * smooth(-.10, .12, f) * (1 - smooth(.12, .34, f)) + .012 * Math.exp(-((f / .07) ** 2))) * smooth(.01, .09, d);
-    if (f > -.05 && !filled) {
-      // Gota: por dentro e por fora a parede desce quase reta; a de fora acompanha a quina do carro, sempre com um filete de chapa entre as duas
-      const g = Math.max(0, f), [inner, outer] = well(f), half = Math.max(.012, (outer - inner) / 2);
-      const e = d - (outer + inner) / 2, q = Math.abs(e) / half, steep = e < 0 ? 3.6 - 1.7 * smooth(.06, .28, f) : 4.4 - 1.6 * smooth(0, .16, f), floor = HEAD.y - .140 - .07 * f + .165 * q ** steep, over = y - floor;
-      y -= (over + Math.hypot(over, .040 - .020 * smooth(-.05, .05, e) + (.002 + .048 * smooth(.04, -.04, e)) * smooth(.10, .28, g))) / 2 * smooth(-.035, .026, f - .032 * (1 - Math.sqrt(1 - Math.min(.98, q) ** 4))) ** 4; // a chapa passa por cima do farol e vira para baixo numa curva, sem quina
-      const sag = .449 - y; y += (sag + Math.hypot(sag, .008)) / 2 * smooth(.12, .22, f); // o fundo segue reto até o para-choque, sem cova
-    }
     // Borda acima do para-choque: uma linha só, paralela a ele de ponta a ponta, que sobe suave para o para-lama depois da quina
     if (x > NOSE - .27) {
-      const u = (Math.max(0, (x - 1.105) / (NOSE - 1.105)) ** ROUND + (az / halfWidth(x)) ** ROUND) ** (1 / ROUND), h = NOSE - .15 - x, lane = filled ? 0 : Math.exp(-(((d + .02) / .11) ** 2)); // lane: onde o rebaixo se abre para o para-choque
-      y += (.447 + .4 * (h + Math.hypot(h, .05)) * (1 - .85 * lane) - y) * smooth(.95, .995, u) * smooth(NOSE - .27, NOSE - .17, x);
+      const u = (Math.max(0, (x - 1.105) / (NOSE - 1.105)) ** ROUND + (az / halfWidth(x)) ** ROUND) ** (1 / ROUND), h = NOSE - .15 - x;
+      y += (.447 + .4 * (h + Math.hypot(h, .05)) - y) * smooth(.95 + .030 * Math.exp(-(((d - .03) / .1) ** 2)), .995, u) * smooth(NOSE - .27, NOSE - .17, x);
+    }
+    if (f > -.06 && !filled) {
+      // Calha de fundo redondo, da largura do aro, que desce em rampa até o para-choque e acaba numa ponta oval; a borda é lisa em toda a volta
+      const q = oval(f, d, y), w = 1 - q ** (3 + 1.5 * (1 - smooth(0, .09, f))), floor = HEAD.y - .140 - .035 * f, over = y - floor;
+      y -= (over + Math.hypot(over, .01)) / 2 * Math.min(1, (w + Math.hypot(w, .18)) / 2) * smooth(-.035, .026, f - .032 * (1 - Math.sqrt(1 - Math.min(.98, q) ** 4))) ** 4; // a chapa passa por cima do farol e vira para baixo numa curva, sem quina
     }
   }
   return y;
 }
 
 /**
- * Bolha que fecha o rebaixo do farol inteiro, do lado direito. rim é a borda, na chapa logo depois de onde o rebaixo acaba;
+ * Bolha que fecha o rebaixo do farol inteiro, do lado direito: o mesmo oval do rebaixo, um dedo para fora dele. rim é a borda, apoiada na chapa;
  * at(r, i) vai do meio, r = 0, até o ponto i da borda, r = 1, pela superfície que a carroceria teria sem o rebaixo. dome: quanto o meio sobe além dela.
  */
 export function bubble(N, dome = .005) {
-  const F = .13, D = -.02, K = [-3, -2, -1, 0, 1, 2, 3].map(k => Math.exp(-k * k / 5)), sum = K.reduce((a, b) => a + b);
-  const even = l => l.map((_, i) => K.reduce((t, k, n) => t + k * l[(i + n - 3 + N) % N], 0) / sum), fill = (f, d) => deckY(HEAD.x + f, HEAD.z + d, true), deep = (f, d) => fill(f, d) - deckY(HEAD.x + f, HEAD.z + d);
-  const dir = Array.from({ length: N }, (_, i) => [Math.cos(i / N * Math.PI * 2), Math.sin(i / N * Math.PI * 2)]), last = x => plan(x) - corner(x) - .001 - HEAD.z;
-  let r = dir.map(([a, b]) => { let q = .03; while (q < .3 && deep(F + a * q, D + b * q) > .005) q += .001; return q + .007; }); const need = r; for (let k = 0; k < 12; k++) r = even(r).map((v, i) => k < 8 ? Math.max(v, need[i]) : v); const lack = Math.max(0, ...need.map((v, i) => v - .002 - r[i])); r = r.map(v => v + lack); // borda lisa, sem deixar nada do rebaixo de fora
-  const f = r.map((v, i) => F + dir[i][0] * v), edge = r.map((v, i) => Math.min(D + dir[i][1] * v, last(HEAD.x + f[i]))), d = even(edge).map((v, i) => Math.max(v, edge[i] - .0015));
-  const y = even(f.map((v, i) => Math.max(fill(v, d[i]), deckY(HEAD.x + v, HEAD.z + d[i])) + .0015)), gap = y.map((v, i) => v - fill(f[i], d[i]));
+  const F = .12, D = -.02, K = [-3, -2, -1, 0, 1, 2, 3].map(k => Math.exp(-k * k / 5)), sum = K.reduce((a, b) => a + b);
+  const even = l => l.map((_, i) => K.reduce((t, k, n) => t + k * l[(i + n - 3 + N) % N], 0) / sum), fill = (f, d) => deckY(HEAD.x + f, HEAD.z + d, true);
+  const ring = Array.from({ length: N }, (_, i) => { const a = Math.cos(i / N * Math.PI * 2), b = Math.sin(i / N * Math.PI * 2); let lo = .02, hi = .4; while (hi - lo > 1e-5) { const q = (lo + hi) / 2; if (oval(F + a * q, D + b * q, fill(F + a * q, D + b * q), true) < 1) lo = q; else hi = q; } return [F + a * (lo + .010), D + b * (lo + .010), a, b]; });
+  const top = ring.map(([f, d]) => Math.max(fill(f, d), deckY(HEAD.x + f, HEAD.z + d)) + .0015), y = even(even(top).map((v, i) => Math.max(v, top[i]))).map((v, i) => Math.max(v, top[i] - .001)), gap = y.map((v, i) => v - fill(ring[i][0], ring[i][1]));
   return {
-    rim: y.map((v, i) => [HEAD.x + f[i], v, HEAD.z + d[i]]), foot: y.map((v, i) => { const x = HEAD.x + f[i] + dir[i][0] * .008, z = HEAD.z + Math.min(d[i] + dir[i][1] * .008, last(x)); return [x, deckY(x, z) - .003, z]; }),
-    at: (r, i) => { const v = F + (f[i] - F) * r, e = D + (d[i] - D) * r; return [HEAD.x + v, fill(v, e) + dome * (1 - r ** 6) + gap[i] * r ** 4, HEAD.z + e]; },
+    rim: y.map((v, i) => [HEAD.x + ring[i][0], v, HEAD.z + ring[i][1]]), foot: ring.map(([f, d, a, b]) => { const x = HEAD.x + f + a * .008, z = HEAD.z + d + b * .008; return [x, deckY(x, z) - .003, z]; }),
+    at: (r, i) => { const f = F + (ring[i][0] - F) * r, d = D + (ring[i][1] - D) * r; return [HEAD.x + f, fill(f, d) + dome * (1 - r ** 6) + gap[i] * r ** 4, HEAD.z + d]; },
   };
 }
 
