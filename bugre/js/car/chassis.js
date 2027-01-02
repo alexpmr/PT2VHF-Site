@@ -1,7 +1,7 @@
 // Mecânica embaixo da carroceria: plataforma de Fusca encurtada, câmbio, eixos, suspensão, freios e direção. Só é montada quando a carroceria fica transparente.
 import * as THREE from 'three';
 import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
-import { WHEEL } from './body.js';
+import { EXH, WHEEL } from './body.js';
 import { grid, group, lathe, mesh, tube } from './geom.js';
 import { wheelOut } from './parts.js';
 
@@ -61,7 +61,7 @@ export function chassis(M, c) {
   c.engine === 'fusca' ? block(M, g) : adapter(M, g, c); g.userData.inner = true; return g;
 }
 
-const muffler = (M, g, y = .335) => { g.add(rod(M.mechPipe, [-1.845, y, -.33], [-1.845, y, .33], .052, .052, 40)); for (const s of [1, -1]) g.add(rod(M.mechPipe, [-1.845, y, s * .33], [-1.845, y, s * .338], .055, .046, 40), mesh(tube([[-1.845, y + .01, s * .30], [-1.800, .350, s * .37], [-1.780, .366, s * .43], [-1.800, .366, s * .45], [-1.835, .366, s * .45]], .019, { seg: 40, radial: 18 }), M.mechPipe)); };
+const muffler = (M, g, y = .325) => { g.add(rod(M.mechPipe, [-1.815, y, -.33], [-1.815, y, .33], .052, .052, 40)); for (const s of [1, -1]) g.add(rod(M.mechPipe, [-1.815, y, s * .33], [-1.815, y, s * .338], .055, .046, 40), mesh(tube([[-1.815, y + .01, s * .30], [-1.775, y - .005, s * .37], [-1.760, EXH.y + .006, s * .435], [-1.785, EXH.y, s * EXH.z], [-1.82, EXH.y, s * EXH.z]], .019, { seg: 40, radial: 18 }), M.mechPipe)); };
 
 /** Parte de baixo do motor de Fusca, que o cofre esconde: carcaça, cilindros com aletas, cabeçotes e escapamento. */
 function block(M, g) {

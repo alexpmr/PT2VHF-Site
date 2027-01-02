@@ -213,19 +213,19 @@ const FRONTBUMP = curve([[0, .053], [.24, .046], [.40, .037], [.53, .039], [.62,
 export function bumpers(M) { // de fibra, junto da carroceria: não é opção
   const g = group();
   const run = h => (h[0].x > 0 ? [h.slice().reverse(), h] : [h, h.slice().reverse()]); // de ponta a ponta, passando pelo centro
-  const band = (y, f, taper) => {
+  const band = (y, f, taper, H = 1.15, D = 1) => {
     const [half, p] = contour(y, 0, f), [r, l] = run(half), pts = [...r.map(o => [o, 1]), ...l.map(o => [o, -1])].filter((q, i, a) => !i || q[0] !== a[i - 1][0] || Math.abs(q[0].z) > 1e-6);
-    const back = y < .5 ? -.07 : -.02, prof = [[back, -.036], [.012, -.036], [.03, -.024], [.034, -.004], [.026, .003], [.034, .010], [.03, .028], [.012, .038], [back, .038]];
+    const nose = half[0].x > 0, back = nose ? -.07 : -.02, prof = [[back, -.036], [.012, -.036], [.03, -.024], [.034, -.004], [.026, .003], [.034, .010], [.03, .028], [.012, .038], [back, .038]];
     // A peça passa reto pelas ondulações da chapa: só a distância média até o contorno liso conta
-    const near = y < .5 ? [-.04, 0, .03, .055].map(h => contour(y + h, 0, f)[1]) : [p]; // na frente, a parte mais saliente de toda a altura da peça
+    const near = nose ? [-.04, 0, .03, .055].map(h => contour(y + h, 0, f)[1]) : [p]; // na frente, a parte mais saliente de toda a altura da peça
     let off = pts.map(([o, s]) => { return Math.max(...near.map(q => { const a = q(o, s); return (a[0] - o.x) * o.nx + (a[2] - s * o.z) * s * o.nz; })); });
-    if (y < .5) off = pts.map(([o], i) => Math.max(FRONTBUMP(o.z), o.x > 1.6 ? off[i] - .012 : -1)); // na frente, a distância medida no escaneamento
+    if (nose) off = pts.map(([o], i) => Math.max(FRONTBUMP(o.z), o.x > 1.6 ? off[i] - .012 : -1)); // na frente, a distância medida no escaneamento
     const raw = off; for (let k = 0; k < 8; k++) off = (k === 6 ? off.map((v, i) => Math.max(v, raw[i] - .010)) : off).map((v, i) => { const w = off.slice(Math.max(0, i - 3), i + 4); return w.reduce((m, q) => m + q, 0) / w.length; });
     off = off.map((v, i) => Math.max(v, raw[i] - .010));
-    return pts.map(([o, s], i) => { const a = [o.x + o.nx * off[i], 0, s * (o.z + o.nz * off[i])], e = taper ? Math.min(1, .75 + .25 * Math.min(i, pts.length - 1 - i) / 3) : 1; const tip = Math.min(i, pts.length - 1 - i), groove = taper ? .008 * (1 - smooth(3, 12, tip)) : 0; return prof.map(([D, h], j) => [D + (j === 4 ? groove : 0), h]).map(([d, h]) => [a[0] + o.nx * d * e, y + h * e * 1.15, a[2] + s * o.nz * d * e]); });
+    return pts.map(([o, s], i) => { const a = [o.x + o.nx * off[i], 0, s * (o.z + o.nz * off[i])], e = taper ? Math.min(1, .75 + .25 * Math.min(i, pts.length - 1 - i) / 3) : 1; const tip = Math.min(i, pts.length - 1 - i), groove = taper ? .008 * (1 - smooth(3, 12, tip)) : 0; return prof.map(([d, h], j) => [(d > 0 ? d * D : d) + (j === 4 ? groove : 0), h]).map(([d, h]) => [a[0] + o.nx * d * e, y + h * e * H, a[2] + s * o.nz * d * e]); });
   };
   const front = o => o.x > 1.49, rear = o => o.x < -1.47;
-  for (const [y, f] of [[.382, front], [.512, rear]]) { const r = band(y, f, true), cap = (a, b) => { const mid = q => q[1].map((v, n) => (v + q[2][n] + q.at(-2)[n] + q.at(-3)[n]) / 4), m = mid(a), t = m.map((v, n) => v - mid(b)[n]), e = Math.hypot(...t), at = (k, d) => a.map(p => p.map((v, n) => m[n] + (v - m[n]) * k + t[n] / e * d)); return [at(.001, .012), at(.55, .0115), at(.85, .008), at(.96, .004)]; }; /* ponta arredondada e fechada */ r.unshift(...cap(r[0], r[1])); r.push(...cap(r.at(-1), r.at(-2)).reverse()); g.add(mesh(grid(r, { flip: y < .5 }), M.bumper)); }
+  for (const [y, f, ...size] of [[.382, front], [.493, rear, .79, .55]]) { const r = band(y, f, true, ...size), cap = (a, b) => { const mid = q => q[1].map((v, n) => (v + q[2][n] + q.at(-2)[n] + q.at(-3)[n]) / 4), m = mid(a), t = m.map((v, n) => v - mid(b)[n]), e = Math.hypot(...t), at = (k, d) => a.map(p => p.map((v, n) => m[n] + (v - m[n]) * k + t[n] / e * d)); return [at(.001, .012), at(.55, .0115), at(.85, .008), at(.96, .004)]; }; /* ponta arredondada e fechada */ r.unshift(...cap(r[0], r[1])); r.push(...cap(r.at(-1), r.at(-2)).reverse()); g.add(mesh(grid(r, { flip: f === front }), M.bumper)); }
   return g;
 }
 /** Luzes sob o para-choque dianteiro, centralizadas na faixa de fibra: farolete laranja da Variant, rente à fibra num encaixe da quina e encostado no para-choque, e o farol de milha opcional ao lado da placa. */
@@ -255,15 +255,15 @@ export function smallLamps(M, c) {
 export function plates(M) {
   const g = group(), geo = h => new THREE.BoxGeometry(.4, h, .006);
   const f = mesh(geo(.106), [M.white, M.white, M.white, M.white, M.plateLow, M.white], Math.max(...[-.053, 0, .053].map(h => onNose(LOW - .012 + h, 0, .006).pos[0])), LOW - .012, 0); f.rotation.y = Math.PI / 2;
-  const r = mesh(geo(.13), [M.white, M.white, M.white, M.white, M.plate, M.white], -1.952, .41, 0); r.rotation.y = -Math.PI / 2;
+  const r = mesh(geo(.13), [M.white, M.white, M.white, M.white, M.plate, M.white]), at = y => onNose(y, 0, .006, true).pos[0], lean = Math.atan2(at(.27) - at(.40), .13); r.rotation.set(0, -Math.PI / 2, lean, 'ZYX'); r.position.set((at(.275) + at(.405)) / 2, .340, 0); // encostada na saia, que desce em rampa
   g.add(f, r); // e a luz da placa de trás: duas lâmpadas pequenas logo acima dela
-  for (const s of [1, -1]) { const l = group(mesh(soft(.024, .016, .05, .005), M.black), mesh(soft(.018, .004, .036, .0015), M.lampPlate, 0, -.0085, 0)); l.name = 'Luz da placa'; l.position.set(-1.968, .489, s * .09); g.add(l); }
+  for (const s of [1, -1]) { const l = group(mesh(soft(.024, .016, .05, .005), M.black), mesh(soft(.018, .004, .036, .0015), M.lampPlate, 0, -.0085, 0)); l.name = 'Luz da placa'; l.position.set(at(.425) - .016, .425, s * .09); g.add(l); }
   return g;
 }
 
 /** Plaquinha "M150 BUGRE", a original: no painel de trás, do lado direito, logo acima da lanterna e com um parafuso em cada ponta. */
 export function badge(M) {
-  const k = .140 / BADGE.w, T = .0014, at = ([x, y]) => [(x - BADGE.w / 2) * k, (BADGE.h / 2 - y) * k], { pos, turn } = onTail(1, .7485, .31, .45), g = group();
+  const k = .180 / BADGE.w, T = .0014, at = ([x, y]) => [(x - BADGE.w / 2) * k, (BADGE.h / 2 - y) * k], { pos, turn } = onTail(1, .740, .29, .48), g = group();
   const geo = new THREE.ExtrudeGeometry(shapeOf(BADGE.edge.map(at)), { depth: T, bevelEnabled: false }), face = new THREE.ShapeGeometry(shapeOf(BADGE.edge.map(at))), P = face.attributes.position, uv = face.attributes.uv;
   for (let i = 0; i < P.count; i++) uv.setXY(i, P.getX(i) / (BADGE.w * k) + .5, P.getY(i) / (BADGE.h * k) + .5);
   const p = group(mesh(geo, M.steelDark), mesh(face, M.badge, 0, 0, T + .0002));

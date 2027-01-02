@@ -109,9 +109,12 @@ function outline(step) {
   });
 }
 
-const bottom = curve([[-1.92, .36], [-1.43, .358], [-1.36, .295], [-.8, .262], [.8, .255], [1.3, .262], [1.45, .264], [1.66, .248], [NOSE, .226]]); // a saia da frente é uma faixa baixa, um pouco mais funda no meio, até a linha da placa
+const bottom = curve([[-1.92, .366], [-1.43, .358], [-1.36, .295], [-.8, .262], [.8, .255], [1.3, .262], [1.45, .264], [1.66, .248], [NOSE, .226]]); // a saia da frente é uma faixa baixa, um pouco mais funda no meio, até a linha da placa
 // Saia traseira: mais baixa no meio, atrás da placa, e sobe para os lados
-const skirt = o => bottom(o.x) - .034 * smooth(-1.5, -1.8, o.x) * (1 - smooth(.18, .46, o.z));
+const skirt = o => bottom(o.x) - .100 * smooth(-1.5, -1.84, o.x) * (1 - smooth(.34, .68, o.z));
+
+/** Altura da borda de baixo da saia, atrás, na lateral z. */
+const tailSkirt = z => skirt(contour(.4, 0, o => o.x < -1.6)[0].reduce((a, b) => Math.abs(b.z - z) < Math.abs(a.z - z) ? b : a));
 
 /** Deslocamento lateral da parede: volume dos para-lamas, vinco e recuo inferior. */
 const sillLine = x => .465 + .036 * (x + .56) / 1.27;
@@ -132,8 +135,8 @@ function sideOut(x, y, nz = 1) {
   o -= (.003 + .008 * smooth(.6, -.1, x) + .026 * smooth(.05, -.5, x)) * (1 - smooth(line - .012, line, y)) * smooth(cut - .008, cut + .026, x) * (1 - smooth(.70, .76, x));
   o -= .03 * (1 - smooth(.22, .36, y)) * smooth(1.38, 1.62, x);
   // Traseira vista de trás: mais larga no para-choque, fecha para cima e mais ainda para baixo, com o canto redondo
-  const t = Math.max(0, .5 - y) / .14;
-  o -= smooth(-1.36, -1.6, x) * (.034 * t + .065 * t ** 3) * (.55 + .45 * nz * nz) + rearward(x) * .046 * (Math.max(0, y - .46) / .34) ** 1.7 * nz * nz;
+  const t = Math.max(0, .46 - y) / .14; // a saia desce em rampa a partir da faixa preta, como no escaneamento
+  o -= smooth(-1.36, -1.6, x) * .037 * t + rearward(x) * .046 * (Math.max(0, y - .46) / .34) ** 1.7 * nz * nz;
   // Encaixe do farolete dianteiro: um rebaixo na quina, encostado no para-choque
   if (x > NOSE - .2) o -= .012 * smooth(NOSE - .186, NOSE - .178, x) * (1 - smooth(NOSE - .054, NOSE - .046, x)) * smooth(.252, .296, y) * (1 - smooth(.37, .39, y));
   return o - .012 * (1 - smooth(.27, .4, y)) + scanned(SCAN_SIDE, x, y, .16, .10);
@@ -200,7 +203,7 @@ const RECESS = .038;
 function tailRecess(o, y, top) {
   if (o.x > -1.6) return 0;
   const r = .085, a = y - top + .034 + r, b = o.z - .664 + .055 * smooth(.58, .82, y) + r, d = Math.hypot(Math.max(a, 0), Math.max(b, 0)) + Math.min(Math.max(a, b), 0) - r;
-  return RECESS * (1 - smooth(-.016, .002, d)) * smooth(.555, .575, y);
+  return RECESS * (1 - smooth(-.016, .002, d)) * smooth(.514, .530, y);
 }
 
 /** Ponto da frente (ou da traseira) na altura y e lateral z, com o giro que o deixa rente à chapa. */
@@ -229,7 +232,7 @@ export function onTail(side, y, zIn, zOut) {
 }
 
 /** Lugar de cada lanterna traseira: [lado, é a de dentro, centro, giro] e, para as embutidas, o recorte da fibra em coordenadas da peça. */
-const LAMP_Y = c => c.tailFit === 'embutida' ? .648 : .652; // como no escaneamento, baixas no painel; acima delas fica a plaquinha
+const LAMP_Y = c => c.tailFit === 'embutida' ? .628 : .632; // como no escaneamento, baixas no painel; acima delas fica a plaquinha
 export function tailSeats(c) {
   const k = c.tail === 'kombi', list = [];
   for (const s of [1, -1]) for (const z of k ? [0] : [.398, .550]) {
@@ -250,7 +253,7 @@ export function contour(y, off, filter, step = .03) {
 
 const HOODX = 1.728, HOOD = [[.862, -.455], [HOODX, -.365], [HOODX, .365], [.862, .455]];
 const LIDR = .08, LID = [[-2.1, -.475], [-1.275, -.43], [-1.275, .43], [-2.1, .475]];
-export const EXH = { y: .366, z: .45, r: .052 };
+export const EXH = { y: .298, z: .46, r: .052 };
 const cowlX = z => .797 - .170 * (z / .66) ** 2;
 
 export function buildBody(M, c = {}) {
@@ -367,7 +370,7 @@ export function buildBody(M, c = {}) {
   // Bujão preto atrás do sulco lateral, como no carro
   for (const s of [1, -1]) { const x = -.665, y = .312, o = half.reduce((a, b) => Math.abs(b.x - x) < Math.abs(a.x - x) ? b : a), b = mesh(new THREE.CylinderGeometry(.013, .013, .008, 20).rotateX(Math.PI / 2), M.black, x, y, s * (o.z + sideOut(x, y))); g.add(b); }
   for (const s of [-1, 1]) { // forro do sulco de cada escapamento
-    const half = [[1, -.02], ...Array.from({ length: 15 }, (_, i) => [Math.cos(Math.PI * i / 14), EXH.r * Math.sin(Math.PI * i / 14)]), [-1, -.02]], at = d => half.map(([c, h]) => { const y = EXH.y + h, z = s * EXH.z + EXH.r * c; return [onNose(y, z, 0, true).pos[0] + d, y, z]; });
+    const half = [[1, -.02], ...Array.from({ length: 15 }, (_, i) => [Math.cos(Math.PI * i / 14), EXH.r * Math.sin(Math.PI * i / 14)]), [-1, -.02]], at = d => half.map(([c, h]) => { const z = s * EXH.z + EXH.r * c, low = tailSkirt(Math.abs(z)), y = Math.max(EXH.y + h, low + .001); return [onNose(y, z, 0, true).pos[0] + d, y, z]; });
     g.add(mesh(grid([at(0), at(.006), at(.05)]), M.paint), mesh(grid([at(.05), at(.3)]), M.under));
   }
   return g;
