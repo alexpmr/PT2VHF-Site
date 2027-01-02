@@ -10,6 +10,9 @@ const save = () => { if (shared) return; try { localStorage.setItem(KEY, JSON.st
 const hot = window.claude?.hot;
 // Projeto aberto por link: não mexe no carro salvo neste navegador; o que a pessoa mudar fica só no endereço da página
 const shared = fromLink(location.hash);
+// O endereço acompanha o que a pessoa muda; o link como chegou fica guardado nesta aba, e é para ele que "Voltar ao original" volta, mesmo depois de recarregar
+const origin = shared && (fromLink(window.history.state?.from) ? window.history.state.from : location.hash), arrived = origin && fromLink(origin);
+const asArrived = arrived && toLink(arrived.config, { power: wired(arrived.power, arrived.config), open: arrived.open });
 let config = hot?.data?.config ? sanitize(hot.data.config) : shared?.config ?? sanitize(load()), tab = CATALOG[0].id, history = [], viewer; const thumbs = {};
 hot?.snapshot?.(() => ({ config }));
 
@@ -26,7 +29,7 @@ function setPower(next) { power = next; viewer?.lights(wired(power, config)); sy
 
 /** Endereço que abre este carro do jeito que está na tela. */
 const link = () => location.origin + location.pathname + toLink(config, { power: wired(power, config), open: ['lid', 'bonnet', 'bare'].filter(isOpen) });
-let keeping; const setUrl = url => { try { window.history.replaceState(null, '', url); } catch { /* endereço preso: segue sem atualizar */ } };
+let keeping; const setUrl = url => { try { window.history.replaceState({ from: origin }, '', url); } catch { /* endereço preso: segue sem atualizar */ } };
 
 /** Atualiza só o estado marcado, para não perder o foco de quem usa teclado. */
 function sync() {
@@ -49,7 +52,7 @@ function sync() {
   });
   if (shared) { clearTimeout(keeping); keeping = setTimeout(() => setUrl(link()), 400); }
   $('lights').setAttribute('aria-pressed', !!power.noite);
-  $('undo').disabled = !history.length; $('reset').disabled = JSON.stringify(config) === JSON.stringify(DEFAULTS) && !Object.values(power).some(Boolean);
+  $('undo').disabled = !history.length; $('reset').disabled = arrived ? link().endsWith(asArrived) : JSON.stringify(config) === JSON.stringify(DEFAULTS) && !Object.values(power).some(Boolean);
 }
 
 function field(f) {
@@ -148,9 +151,9 @@ toggle('wind', on => {
 $('speed').oninput = () => { const v = $('speed').value; $('kmh').textContent = v + ' km/h'; if (viewer) viewer.wind.speed = +v; };
 $('undo').onclick = () => { config = history.pop() ?? config; viewer?.apply(config); viewer?.lights(wired(power, config)); save(); sync(); };
 $('reset').onclick = () => {
-  set(DEFAULTS); say('Carro como no primeiro acesso. Use Desfazer para voltar atrás.');
-  setPower({}); if ($('spin').getAttribute('aria-pressed') === 'true') $('spin').click(); if ($('wind').getAttribute('aria-pressed') === 'true') $('wind').click(); lid(false); lid(false, 'bonnet'); bare(false);
-  viewer?.go('frente34');
+  set(arrived ? arrived.config : DEFAULTS); say(`Carro como ${arrived ? 'chegou no link' : 'no primeiro acesso'}. Use Desfazer para voltar atrás.`);
+  setPower(arrived ? arrived.power : {}); if ($('spin').getAttribute('aria-pressed') === 'true') $('spin').click(); if ($('wind').getAttribute('aria-pressed') === 'true') $('wind').click(); for (const id of ['lid', 'bonnet']) lid(!!arrived?.open.includes(id), id); bare(!!arrived?.open.includes('bare'));
+  viewer?.go(arrived?.open.includes('lid') ? 'tras34' : 'frente34');
 };
 $('photo').onclick = async () => {
   const b = $('photo'); if (!viewer || b.disabled) return; b.disabled = true; say('Preparando a imagem…');
