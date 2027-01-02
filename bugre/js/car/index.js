@@ -18,7 +18,7 @@ export function materials() {
   const M = {
     paint: paint(), hood: paint(), hoop: std('#1a1c1e', .55), bumper: std('#1a1c1e', .6, 0, bump(grain, .25)), mirrorShell: std('#17191b', .55),
     trim: std('#1a1c1e', .62, 0, bump(hide, 1.2)), rubber: std('#0d0e0f', .7), black: std('#111213', .5), under: std('#0c0d0d', .95), gap: std('#101112', .9),
-    bay: std('#4a4d50', .85), brass: std('#b8923f', .32, .95), engPaint: std('#15171a', .3, .1), engAlu: std('#8e9293', .5, .85), engCap: std('#1a1210', .35), engWire: std('#1c1d20', .5), engPaper: std('#3b3835', .75, .1), engDist: std('#8e2018', .42), engHose: std('#17181a', .38), mechFrame: std('#3a4047', .5, .25), mechArm: std('#565e66', .45, .45), mechPipe: std('#8b8680', .5, .7), engIron: std('#5d5149', .72, .55), engRed: std('#a8141f', .26, .65), engYellow: std('#d8a20f', .45), engInj: std('#5b6a3c', .5),
+    bay: std('#4a4d50', .85), brass: std('#b8923f', .32, .95), engPaint: std('#15171a', .3, .1), engAlu: std('#8e9293', .5, .85), engCap: std('#1a1210', .35), engWire: std('#1c1d20', .5), engPaper: std('#3b3835', .75, .1), engDist: std('#8e2018', .42), engHose: std('#17181a', .38), mechFrame: std('#3a4047', .5, .25), mechArm: std('#565e66', .45, .45), mechPipe: std('#8b8680', .5, .7), engIron: std('#5d5149', .72, .55), engRed: std('#a8141f', .26, .65), engYellow: std('#d8a20f', .45), suspBlue: std('#1443b4', .3, .25), suspYellow: std('#eaa70c', .32, .15), engInj: std('#5b6a3c', .5),
     chrome: std('#e6e8ea', .12, 1), steelDark: std('#6b6e70', .4, .9), rim: std('#c9ccce', .28, .85), rimPolish: std('#eceff1', .045, 1), rimCast: std('#e6e9eb', .11, 1), tyre: std('#232426', .86), whitewall: std('#ece9df', .7),
     white: std('#f4f4f2', .5), glass: glassy('#a9c0c4', .2), lens: glassy('#ffffff', .22), cover: glassy('#f4f8f8', .15), lensSmoke: glassy('#d8cfae', .12), lensYellow: glassy('#ffc400', .62), smoke: std('#2a2b2a', .3, .5), ringBlack: std('#0c0d0e', .32), vinyl: glassy('#dfe5df', .42, { roughness: .3, clearcoat: .6 }),
     lampWhite: lamp('#e9edf0', '#ffffff'), lampYellow: lamp('#ffd23c', '#ffc400'), lampFog: lamp('#b9c0bf', '#fff6df'), lampClear: std('#d3d2d0', .2, .35), lampReverse: std('#d3d2d0', .2, .35, { emissive: '#ffffff', emissiveIntensity: 0 }), lampDrl: lamp('#d9d2b4', '#fff6e0'), lampRim: std('#e9eaea', .22, .45), lampRed: lamp('#c5161d', '#ff1a1a'), lampAmber: lamp('#e8821a', '#ff8a00'),
@@ -43,7 +43,7 @@ const SLOTS = {
   mirrors: [P.mirrors, 'mirror'], dash: [P.dash, 'dial', 'steering', 'steerD'], roof: [P.roof, 'roof'],
   rack: [P.rack, 'rack'], exhaust: [P.exhaust, 'pipe', 'pipeFinish'],
   extras: [P.extras, 'aux', 'stripe', 'roof'], lidStripe: [P.lidStripe, 'stripe', 'scoops'], lidScoops: [P.scoops, 'scoops'], bonnetStripe: [P.bonnetStripe, 'stripe'], tank: [tank], engine: [engine, 'engine', c => c.engine !== 'fusca' && c.turbo],
-  chassis: [chassis, c => c.engine === 'fusca'], axles: [axles, 'dropF', 'dropR', 'trackF', 'trackR', 'tyreF', 'tyreR', c => c.wheel === 'gaucha'],
+  chassis: [chassis, 'susp', c => c.engine === 'fusca'], axles: [axles, 'susp', 'dropF', 'dropR', 'trackF', 'trackR', 'tyreF', 'tyreR', c => c.wheel === 'gaucha'],
 };
 /** O que fica transparente para mostrar a mecânica: tudo o que é carroceria. Do painel, só a cobertura e a chapa; volante, relógios, alavancas e pedais ficam. */
 const SKIN = ['body', 'bumpers', 'tub', 'seats', 'hoop', 'roof', 'extras', 'lid', 'bonnet', 'windshield', 'mirrors', 'cover', 'badge'], FASCIA = ['trim', 'under', 'panel', 'thread'];
