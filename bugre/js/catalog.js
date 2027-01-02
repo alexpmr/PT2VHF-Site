@@ -119,9 +119,9 @@ export const PRESETS = [
 export const FIELDS = CATALOG.flatMap(c => c.fields);
 const hex = /^#[0-9a-f]{6}$/i;
 
-/** Aceita qualquer objeto (inclusive um salvo por versão antiga) e devolve uma configuração válida. */
-export function sanitize(input) {
-  const out = { ...DEFAULTS }, src = input && typeof input === 'object' ? { ...input } : {};
+/** Aceita qualquer objeto (inclusive um salvo por versão antiga) e devolve uma configuração válida; o que falta vem de base. */
+export function sanitize(input, base = DEFAULTS) {
+  const out = { ...base }, src = input && typeof input === 'object' ? { ...input } : {};
   if (typeof src.drop === 'string') { src.dropF ??= src.drop; src.dropR ??= src.drop; } // versão antiga: uma altura só para os dois eixos
   for (const f of FIELDS) {
     const v = src[f.id]; if (typeof v !== 'string') continue;
@@ -139,4 +139,31 @@ export function describe(field, value) {
 /** Texto da ficha, com as mudanças em relação ao padrão marcadas. */
 export function summary(c) {
   return ['Meu Bugre', ...CATALOG.filter(s => s.fields.length).map(s => `\n${s.label}\n` + s.fields.filter(f => !f.when || f.when(c)).map(f => `  ${f.label}: ${describe(f, c[f.id])}${c[f.id] !== DEFAULTS[f.id] ? ' *' : ''}`).join('\n')), '\n* diferente do padrão'].join('\n');
+}
+
+/* Projeto salvo em link: #v=1&paint=b3202a&wheel=fuchs&luz=farol.drl&aberto=lid
+   O link guarda só o que difere de LINK_BASE, que fica congelada: mudar DEFAULTS não muda o carro de quem já salvou.
+   Ao criar uma opção, acrescente aqui o valor que deixa o carro como era antes dela. Nunca altere uma linha existente
+   nem apague o valor de uma opção do catálogo: links antigos dependem dos dois. */
+export const LINK_BASE = Object.freeze({
+  paint: '#f1f3f2', finish: 'brilho', hood: 'igual', stripe: 'sem', stripeColor: '#1f5fa8',
+  wheel: 'original', rimColor: '#c9ccce', tyre: 'cidade', tyreF: '195', tyreR: '195', rimF: '15', rimR: '15', dropF: '0', dropR: '0', trackF: '0', trackR: '0', pokeF: '0', pokeR: '0', head: 'led', cover: 'sem', fog: 'com', aux: 'sem', tail: 'kombi', tailFit: 'saliente', engine: 'fusca', engineColor: '#15171a', turbo: 'sem', hoseColor: '#17181a', pipe: 'media', pipeFinish: 'aco',
+  dial: 'branco', panel: '#eceeed', steering: 'esporte', steerD: '36', seat: '#26282a', seatKind: 'concha', seatMat: 'couro', seatIn: 'igual', seatSew: 'deitados', seatThread: 'auto', trim: '#1a1c1e',
+  roof: 'sem', roofColor: '#1c1e20', scoops: 'com', mirror: 'original', rack: 'sem', floor: 'estudio', plate: 'BUGRE',
+});
+const SWITCHES = ['noite', ...CIRCUITS.flatMap(g => g.items.map(i => i[0]))], OPENS = ['lid', 'bonnet', 'bare'];
+/** Escreve o carro, as luzes ligadas e o que está aberto (tampas e carroceria transparente) no formato do link. */
+export function toLink(config, { power = {}, open = [] } = {}) {
+  const q = new URLSearchParams({ v: '1' }), c = sanitize(config);
+  for (const { id } of FIELDS) if (c[id] !== LINK_BASE[id]) q.set(id, c[id].replace(/^#/, '').toLowerCase().replace(/ /g, '_'));
+  const on = SWITCHES.filter(k => power[k]); if (TURNS.some(([t]) => t === power.pisca)) on.push(power.pisca);
+  if (on.length) q.set('luz', on.join('.')); const out = OPENS.filter(k => open.includes(k)); if (out.length) q.set('aberto', out.join('.'));
+  return '#' + q;
+}
+/** Lê um link; devolve null se o endereço não traz um projeto. Valores desconhecidos são ignorados. */
+export function fromLink(hash) {
+  const q = new URLSearchParams(String(hash ?? '').replace(/^#/, '')); if (q.get('v') !== '1') return null;
+  const src = { ...LINK_BASE }; for (const { id, type } of FIELDS) if (q.has(id)) { const v = q.get(id); src[id] = type === 'color' && hex.test('#' + v) ? '#' + v : type === 'text' ? v.replace(/_/g, ' ') : v; }
+  const on = (q.get('luz') ?? '').split('.'), power = Object.fromEntries(SWITCHES.filter(k => on.includes(k)).map(k => [k, true])), turn = TURNS.find(([t]) => on.includes(t)); if (turn) power.pisca = turn[0];
+  return { config: sanitize(src, LINK_BASE), power, open: OPENS.filter(k => (q.get('aberto') ?? '').split('.').includes(k)) };
 }
