@@ -1,0 +1,67 @@
+name: Bugre, links curtos salvos
+# Conta ou desativa os links curtos do configurador (bugre/projeto.php). Só roda à mão.
+# "desativar" não apaga: move os projetos para uma pasta ao lado, com a data, fora de public_html. Os nomes ficam livres de novo.
+on:
+  workflow_dispatch:
+    inputs:
+      acao:
+        description: 'contar: só mostra quantos há. desativar: tira todos do ar.'
+        type: choice
+        options: [contar, desativar]
+        default: contar
+permissions:
+  contents: read
+concurrency:
+  group: deploy-hostinger
+  cancel-in-progress: false
+env:
+  SSH_HOST: 46.202.145.243
+  SSH_PORT: '65002'
+  SSH_USER: u425340634
+  REMOTE_DIR: domains/pt2vhf.com/public_html/
+  # Impressão digital ED25519 mostrada em hPanel > Acesso SSH.
+  HOST_FP: SHA256:lA3jT54ZUqvR6HXriT8o73Z/bIOsPNIf0vPcWUHuGjE
+jobs:
+  links:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Chave e host conferido
+        env:
+          SSH_KEY: ${{ secrets.HOSTINGER_SSH_KEY }}
+        run: |
+          set -euo pipefail
+          test -n "$SSH_KEY" || { echo "Falta o secret HOSTINGER_SSH_KEY"; exit 1; }
+          install -d -m 700 ~/.ssh
+          printf '%s\n' "$SSH_KEY" > ~/.ssh/id_ed25519
+          chmod 600 ~/.ssh/id_ed25519
+          echo "Lendo a chave do servidor $SSH_HOST:$SSH_PORT"
+          ok=0
+          for i in 1 2 3; do
+            if ssh-keyscan -T 20 -p "$SSH_PORT" -t ed25519 "$SSH_HOST" > /tmp/kh && [ -s /tmp/kh ]; then ok=1; break; fi
+            echo "Tentativa $i sem resposta"; sleep 5
+          done
+          [ "$ok" = 1 ] || { echo "Servidor SSH não respondeu (porta $SSH_PORT)"; exit 1; }
+          fp=$(ssh-keygen -lf /tmp/kh | awk '{print $2}')
+          echo "Impressão digital: $fp"
+          [ "$fp" = "$HOST_FP" ] || { echo "Impressão digital do servidor não confere: $fp"; exit 1; }
+          sed "s/^\[\?$SSH_HOST\]\?:\?[0-9]* /[$SSH_HOST]:$SSH_PORT /" /tmp/kh > ~/.ssh/known_hosts
+          ssh -p "$SSH_PORT" -o StrictHostKeyChecking=yes -o BatchMode=yes -o ConnectTimeout=30 "$SSH_USER@$SSH_HOST" \
+            "test -f $REMOTE_DIR/updates.json && echo 'public_html encontrado'"
+      - name: Links
+        env:
+          ACAO: ${{ inputs.acao }}
+        run: |
+          set -euo pipefail
+          ssh -p "$SSH_PORT" -o StrictHostKeyChecking=yes -o BatchMode=yes "$SSH_USER@$SSH_HOST" "bash -s -- $ACAO ${REMOTE_DIR}" <<'FIM'
+          set -euo pipefail
+          cd "$2/../pt2vhf-private-data"
+          n=$(find bugre-projetos -maxdepth 1 -name '*.json' 2>/dev/null | wc -l)
+          echo "Links ativos: $n"
+          if [ "$1" = desativar ] && [ "$n" -gt 0 ]; then
+            d="bugre-projetos-desativados-$(date -u +%Y%m%d-%H%M%S)"
+            mv bugre-projetos "$d"
+            if [ -f bugre-projetos-limites.json ]; then mv bugre-projetos-limites.json "$d.limites.json"; fi
+            echo "Desativados: $(find "$d" -maxdepth 1 -name '*.json' | wc -l), guardados em $d"
+          fi
+          FIM
