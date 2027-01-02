@@ -12,11 +12,12 @@ import { smooth } from './car/geom.js';
 export const VIEWS = {
   frente34: [[4.3, 1.75, 3.3], [0, .55, 0]], lado: [[1.5, .95, 5.5], [.03, .52, 0]], capota: [[-3.9, 2.2, 3.9], [-.1, .6, 0]],
   frente: [[3.9, 1.05, .95], [.9, .55, 0]], escape: [[-3.7, .8, 1.5], [-1.5, .5, 0]], tras34: [[-3.9, 1.35, 1.9], [-.9, .6, 0]],
-  painel: [[-.42, 1.2, -.13], [.46, .67, -.17]], cima: [[-1.5, 3.3, 1.7], [-.15, .5, 0]], bagagem: [[2.6, 1.9, 6.2], [-.05, 1.0, 0]], vento: [[2.6, 1.5, 6.2], [-.5, .45, 0]], mecanica: [[2.9,2.35,3.6],[-.05,.38,0]], motor: [[-3.25, 2.55, .85], [-1.40, .98, 0]], tanque: [[.75, 2.25, 2.35], [1.40, .84, 0]],
+  som: [[-.30, 1.20, 0], [.50, .58, .02]], falante: [[-.30, 1.0, -.22], [.55, .50, .48]], caixa: [[.12, 1.36, 0], [-.85, .64, 0]], antena: [[4.2, 1.9, -2.4], [0, .95, 0]], painel: [[-.42, 1.2, -.13], [.46, .67, -.17]], cima: [[-1.5, 3.3, 1.7], [-.15, .5, 0]], bagagem: [[2.6, 1.9, 6.2], [-.05, 1.0, 0]], vento: [[2.6, 1.5, 6.2], [-.5, .45, 0]], mecanica: [[2.9,2.35,3.6],[-.05,.38,0]], motor: [[-3.25, 2.55, .85], [-1.40, .98, 0]], tanque: [[.75, 2.25, 2.35], [1.40, .84, 0]],
 };
 /** Abertura da lente: mais longa por fora, como numa foto tirada de longe, para a frente não parecer mais larga; aberta dentro da cabine. */
 /** Peças que refletem rua e horizonte em vez do estúdio. */
 const SHINY = ['chrome', 'rimPolish', 'rimCast', 'brass', 'engAlu', 'engPaint', 'engCap', 'engIron', 'engRed'];
+const CABIN = ['painel', 'som', 'falante', 'caixa']; // vistas de dentro da cabine
 const LENS = 22, INSIDE = 32, BACK = Math.tan(INSIDE * Math.PI / 360) / Math.tan(LENS * Math.PI / 360);
 const still = matchMedia('(prefers-reduced-motion: reduce)');
 
@@ -117,7 +118,7 @@ export class Viewer {
     const [p, t] = VIEWS[name], to = new THREE.Vector3(...t), pos = new THREE.Vector3(...p); if (name === 'vento' && this.camera.aspect < 1.2) for (const v of [to, pos]) v.y -= .8; // no celular o painel do túnel cobre a parte de baixo
     // Em telas estreitas a câmera recua para o carro caber inteiro
     const need = { painel: 1.15, lado: 1.62, vento: 1.6 }[name] ?? 1.4, k = Math.max(1, need / this.camera.aspect);
-    pos.sub(to).multiplyScalar(name === 'painel' ? Math.min(k, 1.25) : k * BACK).add(to); const fov = name === 'painel' ? INSIDE : LENS;
+    pos.sub(to).multiplyScalar(CABIN.includes(name) ? Math.min(k, 1.25) : k * BACK).add(to); const fov = CABIN.includes(name) ? INSIDE : LENS;
     this.viewName = name; this.touched = false; this.mood();
     if (now || still.matches) { this.zoom(fov); this.camera.position.copy(pos); this.orbit.target.copy(to); this.orbit.update(); this.move = null; this.dirty = true; return; }
     this.move = { t0: performance.now(), fa: this.camera.fov, fb: fov, a: this.camera.position.clone().sub(this.orbit.target), b: pos.sub(to), ta: this.orbit.target.clone(), tb: to };
@@ -138,7 +139,7 @@ export class Viewer {
     const to = new THREE.Vector3(a, b, c), k = Math.max(1, Math.min(aspect, inside ? 1.15 : 1.6) / this.camera.aspect - .01), pos = new THREE.Vector3(x, y, z).sub(to).multiplyScalar(inside ? Math.min(k, 1.25) : k).add(to);
     this.viewName = inside ? 'painel' : 'link'; this.touched = true; this.move = null; this.mood(); this.zoom(inside ? INSIDE : LENS); this.camera.position.copy(pos); this.orbit.target.copy(to); this.orbit.update(); this.dirty = true;
   }
-  mood() { this.renderer.domElement.parentElement.classList.toggle('dark', this.car.power.noite || this.viewName === 'painel'); }
+  mood() { this.renderer.domElement.parentElement.classList.toggle('dark', this.car.power.noite || CABIN.includes(this.viewName)); }
   /** Recebe os circuitos ligados; 'noite' escurece o estúdio. */
   lights(power) {
     const key = JSON.stringify(power); if (key === this.powerKey) return; this.powerKey = key; const on = !!power.noite, k = on ? 1 : .12;

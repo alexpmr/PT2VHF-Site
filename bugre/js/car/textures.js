@@ -46,6 +46,20 @@ export function dialTexture(kind, style) {
   g.fillStyle = '#222'; g.beginPath(); g.arc(0, 0, 13, 0, 7); g.fill();
   return wrap(c);
 }
+/** Escala do toca-fitas e visor do rádio portátil. */
+export function screenTexture(kind) {
+  const deck = kind === 'deck', c = canvas(deck ? 1024 : 512, deck ? 124 : 410); if (!c) return null; const g = c.getContext('2d'); g.textBaseline = 'middle'; g.textAlign = 'center';
+  if (deck) {
+    g.fillStyle = '#0b0f0e'; g.fillRect(0, 0, 1024, 124); g.fillStyle = '#8fe3b0'; g.font = '700 34px Arial, sans-serif';
+    for (const [y, name, list] of [[36, 'AM', ['53', '60', '70', '90', '120', '160']], [90, 'FM', ['88', '92', '96', '100', '104', '108']]]) { g.fillText(name, 60, y); list.forEach((t, i) => g.fillText(t, 170 + i * 155, y)); }
+    g.fillRect(130, 61, 860, 3); for (let i = 0; i <= 50; i++) g.fillRect(150 + i * 16.4, i % 5 ? 57 : 52, 3, i % 5 ? 11 : 21); g.fillStyle = '#ff4a2e'; g.fillRect(606, 6, 7, 112);
+  } else {
+    g.fillStyle = '#dfe4e2'; g.fillRect(0, 0, 512, 410); g.fillStyle = '#20264a'; g.font = '700 38px Arial, sans-serif'; g.fillText('10:00', 440, 34); g.fillRect(20, 20, 50, 26); g.fillRect(70, 27, 7, 12); g.fillStyle = '#dfe4e2'; g.fillRect(26, 26, 38, 14); g.fillStyle = '#20264a';
+    g.fillRect(20, 66, 88, 46); g.fillText('FM', 150, 90); g.fillStyle = '#ffffff'; g.fillText('A', 64, 90); g.fillStyle = '#20264a'; g.font = '700 116px Arial, sans-serif'; g.fillText('146.520', 256, 190);
+    for (let i = 0; i < 16; i++) g.fillRect(96 + i * 20, 296 - (i > 8 ? 12 : 4), 14, i > 8 ? 20 : 12); g.font = '400 42px Arial, sans-serif'; g.fillText('VHF', 256, 358);
+  }
+  return wrap(c);
+}
 export function speckle() {
   const c = canvas(128, 128); if (!c) return null; const g = c.getContext('2d'), d = g.createImageData(128, 128);
   let s = 7; for (let i = 0; i < d.data.length; i += 4) { s = (s * 16807) % 2147483647; d.data[i] = d.data[i + 1] = d.data[i + 2] = 110 + s % 80; d.data[i + 3] = 255; }
