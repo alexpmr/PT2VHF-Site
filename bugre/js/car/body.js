@@ -31,7 +31,7 @@ function scanned(G, x, v, v0, dv) {
   return o / 1000;
 }
 /** Largura do rebaixo do farol a f metros à frente do aro: a borda de dentro e a de fora, medidas do centro do farol. */
-const well = f => { const g = Math.max(0, f), out = plan(HEAD.x + f) - .014 - HEAD.z; return [-.126 + .018 * smooth(.16, .28, g), (out + .108 - Math.hypot(out - .108, .012)) / 2]; };
+const well = f => { const g = Math.max(0, f), out = plan(HEAD.x + f) - .014 - HEAD.z; return [-.126 + .018 * smooth(.16, .28, g) + .030 * Math.max(0, (g - .16) / .18) ** 2, (out + .108 - Math.hypot(out - .108, .012)) / 2]; };
 /** Altura do capô, para-lamas e tampa traseira em um ponto da planta. filled: como se o rebaixo do farol não existisse. */
 export function deckY(x, z, filled) {
   const a = Math.min(1, Math.abs(z) / .68);
@@ -50,17 +50,18 @@ export function deckY(x, z, filled) {
     // Logo atrás do farol a chapa vira um arco em volta do aro, com a mesma folga em cima e dos dois lados
     if (f > -.36 && f < .2) { const w = d > 0 ? .40 : .48, cap = HEAD.y + .130 * (1 - w + w * Math.exp(-((Math.abs(d) / .1) ** 2.5))), o = y - cap; y -= (o + Math.hypot(o, .016)) / 2 * smooth(-.36, -.03, f) * (1 - smooth(.04, .2, f)) * smooth(-.18, -.10, d); }
     // A borda de fora começa a descer antes do farol e chega à frente da lente já abaixo dela, numa curva só
-    y -= .030 * smooth(-.10, .12, f) * (1 - smooth(.12, .34, f)) * smooth(.01, .09, d);
+    y -= (.030 * smooth(-.10, .12, f) * (1 - smooth(.12, .34, f)) + .012 * Math.exp(-((f / .07) ** 2))) * smooth(.01, .09, d);
     if (f > -.05 && !filled) {
       // Gota: por dentro e por fora a parede desce quase reta; a de fora acompanha a quina do carro, sempre com um filete de chapa entre as duas
       const g = Math.max(0, f), [inner, outer] = well(f), half = Math.max(.012, (outer - inner) / 2);
-      const e = d - (outer + inner) / 2, q = Math.abs(e) / half, steep = e < 0 ? 2.8 : 4.4 - 1.6 * smooth(0, .16, f), floor = HEAD.y - .140 - .07 * f + .165 * q ** steep, over = y - floor;
-      y -= (over + Math.hypot(over, .040 - .020 * smooth(-.05, .05, e) + .030 * smooth(.14, .25, g))) / 2 * smooth(-.022, .016, f - .018 * smooth(.7, 1, q));
+      const e = d - (outer + inner) / 2, q = Math.abs(e) / half, steep = e < 0 ? 3.6 - 1.7 * smooth(.06, .28, f) : 4.4 - 1.6 * smooth(0, .16, f), floor = HEAD.y - .140 - .07 * f + .165 * q ** steep, over = y - floor;
+      y -= (over + Math.hypot(over, .040 - .020 * smooth(-.05, .05, e) + (.002 + .048 * smooth(.04, -.04, e)) * smooth(.10, .28, g))) / 2 * smooth(-.035, .026, f - .032 * (1 - Math.sqrt(1 - Math.min(.98, q) ** 4))) ** 4; // a chapa passa por cima do farol e vira para baixo numa curva, sem quina
+      const sag = .449 - y; y += (sag + Math.hypot(sag, .008)) / 2 * smooth(.12, .22, f); // o fundo segue reto até o para-choque, sem cova
     }
     // Borda acima do para-choque: uma linha só, paralela a ele de ponta a ponta, que sobe suave para o para-lama depois da quina
     if (x > NOSE - .27) {
-      const u = (Math.max(0, (x - 1.105) / (NOSE - 1.105)) ** ROUND + (az / halfWidth(x)) ** ROUND) ** (1 / ROUND), h = NOSE - .15 - x;
-      y += (.447 + .4 * (h + Math.hypot(h, .05)) - y) * smooth(.95, .995, u) * smooth(NOSE - .27, NOSE - .17, x);
+      const u = (Math.max(0, (x - 1.105) / (NOSE - 1.105)) ** ROUND + (az / halfWidth(x)) ** ROUND) ** (1 / ROUND), h = NOSE - .15 - x, lane = filled ? 0 : Math.exp(-(((d + .02) / .11) ** 2)); // lane: onde o rebaixo se abre para o para-choque
+      y += (.447 + .4 * (h + Math.hypot(h, .05)) * (1 - .85 * lane) - y) * smooth(.95, .995, u) * smooth(NOSE - .27, NOSE - .17, x);
     }
   }
   return y;
@@ -74,8 +75,8 @@ export function bubble(N, dome = .005) {
   const F = .13, D = -.02, K = [-3, -2, -1, 0, 1, 2, 3].map(k => Math.exp(-k * k / 5)), sum = K.reduce((a, b) => a + b);
   const even = l => l.map((_, i) => K.reduce((t, k, n) => t + k * l[(i + n - 3 + N) % N], 0) / sum), fill = (f, d) => deckY(HEAD.x + f, HEAD.z + d, true), deep = (f, d) => fill(f, d) - deckY(HEAD.x + f, HEAD.z + d);
   const dir = Array.from({ length: N }, (_, i) => [Math.cos(i / N * Math.PI * 2), Math.sin(i / N * Math.PI * 2)]), last = x => plan(x) - corner(x) - .001 - HEAD.z;
-  let r = dir.map(([a, b]) => { let q = .03; while (q < .3 && deep(F + a * q, D + b * q) > .005) q += .001; return q + .007; }); r = even(r).map((v, i) => Math.max(v, r[i])); r = even(r);
-  const f = r.map((v, i) => F + dir[i][0] * v), d = r.map((v, i) => Math.min(D + dir[i][1] * v, last(HEAD.x + f[i])));
+  let r = dir.map(([a, b]) => { let q = .03; while (q < .3 && deep(F + a * q, D + b * q) > .005) q += .001; return q + .007; }); const need = r; for (let k = 0; k < 12; k++) r = even(r).map((v, i) => k < 8 ? Math.max(v, need[i]) : v); const lack = Math.max(0, ...need.map((v, i) => v - .002 - r[i])); r = r.map(v => v + lack); // borda lisa, sem deixar nada do rebaixo de fora
+  const f = r.map((v, i) => F + dir[i][0] * v), edge = r.map((v, i) => Math.min(D + dir[i][1] * v, last(HEAD.x + f[i]))), d = even(edge).map((v, i) => Math.max(v, edge[i] - .0015));
   const y = even(f.map((v, i) => Math.max(fill(v, d[i]), deckY(HEAD.x + v, HEAD.z + d[i])) + .0015)), gap = y.map((v, i) => v - fill(f[i], d[i]));
   return {
     rim: y.map((v, i) => [HEAD.x + f[i], v, HEAD.z + d[i]]), foot: y.map((v, i) => { const x = HEAD.x + f[i] + dir[i][0] * .008, z = HEAD.z + Math.min(d[i] + dir[i][1] * .008, last(x)); return [x, deckY(x, z) - .003, z]; }),
@@ -98,7 +99,7 @@ function outline(step) {
   const out = [raw[0]]; let acc = 0;
   for (let i = 1; i <= N; i++) {
     acc += Math.hypot(raw[i][0] - raw[i - 1][0], raw[i][1] - raw[i - 1][1]);
-    if (acc >= step * (step < .012 && raw[i][0] > HEAD.x - .19 && raw[i][0] < HEAD.x + .36 ? Math.abs(raw[i][0] - HEAD.x) < .04 ? .11 : .45 : 1)) { /* malha mais fina em volta do farol */ out.push(raw[i]); acc = 0; }
+    if (acc >= step * (step < .012 && raw[i][0] > HEAD.x - .19 && raw[i][0] < HEAD.x + .36 ? Math.abs(raw[i][0] - HEAD.x - .008) < .046 ? .11 : .45 : 1)) { /* malha mais fina em volta do farol */ out.push(raw[i]); acc = 0; }
   }
   if (acc > step / 3) out.push(raw[N]); else out[out.length - 1] = raw[N];
   return out.map((p, i) => {
@@ -300,7 +301,7 @@ export function buildBody(M, c = {}) {
   const seats = c.tailFit === 'embutida' ? tailSeats(c) : null;
   if (seats) for (const { pos: [px, py, pz], turn } of seats.list) shell = split(shell, (x, y, z) => x > -1.8 ? 1 : -seats.inside((x - px) * Math.cos(turn) - (z - pz) * Math.sin(turn), y - py))[0];
   // Furo por onde entra cada farol, inclinado como ele, para a parede do fundo não aparecer atrás da lente
-  shell = split(shell, (x, y, z) => { const f = x - HEAD.x, h = y - HEAD.y; return Math.abs(f) > .06 || y > deckY(HEAD.x - .024, z) - .006 ? 1 : Math.max(Math.hypot(h, Math.abs(z) - HEAD.z) - .095, f - .017); })[0];
+  shell = split(shell, (x, y, z) => { const f = x - HEAD.x, h = y - HEAD.y; return Math.abs(f) > .06 || y > deckY(HEAD.x - .024, z) - .006 ? 1 : Math.max(Math.hypot(h + .016, Math.abs(z) - HEAD.z) - .094, f - .034); })[0];
   // Abertura da cabine
   const open = roundPoly([[-1.075, -2], [2, -2], [2, 2], [-1.075, 2]], .001);
   shell = split(shell, (x, y, z) => {
