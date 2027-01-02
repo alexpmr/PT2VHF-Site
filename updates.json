@@ -397,8 +397,8 @@
     },
     "sat": {
       "name": "PT2VHF Sat Tool",
-      "version": "1.11.1",
-      "developmentVersion": "1.11.1",
+      "version": "1.11.2",
+      "developmentVersion": "1.11.2",
       "page": "https://www.pt2vhf.com/sat",
       "files": [
         {
@@ -408,10 +408,10 @@
           "platform": "windows-x64",
           "architecture": "x64",
           "label": "Windows — Instalador",
-          "name": "PT2VHF-Sat-Tool-v1.11.1-Win11-x64-Setup.exe",
-          "url": "https://www.pt2vhf.com/downloads/sat-tool/PT2VHF-Sat-Tool-v1.11.1-Win11-x64-Setup.exe",
-          "size": 169833464,
-          "sha256": "9f1063741e0f760a8e38a457cc5cec197f2938d597235fafe4386cfb69409a70",
+          "name": "PT2VHF-Sat-Tool-v1.11.2-Win11-x64-Setup.exe",
+          "url": "https://www.pt2vhf.com/downloads/sat-tool/PT2VHF-Sat-Tool-v1.11.2-Win11-x64-Setup.exe",
+          "size": 169809773,
+          "sha256": "2a404cfb3f9e3387f6a17513a7eace835916b06c8250ad673efe26d87881a8d9",
           "detail": "Windows 10 1809+ / 11 64 bits (recomendado)"
         },
         {
@@ -421,10 +421,10 @@
           "platform": "windows-x64",
           "architecture": "x64",
           "label": "Windows — Portátil",
-          "name": "PT2VHF-Sat-Tool-v1.11.1-Win11-x64-Portable.exe",
-          "url": "https://www.pt2vhf.com/downloads/sat-tool/PT2VHF-Sat-Tool-v1.11.1-Win11-x64-Portable.exe",
-          "size": 249175845,
-          "sha256": "a09260d4a7288206c4259b1652dc74df87c7192bf7c2f6d0b1675808e60b7f27",
+          "name": "PT2VHF-Sat-Tool-v1.11.2-Win11-x64-Portable.exe",
+          "url": "https://www.pt2vhf.com/downloads/sat-tool/PT2VHF-Sat-Tool-v1.11.2-Win11-x64-Portable.exe",
+          "size": 249182076,
+          "sha256": "a91c8184c3618a8fb769f57e59e3dd5126c2730b9849c5c553ca7a88b741c3f1",
           "detail": "Windows 10 1809+ / 11 64 bits, EXE único sem instalar"
         },
         {
@@ -434,10 +434,10 @@
           "platform": "linux-x64",
           "architecture": "x64",
           "label": "Linux — .tar.gz",
-          "name": "PT2VHF-Sat-Tool-v1.11.1-Linux-x64.tar.gz",
-          "url": "https://www.pt2vhf.com/downloads/sat-tool/PT2VHF-Sat-Tool-v1.11.1-Linux-x64.tar.gz",
-          "size": 268557762,
-          "sha256": "b143a258542f2c4143c7aa4ad5f7b12de3820c37517a35bf589264c8fc11a697",
+          "name": "PT2VHF-Sat-Tool-v1.11.2-Linux-x64.tar.gz",
+          "url": "https://www.pt2vhf.com/downloads/sat-tool/PT2VHF-Sat-Tool-v1.11.2-Linux-x64.tar.gz",
+          "size": 268569266,
+          "sha256": "f100e2d0aa877afbd0946d39801fc7e60c7f0f524002977f33f923f87e6ac286",
           "detail": "Linux x64 (glibc 2.35+, ex.: Ubuntu 22.04+); extraia e execute o arquivo PT2VHF-Sat-Tool-v<versão> da pasta"
         },
         {
@@ -447,10 +447,10 @@
           "platform": "linux-x64",
           "architecture": "x64",
           "label": "Linux — .deb (Ubuntu/Mint)",
-          "name": "PT2VHF-Sat-Tool-v1.11.1-Linux-x64.deb",
-          "url": "https://www.pt2vhf.com/downloads/sat-tool/PT2VHF-Sat-Tool-v1.11.1-Linux-x64.deb",
-          "size": 191866904,
-          "sha256": "c9effd30d23a905a6e2a7249cd4a57ba9f50624a018b95baa46fff38e9132511",
+          "name": "PT2VHF-Sat-Tool-v1.11.2-Linux-x64.deb",
+          "url": "https://www.pt2vhf.com/downloads/sat-tool/PT2VHF-Sat-Tool-v1.11.2-Linux-x64.deb",
+          "size": 191862876,
+          "sha256": "7eceb1b43ab7ed402b1897f3e4e34acd979a0e5e8aa6c1d8e0cebc1c09735b12",
           "detail": "Ubuntu 22.04+ / Linux Mint 21+ 64 bits; instale com: sudo apt install ./PT2VHF-Sat-Tool-v<versão>-Linux-x64.deb"
         },
         {
@@ -460,25 +460,25 @@
           "platform": "macos-arm64",
           "architecture": "Apple Silicon",
           "label": "macOS — .dmg",
-          "name": "PT2VHF-Sat-Tool-v1.11.1-macOS-arm64.dmg",
-          "url": "https://www.pt2vhf.com/downloads/sat-tool/PT2VHF-Sat-Tool-v1.11.1-macOS-arm64.dmg",
-          "size": 257596428,
-          "sha256": "6529eec817635252974a0d7987ed86fdd21742447412e1fbc5bb12054dc7fdcd",
+          "name": "PT2VHF-Sat-Tool-v1.11.2-macOS-arm64.dmg",
+          "url": "https://www.pt2vhf.com/downloads/sat-tool/PT2VHF-Sat-Tool-v1.11.2-macOS-arm64.dmg",
+          "size": 259773078,
+          "sha256": "51fbc8c52188153b9ad5621708a18434c255feaeb63a350ff42f3814c1b587ec",
           "detail": "macOS 14+ Apple Silicon (M1 ou superior); arraste para Aplicativos"
         },
         {
           "category": "checksums",
           "label": "Somas de verificação",
-          "name": "PT2VHF-Sat-Tool-v1.11.1-SHA256.txt",
-          "url": "https://www.pt2vhf.com/downloads/sat-tool/PT2VHF-Sat-Tool-v1.11.1-SHA256.txt",
+          "name": "PT2VHF-Sat-Tool-v1.11.2-SHA256.txt",
+          "url": "https://www.pt2vhf.com/downloads/sat-tool/PT2VHF-Sat-Tool-v1.11.2-SHA256.txt",
           "size": 540,
-          "sha256": "e931f0a28d343def4767aa9d061190f9c60831808936c9b6f71c74ea0315d103",
+          "sha256": "8ed0970483963492c8ef4e12b54966b4c5f6434d27d59bb04e6c16db58c79995",
           "detail": "SHA-256 dos arquivos da versão"
         }
       ],
       "releaseStatus": "Pacotes oficiais para Windows 10/11 x64, Linux x64 e macOS Apple Silicon. Confira o SHA-256 antes da instalação.",
       "date": "2027-01-02",
-      "notes": "v1.11.1: controle de CAT do ICOM IC-9700 (entrada própria, modo satélite com SUB no RX e MAIN no TX, modo do rádio só quando muda) e do Yaesu FTX-1 Field/Optima (RX na MAIN, TX na SUB, sem SPLIT), com a colaboração do PY2LGR. Ainda sem teste em rádio real: relatos são bem-vindos. Aviso ao abrir de que o SAT Tool também tem versão para Android, com download em www.pt2vhf.com/sat. Inclui tudo da v1.11.0. Windows 10/11 x64, Linux x64 (.tar.gz e .deb) e macOS ARM64.",
+      "notes": "v1.11.2: tudo do rádio num lugar só, em Configurações → Rádio: fabricante e modelo (Kenwood TS-2000, ICOM IC-9700 e Yaesu FTX-1, com velocidade padrão de cada um), outros rádios, RX e TX separados, DDE e o receptor RTL-SDR (só RX). As configurações já salvas continuam valendo.",
       "updateEndpoint": "https://www.pt2vhf.com/update.php?product=sat"
     },
     "sdr": {
